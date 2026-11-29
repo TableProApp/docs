@@ -42,10 +42,20 @@ Expand **What syncs** to choose. The switches apply before the first upload too.
 | Saved queries | Saved queries and their folders |
 | Table favorites | Marked tables and the table folders around them |
 | Database favorites | Marked databases |
+| Settings | Editor, data grid, query history, notification, shortcut and AI choices. The theme, fonts and the MCP server stay on each computer. An AI provider or a compatible server's address set on another computer waits for your approval |
 
-Query history syncs end-to-end encrypted, up to **Maximum runs** under **Query history** in Settings. Settings themselves stay on each computer.
+Query history syncs end-to-end encrypted, up to **Maximum runs** under **Query history** in Settings. AI keys stay in each computer's Credential Manager.
 
 A sync runs when TablePro comes to the front, when the network comes back, and on its own every so often. **Sync now** runs one at once.
+
+## Keep a connection on this computer
+
+A connection set to **Local only** stays on this computer: it and its passwords don't go to TablePro Sync, and your other devices stop getting it.
+
+- In the connection form, turn on **Local only** under **Options**. It shows while this computer syncs with TablePro Sync.
+- On the Connections page, right-click a connection, or several, and choose **Exclude from TablePro Sync**, then **Exclude**. **Include in TablePro Sync** lets them sync again.
+
+A Local only connection shows a laptop mark beside its name, with **Local only, stays on this computer** when you point at it.
 
 ## Status
 
@@ -77,4 +87,3 @@ Set **Sync this computer with** to **Off**. Your connections and saved queries s
 
 - **Reviewing changes from another device.** A changed host, sign-in, SSH tunnel or SSL setting, a lower Safe Mode, startup commands, and a new connection made elsewhere wait for approval on each device. Windows has no review for them yet: **Status** says **Changes need approval** with the count, and this computer keeps its own values until it gets one.
 - **SSH and credential profile secrets.** The profiles sync with their connections, but their passwords, key passphrases and TOTP secrets stay on the device that saved them, so a connection that signs in through one has no stored password here.
-- **Local only.** Windows has no switch to mark a connection Local only.
