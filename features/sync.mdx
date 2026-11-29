@@ -120,6 +120,8 @@ A Mac with no keys yet sets them up before anything goes up: the sheet asks for 
 
 A move from iCloud starts with one last sync with iCloud. When that sync can't run, because this Mac is not signed in to iCloud, iCloud can't be reached, or your license or organization leaves iCloud out, the sheet says why. **Move Anyway** moves everything on this Mac. Changes your other devices made in iCloud since this Mac last synced with it stay in iCloud, and items they deleted since then stay on this Mac and move with it. When your license or organization leaves iCloud out, the sheet says so before you click **Move to TablePro Sync**.
 
+A move back that stops partway, as when iCloud can't be reached, leaves your data on TablePro Sync but not syncing. **Moving Back to iCloud Didn't Finish** shows at the top of the pane, after a restart too. **Resume Move…** opens the move back again with what is left to delete; **Cancel Move** keeps this Mac on TablePro Sync, and it syncs there again. Items the move already deleted from iCloud stay deleted there.
+
 TablePro's data stays in iCloud after the move. **Delete iCloud Data…**, in the **iCloud data** row of the same pane, removes it. Devices still syncing with iCloud stop until one of them uploads again; what this Mac and TablePro Sync hold stays.
 
 ### Signed in to another account
@@ -128,7 +130,7 @@ When this Mac syncs with an account other than before, such as another Apple Acc
 
 ### Chosen by your organization
 
-A configuration profile can set the provider and lock the menu, which then reads **Managed by your organization**. A required TablePro Sync waits for you: **Your Organization Uses TablePro Sync** opens the upload sheet with **Review Upload…**. A required iCloud on a Mac already on TablePro Sync shows **Your Organization Uses iCloud**, and **Review Move Back…** opens the move back. See [Company server](/features/company-server#set-the-server-for-every-mac).
+A configuration profile can set the provider and lock the menu, which then reads **Managed by your organization**. A required TablePro Sync waits for you: **Your Organization Uses TablePro Sync** opens the upload sheet with **Review Upload…**. On a Mac that syncs with iCloud, iCloud stops and the menu keeps **iCloud** until you move: **Review Move…** opens the move to TablePro Sync, which moves everything on this Mac without one last sync with iCloud. A required iCloud on a Mac already on TablePro Sync shows **Your Organization Uses iCloud**, and **Review Move Back…** opens the move back. See [Company server](/features/company-server#set-the-server-for-every-mac).
 
 ### When the plan or license ends
 
