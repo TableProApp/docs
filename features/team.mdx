@@ -82,6 +82,10 @@ Teammates find the connections in a **Team Library** section of the welcome wind
 
 Before a Team Library connection uses this Mac's cloud credentials, Kerberos tickets, SSH agent or SSH keys, or a database file on this Mac, TablePro [asks once for each destination](/connections/connection-form#sign-ins-from-this-mac).
 
+On Windows, team connections show in a **Team Library** section at the end of the Connections page, and open with a double-click or **Enter**. To publish, right-click a saved connection, choose **Publish to Team Library** and pick the team. Owners, admins and editors right-click a team connection and choose **Edit** to change the team's copy; **Save** publishes the change, and a password changes only when you change or clear its field.
+
+Before a team connection uses this computer's SSH agent, SSH keys or a database file, the app asks **Sign in with credentials from this computer?** once for each destination. A connection the app opens again at launch does not ask: it says **Connect again to review the sign-in**, and **Retry** asks.
+
 ### Passwords in Team Library
 
 A published connection carries its password, SSH password and TOTP secret, encrypted with the team's key, so teammates connect without typing them. Key passphrases stay on the Mac that saved them. So do key files: the team's copy names the file's path, and each teammate needs that file on their own Mac.
