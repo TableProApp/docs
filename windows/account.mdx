@@ -43,7 +43,25 @@ When your organization runs its own TablePro server, sign in there instead of at
   </Step>
 </Steps>
 
-Signed in to a company server, a **License** card shows the server's seats and when its license ends, and **Manage account** opens your organization's account page. To go back to account.tablepro.app, sign out and click **Use TablePro's server instead**. A server your organization set up for you says **Managed by your organization**.
+Signed in to a company server, a **License** card shows the server's seats and when its license ends, and **Manage account** opens your organization's account page. To go back to account.tablepro.app, sign out and click **Use TablePro's server instead**. A server your organization set up for you says **Managed by your organization**; see [Set up every computer](#set-up-every-computer).
+
+## Set up every computer
+
+An administrator sets the server and where computers sync with Group Policy, or with an MDM such as Intune that ingests ADMX templates. Get `TablePro.admx` and `en-US/TablePro.adml` from [windows/policy](https://github.com/TableProApp/TablePro/tree/main/windows/policy) and add them to your Central Store or your MDM. The policies are under **TablePro**, for the computer and for the user.
+
+Each policy writes a value under `SOFTWARE\Policies\TablePro\TablePro`. A computer policy wins over a user policy of the same name. A value of another type is ignored, and TablePro logs why.
+
+| Policy | Value | Effect |
+|---|---|---|
+| Account server | `AccountServerURL`, `REG_SZ` | The company server's https address. Computers sign in to it unless the person picks another. It takes effect at the next launch |
+| Allow other account servers | `AllowOtherAccountServers`, `REG_DWORD` 1 or 0 | Disabled, with an account server set: tablepro.app and **Use a company server...** are not offered, no shared link from tablepro.app opens, and the AI model list stops refreshing. On its own it changes nothing |
+| Personal sync providers | Subkey `PersonalSyncProvider`, with `REG_SZ` values `1`, `2` and so on | Where this computer may sync your own data: `off` or `tablepro-sync`. One entry sets it and locks **Sync this computer with**. Several let the person pick among them. Team Library is not affected |
+| Allow usage data | `UsageDataAllowed`, `REG_DWORD` 1 or 0 | Disabled: no usage data is sent |
+| Allow update checks | `UpdateChecksAllowed`, `REG_DWORD` 1 or 0 | Disabled: TablePro doesn't check for updates itself, and **Software update** in Settings says your organization manages updates. Windows still checks an install made from TablePro's App Installer file; one you deploy from the `.msix` file has no such checks |
+
+<Note>
+TablePro reads the policies at launch and again each time Group Policy applies them. A value your MDM writes another way takes effect the next time TablePro starts. When the new values no longer allow the server this computer is signed in to, TablePro stops calling it until it is relaunched. A policy TablePro can't read keeps sync off and says so in Settings.
+</Note>
 
 ## Your plan
 
