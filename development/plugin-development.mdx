@@ -44,6 +44,8 @@ final class SurrealDBPlugin: NSObject, TableProPlugin, DriverPlugin {
 
 `DriverConnectionConfig` carries host, port, username, password, database, SSL settings, and an `additionalFields` dictionary filled from whatever `additionalConnectionFields` you declared.
 
+When the server sends your driver on to another address, as an Oracle listener's redirect does, call `openForward(host, port)`. Behind an SSH tunnel or a SOCKS proxy it opens a forward to that address through the same tunnel and returns the loopback `PluginForwardedEndpoint` to dial; the forward closes with the tunnel. It is `nil` for a direct connection and for a tunnel that carries one address, so dial the address yourself or report it.
+
 The host also injects three reserved `additionalFields` keys before it creates a driver: `connectTimeoutSeconds`, `connectTimeoutMilliseconds`, and `queryTimeoutSeconds`. Their values are base-10 integer strings containing the effective connection policy, including the remaining shared connection budget and the resolved query timeout (`0` means no query limit). Read the unit your transport needs, but do not declare or reuse these names for plugin-specific fields.
 
 A `.number` field takes a whole number of 0 or more. The form keeps ASCII digits only and will not save anything else. Use `.stepper(range:)` for a bounded or signed integer, and `.text` for a value with a decimal point.

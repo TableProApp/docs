@@ -11,7 +11,7 @@ The driver speaks TNS in pure Swift, so Instant Client and the rest of Oracle's 
 Oracle 10g and earlier cannot connect. Their O3LOGON handshake is not implemented, and there is no setting that works around it.
 </Info>
 
-A RAC SCAN listener, a shared server, or Connection Manager in front of the database needs no configuration: the connection follows the listener's redirect to the address it names, except through a tunnel ([Listener Redirect Not Followed](#listener-redirect-not-followed)). Neither does Native Network Encryption: the server says in its accept packet whether it wants the negotiation, and when it does, AES with a SHA-2 checksum is offered. Set **Network Encryption** to change what TablePro offers.
+A RAC SCAN listener, a shared server, or Connection Manager in front of the database needs no configuration: the connection follows the listener's redirect to the address it names. Behind an [SSH tunnel](/connections/ssh-tunneling#redirects-to-another-address) or a [SOCKS proxy](/connections/socks-proxy#how-it-works), the redirect goes through the same tunnel; any other tunnel stops at it ([Listener Redirect Not Followed](#listener-redirect-not-followed)). Neither does Native Network Encryption: the server says in its accept packet whether it wants the negotiation, and when it does, AES with a SHA-2 checksum is offered. Set **Network Encryption** to change what TablePro offers.
 
 <RegistryPlugin name="Oracle" plugin="Oracle Driver" />
 
@@ -169,6 +169,8 @@ The Oracle driver is compiled into TablePro Mobile, with no plugin to install. B
 
 The SSL mode offers no certificate rows there, so **Verify Identity** checks the server against the system trust store and **Verify CA** is not listed for a new connection. A connection saved with **Verify CA** does not connect on iPhone or iPad until its mode changes.
 
+Through an SSH tunnel on iPhone or iPad, a listener redirect is not followed. Enter the redirect target's host and port as the connection's **Host** and **Port**, and keep the tunnel.
+
 ## Limitations
 
 - No OS auth, wallets, Kerberos, or LDAP. Create a database user with a password and connect as that.
@@ -215,7 +217,9 @@ The server closed the connection mid-login, and the dialog names the phase it st
 
 The listener answered with a redirect to another address, and the dialog shows that address as the redirect target.
 
-- Through a tunnel, the tunnel forwards only to the host it was set up for. Enter the redirect target's host and port as the connection's **Host** and **Port**, and keep the tunnel.
+- Through a Cloudflare tunnel or a tunnel command, the tunnel forwards only to the host it was set up for. Enter the redirect target's host and port as the connection's **Host** and **Port** and keep the tunnel, or use an SSH tunnel or a SOCKS proxy, which follow the redirect.
+- When the tunnel could not open a forward to the target, the SSH server or the SOCKS proxy cannot resolve or reach it. The rest of the message is the tunnel's own reason. Ask the DBA for an address the SSH server or proxy reaches.
+- When the target is an IP address and **SSL Mode** is **Verify Identity**, the certificate cannot be checked against a host name through the tunnel. Set **Verify CA**, or ask the DBA to have the listener redirect to host names.
 - When the target could not be reached, this Mac cannot resolve or route to it. RAC node addresses often resolve only on the server's network. Ask the DBA for an address clients reach, or connect to the target directly.
 - When the target expects TLS, it is a TCPS endpoint. Set an SSL mode.
 - When the listener at the target refused the connection, it does not serve that service, or, with ORA-12516, it tried to redirect the connection again. Ask the DBA to check `LOCAL_LISTENER` and `REMOTE_LISTENER`.
