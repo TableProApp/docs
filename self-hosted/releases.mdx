@@ -27,7 +27,7 @@ Read the entry for a release before you upgrade to it, then follow [Upgrades](/s
   - Take a backup first. `migrate up` applies migrations 00052 to 00067. 00063 builds 34 indexes without blocking writes, but each build first waits, up to 5 minutes, for the transactions already open. If one gives up, `migrate up` exits 75; run it again, and it builds them again.
   - Remove any of these from `.env` or the task definition: `CHECKOUT_OPEN`, `EMAIL_VERIFICATION_API`, `EMAIL_VERIFICATION_RESOLVER`, `ENTITLEMENT_KMS_KEY_ARN`, `ENTITLEMENT_KMS_NEXT_KEY_ARN`, `ENTITLEMENT_KMS_RETIRED_KEY_ARN`, `ENVIRONMENT`, `MAIL_FROM_NAME`, `PRIVACY_URL`, `PRODUCT_DOMAIN`, `PRODUCT_NAME`, `SES_SEND_RATE_SHARE`, `SUPPORT_EMAIL`, `TERMS_URL`, and `PRODUCT` unless it is `tablepro`. 0.4.0 refuses to start with one set, `migrate up` included, before it changes anything.
   - Add the two new keys, before or after the upgrade, as under [Add a key](/self-hosted/image#add-a-key). Send the install key's ID to support, who bind the license's next files to it. On AWS, a task reads `tablepro/keys` only when it starts, so register and deploy a new revision after you change it.
-  - For the one-machine trial, take the new `compose.dev-idp.yaml` and `dev-idp/dex.yaml`. `docker compose up -d` then adds `dex-db` and its volume.
+  - For the one-machine trial, take the new `compose.dev-idp.yaml` and `dev-idp/dex.yaml` before the migrations. The trial's `migrate` waits on Dex, so `docker compose run --rm migrate` already adds `dex-db` and its volume, and starts Dex.
 </Update>
 
 <Update label="0.3.0" description="November 27, 2026">

@@ -86,7 +86,7 @@ aws ecs describe-services --cluster tablepro --services tablepro-cloud \
 
 It prints the new revision and `COMPLETED`. A deployment the circuit breaker rolled back is stable too, on the old revision. Last, a one-off `version`, as under [Run a command](/self-hosted/aws#run-a-command), prints the new release.
 
-`migrate up` prints nothing when it succeeds. To check the schema, run `migrate status` as a one-off command: it lists every migration with the time it was applied, or `pending`, and the `river` rows show `yes` in place of a time. After an upgrade, no row is `pending`.
+`migrate up` prints nothing when it succeeds. To check the schema, run `migrate status` as a one-off command: it lists every migration, and its `APPLIED` column shows the time it was applied, `yes` for a `river` row, or `pending`. After an upgrade, every row shows a time or `yes`. Read that column rather than search the output for `pending`: one `river` migration has the word in its name.
 
 ## Back up
 
