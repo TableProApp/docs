@@ -18,6 +18,8 @@ Every setting is an environment variable read at start. A missing or invalid val
 | `PGPASSWORD` | | The database password, kept out of `DATABASE_URL` as the reference deploys do |
 | `LISTEN` | `:8080` in the image | The address and port `serve` listens on |
 | `GOMEMLIMIT` | | Go's soft memory limit. Set it below the container's memory, such as `700MiB` for 1 GB |
+| `DATABASE_MAX_CONNS` | `25` | The most connections `serve` opens to the database, shared by requests and background jobs. More than `JOB_WORKERS` plus 7, which the jobs can hold at once |
+| `JOB_WORKERS` | `10` | Workers for background jobs other than email |
 
 The server routes requests by `Host` and answers `/healthz` and `/readyz` on any host. `tablepro-cloud healthcheck` GETs `/healthz` on the `LISTEN` port and exits 1 unless it answers 200 within 5 seconds: use it as the container's health check, since the image has no shell. `/healthz` does not check the database, so a database outage restarts nothing; `/readyz` does, for a load balancer.
 
@@ -88,7 +90,7 @@ The server checks the relay's certificate for `SMTP_HOST` against the system's r
 
 `serve` checks these settings at start and stops on a mistake, but never connects then, so a relay that is down stops nothing. It logs `email on: passkey notices go through the SMTP relay` at INFO, or the `email off` warning under [Alerts](/self-hosted/operations#alerts). Send yourself a test with `mail test`, as under [Test the mail relay](/self-hosted/operations#test-the-mail-relay). A notice that fails is retried for about four hours, a refused login included, so fixing the settings and restarting still sends it. A relay's permanent refusal of the recipient or the message gives up at once.
 
-`MAIL_POSTAL_ADDRESS`, `MAIL_FROM_ACCOUNT`, `MAIL_FROM_NEWS` and `MAIL_REPLY_TO` are tablepro.app's. A self-hosted server sends no email they apply to, and `SMTP_FROM` is the only sender. `MAIL_POSTAL_ADDRESS` is still checked at start: a value that is not one line of at most 300 characters stops the server.
+`MAIL_FROM_ACCOUNT`, `MAIL_FROM_NEWS` and `MAIL_REPLY_TO` are tablepro.app's. A self-hosted server sends no email they apply to, and `SMTP_FROM` is the only sender.
 
 ## Sync
 
@@ -96,10 +98,10 @@ Sync has no environment variable. The owner and admins choose what the server ke
 
 ## Keys
 
-`TABLEPRO_CREDENTIALS` holds the server's keys as one JSON object, from each credential's name to the file's contents. [Image and keys](/self-hosted/image#generate-the-keys) makes it. `serve` refuses to start without `oauth-access`, `entitlement` and an `identity-tokens.<n>`.
+`TABLEPRO_CREDENTIALS` holds the server's keys as one JSON object, from each credential's name to the file's contents. [Image and keys](/self-hosted/image#generate-the-keys) makes it and lists each credential. `serve` refuses to start without `oauth-access`, `entitlement` and an `identity-tokens.<n>`. `OIDC_CLIENT_SECRET` and `SMTP_PASSWORD` may be kept there as `oidc-client-secret` and `smtp-password`, which win over the variables.
 
 `CREDENTIALS_DIRECTORY`, a directory with one file per credential named after it, takes its place when set.
 
 ## Refused settings
 
-The server stops when one of tablepro.app's own settings is set, so a copied configuration cannot reach an outside service: `POLAR_*`, `SES_*`, `NEWSLETTER_LINK_KEY`, `POSTHOG_API_KEY`, `POSTHOG_HOST`, `TURNSTILE_*`, `CRISP_WEBSITE_ID`, `GITHUB_TOKEN`, `WATCHDOG_PING_URL`, `APPLE_*`, `GITHUB_CLIENT_*`, `GOOGLE_CLIENT_*`, `PASSKEY_*`, `LEGACY_*`, `LICENSE_MACHINE_BINDING_*`, `SHARE_CREATE_DISABLED`, `EMAIL_VERIFICATION_ORIGIN_TRIALS` and `EDUCATION_DOCUMENTS_*`. `PASSKEY_RP_ID` and `PASSKEY_ORIGINS` are among them: a self-hosted server's passkeys belong to the host in `ACCOUNT_BASE_URL`, with that address as their only origin. `OIDC_ADMIN_GROUP_ID` and `OIDC_DISPLAY_NAME` stop it too: they are now `IDP_ADMIN_GROUP_ID` and `IDP_DISPLAY_NAME`.
+The server stops when one of tablepro.app's own settings is set, so a copied configuration cannot reach an outside service: `POLAR_*`, `SES_*`, `NEWSLETTER_LINK_KEY`, `POSTHOG_API_KEY`, `POSTHOG_HOST`, `TURNSTILE_*`, `CRISP_WEBSITE_ID`, `GITHUB_TOKEN`, `WATCHDOG_PING_URL`, `APPLE_*`, `GITHUB_CLIENT_*`, `GOOGLE_CLIENT_*`, `PASSKEY_*`, `LEGACY_*`, `LICENSE_MACHINE_BINDING_*`, `SHARE_CREATE_DISABLED`, `EMAIL_VERIFICATION_*`, `EDUCATION_DOCUMENTS_*`, `CHECKOUT_OPEN`, `ENTITLEMENT_KMS_KEY_ARN`, `ENTITLEMENT_KMS_NEXT_KEY_ARN`, `ENTITLEMENT_KMS_RETIRED_KEY_ARN`, `PRODUCT_DOMAIN`, `PRODUCT_NAME`, `SUPPORT_EMAIL`, `PRIVACY_URL`, `TERMS_URL`, `ENVIRONMENT` and `MAIL_FROM_NAME`, and `PRODUCT` set to anything but `tablepro`. `PASSKEY_RP_ID` and `PASSKEY_ORIGINS` are among them: a self-hosted server's passkeys belong to the host in `ACCOUNT_BASE_URL`, with that address as their only origin. `OIDC_ADMIN_GROUP_ID` and `OIDC_DISPLAY_NAME` stop it too: they are now `IDP_ADMIN_GROUP_ID` and `IDP_DISPLAY_NAME`.
