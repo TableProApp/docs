@@ -72,7 +72,7 @@ To publish connections, right-click one and choose **Share > Publish to Team Lib
 
 To publish saved queries, choose **File > Publish Saved Queries to Team** and pick the team, or right-click empty space in the Favorites sidebar and choose **Publish Saved Queries to Team…**. Your saved queries go up with their folders, and the ones you published from this Mac and deleted since leave the library. What other people published stays.
 
-To change a team connection, right-click it in the welcome window's **Team Library** section and choose **Edit…**. The connection form opens on the team's copy with its passwords, and **Save** publishes the change to the team, not to your own connections.
+To change a team connection, right-click it in the welcome window's **Team Library** section and choose **Edit…**. The connection form opens on the team's copy with its passwords, and **Save** publishes the change to the team, not to your own connections. A password changes only when you change or clear its field. An empty field you did not touch keeps the team's password.
 
 Everything but the [passwords](#passwords-in-team-library) travels as records the server can read. The server refuses a publish holding an item over 256 KiB or a readable field named like a credential, and stores none of it.
 
@@ -97,6 +97,8 @@ A publish that changes an item someone else changed since your last sync leaves 
 - **Keep Mine** replaces the team's version with yours.
 - **Keep Theirs** leaves the team's version, and holds until your copy on this Mac changes again.
 - **Decide Later** closes the sheet and keeps the conflict.
+
+**Keep Mine** and **Keep Theirs** each keep the team password that goes with the version that stays.
 
 When the team's plan ends, or your seat goes, Team Library connections and queries disappear from the Mac. The library stays in your account until the owner deletes the team.
 

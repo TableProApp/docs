@@ -46,9 +46,11 @@ A Mac on TablePro Sync says under **Settings > Sync** what the server leaves out
 
 | Off | The Mac says |
 |---|---|
-| **Personal sync** | "Your server does not keep personal data, so this Mac keeps its own. Team Library goes on syncing." It is the only notice then, and **Passwords** under **What Syncs** is dimmed |
-| **Saved passwords** | "Your server does not sync passwords. Each one stays on this Mac." **Passwords** is dimmed |
+| **Personal sync** | "Your server does not keep personal data, so this Mac keeps its own. Team Library goes on syncing." It is the only notice then, and **Passwords** under **What Syncs** shows off and dimmed |
+| **Saved passwords** | "Your server does not sync passwords. Each one stays on this Mac." **Passwords** shows off and dimmed |
 | **Query history** | "Your server does not sync query history. It stays on this Mac." |
+
+Each person's own **Passwords** choice is kept on their Mac, and the switch shows it again once the server syncs passwords.
 
 With **Personal sync** off, **TablePro Sync** is no longer offered to a Mac that is not on it yet. A Mac already on it stays there and keeps its own data.
 
@@ -70,7 +72,11 @@ Words that differ mean someone else may be asking for the keys: **They Don't Mat
 
 ### A lost Mac
 
-From any other approved device, **Remove…** beside the lost Mac under **Devices With Your Keys**. The browser opens for the person's passkey, then the recovery key changes their keys. The lost Mac is signed out and reads nothing synced after that. Before the keys change, the person picks which of their devices keep them and checks the teammates they confirmed while the lost Mac had the keys.
+From any other approved device, **Remove…** beside the lost Mac under **Devices With Your Keys**. The browser opens for the person's passkey, then the recovery key changes their keys. Before the keys change, the person picks which of their devices keep them and checks the teammates they confirmed while the lost Mac had the keys. Only a device they compared words with that is still signed in can keep them; a removed or signed-out device's keys show **Removed**.
+
+The lost Mac reads nothing synced after that. It signs itself out once the server tells it, and **Settings > Account** there says "This Mac was removed from your account. Sign in again to use it here." Signed in again, it is a new device and waits for approval from another device or the recovery key.
+
+An account with end-to-end keys removes its devices only in the app. On the portal's **Devices** page, server 0.3.0 still shows such an account **Remove device…** and refuses it; see [Self-hosted releases](/self-hosted/releases). The release after it shows no **Remove device…** there, and says the devices are removed in the app on one of the account's approved devices. An account without keys removes a device on that page.
 
 Removing a person from the server signs out every one of their devices, and the server deletes what they synced 30 days later; see [Remove someone](/self-hosted/roles#remove-someone).
 

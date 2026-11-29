@@ -17,6 +17,7 @@ Read the entry for a release before you upgrade to it, then follow [Upgrades](/s
   - The server checks its database for a restore at start and on each new connection. A point-in-time recovery, a promoted standby or a dump restored into a new cluster opens a new sync epoch by itself, and every app refills. `sync new-epoch` is still the step after any restore, and now prints the epoch's ID.
   - `serve` refuses to start, and `/readyz` answers 503, while the database's schema is older than the release. Run `migrate up` first, as the reference deploys do.
   - Removing a member deletes their personal and history sync data 30 days later. Restoring them before then keeps it.
+  - The portal refuses to remove a device of an account with end-to-end keys, with 403 `forbidden`. It still shows **Remove device…**, and the removal fails with "Something went wrong. Try again in a moment." The person removes the device in the app on one of their approved devices; see [A lost Mac](/self-hosted/sync#a-lost-mac).
   - An invitation to admin can be accepted only by the account whose address from the IdP is the invited one. Any other account gets 403 `invitation_address_mismatch`, and the invitation stays pending.
   - Every member of a team can read its member list, which the apps need to name members in key alerts.
   - An app's sign-in can ask for a step-up (RFC 9470 `acr_values`), and its tokens carry `acr` and `auth_time`.

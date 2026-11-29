@@ -47,7 +47,7 @@ Passwords wait for your account's keys, which the move to TablePro Sync sets up 
 
 Each Mac keeps the passwords in its own Keychain, never in iCloud Keychain. A move from iCloud copies each iCloud Keychain password into this Mac's own Keychain and leaves the iCloud Keychain copy for your devices still on iCloud. A password for a connection that [waits for your approval](#changes-that-wait-for-your-approval) arrives once you approve the connection.
 
-A company server can turn password sync off. **Passwords** is then dimmed, and the pane says "Your server does not sync passwords. Each one stays on this Mac."
+A company server can turn password sync off. **Passwords** then shows off and dimmed, and the pane says "Your server does not sync passwords. Each one stays on this Mac." Your own choice is kept, and the switch shows it again once the server syncs passwords.
 
 ## Status
 
@@ -157,7 +157,7 @@ Your account's first device makes the keys, from the move sheet or from **Set Up
 Anyone who has your recovery key and signs in to your TablePro account can read what TablePro Sync keeps for you. Keep it as you would that account's password.
 </Warning>
 
-You need the recovery key to remove a lost device, and to approve a Mac when no other device is at hand. **Replace…** gives you a new one in exchange for the current one, and lets the devices you compared words with keep your keys; the others ask for approval again.
+You need the recovery key to remove a lost device, and to approve a Mac when no other device is at hand. **Replace…** gives you a new one in exchange for the current one, and lets the devices you compared words with that are still signed in keep your keys; the others ask for approval again.
 
 ### Approve another device
 
@@ -196,11 +196,13 @@ Remove a device you lost or gave away from any other device that has your keys.
     TablePro changes your keys with it.
   </Step>
   <Step title="Review, then click Change Keys">
-    Choose which of your devices keep the keys, and turn off any teammate you did not mean to confirm while the removed device had them. Teammates you turn off are left out of the new team keys, and **Remove Their Seats First** offers **Manage…** for each team to take their seats too.
+    Choose which of your devices keep the keys. Only a device you compared words with that is still signed in can keep them. A removed or signed-out device's keys show **Removed**. Then turn off any teammate you did not mean to confirm while the removed device had them. Teammates you turn off are left out of the new team keys, and **Remove Their Seats First** offers **Manage…** for each team to take their seats too.
   </Step>
 </Steps>
 
-The removed device is signed out and reads nothing new. Your other devices pick up the new keys at their next sync. A device whose removal stopped before the keys changed shows **Removed, keys not changed yet** with **Finish…**.
+The removed device reads nothing new, and your other devices pick up the new keys at their next sync. A device whose removal stopped before the keys changed shows **Removed, keys not changed yet** with **Finish…**.
+
+A removed Mac signs itself out once the server tells it, and **Settings > Account** there says "This Mac was removed from your account. Sign in again to use it here." Signed in again, it starts as a new device: it asks for approval from another device, or for your recovery key, as under [Approve another device](#approve-another-device).
 
 ### Lost the recovery key
 
