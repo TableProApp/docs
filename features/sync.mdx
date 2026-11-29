@@ -167,6 +167,8 @@ You need the recovery key to remove a lost device, and to approve a Mac when no 
 
 **Alerts**, at the top of the page, say when your recovery key was replaced, on this Mac or another of your devices, and when the server offered keys for your account that differ from ones this Mac already checked. This Mac then keeps the ones it checked. **Dismiss** clears an alert.
 
+If this Mac can't reach the server when you click **Set Up** or **Replace**, the sheet reads **Waiting to Reach the Server** and keeps the key on screen. The key takes effect once the Mac reaches the server, so save it before you click **Done**. **Cancel** stays unavailable while the key is on its way.
+
 ### Approve another device
 
 A device that signs in to an account with keys gets nothing personal until a device that has them, or your recovery key, approves it. Approve only a device you are signing in to right now.
@@ -189,6 +191,8 @@ The new Mac says **This Mac Is Approved**, and TablePro Sync starts there.
 
 The notification and the alert never show the five words, and each goes once the request is approved, refused, taken by another device or expired. **Not Now** leaves the request under **Waiting for Approval**. With **Show notifications** off in [Settings > Notifications](/customization/notifications), the alert shows when you next switch to TablePro.
 
+If the other device approved the new Mac just before you clicked **They Don't Match** or **Cancel** there, TablePro takes the approval back and says so. If an approval doesn't check out on the new Mac, its sheet reads **This Mac Wasn't Approved** with the reason, and the Mac keeps the keys it had. Click **Ask Again** to start over.
+
 A request lasts 10 minutes. With no other device at hand, click **Use Recovery Key…** on the new Mac instead. It then holds new keys, and your other devices ask it for approval.
 
 ### Remove a device
@@ -210,7 +214,7 @@ Remove a device you lost or gave away from any other device that has your keys.
   </Step>
 </Steps>
 
-The removed device reads nothing new, and your other devices pick up the new keys at their next sync. A device whose removal stopped before the keys changed shows **Removed, keys not changed yet** with **Finish…**.
+The removed device reads nothing new, and your other devices pick up the new keys at their next sync. A device whose removal stopped before the keys changed shows **Removed, keys not changed yet** with **Finish…**. When the list of devices can't load, as offline, the section says so with **Try Again**.
 
 A removed Mac signs itself out once the server tells it, and **Settings > Account** there says "This Mac was removed from your account. Sign in again to use it here." Signed in again, it starts as a new device: it asks for approval from another device, or for your recovery key, as under [Approve another device](#approve-another-device).
 
