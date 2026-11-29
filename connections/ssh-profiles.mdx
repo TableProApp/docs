@@ -46,4 +46,6 @@ On iCloud, passwords, key passphrases, and TOTP secrets stay in the local Keycha
 
 Two profiles made under one name on two Macs both survive the sync. One keeps the name and the other becomes `Name (2)`, the same on every Mac.
 
+Deleting a profile deletes it on your other Macs too. A connection there that used it keeps the profile's settings, password, key passphrase and TOTP secret as its own, as on the Mac you deleted it on.
+
 On [iPhone and iPad](/ios#ssh-profiles), a connection that uses a profile keeps the profile's server and jump hosts read only and signs in with the profile's password once it reaches iCloud Keychain. Turning **SSH Tunnel** off there unlinks the profile from that connection on every device.

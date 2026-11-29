@@ -25,7 +25,7 @@ Sync starts **Off**. Signed in to a company server, pick **TablePro Sync**, whic
 The switches under **What Syncs** apply to either provider. On TablePro Sync they carry connections, groups and tags, [SSH](/connections/ssh-profiles#sync) and [credential](/connections/credential-profiles#sharing-and-sync) profiles, saved queries, table and database favorites, table folders and settings. Projects go too while **Connections** and **Groups & Tags** are both on; iCloud does not carry them. Two more things go with them:
 
 - **Passwords**, while that switch is on. See [Passwords](#passwords).
-- **Query history**, end-to-end encrypted. It has no switch: on TablePro Sync it syncs unless your server turns it off.
+- **Query history**, end-to-end encrypted. It has no switch: on TablePro Sync it syncs unless your server turns it off, and **What Syncs** lists it with which runs stay on this Mac. See [Query history](/features/query-history#storage-and-retention).
 
 End-to-end encrypted means this Mac seals the value before it leaves, and only your approved devices open it. The rest goes to the server as records it can read.
 
@@ -73,7 +73,7 @@ Some changes made on another device do not apply on this Mac until you approve t
 - AI settings that send or do more, such as turning AI features on, the AI provider and its endpoint, and including the schema or query results;
 - turning **Share usage data** on.
 
-A connection or profile made on another device waits whole: it appears on this Mac once you approve it.
+A connection or profile made on another device waits whole: it appears on this Mac once you approve it. A settings category waits whole the same way until you change one of its settings here, which makes this Mac's copy yours: the review then shows this Mac's values beside the new ones, and your change goes to your other devices. Changes that waited for a connection you then set to **Local only** leave the review, since a Local only connection takes no change from another device.
 
 While changes wait, **Status** reads **N changes need your approval** in place of **Up to Date**, with **Review…** under it. The welcome window shows the same line; click it to review. When the status says something else, such as **Syncing…**, the count shows under it. With sync **Off**, Team Library changes that wait get a row of their own.
 
@@ -230,4 +230,4 @@ With no device that has the keys and no recovery key, **Reset and Start Empty…
 
 ### Sign out
 
-**Sign Out** under **Settings > Account** erases this Mac's keys. After you sign in again, it waits for approval from another device or your recovery key, like a new Mac. If they cannot be erased, TablePro asks whether to sign out anyway, and they then stay on this Mac until another account signs in here.
+**Sign Out** under **Settings > Account** erases this Mac's keys. After you sign in again, it waits for approval from another device or your recovery key, like a new Mac. If they cannot be erased, TablePro asks whether to sign out anyway, and they then stay on this Mac until another account signs in here, which erases them.
