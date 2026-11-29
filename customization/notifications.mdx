@@ -19,10 +19,11 @@ You only get told when the result is somewhere you are not. That means TablePro 
 
 The kinds that count: editor queries including Explain, Execute All Statements as one notification for the batch, saving edited rows, structure changes, imports, exports, Copy To and Duplicate Database, database dumps and restores, comparisons and sync scripts from [Compare & Sync](/features/compare-sync), fetching every row of a truncated result, and queries an AI assistant, an MCP client or [a script](/developers/applescript) runs.
 
-Two more ignore **Treat work as long-running after**, because they need you rather than report a result:
+Three more ignore **Treat work as long-running after**, because they need you rather than report a result:
 
 - An [agent session](/features/agent-mode) that is waiting for your answer, or whose reply failed, while it is not on screen. Answering removes the notification, and clicking it opens the session.
 - A [plugin](/features/plugins) that failed to load or to update in the background.
+- Another device asking for your account's keys while TablePro is in the background. It names the device and when it asked, never the words to compare, and goes once the request is approved, refused or expired. Clicking it opens the request under [Approve another device](/features/sync#approve-another-device). While TablePro is in front, an alert asks instead, with notifications on or off.
 
 Keep **Treat work as long-running after** below the [query timeout](/customization/connection-settings#query-timeout), or a query that times out finishes before its notification is due.
 

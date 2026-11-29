@@ -174,7 +174,7 @@ A device that signs in to an account with keys gets nothing personal until a dev
     On the new Mac, open **Settings > Account > End-to-End Encryption** and click **Ask Another Device…**.
   </Step>
   <Step title="Approve it on a device with the keys">
-    The request shows under **Waiting for Approval** with the device's name, its platform and when it asked. Check that it is the device you are signing in to, click **Approve…**, and click **Approve**.
+    A Mac with the keys tells you at its next sync check: a notification while TablePro is in the background, or an alert while it is in front, each with the device's name and when it asked. Click the notification, or **Approve…** in the alert, to open the request. It also shows under **Waiting for Approval** with the device's platform. Check that it is the device you are signing in to, click **Approve…**, and click **Approve**.
   </Step>
   <Step title="Compare the words">
     Both devices show five words. When they match in the same order, click **The Words Match** on each. If they differ, click **They Don't Match**: nothing is approved, and someone else may be asking for your keys.
@@ -184,6 +184,8 @@ A device that signs in to an account with keys gets nothing personal until a dev
 <Check>
 The new Mac says **This Mac Is Approved**, and TablePro Sync starts there.
 </Check>
+
+The notification and the alert never show the five words, and each goes once the request is approved, refused, taken by another device or expired. **Not Now** leaves the request under **Waiting for Approval**. With **Show notifications** off in [Settings > Notifications](/customization/notifications), the alert shows when you next switch to TablePro.
 
 A request lasts 10 minutes. With no other device at hand, click **Use Recovery Key…** on the new Mac instead. It then holds new keys, and your other devices ask it for approval.
 
