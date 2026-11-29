@@ -5,6 +5,31 @@ description: What each release of the self-hosted TablePro server image changed,
 
 Read the entry for a release before you upgrade to it, then follow [Upgrades](/self-hosted/operations#upgrades). Each entry names the release's index digest; [Image and keys](/self-hosted/image#verify-the-image) shows how to verify it.
 
+<Update label="0.4.0" description="November 29, 2026">
+  Index digest `sha256:ddc1c8489f326c19bb5212f2e486451d64e63281877357e0eaf485fa61fad1a8`, tags `0.4.0` and `0.4`.
+
+  - When an app removes a device, the server names the key device it cleared from it. An app that sends the key device it read gets 412 `key_device_changed` if the device was approved meanwhile, so the device no longer goes without its key change. Earlier apps remove devices as before.
+  - The portal's **Devices** page shows no **Remove device…** for an account with end-to-end keys, and says to remove its devices in the app on one of its approved devices. **Sign out of all other sessions** says the same.
+  - The server refuses a key change that keeps a device no longer on the account: one that signed out, was removed, or was approved again under new keys. That device never gets the new keys.
+  - Deleting a Team Library connection, in the portal or from a Mac, deletes the passwords saved with it too, and each teammate's app drops its copy at its next sync. With **Saved passwords** off, the apps keep their copies as before.
+  - A removed device, a removed or locked account, or an ended sign-in stops the apps' calls to the API within 30 seconds.
+  - **Export data** and **Delete account…** in the portal's **Settings** need a passkey from the last 5 minutes, like the other [step-up](/self-hosted/sign-in#step-up) changes.
+  - A new optional key, `oauth-id-token`, signs ID tokens with RS256. Without it the server signs them with `oauth-access` as before and logs a WARN at start. The apps read no ID token.
+  - A new optional key, `install-key`. Once support binds the license to it, the license's next files name the key, and each renewal fetch proves the key along with the file, so a copy of a file renews nothing. `license status` shows the key. See [Renew](/self-hosted/operations#renew).
+  - `OIDC_CLIENT_SECRET` and `SMTP_PASSWORD` may live in `TABLEPRO_CREDENTIALS` instead, as `oidc-client-secret` and `smtp-password`. A credential wins over the variable.
+  - `DATABASE_MAX_CONNS` (default `25`) and `JOB_WORKERS` (default `10`) size the database pool and the background workers. See [Server settings](/self-hosted/settings#server).
+  - A migration statement waits at most 5 seconds for a lock, unless its migration allows longer, so the serving release's queries never queue behind it. When one gives up, `migrate up` exits 75. Run it again.
+  - The API host serves a page for each problem type at `/problems/`.
+  - In the one-machine trial, the dev IdP keeps its sessions in a Postgres of its own, `dex-db`. Before, every app on the trial reported sync unavailable an hour after sign-in.
+
+  To upgrade, from 0.3.0:
+
+  - Take a backup first. `migrate up` applies migrations 00052 to 00067. 00063 builds 34 indexes without blocking writes, but each build first waits, up to 5 minutes, for the transactions already open. If one gives up, `migrate up` exits 75; run it again, and it builds them again.
+  - Remove any of these from `.env` or the task definition: `CHECKOUT_OPEN`, `EMAIL_VERIFICATION_API`, `EMAIL_VERIFICATION_RESOLVER`, `ENTITLEMENT_KMS_KEY_ARN`, `ENTITLEMENT_KMS_NEXT_KEY_ARN`, `ENTITLEMENT_KMS_RETIRED_KEY_ARN`, `ENVIRONMENT`, `MAIL_FROM_NAME`, `PRIVACY_URL`, `PRODUCT_DOMAIN`, `PRODUCT_NAME`, `SES_SEND_RATE_SHARE`, `SUPPORT_EMAIL`, `TERMS_URL`, and `PRODUCT` unless it is `tablepro`. 0.4.0 refuses to start with one set, `migrate up` included, before it changes anything.
+  - Add the two new keys, before or after the upgrade, as under [Add a key](/self-hosted/image#add-a-key). Send the install key's ID to support, who bind the license's next files to it. On AWS, a task reads `tablepro/keys` only when it starts, so register and deploy a new revision after you change it.
+  - For the one-machine trial, take the new `compose.dev-idp.yaml` and `dev-idp/dex.yaml` before the migrations. The trial's `migrate` waits on Dex, so `docker compose run --rm migrate` already adds `dex-db` and its volume, and starts Dex.
+</Update>
+
 <Update label="0.3.0" description="November 27, 2026">
   Index digest `sha256:ecee1a9c3259b00cd3c2001ca47261dab2462ebcaee89331f6dbc992bb0b828d`, tags `0.3.0` and `0.3`.
 

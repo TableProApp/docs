@@ -76,7 +76,7 @@ From any other approved device, **Remove…** beside the lost Mac under **Device
 
 The lost Mac reads nothing synced after that. It signs itself out once the server tells it, and **Settings > Account** there says "This Mac was removed from your account. Sign in again to use it here." Signed in again, it is a new device and waits for approval from another device or the recovery key.
 
-An account with end-to-end keys removes its devices only in the app. On the portal's **Devices** page, server 0.3.0 still shows such an account **Remove device…** and refuses it; see [Self-hosted releases](/self-hosted/releases). The release after it shows no **Remove device…** there, and says the devices are removed in the app on one of the account's approved devices. An account without keys removes a device on that page.
+An account with end-to-end keys removes its devices only in the app. From server 0.4.0, the portal's **Devices** page shows such an account no **Remove device…**, and says the devices are removed in the app on one of the account's approved devices. Server 0.3.0 still shows **Remove device…** there and refuses it; see [Self-hosted releases](/self-hosted/releases). An account without keys removes a device on that page.
 
 Removing a person from the server signs out every one of their devices, and the server deletes what they synced 30 days later; see [Remove someone](/self-hosted/roles#remove-someone).
 

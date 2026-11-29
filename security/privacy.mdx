@@ -42,7 +42,7 @@ From Mac 0.86.0, including 0.86.0-beta.1, PostHog's SDK sends directly to `https
 | `signed_in` | `method`: `interactive`, `license_key` or `migration` |
 | `signed_out` | User-initiated sign-out; no app properties |
 | `support_ask_shown` | License ask displayed; no app properties |
-| `support_ask_answered` | `answer`: `buy`, `personal` or `not_now` |
+| `support_ask_answered` | `answer`: `buy`, `not_now` or `sign_in` |
 
 The SDK adds model, screen size, time zone, language, Wi-Fi state, app version/build/bundle ID, OS and SDK versions, and session ID. PostHog receives the request's IP and derives country/city. Events use a random installation ID before sign-in, without a person profile. Sign-in identifies the account and sets `app_version`, `os_version`, `architecture` and `locale` on its profile; PostHog also adds derived location. Sign-out resets the random ID. No machine ID, license status or update settings enter these events.
 
@@ -52,7 +52,7 @@ No hostnames, usernames, SQL, rows or credentials enter usage data. The switch s
 
 From 0.1.0-beta.1, turn off **Share Usage Data** in **Preferences > General > Privacy** to stop new sends. It is on by default. A request already in flight can finish. Builds without a PostHog project key send nothing.
 
-The `posthog-rs` client sends to `https://eu.i.posthog.com`. It captures the events in the Mac table except `feature_gate_shown`. `signed_in.method` is `interactive`; `support_ask_answered.answer` is `buy`. The license ask's count of days used stays local. The SDK supplies library/OS metadata. Account identification sends `$identify`, `$anon_distinct_id` and `$set` with `app_version`, `os_version`, `architecture` and `locale`. Before identification, `$process_person_profile` is false. Sign-out resets the random ID. PostHog receives the IP and derives rough location.
+The `posthog-rs` client sends to `https://eu.i.posthog.com`. It captures the events in the Mac table except `feature_gate_shown`. `signed_in.method` is `interactive`; `support_ask_answered.answer` is `buy` or `not_now`. The license ask's count of days used stays local. The SDK supplies library/OS metadata. Account identification sends `$identify`, `$anon_distinct_id` and `$set` with `app_version`, `os_version`, `architecture` and `locale`. Before identification, `$process_person_profile` is false. Sign-out resets the random ID. PostHog receives the IP and derives rough location.
 
 The installation ID and first-event flags live in `telemetry.json` under the app's state directory. No hostname, SQL, rows or credentials are event properties. Account device registration separately sends the hostname and machine ID. Turning usage data off does not stop account requests or server analytics. The [Linux policy](https://tablepro.app/privacy#linux-usage-data) states retention and rights.
 

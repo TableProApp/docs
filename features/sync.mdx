@@ -29,7 +29,7 @@ The switches under **What Syncs** apply to either provider. On TablePro Sync the
 
 End-to-end encrypted means this Mac seals the value before it leaves, and only your approved devices open it. The rest goes to the server as records it can read.
 
-Connections set to **Local only** stay on this Mac, and so do the sample connections. To set one, right-click it and choose **Exclude from TablePro Sync**. A company server can keep passwords, query history or all of your own data off the server; the pane then says which, and that part stays on this Mac. See [Personal sync and Team Library](/self-hosted/sync#sync-switches).
+Connections set to **Local only** stay on this Mac, and so do the sample connections. To set one, right-click it and choose **Exclude from TablePro Sync**. It shows a laptop icon in the connection list. A company server can keep passwords, query history or all of your own data off the server; the pane then says which, and that part stays on this Mac. See [Personal sync and Team Library](/self-hosted/sync#sync-switches).
 
 ### Passwords
 
@@ -77,6 +77,8 @@ A connection or profile made on another device waits whole: it appears on this M
 
 While changes wait, **Status** reads **N changes need your approval** in place of **Up to Date**, with **Review…** under it. The welcome window shows the same line; click it to review. When the status says something else, such as **Syncing…**, the count shows under it. With sync **Off**, Team Library changes that wait get a row of their own.
 
+[Team Library conflicts](/features/team#library-conflicts) show the same way: **N Team Library conflicts**, with **Resolve…** beside **Review…**. With changes and conflicts both waiting, the changes take the place of **Up to Date** and the conflicts show under them.
+
 <Frame caption="The count takes the place of Up to Date">
   <img className="block dark:hidden" src="/images/sync-status-approvals.png" alt="Sync pane on TablePro Sync whose Status row reads 4 changes need your approval with a Review button, above Last synced Today at 09:41 and Sync Now" />
   <img className="hidden dark:block" src="/images/sync-status-approvals-dark.png" alt="Sync pane on TablePro Sync whose Status row reads 4 changes need your approval with a Review button, above Last synced Today at 09:41 and Sync Now" />
@@ -87,6 +89,8 @@ While changes wait, **Status** reads **N changes need your approval** in place o
 - **Approve** applies the item's values on this Mac.
 - **Don't Apply** keeps this Mac's values, or keeps a new item off this Mac. The same values do not ask again.
 - **Approve All** approves every item listed. An item another device changed again while the sheet was open stays for you to review.
+
+If you change a waiting value yourself, your value syncs, and the list drops that value once it has.
 
 <Frame caption="A new connection shows every field it would use">
   <img className="block dark:hidden" src="/images/sync-approvals-review.png" alt="Changes Waiting for Your Approval sheet. Your Library lists a new connection Orders Production, Analytics with a new host, Safe Mode lowered and startup commands added, and AI settings including query results. Team Library lists Shared Warehouse with a new SSH host. Each item has Don't Apply and Approve, and the footer has Approve All and Done" />
