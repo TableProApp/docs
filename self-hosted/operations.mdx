@@ -28,6 +28,7 @@ To fetch renewals, set `LICENSE_RENEWAL=on`. It is off by default, and with it o
 - It installs the answer only when it is a later file of the same license for the same address, after the checks `license install` makes. The audit log records it as `license.installed` with `source` `renewal`.
 - A failed fetch logs `license renewal failed` and tries again the next day. The installed file keeps working to the end of its grace, and the file from **Billing** still installs by hand.
 - A monthly license needs it. A server that cannot reach tablepro.app takes a yearly or longer term.
+- To bind the license to this install, send support the ID `license status` prints after `install key:`, the `install-key` credential's (see [Add a key](/self-hosted/image#add-a-key)). The license's next files name that key, and each fetch then proves it, so a copy of a file renews nothing anywhere else. Keep the key with the offline copy of the credentials: without it, such a file stops renewing, and each try logs `license renewal failed`.
 
 Behind a proxy, set `HTTPS_PROXY`, such as `http://proxy.example.com:3128`. Every outbound call of the server then goes through it, the OIDC identity provider's too: list an IdP inside your network in `NO_PROXY`. A proxy that inspects TLS needs its CA in `SSL_CERT_FILE`, as under [Settings](/self-hosted/settings#identity-provider).
 
