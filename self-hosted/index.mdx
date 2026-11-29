@@ -16,7 +16,7 @@ This is a preview. It serves TablePro for macOS. The other apps follow. To try i
 | Container host | Docker Compose on one Linux host, or AWS ECS on Fargate. The image runs on `linux/amd64` and `linux/arm64` |
 | Database | PostgreSQL 18. The Compose file brings its own; on AWS, RDS for PostgreSQL 18 |
 | Two hostnames | One for the account portal, one for the API. They must differ, and the portal's must be a DNS name: passkeys take no IP address |
-| TLS | A reverse proxy or load balancer in front that terminates TLS for both hostnames and forwards to port 8080 |
+| TLS | A reverse proxy or load balancer in front that terminates TLS for both hostnames and forwards to port 8080. It has to pass request bodies of up to 4 MiB to the API: a Mac sends smaller uploads to a proxy that takes less, as nginx's default of 1 MiB does, but keeps a record larger than the proxy's limit on the Mac as too large |
 | Identity provider | One IdP over OpenID Connect or SAML 2.0. See [Sign-in](/self-hosted/sign-in) |
 | License file | Issued by TablePro for your API address |
 | SMTP relay | Optional. It sends the passkey notices; see [Email](/self-hosted/settings#email) |
