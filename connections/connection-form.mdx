@@ -47,6 +47,8 @@ A test that connects reads **Connected to PostgreSQL 16.4 in 42 ms**: the type, 
 
 Closing the window, `Cmd+W`, `Escape`, **Cancel** and quitting TablePro all ask about unsaved changes, with **Save**, **Don't Save** and **Cancel**. While a field still needs fixing, the alert names it and offers only **Don't Save** and **Cancel**. `Escape` in a text field ends the edit first; press it again to close.
 
+When two or more editors hold changes, quitting first asks **Review Changes…**, **Cancel** or **Discard Changes**, as Option-clicking a window's close button does. **Review Changes…** asks each editor in turn, and **Cancel** in one of them keeps TablePro open. **Save** finishes before TablePro quits, a [Team Library](/features/team) edit included; if the save fails, TablePro stays open on the editor and says why.
+
 ## General
 
 | Field | Description |
