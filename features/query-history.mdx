@@ -86,7 +86,7 @@ The trash button deletes exactly the entries the drawer is listing. Anything the
 
 ## Storage and retention
 
-History lives in `~/Library/Application Support/TablePro/query_history.db`, a local SQLite database with a full-text index. [iCloud sync](/features/icloud-sync) does not carry it. On [TablePro Sync](/features/sync#what-tablepro-sync-carries), history also goes to your TablePro account, end-to-end encrypted, unless your server turns that off. Runs on a Local only connection stay on this Mac, and so does a run whose text TablePro cannot check for credentials, such as one on an engine whose SQL it does not parse.
+History lives in `~/Library/Application Support/TablePro/query_history.db`, a local SQLite database with a full-text index. [iCloud sync](/features/icloud-sync) does not carry it. On [TablePro Sync](/features/sync#what-tablepro-sync-carries), history also goes to your TablePro account, end-to-end encrypted, unless your server turns that off. Runs on a Local only connection stay on this Mac, and so does a run whose text TablePro cannot check for credentials. TablePro checks runs on PostgreSQL, MySQL, MariaDB, SQLite, SQL Server, ClickHouse, DuckDB, Cassandra, ScyllaDB, Redis and MongoDB, and keeps a run that may hold a password on this Mac. Every run on another database stays on this Mac.
 
 There is no export command. The file is an ordinary SQLite database, so open it as a SQLite connection and query it like anything else.
 
