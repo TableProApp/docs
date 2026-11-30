@@ -110,4 +110,4 @@ Choosing **TablePro Sync** again opens the upload dialog. On a computer that syn
 
 ## Not on Windows yet
 
-- **SSH and credential profiles.** The profiles sync with their connections, and with TablePro Sync their passwords, key passphrases and TOTP secrets are kept in Credential Manager on this computer too. Windows doesn't show profiles or connect through one yet, so a connection that signs in through a profile has no stored password here.
+- **SSH and credential profiles.** The profiles sync with their connections, and with TablePro Sync their passwords, key passphrases and TOTP secrets are kept in Credential Manager on this computer too. Windows doesn't show profiles or connect through one yet, so a connection that signs in through a profile has no stored password here. When another device deletes a profile, each connection here that still used it takes the profile's settings and passwords as its own, and the profile's passwords leave Credential Manager.
