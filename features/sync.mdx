@@ -105,11 +105,11 @@ A move to or from TablePro Sync opens a sheet that says what it does before it r
 
 | From | To | What happens |
 |---|---|---|
-| **Off** | **iCloud** | Sync starts |
+| **Off** | **iCloud** | Sync starts. After a move to TablePro Sync, items deleted there since the move come back from iCloud, since only **Move Back to iCloud** deletes them in iCloud |
 | **Off** | **TablePro Sync** | **Upload to TablePro Sync** counts the items that go up, the passwords it encrypts and the items that stay on this Mac. Click **Upload** |
 | **iCloud** | **TablePro Sync** | **Move to TablePro Sync** counts the same. Click **Move to TablePro Sync**. Devices still on iCloud stop syncing with this Mac until you move each of them too |
 | **TablePro Sync** | **iCloud** | **Move Back to iCloud** downloads the latest from TablePro Sync, then syncs with iCloud again. Items deleted on TablePro Sync since this Mac moved are deleted from iCloud too, unless another device changed them there, and the button names how many |
-| Either | **Off** | Sync stops. Your data stays on this Mac and with the provider |
+| Either | **Off** | Sync stops. Your data stays on this Mac and with the provider. A move that didn't finish ends and doesn't start again on its own |
 
 <Frame caption="The counts come from this Mac's own data">
   <img className="block dark:hidden" src="/images/sync-move-to-tablepro-sync.png" alt="Move to TablePro Sync sheet: 148 items go up, 23 passwords are encrypted for TablePro Sync, 6 items stay on this Mac, and a warning that this Mac stops syncing with devices still on iCloud" />
@@ -118,7 +118,7 @@ A move to or from TablePro Sync opens a sheet that says what it does before it r
 
 A Mac with no keys yet sets them up before anything goes up: the sheet asks for **Set Up Recovery Key…** on your account's first device, or **Approve This Mac…** when another device already has them, then runs the move.
 
-A move from iCloud starts with one last sync with iCloud. When that sync can't run, because this Mac is not signed in to iCloud, iCloud can't be reached, or your license or organization leaves iCloud out, the sheet says why. **Move Anyway** moves everything on this Mac. Changes your other devices made in iCloud since this Mac last synced with it stay in iCloud. When your license or organization leaves iCloud out, the sheet says so before you click **Move to TablePro Sync**.
+A move from iCloud starts with one last sync with iCloud. When that sync can't run, because this Mac is not signed in to iCloud, iCloud can't be reached, or your license or organization leaves iCloud out, the sheet says why. **Move Anyway** moves everything on this Mac. Changes your other devices made in iCloud since this Mac last synced with it stay in iCloud, and items they deleted since then stay on this Mac and move with it. When your license or organization leaves iCloud out, the sheet says so before you click **Move to TablePro Sync**.
 
 TablePro's data stays in iCloud after the move. **Delete iCloud Data…**, in the **iCloud data** row of the same pane, removes it. Devices still syncing with iCloud stop until one of them uploads again; what this Mac and TablePro Sync hold stays.
 
