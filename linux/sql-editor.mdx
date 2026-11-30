@@ -48,7 +48,15 @@ Completion offers tables, views, columns, schemas, functions and keywords, and r
 | `ctab` | `CREATE TABLE` with an `id` key column |
 | `cidx` | `CREATE INDEX` |
 
-Your own snippets are `.snippets` files in GtkSourceView's snippet format, in the folder **Preferences > Editor > Snippets folder** shows. **Open Folder** creates it. A file added or changed takes effect without a restart, and a snippet with the same trigger replaces the built-in one. The format and the per-engine `languages` values are in the app's [README](https://github.com/TableProApp/TablePro/blob/main/linux/README.md#snippets).
+Your own snippets are saved queries with a keyword. In **Saved Queries**, click the menu button on a query's row and choose **Set Keyword…**, then type the keyword in the editor and pick it in the list. A query saved against a connection expands in that connection's editors, and one for all connections in every editor, on any engine. A keyword with a built-in's trigger replaces the built-in.
+
+```sql
+SELECT COUNT(*) FROM ${1:table_name} WHERE ${2:condition};
+```
+
+Fields, choices and the `;;` cursor marker work as in [Favorites](/features/favorites#fields), with one difference: `${1|ASC,DESC|}` starts at its first choice, with no menu.
+
+The snippets folder of earlier builds, `~/.local/share/tablepro/snippets`, is copied into saved queries for all connections on the first launch after the update. Each snippet keeps its trigger as its keyword unless another saved query already uses that keyword or it is an SQL word such as `select`. The files stay in the folder.
 
 ## Files and drafts
 
@@ -87,7 +95,7 @@ On a Redis connection the editor takes Redis commands, one per line, and shows e
 
 `Ctrl+Shift+H` opens **Query History**: every run from the editor, with full-text search, filters by connection, time and status, and export as SQL or CSV. A run that can carry a password is left out.
 
-**Save Query…** in the editor's menu keeps the text against the connection. **Saved Queries** in the main menu lists them, the window's connection first.
+**Save Query…** in the editor's menu keeps the text against the connection. **Saved Queries** in the main menu lists them, the window's connection first and the queries for all connections under **All Connections**. A query's menu sets its keyword with **Set Keyword…**.
 
 ## Share a query or result
 
