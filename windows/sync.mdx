@@ -65,11 +65,23 @@ A Local only connection shows a laptop mark beside its name, with **Local only, 
 | Syncing... | A sync is running |
 | Waiting to retry | The last sync failed, and the reason shows under it. It tries again on its own |
 | Downloading only | Your plan or your server takes no changes for now; this computer keeps its own until it does |
-| Changes need approval | Changes from another device wait for approval on this computer, counted under it. See [Not on Windows yet](#not-on-windows-yet) |
+| Changes need approval | Changes from another device or a teammate wait for your approval on this computer, counted under it, with **Review...**. See [Changes waiting for approval](#changes-waiting-for-approval) |
 | Waiting for approval | Approve this computer from another device, or use your recovery key |
 | Recovery key needed | Set up your account's recovery key first |
 | Locked | This computer can't read your account's keys. The reason and the way back show under it |
 | Sync is unavailable | The reason shows under it |
+
+## Changes waiting for approval
+
+A changed host, sign-in, SSH tunnel or SSL setting, a lower Safe Mode, startup commands, and a new connection made elsewhere wait for your approval on each device. This computer keeps its own values until you choose.
+
+Click **Review...** beside the status. The page lists each item under **Your library** or **Team Library**, with this computer's value and the new one for every field that changed.
+
+- **Approve** applies the item's new values on this computer.
+- **Don't apply** keeps this computer's values, or keeps a new item off this computer.
+- **Approve all** applies everything listed.
+
+An item that changes again on another device while you review says so, and waits for you to look at the new version. The page closes once nothing is left.
 
 ## Signed in to another account
 
@@ -85,5 +97,4 @@ Set **Sync this computer with** to **Off**. Your connections and saved queries s
 
 ## Not on Windows yet
 
-- **Reviewing changes from another device.** A changed host, sign-in, SSH tunnel or SSL setting, a lower Safe Mode, startup commands, and a new connection made elsewhere wait for approval on each device. Windows has no review for them yet: **Status** says **Changes need approval** with the count, and this computer keeps its own values until it gets one.
-- **SSH and credential profile secrets.** The profiles sync with their connections, but their passwords, key passphrases and TOTP secrets stay on the device that saved them, so a connection that signs in through one has no stored password here.
+- **SSH and credential profiles.** The profiles sync with their connections, and with TablePro Sync their passwords, key passphrases and TOTP secrets are kept in Credential Manager on this computer too. Windows doesn't show profiles or connect through one yet, so a connection that signs in through a profile has no stored password here.

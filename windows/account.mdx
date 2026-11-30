@@ -20,7 +20,7 @@ Connections, queries and every other part of the app work signed out. [Shared li
 </Steps>
 
 <Check>
-The card names the account and shows its email and plan, Free or Pro, with **Sign out**.
+The card names the account and shows its email and plan, such as Free, Pro or Team, with **Sign out**. An account on a company server shows its email alone.
 </Check>
 
 <Frame caption="Signed in on a Pro plan, with Devices expanded">
@@ -29,6 +29,21 @@ The card names the account and shows its email and plan, Free or Pro, with **Sig
 </Frame>
 
 The sign-in is kept in Windows Credential Manager for your Windows user. When Credential Manager does not take it, a notice says **Sign-in not saved**, and the next start asks you to sign in again.
+
+## Sign in to a company server
+
+When your organization runs its own TablePro server, sign in there instead of at account.tablepro.app.
+
+<Steps>
+  <Step title="Choose the server">
+    While signed out, click **Use a company server...** in the Account section, type the address your administrator gave you, such as `tablepro.example.com`, and click **Continue**. TablePro checks the server before it closes the dialog, and says what is wrong when it can't use it.
+  </Step>
+  <Step title="Sign in">
+    The account card says **Sign in to** and the server's name. Sign in with your work account in the browser.
+  </Step>
+</Steps>
+
+Signed in to a company server, a **License** card shows the server's seats and when its license ends, and **Manage account** opens your organization's account page. To go back to account.tablepro.app, sign out and click **Use TablePro's server instead**. A server your organization set up for you says **Managed by your organization**.
 
 ## Your plan
 
@@ -40,12 +55,16 @@ Billing, license keys and offline files are not in the Windows app yet. Use [acc
 
 ## Devices
 
-Expand **Devices** to list the computers signed in to your account, this computer first, each with its platform and the day it was last seen. **Remove** takes a device off the account, and that device is signed out at its next check. This computer, and a device whose offline file has not expired, have no **Remove**.
+Expand **Devices** to list the computers signed in to your account, this computer first, each with its platform and the day it was last seen. **Remove** asks first, then takes the device off the account: that device is signed out at its next check, and its paid features keep working until its last check expires. This computer, and a device whose offline file has not expired, have no **Remove**.
 
-A Free account has no device limit. A license covers 3 devices at a time, counting Macs, Linux and Windows computers together. On a fourth, the Account section says **Device limit reached** and the computer keeps working on Free. Click **Remove a device...**, remove one of the 3, and the license moves to this computer.
+A Free account has no device limit. A license covers 3 devices at a time, counting Macs, Linux and Windows computers together. On a fourth, the Account section says **Device limit reached** and the computer keeps working on Free. Click **Remove a device...**, click **Remove** on one of the 3 and confirm, and the license moves to this computer.
 
 ## Sign out
 
-Click **Sign out** on the account card. With Team Library changes not uploaded yet, a dialog lists them first: **Upload and sign out**, **Discard and sign out** or **Cancel**.
+Click **Sign out** on the account card. With Team Library changes not uploaded yet, a dialog lists them first: **Upload and sign out**, **Discard and sign out** or **Cancel**. When TablePro can't read this computer's sync data for the account, no upload can run, so the dialog offers only **Discard and sign out** or **Cancel**.
 
 Signing out then erases this computer's [end-to-end keys](/windows/end-to-end-encryption). If they can't be erased, choose **Try again**, **Sign out anyway**, which leaves them on this computer until another account signs in here, or **Cancel**. Once you are signed out, the account's Team Library data leaves this computer, and after you sign in again the computer waits for approval like a new one.
+
+## Removed from your account
+
+When another device removes this computer from your account, TablePro signs out here at its next check, and the Account section says **Removed from your account** until you sign in again. The account's Team Library changes stay on this computer in case you sign back in with the same account. When a different account signs in here, they are deleted first, and a notice names any that were never uploaded.
