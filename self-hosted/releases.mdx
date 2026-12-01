@@ -5,6 +5,21 @@ description: What each release of the self-hosted TablePro server image changed,
 
 Read the entry for a release before you upgrade to it, then follow [Upgrades](/self-hosted/operations#upgrades). Each entry names the release's index digest; [Image and keys](/self-hosted/image#verify-the-image) shows how to verify it.
 
+<Update label="0.5.0" description="December 2, 2026">
+  Index digest `sha256:252d45984f0cff0e8fae3c228efed3b1431aa6cd974da490e805aa35e7448c7c`, tags `0.5.0` and `0.5`.
+
+  - The portal's **Overview** shows every member the server's license: its state, the date that applies, such as **Paid until** or **Grace ends**, the seats taken, and what a seat unlocks. Before, it showed tablepro.app's plan and its 3 device slots.
+  - The portal's **Devices** page shows no license slots or offline files. A seat covers every device of the account.
+
+  To upgrade, from 0.4.0:
+
+  - Take a backup first. `migrate up` applies migrations 00068 to 00086. 0.4.0 keeps serving on the new schema, so run them while it serves, as under [Upgrades](/self-hosted/operations#upgrades).
+  - 00071 and 00080 build unique indexes without blocking writes, but each build first waits, up to 5 minutes, for the transactions already open. If one gives up, `migrate up` exits 75; run it again.
+  - Keep the variable names in `.env` or the task definition as they are. 0.5.0 refuses to start, `migrate up` included, with one of the account platform's names set, alone or beside the name it replaces: `TABLEPRO_API_HOST` and `TABLEPRO_API_BASE_URL` for `API_HOST` and `API_BASE_URL`, `PRODUCTS`, or a `PLATFORM_` setting. It refuses before it changes anything, and the error names each one set.
+  - The apps and the portal stay signed in through the upgrade.
+  - Upgrade one minor version at a time: 0.4 to 0.5, then 0.5 to 0.6. 0.6.0 drops parts of the schema that 0.4.0 still writes.
+</Update>
+
 <Update label="0.4.0" description="November 29, 2026">
   Index digest `sha256:ddc1c8489f326c19bb5212f2e486451d64e63281877357e0eaf485fa61fad1a8`, tags `0.4.0` and `0.4`.
 
