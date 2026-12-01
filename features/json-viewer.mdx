@@ -175,7 +175,7 @@ A value that refuses to open in one mode still opens in another.
 | A PHP serialized value | Read-only [PHP viewer](#php-serialized-viewer) |
 | A binary column set to MessagePack, Protobuf, igbinary or Avro | Read-only [binary value viewer](#binary-value-viewer) |
 | An image, in any column | [Image viewer](#image-viewer), source behind the second segment |
-| An enum, set, or boolean column | Picker |
+| An enum, set, or boolean column, or a SQLite or MariaDB column whose CHECK allows only a list of strings | Picker |
 | A blob column, or other bytes in a spatial column | Hex editor |
 | A `TEXT` variant, `CLOB` or `NTEXT` column, or any value with a line break, over 80 characters, or holding a [marked invisible character](/features/data-grid#invisible-characters) | Scrolling text box |
 | Anything else | Single-line field |
