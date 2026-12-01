@@ -1,6 +1,6 @@
 ---
 title: Sync
-description: Choose whether this Mac syncs with iCloud or TablePro Sync, approve changes from your other devices, move your data from one provider to the other, and set up the end-to-end keys TablePro Sync needs
+description: Choose whether this Mac syncs with iCloud or TablePro Sync, review Team Library changes before they apply, move your data from one provider to the other, and set up the end-to-end keys TablePro Sync needs
 ---
 
 One provider carries everything this Mac syncs. Pick it under **Sync this Mac with**, at the top of **Settings > Sync**.
@@ -25,9 +25,9 @@ Sync starts **Off**. Signed in to a company server, pick **TablePro Sync**, whic
 The switches under **What Syncs** apply to either provider. On TablePro Sync they carry connections, groups and tags, [SSH](/connections/ssh-profiles#sync) and [credential](/connections/credential-profiles#sharing-and-sync) profiles, saved queries, table and database favorites, table folders and settings. Projects go too while **Connections** and **Groups & Tags** are both on; iCloud does not carry them. Two more things go with them:
 
 - **Passwords**, while that switch is on. See [Passwords](#passwords).
-- **Query history**, end-to-end encrypted. It has no switch: on TablePro Sync it syncs unless your server turns it off, and **What Syncs** lists it with which runs stay on this Mac. See [Query history](/features/query-history#storage-and-retention).
+- **Query history**. It has no switch: on TablePro Sync it syncs unless your server turns it off, and **What Syncs** lists it with which runs stay on this Mac. See [Query history](/features/query-history#storage-and-retention).
 
-End-to-end encrypted means this Mac seals the value before it leaves, and only your approved devices open it. The rest goes to the server as records it can read.
+All of it is end-to-end encrypted: this Mac seals each item before it leaves, and only your approved devices open it. Nothing goes up until this Mac has your account's keys, which the move to TablePro Sync sets up first: a [recovery key](#set-up-your-recovery-key) on your account's first device, or an [approval](#approve-another-device) on the next.
 
 Connections set to **Local only** stay on this Mac, and so do the sample connections. To set one, right-click it and choose **Exclude from TablePro Sync**. It shows a laptop icon in the connection list. A company server can keep passwords, query history or all of your own data off the server; the pane then says which, and that part stays on this Mac. See [Personal sync and Team Library](/self-hosted/sync#sync-switches).
 
@@ -43,11 +43,27 @@ With it on, these go up end-to-end encrypted with your account's keys:
 
 A driver's own secret fields, a credential profile's additional secrets and AI provider keys stay on this Mac.
 
-Passwords wait for your account's keys, which the move to TablePro Sync sets up before anything goes up: a [recovery key](#set-up-your-recovery-key) on your account's first device, or an [approval](#approve-another-device) on the next. Every password this Mac holds then goes with the first upload, counted on the move sheet, so there is nothing to save again.
+Every password this Mac holds goes with the first upload, counted on the move sheet, so there is nothing to save again.
 
-Each Mac keeps the passwords in its own Keychain, never in iCloud Keychain. A move from iCloud copies each iCloud Keychain password into this Mac's own Keychain and leaves the iCloud Keychain copy for your devices still on iCloud. A password for a connection that [waits for your approval](#changes-that-wait-for-your-approval) arrives once you approve the connection.
+Each Mac keeps the passwords in its own Keychain, never in iCloud Keychain. A move from iCloud copies each iCloud Keychain password into this Mac's own Keychain and leaves the iCloud Keychain copy for your devices still on iCloud.
+
+A synced password is sealed with the destination it is for. When another of your devices changes where a connection goes, such as its host, this Mac takes the old password off the connection, and the connection asks for one at connect until the password sealed for the new destination arrives or you save one here. With **Passwords** off, a password saved on this Mac stays with its connection when another device changes the host.
 
 A company server can turn password sync off. **Passwords** then shows off and dimmed, and the pane says "Your server does not sync passwords. Each one stays on this Mac." Your own choice is kept, and the switch shows it again once the server syncs passwords.
+
+### What the server sees
+
+On tablepro.app and on a company server alike, your items are ciphertext under ids that name nothing. Whoever runs the server, or reads its database, can neither read nor change a field of them. For each item the server sees:
+
+- its kind, such as a connection, a saved query or a settings category, so how many of each you have;
+- its size, padded, and the version of your keys it was sealed with;
+- when it changed, and from which of your devices;
+- for a saved password, its kind and the id of the item it belongs to;
+- for query history, how many entries, their sizes and when they went up.
+
+It also sees your account, your devices with their names, platforms and app versions, the time of every sync and the IP address it came from. It sees no host, port, user, database or table name, no SQL, no setting's value, no password and no query you ran. It can still hold a change back, or delete a saved password or a history entry.
+
+[Team Library](/features/team#team-library) differs: the server reads its connections and saved queries in full, hosts, users, database names and SQL included. Only their passwords are end-to-end encrypted, with the team's key.
 
 ## Status
 
@@ -63,17 +79,14 @@ A company server can turn password sync off. **Passwords** then shows off and di
 
 **Last synced** is the last pass that got through. It stays after you quit, so a Mac that starts offline still shows it. **Sync Now** runs a pass at once; offline, it says "TablePro Sync cannot be reached. Your data stays on this Mac; try again once you are online." iCloud has statuses of its own, on [iCloud Sync](/features/icloud-sync#troubleshooting).
 
-## Changes that wait for your approval
+## Team Library changes that wait for your approval
 
-Some changes made on another device do not apply on this Mac until you approve them here. This holds on either provider, and for [Team Library](/features/team#team-library) too. These wait:
+Changes from your own devices apply on this Mac as they arrive, with no approval, on TablePro Sync and on iCloud. A teammate's change to a [Team Library](/features/team#team-library) connection waits for your approval here when it changes:
 
-- where a connection or profile goes and how it signs in: database type, host, port, user, database or file path, SSH tunnel and SSH profile, SSL mode, certificate paths, credential profile and password source;
-- a lower Safe Mode, a looser AI policy or **External Clients** level, AI rules, and the AI tools a connection always allows;
-- startup commands;
-- AI settings that send or do more, such as turning AI features on, the AI provider and its endpoint, and including the schema or query results;
-- turning **Share usage data** on.
+- where the connection goes and how it signs in: database type, host, port, user, database, SSH tunnel and SSH profile, SSL mode and certificate paths;
+- its Safe Mode to a lower level, or its AI policy to a looser one.
 
-A connection or profile made on another device waits whole: it appears on this Mac once you approve it. A settings category waits whole the same way until you change one of its settings here, which makes this Mac's copy yours: the review then shows this Mac's values beside the new ones, and your change goes to your other devices. Changes that waited for a connection you then set to **Local only** leave the review, since a Local only connection takes no change from another device.
+A Team Library connection new to this Mac waits whole: it appears once you approve it.
 
 While changes wait, **Status** reads **N changes need your approval** in place of **Up to Date**, with **Review…** under it. The welcome window shows the same line; click it to review. When the status says something else, such as **Syncing…**, the count shows under it. With sync **Off**, Team Library changes that wait get a row of their own.
 
@@ -84,17 +97,17 @@ While changes wait, **Status** reads **N changes need your approval** in place o
   <img className="hidden dark:block" src="/images/sync-status-approvals-dark.png" alt="Sync pane on TablePro Sync whose Status row reads 4 changes need your approval with a Review button, above Last synced Today at 09:41 and Sync Now" />
 </Frame>
 
-**Review…** opens **Changes Waiting for Your Approval**. Each item is under **Your Library** or **Team Library**, with this Mac's value beside the new one. A new item shows only the new values.
+**Review…** opens **Changes Waiting for Your Approval**. Each item shows this Mac's value beside the new one. A new item shows only the new values.
 
 - **Approve** applies the item's values on this Mac.
 - **Don't Apply** keeps this Mac's values, or keeps a new item off this Mac. The same values do not ask again.
-- **Approve All** approves every item listed. An item another device changed again while the sheet was open stays for you to review.
+- **Approve All** approves every item listed. An item a teammate changed again while the sheet was open stays for you to review.
 
 If you change a waiting value yourself, your value syncs, and the list drops that value once it has.
 
 <Frame caption="A new connection shows every field it would use">
-  <img className="block dark:hidden" src="/images/sync-approvals-review.png" alt="Changes Waiting for Your Approval sheet. Your Library lists a new connection Orders Production, Analytics with a new host, Safe Mode lowered and startup commands added, and AI settings including query results. Team Library lists Shared Warehouse with a new SSH host. Each item has Don't Apply and Approve, and the footer has Approve All and Done" />
-  <img className="hidden dark:block" src="/images/sync-approvals-review-dark.png" alt="Changes Waiting for Your Approval sheet. Your Library lists a new connection Orders Production, Analytics with a new host, Safe Mode lowered and startup commands added, and AI settings including query results. Team Library lists Shared Warehouse with a new SSH host. Each item has Don't Apply and Approve, and the footer has Approve All and Done" />
+  <img className="block dark:hidden" src="/images/sync-approvals-review.png" alt="Changes Waiting for Your Approval sheet listing Team Library items: a new connection Orders Replica, and Shared Warehouse with a new SSH host beside this Mac's. Each item has Don't Apply and Approve, and the footer has Approve All and Done" />
+  <img className="hidden dark:block" src="/images/sync-approvals-review-dark.png" alt="Changes Waiting for Your Approval sheet listing Team Library items: a new connection Orders Replica, and Shared Warehouse with a new SSH host beside this Mac's. Each item has Don't Apply and Approve, and the footer has Approve All and Done" />
 </Frame>
 
 Passwords never show in the list, and a driver's secret field reads **Hidden**.
@@ -138,7 +151,7 @@ A configuration profile can set the provider and lock the menu, which then reads
 
 ## End-to-end encryption
 
-TablePro Sync seals passwords and query history with keys that belong to your account. Every approved device holds them, and a recovery key that only you keep stands in for a device when none is at hand. They live under **Settings > Account > End-to-End Encryption**, shown while you are signed in.
+TablePro Sync seals everything it carries for you, from connections and settings to passwords and query history, with keys that belong to your account. Every approved device holds them, and a recovery key that only you keep stands in for a device when none is at hand. They live under **Settings > Account > End-to-End Encryption**, shown while you are signed in.
 
 <Frame caption="A Mac with the keys, and one other device that holds them">
   <img className="block dark:hidden" src="/images/end-to-end-encryption.png" alt="End-to-End Encryption page with the Recovery key row and Replace, Devices With Your Keys listing this Mac and a Mac mini with Remove, and Reset Keys under Reset" />
@@ -157,7 +170,7 @@ Your account's first device makes the keys, from the move sheet or from **Set Up
     **Confirm Your Recovery Key** asks for two of the groups. **Show Key Again** goes back to it until you finish.
   </Step>
   <Step title="Click Set Up">
-    **Recovery Key Set Up** confirms it, and TablePro Sync seals your secrets on this Mac from then on.
+    **Recovery Key Set Up** confirms it, and TablePro Sync seals your data on this Mac from then on.
   </Step>
 </Steps>
 
@@ -228,9 +241,9 @@ A removed Mac signs itself out once the server tells it, and **Settings > Accoun
 
 ### Lost the recovery key
 
-**Reset Keys…**, under **Reset** on a Mac that still has your keys, gives you a new recovery key. The reset waits 7 days, and any of your devices, or the old key if you find it, can cancel it. After the wait, **Finish Reset…** on this Mac completes it, and your other devices sign out and join again from this Mac. Passwords and query history stay. Teammates see that your keys changed, and an owner or admin of each team confirms you again before you get its passwords. A team that can't take your new keys yet, such as one you no longer have a seat on, is named when the reset finishes, and TablePro sends them there once it can. If you're the only owner or admin of a team whose key others hold, the reset names that team first: make another member who holds the key an admin, so they can confirm you after the reset. If you go ahead without that, make one an admin in the web portal after the reset.
+**Reset Keys…**, under **Reset** on a Mac that still has your keys, gives you a new recovery key. The reset waits 7 days, and any of your devices, or the old key if you find it, can cancel it. After the wait, **Finish Reset…** on this Mac completes it, and your other devices sign out and join again from this Mac. What you synced stays readable. Teammates see that your keys changed, and an owner or admin of each team confirms you again before you get its passwords. A team that can't take your new keys yet, such as one you no longer have a seat on, is named when the reset finishes, and TablePro sends them there once it can. If you're the only owner or admin of a team whose key others hold, the reset names that team first: make another member who holds the key an admin, so they can confirm you after the reset. If you go ahead without that, make one an admin in the web portal after the reset.
 
-With no device that has the keys and no recovery key, **Reset and Start Empty…** on a Mac waiting for approval, or on one your keys changed without, starts over. It needs your passkey and waits 7 days too. After the wait, **Finish Reset…** on that Mac deletes everything you synced to TablePro Sync for good, passwords and query history included. Team libraries stay. A Mac locked for another reason, such as one removed from your account, says to sign out and sign in again before you reset.
+With no device that has the keys and no recovery key, **Reset and Start Empty…** on a Mac waiting for approval, or on one your keys changed without, starts over. It needs your passkey and waits 7 days too. After the wait, **Finish Reset…** on that Mac deletes everything you synced to TablePro Sync for good, passwords and query history included. That Mac then uploads the connections, settings and other items it holds again, under the new keys. Team libraries stay. A Mac locked for another reason, such as one removed from your account, says to sign out and sign in again before you reset.
 
 ### Sign out
 

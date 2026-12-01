@@ -127,7 +127,7 @@ With password sync off, secrets are written `kSecAttrAccessibleAfterFirstUnlockT
 
 Off by default, and it needs a paid plan or a seat on your organization's server. When it is on, records go to `/v2/sync` on the server this Mac is signed in to: `api.tablepro.app`, or your organization's own server.
 
-Passwords and other connection and profile secrets, and query history, are sealed on the Mac with AES-256-GCM under keys that only your approved devices hold, so the server stores ciphertext. On the Mac they stay device-only Keychain items. Connections, groups and tags, projects, SSH and credential profiles, saved queries, favorites, table folders and settings go as records the server can read. The activity log, the execution log, tab state and MCP settings never sync. See [Sync](/features/sync).
+Everything it carries for you is sealed on the Mac with AES-256-GCM under keys that only your approved devices hold: connections, groups and tags, projects, SSH and credential profiles, saved queries, favorites, table folders, settings, passwords and other secrets, and query history. The server stores ciphertext under ids that name nothing; [What the server sees](/features/sync#what-the-server-sees) lists what it can still tell. On the Mac, secrets stay device-only Keychain items. Team Library connections and saved queries go as records the server can read, with their passwords sealed under the team's key. The activity log, the execution log, tab state and MCP settings never sync. See [Sync](/features/sync).
 
 ## The MCP server
 
