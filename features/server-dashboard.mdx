@@ -70,7 +70,7 @@ What the tile draws depends on what comes back:
 |---|---|
 | One row, one column | The value, large |
 | Two or more rows, a date or time in the first column, and a numeric column | A line of the first numeric column over time. Needs a plan that includes Result Charts; without one the tile shows the table |
-| Anything else | The first five rows, with the row count under them |
+| Anything else | The rows that fit the tile, with the row count under them |
 
 A tile fetches at most 2,000 rows, the most a chart draws, so a query that returns a whole table costs one page of it per refresh.
 
@@ -78,11 +78,13 @@ A tile runs one statement, and only a read, on the connection's own session: it 
 
 Each tile refreshes with the dashboard unless you slow it down: open its **Tile Options** menu, the circled ellipsis, and pick **Every Minute**, **Every 5 Minutes**, **Every 15 Minutes**, or **Every Hour** under **Refresh**. An expensive count then runs once a minute instead of every second. A failed run keeps the last result on the tile and shows the error beneath it.
 
-Drag a tile by its title to move it, or choose **Move Left** or **Move Right** in the same menu. **Remove from Dashboard** removes the tile and keeps the saved query. The tiles, their order, and their intervals are kept per connection on this Mac.
+A tile starts **Small**, one column wide. To see more of a result, pick **Medium**, **Large** or **Extra Large** under **Size**, in the same menu or the one a Control-click on the tile opens. Medium is two columns wide, Large is two columns and two rows, and Extra Large is four columns and two rows. A taller tile shows more rows of a table, and a wider one shows more columns before the table scrolls sideways. When the panel is narrower than a tile's size, the tile takes the whole width and keeps its height.
+
+Drag a tile by its title to move it, or choose **Move Left** or **Move Right** in the same menu, **Move Up** or **Move Down** when the tiles stand in one column. **Remove from Dashboard** removes the tile and keeps the saved query. The tiles, their order, sizes, and intervals are kept per connection on this Mac.
 
 ## Refreshing
 
-The interval menu offers 1s, 2s, 5s (the default), 10s, 30s, and Off. **Pause** stops the cycle, tiles included, without changing the interval, and is dimmed while the interval is Off. **Refresh Now** runs a single pass and runs every tile, whatever its own interval. The time of the last refresh sits on the right. While the dashboard's window is minimized, hidden or covered by other windows, the cycle waits, and it runs a pass as soon as the window shows again.
+The interval menu offers 1s, 2s, 5s (the default), 10s, 30s, and Off. **Pause** stops the cycle, tiles included, without changing the interval, and is dimmed while the interval is Off. **Refresh Now** runs a single pass and runs every tile, whatever its own interval; chosen while a pass is running, it runs once that pass ends. The time of the last refresh sits on the right. While the dashboard's window is minimized, hidden or covered by other windows, the cycle waits, and it runs a pass as soon as the window shows again.
 
 ## What each engine reports
 
