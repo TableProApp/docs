@@ -48,7 +48,7 @@ A perpetual file has no end date. It covers every release dated up to its end of
 
 Read the release's notes under [Self-hosted releases](/self-hosted/releases) first.
 
-- **One minor version at a time**, such as 0.4 to 0.5, then 0.5 to 0.6. Each release's migrations only promise that the release before it runs on the new schema. To skip a minor version, stop the old server first.
+- **One minor version at a time**, such as 0.5 to 0.6, then 0.6 to 0.7. Each release's migrations only promise that the release before it runs on the new schema. To skip a minor version, stop the old server first.
 - **Back up first**, as under [Back up](#back-up). Migrations only go forward, so going back to the earlier release means restoring the backup taken before the upgrade.
 - **A perpetual license** must cover the new release; `migrate up` refuses it otherwise, before it changes anything.
 
