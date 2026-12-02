@@ -1,6 +1,6 @@
 ---
 title: Image and keys
-description: Pull the TablePro server image from GHCR, verify its cosign signature, SBOM and provenance, mirror it to a private registry, and generate the server's keys
+description: Pull the TablePro server image from GHCR, verify its Sigstore signature, SBOM and provenance, mirror it to a private registry, verify it offline, and generate the server's keys
 ---
 
 Pull from `ghcr.io/tableproapp/tablepro-cloud`. It is public and built for `linux/amd64` and `linux/arm64`. The current release is `0.6.0`; [Self-hosted releases](/self-hosted/releases) lists every release and what it changed.
@@ -25,34 +25,35 @@ docker buildx imagetools inspect ghcr.io/tableproapp/tablepro-cloud:0.6.0
 
 ## Verify the image
 
-Every release is signed with an ECDSA P-256 key held in AWS KMS, and each platform carries an SPDX SBOM and SLSA v1 provenance attested with the same key. Save the public key as `cosign.pub`:
+Each release is signed in GitHub Actions with Sigstore keyless signing. No long-lived key exists: the signing key lives for one command, and its certificate, valid for 10 minutes, names the workflow run that signed. Sigstore's public Rekor log records every signature. Each platform also carries an SPDX SBOM and SLSA v1 provenance, attested the same way.
 
-```text cosign.pub
------BEGIN PUBLIC KEY-----
-MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEBqAzLv/I4f35AlVR8JI4EGY8JyDF
-3N5hdKCrsaHsw8J5A3CnA1tu4AOwwyrbY2Rwzt0VVVASebaHHzsieRMXWQ==
------END PUBLIC KEY-----
-```
+The certificate identity depends on the release:
 
-Check your copy against the SHA-256 of its DER SubjectPublicKeyInfo, `98af193b4a4f3867cd4c66b09406196ba3ec189f80e5cbcc7d56085e5c4ddbde`:
+| Release | Index digest | `--certificate-identity` |
+|---|---|---|
+| 0.7.0 and later | In [Self-hosted releases](/self-hosted/releases) | `https://github.com/TableProApp/cloud/.github/workflows/image.yml@refs/tags/vX.Y.Z`, with the release's tag |
+| 0.6.0 | `sha256:e1e39ac1e13e94c6163d1780301b69912770a3a926ad0b6b75babdcac37f83aa` | `https://github.com/TableProApp/cloud/.github/workflows/image.yml@refs/heads/main` |
+| 0.5.0 | `sha256:252d45984f0cff0e8fae3c228efed3b1431aa6cd974da490e805aa35e7448c7c` | `https://github.com/TableProApp/cloud/.github/workflows/image.yml@refs/heads/main` |
 
-```bash
-openssl pkey -pubin -in cosign.pub -outform DER | sha256sum
-```
+0.5.0 and 0.6.0 were built before signing moved to GitHub Actions and were signed there afterwards, from `main`. Accept the `main` identity with those two digests only. 0.1.0 to 0.4.0 carry no keyless signature; upgrade to 0.5.0 or later.
 
-On a Mac without `sha256sum`, use `shasum -a 256` in its place.
-
-Then, with cosign 3:
+With cosign 3, set the identity for your release, then verify the index and each platform's attestations:
 
 ```bash
-cosign verify --key cosign.pub ghcr.io/tableproapp/tablepro-cloud@sha256:<index digest>
+identity=<certificate identity from the table>
+issuer=https://token.actions.githubusercontent.com
+
+cosign verify --certificate-identity "$identity" --certificate-oidc-issuer "$issuer" --use-signed-timestamps \
+  ghcr.io/tableproapp/tablepro-cloud@sha256:<index digest>
 
 # The SBOM and the provenance are on each platform's manifest.
-cosign verify-attestation --key cosign.pub --type spdxjson ghcr.io/tableproapp/tablepro-cloud@sha256:<platform digest>
-cosign verify-attestation --key cosign.pub --type slsaprovenance1 ghcr.io/tableproapp/tablepro-cloud@sha256:<platform digest>
+cosign verify-attestation --type spdxjson --certificate-identity "$identity" --certificate-oidc-issuer "$issuer" \
+  --use-signed-timestamps ghcr.io/tableproapp/tablepro-cloud@sha256:<platform digest>
+cosign verify-attestation --type slsaprovenance1 --certificate-identity "$identity" --certificate-oidc-issuer "$issuer" \
+  --use-signed-timestamps ghcr.io/tableproapp/tablepro-cloud@sha256:<platform digest>
 ```
 
-The signatures are also in Sigstore's public Rekor log, which `cosign verify` checks by default.
+`--certificate-identity` is one exact name, so a signature from any other workflow, branch, tag or repository fails. `--use-signed-timestamps` checks the certificate against the signed timestamp each signature carries. cosign fetches Sigstore's trusted root on first use and keeps it in `~/.sigstore/root`.
 
 ### Mirror to a private registry
 
@@ -62,7 +63,20 @@ oras cp -r ghcr.io/tableproapp/tablepro-cloud@sha256:<index digest> registry.exa
 
 ORAS 1.3 or later copies the signatures and attestations with the image, since cosign 3 stores them as OCI referrers. `cosign copy` 3.1 leaves them behind. Run the verify commands against the mirror afterwards.
 
-For an air-gapped network, verify on a connected machine, then mirror. Inside, add `--insecure-ignore-tlog=true` to the cosign commands to check the signature against the key alone.
+### Verify offline
+
+Each signature travels with the image as a Sigstore bundle: the certificate, the signature, its Rekor inclusion proof and the timestamp. With the bundles and Sigstore's trusted root, cosign needs no network access except to the registry.
+
+1. On a connected machine, run `cosign initialize`, then copy `~/.sigstore/root/tuf-repo-cdn.sigstore.dev/targets/trusted_root.json` into the air-gapped network.
+2. Mirror the image with `oras cp -r`, as in the previous section.
+3. Inside, run the verify commands against the mirror, each with `--trusted-root trusted_root.json`:
+
+```bash
+cosign verify --trusted-root trusted_root.json --certificate-identity "$identity" --certificate-oidc-issuer "$issuer" \
+  --use-signed-timestamps registry.example.com/tablepro-cloud@sha256:<index digest>
+```
+
+A newer trusted root still verifies older releases. Copy in a new one when Sigstore rotates a key.
 
 ## Generate the keys
 
