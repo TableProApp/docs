@@ -14,7 +14,7 @@ Team is sold per seat, from 2 seats, monthly or yearly, at the prices under [Pla
 | Owner | Everything an admin can, plus billing, transferring ownership and deleting the team. Exactly one per team, and never removed |
 | Admin | Change members' roles and seats, invite and remove members, edit and publish to the team library, manage API tokens, read the audit log. Nothing that touches the owner |
 | Editor | Everything a member can, plus edit and publish the team library's connections and saved queries, and delete its items |
-| Member | Use the team's features and library, see the team's plan and seat counts, and leave the team |
+| Member | Use the team's features and library, and leave the team |
 
 A seat turns the team's paid features on for one person, on up to 3 of their devices. The limit is per account, so a seat and a Pro plan on the same account share those 3; see [Devices](/features/licensing#devices). Someone in the team without a seat keeps a Free plan unless they have one of their own. The owner does not need a seat.
 
@@ -22,12 +22,16 @@ A seat includes everything in Pro. If you also pay for Pro yourself, your accoun
 
 ## Manage your team
 
-Sign in at [account.tablepro.app](https://account.tablepro.app) and open the team. **Members** lists who is in it, their role and seat, and the seats taken, such as `3 of 5 seats taken`. Owners and admins work from there:
+Sign in at [account.tablepro.app](https://account.tablepro.app) and open the team from **Overview**. For owners and admins, the team's page has **Seats**, with the seats taken, such as `3 of 5 taken`; **Members**, one row per person with their role and seat, such as `Admin, seat`; and **Invitations** while any are pending.
 
-- **Invite member…** sends an invitation to an email address, with a role and, while a seat is free, **Include a seat**. The seat stays reserved until the invitation is accepted or revoked.
-- Pending invitations have **Resend invitation**, which sends a new link, and **Revoke invitation…**, which frees a reserved seat.
-- Each member's menu has **Change role**, **Give seat** or **Take seat…**, and **Remove member…**.
-- The owner adds or removes seats in **Billing**, down to 2 and never below the seats taken. The price difference is prorated.
+- **Invite people…** sends an invitation to an email address, with a role and, while a seat is free, **Give a seat**. The seat stays reserved until the invitation is accepted or revoked.
+- Select a member to change their **Role**, turn their **Seat** on or off, or click **Remove from team…**. Taking someone's seat asks first. With every seat taken, the switch is dimmed until one is free.
+- Select a pending invitation for **Resend invitation**, which sends a new link, and **Revoke invitation…**, which frees a reserved seat.
+- The owner adds or removes seats with **Change seats…** on the **Seats** row, down to 2 and never below the seats taken. The price difference is prorated.
+
+At the end of the page, **Billing**, for the owner, opens the team's plans, payment method and invoices. **Settings**, for owners and admins, opens **Team settings**: the team's name, **Policies**, **Records** such as the audit log and API tokens, and **Ownership**.
+
+Editors and members see a shorter page: whether they hold a seat, who runs the team, the **Library**, and **Leave team**.
 
 A member whose seat is taken, or who is removed, loses the team's features at their app's next check, within a day while online. On a device that stays offline, they last until its plan file expires, at most 14 days.
 
@@ -40,7 +44,7 @@ In TablePro, **Settings > Account > Teams** lists your teams, with your role, **
     The link in the email opens the invitation in your browser. It works for 7 days, and the page says your role and whether a seat comes with it.
   </Step>
   <Step title="Accept it">
-    Sign in, then click **Accept invitation**. Any TablePro account can accept, not only the address it was sent to. Signing in with that address creates an account if you have none.
+    Sign in, then click **Accept invitation**. Any TablePro account can accept, not only the address it was sent to, except for an invitation to admin: only the account with that address accepts it. Signing in with that address creates an account if you have none.
   </Step>
   <Step title="Sign in on your Mac">
     Sign in to the same account under **Settings > Account**; see [Sign in](/features/licensing#sign-in). The team's features turn on at the next check; **Refresh** under **Plan** checks now.
@@ -56,7 +60,9 @@ In TablePro, **Settings > Account > Teams** lists your teams, with your role, **
   <img className="hidden dark:block" src="/images/team-invitation-dark.png" alt="Invitation page naming the team, the invited address, the Member role and a reserved seat, above Accept invitation" />
 </Frame>
 
-An expired invitation says so; ask an owner or admin to resend it. When every seat is taken and the invitation's seat was taken back, the page says that too, and accepting works once a seat is free. Leave a team from its **Settings** page in your account. The owner cannot leave, only transfer ownership or delete the team.
+An expired invitation says so; ask an owner or admin to resend it. When every seat is taken and the invitation's seat was taken back, the page says that too, and accepting works once a seat is free.
+
+To leave a team, open it in your account. Editors and members click **Leave team** on its page, and admins click **Leave** under **Team settings > Ownership**. The owner cannot leave, only transfer ownership or delete the team there.
 
 Versions of TablePro before accounts can no longer join a team with an invite code. Update TablePro, then accept the invitation from its email.
 
@@ -90,7 +96,7 @@ Before a team connection uses this computer's SSH agent, SSH keys or a database 
 
 A published connection carries its password, SSH password and TOTP secret, encrypted with the team's key, so teammates connect without typing them. Key passphrases stay on the Mac that saved them. So do key files: the team's copy names the file's path, and each teammate needs that file on their own Mac.
 
-Passwords go while the team's password sync is on, which it is from the start. On tablepro.app, owners and admins turn it off with **Sync saved passwords** on the team's **Settings** page in your account, and the server deletes the team's passwords it holds. On a company server one switch covers every team; see [Sync switches](/self-hosted/sync#sync-switches). With it off, the publish confirmation says passwords are not included, and teammates enter their own.
+Passwords go while the team's password sync is on, which it is from the start. On tablepro.app, owners and admins turn it off with **Password sync** under **Team settings > Policies** in your account, and the server deletes the team's passwords it holds. On a company server one switch covers every team; see [Sync switches](/self-hosted/sync#sync-switches). With it off, the publish confirmation says passwords are not included, and teammates enter their own.
 
 A teammate's Mac opens the passwords once an owner or admin has confirmed that teammate's keys. Each member sets up keys of their own first, under **Settings > Account > End-to-End Encryption**; see [Set up your recovery key](/features/sync#set-up-your-recovery-key). Then an owner or admin opens **Settings > Account > Teams**, picks the team, and clicks **Confirm…** beside the member under **Members**, once the six words match the ones the member sees under **Show My Words…**. Until then, that person's Mac asks for each password, and their publishes say **Published without passwords**.
 
