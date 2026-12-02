@@ -3,7 +3,7 @@ title: TablePro Sync
 description: Keep connections, saved queries and favorites the same on every Windows computer and Mac signed in to your TablePro account
 ---
 
-TablePro Sync carries your connections, saved queries and favorites through your [TablePro account](/windows/account). Passwords, other secrets and query history are end-to-end encrypted on this computer before they leave it. It needs a plan that includes TablePro Sync; see [Licensing](/features/licensing#features-by-plan).
+TablePro Sync carries your connections, saved queries and favorites through your [TablePro account](/windows/account). It also carries your settings, passwords and query history. All of it is end-to-end encrypted on this computer before it leaves, and only your approved devices open it. It needs a plan that includes TablePro Sync; see [Licensing](/features/licensing#features-by-plan).
 
 ## Turn on TablePro Sync
 
@@ -42,7 +42,7 @@ Expand **What syncs** to choose. The switches apply before the first upload too.
 | Saved queries | Saved queries and their folders |
 | Table favorites | Marked tables and the table folders around them |
 | Database favorites | Marked databases |
-| Settings | Editor, data grid, query history, notification, shortcut and AI choices. The theme, fonts and the MCP server stay on each computer. An AI provider or a compatible server's address set on another computer waits for your approval |
+| Settings | Editor, data grid, query history, notification, shortcut and AI choices. The theme, fonts and the MCP server stay on each computer |
 
 Query history syncs end-to-end encrypted, up to **Maximum runs** under **Query history** in Settings. AI keys stay in each computer's Credential Manager.
 
@@ -65,18 +65,23 @@ A Local only connection shows a laptop mark beside its name, with **Local only, 
 | Syncing... | A sync is running |
 | Waiting to retry | The last sync failed, and the reason shows under it. It tries again on its own |
 | Downloading only | Your plan or your server's license takes no changes for now; this computer keeps its own until it does |
-| Changes need approval | Changes from another device or a teammate wait for your approval on this computer, counted under it, with **Review...**. See [Changes waiting for approval](#changes-waiting-for-approval) |
+| Changes need approval | Team Library changes wait for your approval on this computer, counted under it, with **Review...**. See [Team Library changes waiting for approval](#team-library-changes-waiting-for-approval) |
 | 1 Team Library conflict | You and a teammate changed the same Team Library item, or you changed an item of yours here while sync was off and it changed on another device too. Click **Resolve...** beside the status to keep one version. It shows in place of **Up to date**, or under the status while a sync runs. See [Publish your saved queries](/windows/team-library#publish-your-saved-queries) |
 | Waiting for approval | Approve this computer from another device, or use your recovery key |
 | Recovery key needed | Set up your account's recovery key first |
 | Locked | This computer can't read your account's keys. The reason and the way back show under it |
 | Sync is unavailable | The reason shows under it |
 
-## Changes waiting for approval
+## Team Library changes waiting for approval
 
-A changed host, sign-in, SSH tunnel or SSL setting, a lower Safe Mode, startup commands, and a new connection made elsewhere wait for your approval on each device. This computer keeps its own values until you choose.
+Changes to your own connections, saved queries and settings apply here as they arrive, with no approval. A [Team Library](/windows/team-library) connection is different: a change made on another device, a teammate's or one of yours, waits for your approval on each device when it changes:
 
-Click **Review...** beside the status. The page lists each item under **Your library** or **Team Library**, with this computer's value and the new one for every field that changed.
+- where the connection goes and how it signs in: type, host, port, database, user name, SSH tunnel and SSH profile, and SSL settings;
+- its Safe Mode to a lower level, or its **AI assistant** option to a looser one.
+
+A Team Library connection new to this computer waits whole: it appears once you approve it. Until you choose, this computer keeps its own values.
+
+Click **Review...** beside the status. The page lists each item under one **Team Library** section, with this computer's value and the new one for every field that changed.
 
 - **Approve** applies the item's new values on this computer.
 - **Don't apply** keeps this computer's values, or keeps a new item off this computer.
