@@ -89,7 +89,7 @@ In [Agent mode](/features/agent-mode) the chooser and the filter field go, and t
 
 ## Filtering the sidebar
 
-The filter field matches any part of a name, so `sheet` finds `timesheet`. How far it reaches depends on the layout:
+The filter field matches any part of a name or a comment, so `sheet` finds `timesheet`, and `customer` finds `cust_mst` when its comment reads Customer master. Name matches come first, comment matches after them. Recent tables match by name only. How far the filter reaches depends on the layout:
 
 | Layout | Searches |
 |---|---|
