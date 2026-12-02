@@ -191,10 +191,11 @@ Reinstall a version that supports that storage format to reopen the files. Avoid
 |---|---|
 | `~/.config/tablepro/connections.json` | Saved connections, without passwords |
 | `~/.config/tablepro/column_widths.json`, `filter_settings.json` | Column widths and filters per table |
-| `~/.local/state/tablepro/history.db` | Query history and saved queries |
+| `~/.local/state/tablepro/history.db` | Query history |
+| `~/.local/state/tablepro/saved_queries.db` | Saved queries with their folders and keywords, and favorites |
 | `~/.local/state/tablepro/workspaces/` | Each connection's tabs, and the connections open at the last quit |
 | `~/.local/share/tablepro/drafts/` | The text of each SQL editor tab |
-| `~/.local/share/tablepro/snippets/` | Custom SQL editor snippets |
+| `~/.local/share/tablepro/snippets/` | SQL editor snippets of earlier builds, copied into saved queries once |
 | `~/.local/state/tablepro/crashes/` | Crash reports |
 
 These are the default paths. If you set `XDG_CONFIG_HOME`, `XDG_STATE_HOME` or `XDG_DATA_HOME`, use the `tablepro` folder under that location instead.

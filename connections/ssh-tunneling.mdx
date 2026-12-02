@@ -131,6 +131,10 @@ Point at the socket file, not the directory holding it:
 
 A database on a socket cannot negotiate TLS, so SSL is switched off for the connection. The SSH tunnel still encrypts the whole path.
 
+## Redirects to another address
+
+An Oracle listener can send a connection on to another address, such as a RAC node behind a SCAN listener. The connection then opens a second forward to that address through the same SSH session: no new sign-in, no new verification code, and the SSH server resolves the name. The forward closes with the tunnel. See [Oracle](/databases/oracle#listener-redirect-not-followed) when one fails.
+
 ## If the tunnel drops
 
 A keep-alive goes out every 30 seconds. When one fails, the rows stay on screen while the tunnel is rebuilt and the connection [reconnects](/connections#when-a-connection-drops), up to 10 tries. A query in flight dies with the tunnel and is not replayed. If every try fails, the pane reads **Disconnected from \<name\>**, gives the cause as **SSH tunnel disconnected.**, and offers **Reconnect**.

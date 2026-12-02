@@ -24,17 +24,28 @@ After a change made elsewhere, click **Refresh** in the diagram's toolbar or pre
 
 Each node lists the table's columns with their types and badges the primary and foreign keys. Tables connected by foreign keys share a header color; a table with no relationships stays uncolored. With the system **Differentiate Without Color** setting on, the tint goes and grouping is left to position.
 
-Edges use crow's foot notation. The referenced end always carries a single bar, "exactly one". The foreign key end shows the cardinality inferred from that column's primary key and unique index data, so an edge from `orders.user_id` to `users.id` forks at `orders` and bars at `users`.
+Each relationship line runs from the row of the foreign key column to the row of the column it references, so two keys between the same tables leave from their own rows. A composite key, such as `(order_id, line_no)`, fans its rows into one line on each table. Tables side by side join on the edges that face each other. Tables stacked one above the other join on their right edges, with the line looping out past them.
 
-| Foreign key column | Marker | Meaning |
-|--------------------|--------|---------|
+Edges use crow's foot notation. The referenced end always carries a single bar, "exactly one". The foreign key end shows the cardinality inferred from the key's columns and the table's primary key and unique indexes, so an edge from `orders.user_id` to `users.id` forks at `orders` and bars at `users`.
+
+| Foreign key columns | Marker | Meaning |
+|---------------------|--------|---------|
 | Unique and NOT NULL | bar + bar | One-to-one |
 | Unique and nullable | bar + circle | Zero-or-one-to-one |
 | Not unique, NOT NULL | fork + bar | Many-to-one |
 | Not unique, nullable | fork + circle | Zero-or-many-to-one |
 
-A foreign key that points at its own table, `employees.manager_id` to `employees.id`, is drawn as a
-loop out of the table's right edge and back, with the same two markers.
+A composite key is unique when its columns hold the whole primary key or a whole unique index, and nullable when any of its columns is.
+
+A foreign key that points at its own table, `employees.manager_id` to `employees.id`, is drawn as a loop out of the table's right edge, from the key's row back to the referenced row, with the same two markers.
+
+Hold the pointer over a line to highlight the rows it joins on both tables. A help tag names the constraint and lists its column pairs, `orders.customer_id → customers.id`, and says when a staged key is not saved yet. Click a line to select it: its rows stay highlighted until you click elsewhere.
+
+## Column connections
+
+**Connect to Columns**, the connected-dots button in the toolbar, is on by default. Turn it off to have every line meet the edges of its tables rather than their rows, which can read more easily on a crowded schema. Hovering and selecting a line still highlight its rows.
+
+A row the diagram does not draw has no place for a line to end. A key column or referenced column that [compact mode](#compact-mode) hides, and the many-to-many line of a collapsed junction table, meet the table at its name.
 
 ## Navigation
 
@@ -54,8 +65,8 @@ The keyboard commands act on the diagram while it has focus. Opening or returnin
 Drag a node to move it, toward the edge of the viewport to auto-scroll. Positions are saved and survive across sessions; **Reset Layout**, the circular arrow button, puts every table back where the automatic layout had it.
 
 VoiceOver reads the diagram as a layout area of tables. Each table announces its name, its column
-count and what it is joined to; step into one to hear each column with its type and whether it is a
-primary key, a foreign key, or optional. Selecting a table in the diagram moves the VoiceOver cursor
+count and what it is joined to; step into one to hear each column with its type, whether it is a
+primary key or a foreign key and which column it references, and whether it is optional. Selecting a table in the diagram moves the VoiceOver cursor
 to it. `VO-Shift-M` on a table or a column opens its menu.
 
 ## Editing the schema
@@ -112,8 +123,8 @@ A table whose primary key is made of two foreign keys, `user_roles` and its like
 | PNG | `er-diagram.png` | A bitmap at twice screen resolution, with 40 points of padding. A diagram too large for 16,384 pixels on a side or about 33 million pixels is scaled down to fit |
 | SVG | `er-diagram.svg` | Shapes and text as vectors; the key, link and table icons are small embedded bitmaps |
 | PDF | `er-diagram.pdf` | One page sized to the diagram, with text that Preview can search and select |
-| Mermaid | `er-diagram.mmd` | An `erDiagram` block: each table with its columns, types and `PK` and `FK` markers, and each foreign key with the cardinality the diagram draws |
-| Graphviz DOT | `er-diagram.gv` | A table per node, one row per column, and an edge between the two column ports for each foreign key. Render it with `dot -Tsvg er-diagram.gv -o er-diagram.svg` |
+| Mermaid | `er-diagram.mmd` | An `erDiagram` block: each table with its columns, types and `PK` and `FK` markers, and each foreign key as one relationship, labeled with its columns, with the cardinality the diagram draws |
+| Graphviz DOT | `er-diagram.gv` | A table per node, one row per column, and an edge between the two column ports for each column pair of a foreign key. Render it with `dot -Tsvg er-diagram.gv -o er-diagram.svg` |
 
 PNG, SVG and PDF keep the window's colors and the table positions on screen. Mermaid and DOT list tables by name and columns in table order, so exporting an unchanged schema twice writes the same file and a diff shows only real changes.
 

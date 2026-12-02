@@ -32,6 +32,8 @@ flowchart LR
 
 No helper binary is involved: the relay is part of the app. It listens on a free loopback port and carries each connection through the proxy. If the relay dies mid-session, the connection rebuilds it and [reconnects](/connections#when-a-connection-drops) with its rows still on screen.
 
+When an [Oracle listener redirects](/databases/oracle#listener-redirect-not-followed) the connection to another address, the relay opens a second loopback port to it, through the same proxy and credentials, and closes it with the tunnel. An address on this Mac, such as `localhost` or `127.0.0.1`, is refused: it would not go through the proxy.
+
 ## Setting up
 
 <Steps>

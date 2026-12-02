@@ -1,0 +1,95 @@
+---
+title: Company server
+description: Sign TablePro for Linux in to your organization's TablePro server, and set the server and usage data for every computer with a policy file
+tag: "Beta"
+---
+
+An organization on [Enterprise Self-Hosted](/features/licensing#enterprise-self-hosted) runs its own [TablePro server](/self-hosted). [Company server](/features/company-server) covers it on the Mac; this page covers Linux.
+
+## Sign in to a company server
+
+<Steps>
+  <Step title="Open Preferences > Account">
+    Signed out, the page shows **Sign In to TablePro** and, under it, **Company Server**.
+  </Step>
+  <Step title="Click Use a Company Server…">
+    A dialog asks for the server's address.
+  </Step>
+  <Step title="Enter the server's address">
+    Type the address your administrator gave you, such as `tablepro.example.com`, and click **Continue**. An address without `https://` gets it. **Continue** stays off for an address with a path, a query or `http://`. TablePro checks that the address answers as a TablePro server before it signs you out of tablepro.app.
+  </Step>
+  <Step title="Sign in with your work account">
+    Click **Sign In…**. Your browser opens your company's sign-in page.
+  </Step>
+</Steps>
+
+<Frame caption="Use a Company Server in Preferences > Account">
+  <img className="block dark:hidden" src="/images/linux-company-server.png" alt="Preferences Account page with the Use a Company Server dialog asking for the server address" />
+  <img className="hidden dark:block" src="/images/linux-company-server-dark.png" alt="Preferences Account page with the Use a Company Server dialog asking for the server address" />
+</Frame>
+
+<Check>
+**Preferences > Account** says **Sign In to** and the server's host, and once you are signed in, **Server License** with its state.
+</Check>
+
+To go back, sign out and click **Use TablePro's Server Instead**.
+
+| Message | What to check |
+|---|---|
+| A company server's address starts with https:// | The address must be `https://` |
+| No TablePro server answers at this address | Use the server's API address, not its portal. Ask your administrator |
+| The server's answer does not match the address you entered | The server names another address in its metadata. Ask your administrator |
+| Your organization manages which server TablePro signs in to | The policy file holds this computer to one server |
+
+## Set the server for every computer
+
+An administrator writes `policy.json` with the keys below. They need a TablePro for Linux build that reads the file; earlier builds ignore it. A value of another type is ignored and logged. A Boolean that is `true` or left out leaves the person's own setting.
+
+| Key | Type | Effect |
+|---|---|---|
+| `AccountServerURL` | String | The company server's address. TablePro signs in to it unless the person picks another |
+| `AllowOtherAccountServers` | Boolean | `false`, with `AccountServerURL` set, removes tablepro.app and **Use a Company Server…**, so TablePro signs in only to that server. **Preferences > Account** names the server and says your organization set it. It also keeps TablePro off tablepro.app: shared links from tablepro.app do not open, and the AI model list stops refreshing |
+| `PersonalSyncProvider` | Array of strings | Where TablePro may sync your own data: `off` or `tablepro-sync`, spelled exactly. TablePro for Linux does not sync yet, so this takes effect once it does |
+| `UsageDataAllowed` | Boolean | `false` turns **Preferences > General > Privacy > Share Usage Data** off and locks it. The person's own choice is kept for when the key goes |
+| `UpdateChecksAllowed` | Boolean | Read for parity with Windows. TablePro for Linux makes no update checks; your package manager updates it |
+
+```json /etc/tablepro/policy.json
+{
+  "AccountServerURL": "https://tablepro.example.com",
+  "AllowOtherAccountServers": false,
+  "UsageDataAllowed": false
+}
+```
+
+### Where the file goes
+
+<Tabs>
+  <Tab title=".deb and .rpm">
+    Put the file at `/etc/tablepro/policy.json`. The folder and the file must be owned by `root`, and writable by neither group nor others:
+
+    ```bash
+    sudo install -d -o root -g root -m 0755 /etc/tablepro
+    sudo install -o root -g root -m 0644 policy.json /etc/tablepro/policy.json
+    ```
+
+    TablePro reads it at launch and again whenever it changes, so a running app applies a new file at once.
+  </Tab>
+  <Tab title="Flatpak">
+    The Flatpak reads the file through the `app.tablepro.TablePro.Policy` extension, which Flatpak mounts at `/app/etc/tablepro`. Write the file at `/etc/tablepro/policy.json` as for the packages, then link the extension to that folder for each architecture you install:
+
+    ```bash
+    sudo mkdir -p /var/lib/flatpak/extension/app.tablepro.TablePro.Policy/x86_64
+    sudo ln -s /etc/tablepro /var/lib/flatpak/extension/app.tablepro.TablePro.Policy/x86_64/1
+    ```
+
+    Use `aarch64` in place of `x86_64` on Arm. The extension mounts when the app starts, so a change applies at the next launch.
+  </Tab>
+</Tabs>
+
+<Warning>
+A policy file TablePro cannot trust is not treated as absent. A symbolic link, an owner other than `root`, group or other write, JSON that does not parse, or, for the Flatpak, a copy of the extension a person installs under `~/.local/share/flatpak/extension` that does not link to `/etc/tablepro` makes **Preferences > Account** say your organization's policy could not be read. TablePro then signs in nowhere and turns usage data off until the file is fixed.
+</Warning>
+
+## Private certificate authorities
+
+TablePro checks a company server's certificate against the system's trusted roots. The .deb and .rpm use the distribution's store, so a root added with `update-ca-certificates` or `update-ca-trust` works. The Flatpak uses its runtime's store, which does not see roots added on the host. On computers that reach a server with a private root, install the .deb or .rpm.

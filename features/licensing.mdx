@@ -22,7 +22,7 @@ If your company needs central control over TablePro, write to [hello@tablepro.ap
 
 ### Enterprise Self-Hosted
 
-Run the TablePro sync server on your own infrastructure, as an OCI image with PostgreSQL. People sign in through your identity provider with OIDC or SAML 2.0. The preview syncs Team Library, with team roles and an audit log. Syncing query history, settings and connections through the server, with passwords end-to-end encrypted, is coming and is not in the preview. Every seat includes Pro.
+Run the TablePro sync server on your own infrastructure, as an OCI image with PostgreSQL. People sign in through your identity provider with OIDC or SAML 2.0. The preview syncs Team Library, with team roles and an audit log, and each person's [TablePro Sync](/self-hosted/sync): connections, settings, passwords and query history, end-to-end encrypted. Every seat includes Pro.
 
 It is a preview, on macOS first, and the other apps follow. [Self-hosted server](/self-hosted) covers installing and running it. For a free 30-day evaluation, write to [hello@tablepro.app](mailto:hello@tablepro.app) with the subject "TablePro Enterprise Self-Hosted".
 
@@ -40,11 +40,11 @@ A renewal keeps its price for as long as you renew, updates included. Payment is
 
 ### Students and teachers
 
-Pro is free for a year with a school or university email address. Sign in at [account.tablepro.app](https://account.tablepro.app) with that address. An account whose address qualifies sees a card with **Get Pro free** on **Overview** and **Billing**. Click it and confirm, then enter the 6-digit code sent to that address, or open the link in the same email. From 30 days before the year ends, the card offers **Renew** for as long as the address still qualifies. An account with its own Pro subscription or lifetime license cannot claim it.
+Pro is free for a year with a school or university email address. Sign in at [account.tablepro.app](https://account.tablepro.app) with that address. An account whose address qualifies sees **Get Pro free** on **Billing**, and on **Overview** once you have signed in to TablePro on a device, while the account has no Pro. Click it, answer **How old are you?**, and confirm, then enter the 6-digit code sent to that address, or open the link in the same email. You need to be 13 or older, and under 18 a parent or guardian has to agree. From 30 days before the year ends, **Billing** offers **Renew** for as long as the address still qualifies. An account with its own Pro subscription or lifetime license cannot claim it.
 
 ### Gift codes
 
-A gift code adds Pro to your account for a number of months, or for good, with nothing to pay or cancel. Open [account.tablepro.app/redeem](https://account.tablepro.app/redeem), enter the code, sign in, and click **Redeem code**. **Have a gift code?** on your account's **Overview** opens the same page. Each account redeems a code once. An account with its own Pro subscription or lifetime license cannot redeem one, and neither can an account whose Pro from another code has not ended.
+A gift code adds Pro to your account for a number of months, or for good, with nothing to pay or cancel. Open [account.tablepro.app/redeem](https://account.tablepro.app/redeem), enter the code, sign in, and click **Redeem code**. In your account, buying Pro from **Billing** opens the **Get TablePro Pro** dialog, and **Have a gift code? Redeem it** under **Other ways** there opens the same page. Each account redeems a code once. An account with its own Pro subscription or lifetime license cannot redeem one, and neither can an account whose Pro from another code has not ended.
 
 ## Features by plan
 
@@ -52,7 +52,8 @@ Team and Enterprise Self-Hosted include everything in Pro. A seat on a team give
 
 | Feature | Required plan | Without the plan |
 |---------|---------------|-------------------|
-| [iCloud Sync](/features/icloud-sync) | Pro | Dimmed, with a row saying it needs a paid plan |
+| [iCloud Sync](/features/icloud-sync) | Pro | Choosing it under **Settings > Sync** opens a dialog saying it needs a paid plan |
+| [TablePro Sync](/features/sync) | Pro | Choosing it under **Settings > Sync** opens a dialog saying it needs a paid plan |
 | [Encrypted connection export](/features/connection-sharing) | Pro | Dimmed, with a row saying it needs a paid plan |
 | [Environment variables in connection fields](/features/connection-sharing) | Pro | References stay unresolved |
 | [Linked Folders](/features/connection-sharing) | Pro | Dimmed, with a row saying it needs a paid plan |
@@ -68,30 +69,34 @@ The table describes macOS features. The [Linux beta](/linux/install) uses the sa
 
 Signed out, a row, overlay or dialog offers **Sign In** and **Purchase License**. Signed in to an account without the feature, it offers **Upgrade Plan**, which opens the pricing page. A plan you already hold is never offered for sale: when it could not be checked, the gate says what **Settings > Account** says and offers **Try Again**, and past the [device limit](#device-limit) it offers **Open Account Settings…**, which opens **Devices**. Everything else in the app works without a plan.
 
+TablePro Sync comes with Pro, monthly, yearly or bought once, and with a Team seat. A team whose plan has only Team Library does not include it. On a [company server](/features/company-server), the server's license decides; see [Before you roll it out](/self-hosted/sync#before-you-roll-it-out).
+
 ## Buy a plan
 
-Choose **Help > Support TablePro**, or click **Support TablePro** under the app name on the welcome window or in the sidebar footer of a connection window. The window states how the project is funded and carries two actions: **Buy a License** opens the pricing page and **Sponsor on GitHub** opens [the sponsorship page](https://github.com/sponsors/datlechin), both in your default browser.
+Use at work is free too: the AGPL puts no condition on use, so a license is asked for, never required. On the Mac, choose **Help > Support TablePro**, or click **Support TablePro** under the app name on the welcome window or in the sidebar footer of a connection window. The window says how the project is funded and asks: "If TablePro saves you time, please buy a license." **Buy a License** opens the pricing page and **Sponsor on GitHub** opens [the sponsorship page](https://github.com/sponsors/datlechin), both in your default browser.
 
 <Frame caption="Help > Support TablePro, with no plan on this Mac">
   <img className="block dark:hidden" src="/images/support-window.png" alt="A window stating the funding model above a Buy a License button and a Sponsor on GitHub button" />
   <img className="hidden dark:block" src="/images/support-window-dark.png" alt="A window stating the funding model above a Buy a License button and a Sponsor on GitHub button" />
 </Frame>
 
-Use at work is free too. If TablePro is part of your work, a purchase is asked for, never required: the AGPL puts no condition on use. Once your plan is active, the window keeps only the sponsorship action and the **Support TablePro** links disappear.
+On Linux, choose **Support TablePro** in the main menu. On Windows, choose **Help > Support TablePro**. Each opens a dialog with the same words, the same two buttons and **Close**. On Windows, a signed-in Free account also gets **Upgrade...** in the Account section of Settings, which opens **Billing** in your account.
+
+A lapsed license counts as paid, and so do a license the computer cannot check offline, an account at its [device limit](#device-limit), and a [company server](/features/company-server). Once you have paid, Support TablePro thanks you and offers only **Sponsor on GitHub**, and the links on the welcome window and in the sidebar footer disappear.
 
 A plan bought without signing in goes to the TablePro account of the email address you paid with, and that account is created if there is none. Sign in on the Mac with the same address. **Billing** in your account handles renewals and invoices, and refunds a purchase or a renewal in full within 7 days.
 
-### The ask on the 30th day
+### The ask for a license
 
-On the 30th day you use TablePro without a plan, a sheet on the window in use asks whether you would buy one:
+After a week of use without having paid, the app asks once for a license: on the 7th day TablePro is in use, once 10 queries have finished without an error. It asks again 14 days later if you kept using it on 5 more days, then every 90 days, never more than 4 times a year, whichever answer you gave. It asks only in the pause after a query finishes: not in the first two minutes after launch, not while anything runs, not over another dialog, and only once you have stopped typing and clicking for two seconds. The counts stay on the computer.
 
-| Button | What happens next |
-|---|---|
-| **Buy a License** | The pricing page opens. The sheet returns in 90 days if there is still no plan on the Mac. |
-| **I Use It Personally** | No sheet for a year. |
-| **Not Now**, or `Esc` | The sheet returns in 90 days. |
+| App | The ask | Answers |
+|---|---|---|
+| macOS | A sheet on the window the query ran in: "You've used TablePro on N different days" | **Buy a License**, or `Return`, opens the pricing page. **Not Now**, or `Esc`, closes it. Signed out, **Sign In** opens **Sign in to TablePro** |
+| Linux | A toast that stays until you close it: "If TablePro saves you time, please buy a license" | **Buy a License** opens the pricing page. Its close button dismisses it |
+| Windows | A tip at the bottom right of the window: "You've used TablePro on N different days" | **Buy a license** opens the pricing page. **Not now** closes it. Signed out, **Already bought one? Sign in** starts signing in |
 
-It waits out the first five minutes after launch and any running query, and appears only on a connection, data file, or welcome window. A day counts once TablePro is in use on it, and the count stays on your Mac.
+The iPhone and iPad app never asks.
 
 ## Sign in
 
@@ -136,21 +141,33 @@ Notices at the top of **Plan** name what needs doing: a failed payment offers **
 
 A key saved by an older version of TablePro signs the Mac in on its own, to the account the key belongs to, the first time the new version reaches the server. The key is then deleted from the Mac. Until that happens, the Mac is signed out, and the old license grants nothing on its own.
 
-To use a key by hand, click **Use License Key…** on the **Offline File and License Key** page, paste it (`XXXXX-XXXXX-XXXXX-XXXXX-XXXXX`) and click **Use Key**. On a Mac already signed in, the sheet says which account the key replaces. A key the server refused, or one left on a Mac that was already signed in, waits there filled in.
+To use a key by hand on a Mac that is signed out, click **Use License Key…** on the **Offline File and License Key** page, paste it (`XXXXX-XXXXX-XXXXX-XXXXX-XXXXX`) and click **Use Key**. A key the server refused, or one left on a Mac that was already signed in, waits there filled in.
+
+A Mac signed in by its key shows **Signed in with a license key** under your name. Your plan works there, but TablePro Sync, end-to-end encryption and team management need your account's own sign-in. Click **Sign In…** beside **Sign in to your TablePro account**, and sign in with the account the key belongs to. The Mac keeps its data, its iCloud sync and its place among your devices. The same **Sign In…** shows wherever the key's sign-in stops something, such as choosing TablePro Sync in **Settings > Sync**.
 
 Purchases made since TablePro accounts come without a key: sign in with the email address you bought with.
 
 ## Devices
 
-A plan works on up to 3 devices at a time: Macs, Linux and Windows computers counted together. The limit is per account, not per plan, so Pro and a team seat on the same account share those 3. A Free account has no device limit.
+A plan works on up to 3 devices at a time: Macs, Linux and Windows computers counted together. The limit is per account, not per plan, so Pro and a team seat on the same account share those 3. A Free account has no device limit. A computer whose user accounts each sign in to your account is listed once per user account, with the computer's name, and counts as one of the 3.
 
-**Devices** lists every device signed in to your account, this Mac first and marked **This Mac**, with its system and when it was last seen. **Remove…** beside a device, or on its right-click menu, asks first, then signs TablePro out there at its next check, and its paid features run until its last check expires, 14 days at most. **Devices** in your account does the same. This Mac has no **Remove…**, and neither does a device whose offline file has not expired; it shows until when instead.
+**Devices** lists every device signed in to your account, this Mac first and marked **This Mac**, with its system and when it was last seen. **Remove…** beside a device, or on its right-click menu, asks first, then signs TablePro out there at its next check, and its paid features run until its last check expires, 14 days at most. This Mac has no **Remove…**, and neither does a device whose offline file has not expired; it shows until when instead.
+
+Without end-to-end keys on your account, **Devices** in your account removes a device the same way. With them, remove it in the app, from a Mac that has the keys:
+
+- A device that holds the keys: **Remove…** asks you to confirm it's you in your browser, then for your recovery key, and changes your keys so the removed device reads nothing new. It is the same removal as under **Settings > Account > End-to-End Encryption**.
+- A device that never held them, such as an iPhone: only the browser confirmation.
+- On a Mac waiting for approval, **Remove…** says to approve this Mac under **End-to-End Encryption** first, or to remove the device from one of your other devices.
+
+TablePro waits 10 minutes for the confirmation in your browser. Left unfinished, the removal stops, says the confirmation timed out, and offers **Try Again**.
 
 A device stays until you remove it, however long it goes without checking in, and signing out does not remove it. The first time a device uses your plan, your account gets a security email.
 
 ### Device limit
 
-Signing in on a fourth device keeps it on Free and says "Your plan is in use on 3 other devices." Click **Choose a Device…** to list the 3, then **Remove…** one, and this Mac takes its place. **Manage Devices…** in the same sheet opens the list in your account. Until you remove one, **Plan** shows **Device limit reached**, and **Show Devices** beside it opens the **Devices** page.
+Signing in on a fourth device keeps it on Free and says "Your plan is in use on 3 other devices." Click **Choose a Device…** to list the 3, then **Remove…** one, and this Mac takes its place. **Manage Devices…** in the same sheet opens the list in your account, or, with end-to-end keys on your account, the **Devices** page in **Settings > Account**. Until you remove one, **Plan** shows **Device limit reached**, and **Show Devices** beside it opens the **Devices** page.
+
+With end-to-end keys on your account, **Remove…** in the sheet works as on **Devices**. A Mac that just signed in does not have the keys yet, so remove the device from one of your other devices that has them.
 
 Past the limit, TablePro checks every hour and each time you switch back to it, so a device removed in your account frees its slot for this Mac within the hour.
 
