@@ -5,6 +5,25 @@ description: What each release of the self-hosted TablePro server image changed,
 
 Read the entry for a release before you upgrade to it, then follow [Upgrades](/self-hosted/operations#upgrades). Each entry names the release's index digest; [Image and keys](/self-hosted/image#verify-the-image) shows how to verify it.
 
+<Update label="0.6.0" description="December 2, 2026">
+  Index digest `sha256:e1e39ac1e13e94c6163d1780301b69912770a3a926ad0b6b75babdcac37f83aa`, tags `0.6.0` and `0.6`.
+
+  - Each person's synced connections, saved queries, settings and the rest of their library reach the server end-to-end encrypted, under ids that name nothing. The server stores them and cannot read them. Before, only saved passwords and query history were sealed. See [Personal sync and Team Library](/self-hosted/sync).
+  - Personal sync needs TablePro 0.89.0 (beta.6) or later. After the upgrade, each Mac on it uploads its library again.
+  - Earlier apps keep their local data, but the server refuses their changes to that library and sends them none of it. Their saved passwords, keys, query history and Team Library keep syncing.
+  - Against 0.5.0, TablePro 0.89.0 (beta.6) and later sync no personal data, and say the server needs an update.
+  - Seats are written to `team_seats` and `team_invitation_seats` only. `team_members.has_seat` and `seated_at`, and `team_invitations.with_seat` and `lost_seat`, are null on rows 0.6.0 adds and stale on older ones. This matters only to a script that reads the database.
+
+  To upgrade, from 0.5.0:
+
+  - On 0.4.0, upgrade to 0.5.0 first. 0.6.0 drops parts of the schema that 0.4.0 still writes.
+  - Take a backup first. Migrations only go forward. `migrate up` applies migrations 00087 to 00096. 0.5.0 keeps serving on the new schema, so run them while it serves, as under [Upgrades](/self-hosted/operations#upgrades). No setting is new or renamed, and the account platform's names are still refused.
+  - 00096 deletes every personal sync record but the key objects: the plaintext data apps before 0.89.0 (beta.6) sent, saved passwords and deletions. Team Library, key objects and query history stay.
+  - 00091 drops two old indexes on `devices` without blocking writes, but first waits, up to 5 minutes, for the transactions using the table. Every other migration, 00096 included, waits at most 5 seconds for a lock. If one gives up, `migrate up` exits 75; run it again.
+  - With several `app` tasks, replace them all before people update their apps, and keep the window short. A 0.5.0 task sends records the newer apps sealed to earlier apps, which read them with their fields missing. It also still takes earlier apps' plaintext changes, which stay in the database where no app reads them.
+  - A perpetual license covers 0.6.0 only if `license status` shows `maintenance until` at the release's date, `2026-12-02T01:12:44Z`, or later. On an earlier one, `migrate up` refuses 0.6.0 before it changes anything.
+</Update>
+
 <Update label="0.5.0" description="December 2, 2026">
   Index digest `sha256:252d45984f0cff0e8fae3c228efed3b1431aa6cd974da490e805aa35e7448c7c`, tags `0.5.0` and `0.5`.
 
