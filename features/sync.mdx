@@ -76,6 +76,13 @@ It also sees your account, your devices with their names, platforms and app vers
 | **Waiting to Retry** | The server could not be reached or asked TablePro to wait, or this Mac's keychain has not answered yet. Changes wait on this Mac, and TablePro tries again on its own |
 | **Downloading Only** | The server takes no changes from this Mac. See [When the plan or license ends](#when-the-plan-or-license-ends) |
 | **Sync Is Unavailable** | A retry cannot fix it. The line under it says what to do |
+| **Some Changes Not Synced** | Everything else synced. The lines under it count what stays out and say why: changed on the server, sent with keys your account has since replaced, an older version the server sent again, a form this version of TablePro can't read, too large to sync, or not uploaded. What this Mac holds is unchanged |
+| **Needs Approval Again** | Your keys changed without this Mac, so nothing personal syncs here. **Approve This Mac…** asks one of your other devices; **Use Recovery Key…** works when none is at hand |
+| **Waiting for Approval** | This Mac is not approved yet. It offers the same two buttons |
+| **Recovery Key Needed** | Your account has no keys yet. **Set Up Recovery Key…** makes them |
+| **Removed from Your Account**, **Keys Couldn't Be Restored** | Nothing personal syncs here. The line under it says to sign out and sign in again |
+
+Under **Some Changes Not Synced**, a Mac on a company server says to ask your administrator to check the server. On tablepro.app, an item changed on the server, sent again in an older version or sent with replaced keys says to report it to security@tablepro.app, and anything else to contact support at hello@tablepro.app. The welcome window links a key state that stops personal sync to this pane.
 
 **Last synced** is the last pass that got through. It stays after you quit, so a Mac that starts offline still shows it. **Sync Now** runs a pass at once; offline, it says "TablePro Sync cannot be reached. Your data stays on this Mac; try again once you are online." iCloud has statuses of its own, on [iCloud Sync](/features/icloud-sync#troubleshooting).
 
