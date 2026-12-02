@@ -21,7 +21,7 @@ The tabs are **Definition**, **Triggers**, **DDL**, and **Parts** (ClickHouse on
 **Definition** is one scrolling page of four sections: **Columns**, **Indexes**, **Foreign Keys** and **Check Constraints**. A section the engine has no concept of is hidden: ClickHouse has no Foreign Keys, Redis no Check Constraints. Each section has a disclosure triangle, a count, its own table, and its own **+** and **−** under the table.
 
 - Click a section's header to collapse it. It stays collapsed on every table until you open it again.
-- The **Filter** field at the top filters every section at once, and opens collapsed ones while it holds text.
+- The **Filter** field at the top filters every section at once, and opens collapsed ones while it holds text. It matches names, and a column's comment too, so `email` finds `eml_adr` when its comment reads Email address.
 - Click a column header to sort that section by the one column.
 - A section the server fails to read shows the error and **Try Again**, and the other sections load as usual. The **Triggers** and **DDL** tabs do the same.
 
