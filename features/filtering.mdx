@@ -128,7 +128,9 @@ One condition means no comment, no second statement, and every quote and parenth
 A condition that passes that check runs as written. Syntax the database does not accept fails the query.
 </Warning>
 
-Autocomplete offers the table's columns and SQL keywords, after AND and OR included, on the same rules as the [query editor](/features/autocomplete): a typed character opens it, so does a dot and a `::` cast, and a position where the whole column list would be noise stays shut. Nothing in the list is selected until `Up` or `Down` selects it, so `Return` applies the filter. Once a suggestion is selected, `Return` or `Tab` inserts it. `Escape` dismisses the list without closing the filter bar.
+As you type, `(` `[` `{` `"` and `'` close themselves with the caret between, typing the closer in front of an inserted one steps over it, and a backspace between an empty pair removes both. `Cmd+Z` and `Shift+Cmd+Z` undo and redo within the field. To order the rows, click a column header: the filter is the WHERE clause only.
+
+Autocomplete offers the table's columns and SQL keywords, after AND and OR included, on the same rules as the [query editor](/features/autocomplete): a typed character opens it, so does a dot and a `::` cast, and a position where the whole column list would be noise stays shut. With nothing selected, `Tab` inserts the first match while `Return` applies the filter; `Up` or `Down` selects a row, and then `Return` or `Tab` inserts it. `Escape` dismisses the list without closing the filter bar.
 
 The column picker moves a row between raw SQL and a column, or from one column to another, and the text stays exactly as you typed it. Type `paid` into a new row, then pick `status`, and the row compares `status` with `paid`.
 
