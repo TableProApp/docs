@@ -30,6 +30,8 @@ Click **New Connection…**, select **Trino** or **Presto**, enter the coordinat
 | **Auth Method** | **Authentication** section on General. `Username & Password` or `JWT Access Token` |
 | **Password / Access Token** | The credential the chosen method needs: the account password, or the JWT in **Access Token** |
 | **Time Zone** | **Advanced** pane. Optional IANA zone (`America/New_York`) for the session |
+| **Client Tags** | **Advanced** pane. Optional, comma-separated (`etl, team-analytics`). Sent as `X-Trino-Client-Tags`, or `X-Presto-Client-Tags` on Presto, for resource group selectors |
+| **Extra Credentials** | **Advanced** pane. Optional, comma-separated `name=value` pairs, kept in the Keychain. Sent as `X-Trino-Extra-Credential`, or `X-Presto-Extra-Credential`, with each value URL-encoded, for connectors that read a per-user credential |
 
 ## Connection URL
 
