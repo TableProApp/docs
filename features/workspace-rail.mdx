@@ -10,9 +10,7 @@ Click an icon in the strip down the leading edge and you land back where you lef
   <img className="hidden dark:block" src="/images/workspace-rail-dark.png" alt="Connections strip" />
 </Frame>
 
-The strip is on by default and appears once a second entry exists. Hide it with **View > Hide Connections**, `Cmd+Option+0`, or **Settings > Sidebar & Tabs > Show connections**.
-
-A hidden strip comes back on its own while the connection you are on has nothing to show, and goes again once it does. Disconnecting or losing a connection empties the object browser, drops the tab strip and dims most of the toolbar, and the strip is what puts the window's other connections back within one click.
+The strip is on by default and appears once a second entry exists. Hide it with **View > Hide Connections**, `Cmd+Option+0`, or **Settings > Sidebar & Tabs > Show connections**. A hidden strip stays hidden when a connection goes down.
 
 ## What an entry shows
 
@@ -65,7 +63,7 @@ To put two connections side by side, right-click an entry and choose **Open in N
 
 On a live connection the same menu opens **Server Dashboard** and **Query Insights** for that connection, switching to it first. Server Dashboard is listed only on servers that have one, and neither is listed while the connection is in [Agent mode](/features/agent-mode).
 
-A first window opens at 1200x800 and goes no smaller than 720x480; later windows reuse the last size and position. Whether a new one joins a tab group follows **Prefer tabs when opening documents** in System Settings > Desktop & Dock. Inside a group, **Window > Show Previous Window Tab**, **Window > Show Next Window Tab**, **Window > Move Tab to New Window** and **Window > Merge All Windows** apply; all four dim outside one. `Ctrl+Tab` goes to editor tabs first and switches window tabs only when the window has no other editor tab to go to. Those are macOS window tabs, which hold whole windows, not the editor tab strip, which holds one connection's editors.
+A first window opens at 1200x800 and goes no smaller than 720x480; later windows reuse the last size and position. Connection windows never join a macOS window tab group, whatever **Prefer tabs when opening documents** says in System Settings > Desktop & Dock: the strip switches connections and the editor tab strip switches tabs. `Ctrl+Tab` goes to editor tabs.
 
 ## Closing and disconnecting
 
