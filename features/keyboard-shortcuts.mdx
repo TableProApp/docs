@@ -20,7 +20,7 @@ The grid meanings come back the moment you click into the grid, and `Delete` on 
 
 | Action | Shortcut |
 |--------|----------|
-| Execute query | `Cmd+Enter` |
+| Run query | `Cmd+Enter` |
 | New connection | `Cmd+N` |
 | [Open Quickly](/features/open-quickly) | `Cmd+Shift+O` |
 | Open database switcher | `Cmd+K` |
@@ -35,13 +35,14 @@ The grid meanings come back the moment you click into the grid, and `Delete` on 
 
 | Action | Shortcut |
 |--------|----------|
-| Execute query | `Cmd+Enter` |
-| Execute all statements | `Cmd+Shift+Enter` |
-| Execute query without limit | `Cmd+Option+Enter` |
-| Run statement and advance | `Ctrl+Cmd+Enter` |
+| Run | `Cmd+Enter` |
+| Run all | `Cmd+Shift+Enter` |
+| Run without limit | `Cmd+Option+Enter` |
+| Fetch all rows | none by default, rebindable |
+| Run and advance | `Ctrl+Cmd+Enter` |
 | Previous statement | `Ctrl+Cmd+Left` |
 | Next statement | `Ctrl+Cmd+Right` |
-| Cancel the selected tab's query | `Cmd+.` |
+| Stop | `Cmd+.` |
 | Explain query | `Cmd+Option+E` |
 | Review with AI | `Cmd+Option+Shift+L` |
 | Explain with AI | `Cmd+L` |
@@ -125,10 +126,10 @@ Every row except the five find rows is built into the editor and cannot be rebou
 | Delete selected rows | `Delete`, `Forward Delete` or `Cmd+Delete` |
 | Truncate table (tables selected in the sidebar) | `Option+Delete` |
 | Preview FK reference | `Space` |
-| Open Value Editor | `Option+Enter` |
+| Edit Value | `Option+Enter` |
 | Include or leave out the selected rows (Compare & Sync) | `Space` |
 | Commit changes | `Cmd+S` |
-| Discard changes (**File > Discard Changes…**) | none |
+| Discard changes (**Data > Discard Changes…**) | none |
 | Undo change | `Cmd+Z` |
 | Redo change | `Cmd+Shift+Z` |
 
@@ -159,6 +160,7 @@ Truncate table opens a dialog with **Cascade** and **Ignore foreign key checks**
 | Next page | `Cmd+]` |
 | First page | `Cmd+Option+Up` |
 | Last page | `Cmd+Option+Down` |
+| Count rows exactly | none by default, rebindable |
 
 ### Filtering
 
@@ -170,7 +172,7 @@ Truncate table opens a dialog with **Cascade** and **Ignore foreign key checks**
 | Previous match | `Shift+Enter` or `Cmd+Shift+G` |
 | Find the selected cell's value | `Cmd+E` |
 | Close the find bar | `Escape` |
-| Toggle filter bar (table tab) | `Cmd+Shift+F` |
+| Show filter bar (table tab) | `Cmd+Shift+F` |
 | Apply filters | `Cmd+Enter` |
 
 See [Filtering](/features/filtering) for the filter bar itself.
@@ -185,22 +187,24 @@ See [Filtering](/features/filtering) for the filter bar itself.
 
 ## Tabs and windows
 
-`Cmd+W` closes whatever is in front. In a connection window that is the current editor tab, and the File menu reads **Close Tab**; in [Agent mode](/features/agent-mode) no tab is in front, so it closes the database or the connection. Settings, MCP Activity, a JSON or PHP viewer, and the welcome window have no tabs, so it closes the window and the menu reads **Close Window**. While the connections strip holds the keyboard it closes the highlighted entry, and so it does when the database you are on has no tab left; the menu names the entry, and an entry that is its connection's last one takes the connection with it. `Cmd+1` through `Cmd+9` count the tabs in the strip, which are the current database's.
+`Cmd+W` closes whatever is in front. In a connection window that is the current editor tab, and the File menu reads **Close Tab**; in [Agent mode](/features/agent-mode) no tab is in front, so it closes the database or the connection. Settings, MCP Activity, a JSON or PHP viewer, and the welcome window have no tabs, so it closes the window and the menu reads **Close Window**. While the connections strip holds the keyboard it closes the highlighted entry, and so it does when the database you are on has no tab left; the menu names the entry, and an entry that is its connection's last one takes the connection with it. `Cmd+1` through `Cmd+8` count the tabs in the strip, which are the current database's, and `Cmd+9` goes to the last of them.
 
 | Action | Shortcut |
 |--------|----------|
-| New tab | `Cmd+T` |
+| New query tab | `Cmd+T` |
 | Close tab / window | `Cmd+W` |
 | Close other tabs | none by default, rebindable |
 | Close tabs for other databases | none by default, rebindable |
 | Close all tabs | none by default, rebindable |
 | Reopen closed tab | `Cmd+Shift+T` |
-| Select tab 1-9 | `Cmd+1` through `Cmd+9` |
-| Previous tab | `Cmd+Shift+[` |
-| Next tab | `Cmd+Shift+]` |
+| Select tab 1-8 | `Cmd+1` through `Cmd+8` |
+| Select last tab | `Cmd+9` |
+| Show previous tab | `Cmd+Shift+[` |
+| Show next tab | `Cmd+Shift+]` |
 | Switch to recent tab | `Ctrl+Tab` |
 | Switch to least recent tab | `Ctrl+Shift+Tab` |
 | Previous / next window tab | none by default, rebindable |
+| Show tab bar | none by default, rebindable |
 | Minimize | `Cmd+M` |
 | Zoom | none |
 | Move tab to new window | none |
@@ -227,8 +231,8 @@ See [Filtering](/features/filtering) for the filter bar itself.
 |--------|----------|
 | Back | `Ctrl+Cmd+[` |
 | Forward | `Ctrl+Cmd+]` |
-| Toggle sidebar | `Cmd+0` |
-| Toggle connections | `Cmd+Option+0` |
+| Show sidebar | `Cmd+0` |
+| Show connections | `Cmd+Option+0` |
 | Show previous connection | `Ctrl+Cmd+Up` |
 | Show next connection | `Ctrl+Cmd+Down` |
 | Move to the next / previous pane | `Tab` / `Shift+Tab` |
@@ -246,24 +250,24 @@ See [Filtering](/features/filtering) for the filter bar itself.
 | Clear the sidebar selection | `Escape` |
 | Copy Path | `Cmd+Option+Shift+C` |
 | Copy Relative Path | none by default, rebindable |
-| Toggle inspector | `Cmd+Option+I` |
-| Toggle assistant | `Cmd+Option+A` |
+| Show inspector | `Cmd+Option+I` |
+| Show assistant | `Cmd+Option+A` |
 | Toggle agent mode | `Cmd+Option+Shift+A` |
 | Show Tables | none by default, rebindable |
 | Show Favorites | none by default, rebindable |
-| Toggle results | `Cmd+Option+R` |
-| Toggle history | `Cmd+Y` |
+| Show results | `Cmd+Option+R` |
+| Show query history | `Cmd+Y` |
 | Zoom in: the focused diagram or data grid, otherwise the editor font | `Cmd+=` |
 | Zoom out: the focused diagram or data grid, otherwise the editor font | `Cmd+-` |
-| Toggle full screen | `Ctrl+Cmd+F` |
+| Enter full screen | `Ctrl+Cmd+F` |
 
-`Tab` walks the panes in reading order and the seven commands under **View > Focus** jump straight to one. The SQL editor keeps `Tab` and `Shift+Tab` for indentation, so a Focus command is the way out of it. A Focus command reveals a collapsed or hidden pane before moving the keyboard into it, and dims when the pane it names is not there.
+`Tab` walks the panes in reading order and the seven commands under **Navigate > Focus** jump straight to one. The SQL editor keeps `Tab` and `Shift+Tab` for indentation, so a Focus command is the way out of it. A Focus command reveals a collapsed or hidden pane before moving the keyboard into it, and dims when the pane it names is not there.
 
 With the sidebar focused, typing the first letters of an object's name jumps to it.
 
 ### In Agent mode
 
-`Cmd+Option+I` opens and closes the Result column instead of the inspector, and the View menu's item reads **Show Result**. Toggle assistant and Focus inspector both dim: the conversation is the window's content column there and the pane beside it holds the result, so neither command has a surface to reach. Focus assistant puts the insertion point in the conversation's composer.
+`Cmd+Option+I` opens and closes the Result column instead of the inspector, and the View menu's item reads **Show Result**. Show assistant and Focus inspector both dim: the conversation is the window's content column there and the pane beside it holds the result, so neither command has a surface to reach. Focus assistant puts the insertion point in the conversation's composer.
 
 ### Agent sessions
 
@@ -284,7 +288,7 @@ All five sit under **File > Session** in the menu bar and under **Navigation** i
 | Previous result | `Cmd+Option+[` |
 | Next result | `Cmd+Option+]` |
 | Pin result | `Cmd+Option+P` |
-| Close result | `Cmd+Shift+W` |
+| Close result tab | `Cmd+Shift+W` |
 
 ### Query history drawer
 
@@ -346,11 +350,11 @@ The **Debug** menu, and the **Debug** section of **Settings > Keyboard**, exist 
 | Step Over | `F6` |
 | Step Into | `F7` |
 | Step Out | `F8` |
-| Stop | none |
+| Stop Debugging | none |
 | Toggle Breakpoint | none by default, rebindable |
 | Remove All Breakpoints | none |
 
-Continue and the three steps are rebindable too. Debug Routine…, Stop and Remove All Breakpoints have no row in **Settings > Keyboard**.
+Continue and the three steps are rebindable too. Debug Routine…, Stop Debugging and Remove All Breakpoints have no row in **Settings > Keyboard**.
 
 ## Vim and Emacs key bindings
 
@@ -358,7 +362,7 @@ Choose Vim or Emacs under **Settings > Editor > Key bindings**. Either applies o
 
 ## Customizing shortcuts
 
-Open **Settings > Keyboard** (`Cmd+,`). Each action has a shortcut button: click it, or select the row and press `Return`, then press the new combination, and the menu bar updates immediately. `Escape` cancels and `Delete` clears the binding. Actions are listed under their own names there: the sidebar toggle is Toggle Table Browser. Filter with the search field in the toolbar (`Cmd+F`), click the curved-arrow button beside a changed shortcut to restore that one, or click **Restore Defaults** under the list to restore all after a confirmation. Right-click a row for **Record Shortcut**, **Remove Shortcut** and **Reset to Default**.
+Open **Settings > Keyboard** (`Cmd+,`). Each action has a shortcut button: click it, or select the row and press `Return`, then press the new combination, and the menu bar updates immediately. `Escape` cancels and `Delete` clears the binding. Actions are listed under their menu names there, so the sidebar toggle is Show Sidebar. Filter with the search field in the toolbar (`Cmd+F`), click the curved-arrow button beside a changed shortcut to restore that one, or click **Restore Defaults** under the list to restore all after a confirmation. Right-click a row for **Record Shortcut**, **Remove Shortcut** and **Reset to Default**.
 
 Some actions ship with no default and show as unassigned. That is a command waiting for a binding, not one you cleared, and **Restore Defaults** leaves it unassigned.
 
@@ -369,7 +373,7 @@ Some actions ship with no default and show as unassigned. That is a command wait
 
 A combination already taken by another action in the same context raises a dialog naming every action that holds it: **Cancel** keeps the existing assignment, **Reassign** moves the shortcut and clears it from the others. Editor and grid actions can share a key without conflict.
 
-Menu actions need `Cmd` or `Ctrl`, with `Option` and `Shift` available alongside them but not on their own; function keys `F1` through `F12` work bare, as do grid actions that read the key directly, like Preview FK Reference (`Space`). Open Value Editor (`Option+Enter`) is read by the grid too, so its menu item shows no key and the combination still breaks a line while you type in a cell.
+Menu actions need `Cmd` or `Ctrl`, with `Option` and `Shift` available alongside them but not on their own; function keys `F1` through `F12` work bare, as do grid actions that read the key directly, like Preview FK Reference (`Space`). Edit Value (`Option+Enter`) is read by the grid too, so its menu item shows no key and the combination still breaks a line while you type in a cell.
 
 <Info>
 Some shortcuts cannot be reassigned: editor built-ins such as `Cmd+/`, tab selection (`Cmd+1` through `Cmd+9`), zoom (`Cmd+=`, `Cmd+-`), and macOS system shortcuts, which are read live from System Settings. Try one and the row says why under it, with a beep, and keeps recording.

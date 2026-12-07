@@ -3,7 +3,7 @@ title: Agent mode
 description: "Give one AI session the whole connection window: its sessions, its conversation, and the SQL it proposed"
 ---
 
-The chat in the [inspector](/features/ai-assistant#chat) is for a question. Agent mode is for a job. Press `Cmd+Option+Shift+A`, or pick **Agent** under **View > Mode** or under **Mode** in the toolbar's **Actions** menu, and the window's three columns become the sessions on this connection, the conversation, and what that session proposed and ran.
+The chat in the [inspector](/features/ai-assistant#chat) is for a question. Agent mode is for a job. Press `Cmd+Option+Shift+A`, or pick **Agent** under **View > Mode**, and the window's three columns become the sessions on this connection, the conversation, and what that session proposed and ran.
 
 Nothing closes. The object browser and the editor tabs are where you left them, and **Browse** in the same place puts them back: the same tabs, the same scroll position and selection in the grid, the same undo stack and find panel in the editor, and a half-typed Create Table still half-typed.
 
@@ -93,9 +93,9 @@ While the connection [reconnects](/connections#when-a-connection-drops), the con
 
 ## What Agent mode dims
 
-The tabs, the grid, the editor and the object browser stay where you left them, out of sight, so the menu bar dims every command that acts on them and every sheet they open: **New Table…**, **Execute Query**, **Copy**, **Export Tables…**, **Server Dashboard** and **Query Insights** among them.
+The tabs, the grid, the editor and the object browser stay where you left them, out of sight, so the menu bar dims every command that acts on them and every sheet they open: **New Table…**, **Run**, **Copy**, **Export Tables…**, **Server Dashboard** and **Query Insights** among them.
 
-The [toolbar](/features/connection-window#what-each-context-leaves-out) drops Refresh and the commit control outright, and dims any of the rest you added to it.
+The [toolbar](/features/connection-window#what-each-context-leaves-out) drops Filter, View, the commit control, Run and Stop outright, and dims Back, Forward and any control you added from the palette.
 
 Everything that acts on the window, the connection or the session stays live: **Switch Connection…**, **Close Connection**, **Open Database…**, **Safe Mode Level**, **Release File Lock**, **Mode**, **Undo** and **Redo**, and every command under **File > Session**.
 

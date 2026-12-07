@@ -7,13 +7,13 @@ Dropping a table cannot be undone, and **Cascade** in the confirmation dialog wi
 
 ## Create a table or view
 
-Click **+** at the foot of the sidebar and choose **New Table…** or **New View…**, or use **Database > New Table…** and **Database > New View…**. **New Table…** opens the visual structure editor (see [Table Structure](/features/table-structure)); on [DynamoDB](/databases/dynamodb#creating-and-changing-tables) it opens a form for the keys, capacity and indexes instead. **New View…** opens a query tab holding a `CREATE VIEW` template for the engine. The same **+** menu carries **New Schema…** and **New Database…** where the engine has them, and **New Folder** for [sidebar folders](/features/connection-window#folders).
+Click **+** at the foot of the sidebar and choose **New Table…** or **New View…**, or use **Database > New > New Table…** and **Database > New > New View…**. **New Table…** opens the visual structure editor (see [Table Structure](/features/table-structure)); on [DynamoDB](/databases/dynamodb#creating-and-changing-tables) it opens a form for the keys, capacity and indexes instead. **New View…** opens a query tab holding a `CREATE VIEW` template for the engine. The same **+** menu carries **New Schema…** and **New Database…** where the engine has them, and **New Folder** for [sidebar folders](/features/connection-window#folders).
 
 The sidebar's right-click menu over empty space holds the same items. [Safe mode](/features/safe-mode) dims them in the **+** menu and the menu bar, and removes them from the right-click menu. An item the engine cannot do is left out: Redis and Kafka get no **New Table…**, and an engine without views gets no **New View…**.
 
 ## Drop and truncate
 
-Right-click a table and choose **Delete** to drop it, or **Truncate** to empty it and keep the structure. **Database > Truncate Table** and `Option+Delete` do the same. Cmd-click to select several tables first and one confirmation covers all of them, with the same options applied to each.
+Right-click a table and choose **Delete** to drop it, or **Truncate** to empty it and keep the structure. **Database > Object > Truncate Table** and `Option+Delete` do the same. Cmd-click to select several tables first and one confirmation covers all of them, with the same options applied to each.
 
 | Option | Effect |
 |--------|--------|
@@ -139,7 +139,7 @@ Click **+** at the foot of the sidebar and choose **New View…** to write a new
 
 **Show DDL** opens the definition in a read-only tab, with **Copy**, **Export** and **Open in Editor** on it; **Copy DDL** puts the same statement straight on the clipboard. Both stay available on a read-only connection, where **Edit View Definition** is hidden.
 
-A materialized view holds stored rows, so refreshing it is a server operation. Right-click one and choose **Refresh Materialized View…**, or use **Database > Refresh Materialized View…**. The confirmation names the view and warns that other sessions cannot read it while the refresh runs. **Refresh concurrently** leaves readers alone; it is available on PostgreSQL for a view that has been populated and carries a unique index on plain columns with no `WHERE` clause, and the alert says which of the two is missing when it is dimmed. Tabs showing the view reload when the refresh finishes. A plain view stores nothing, so `Cmd+R` re-runs its query instead.
+A materialized view holds stored rows, so refreshing it is a server operation. Right-click one and choose **Refresh Materialized View…**, or use **Database > Object > Refresh Materialized View…**. The confirmation names the view and warns that other sessions cannot read it while the refresh runs. **Refresh concurrently** leaves readers alone; it is available on PostgreSQL for a view that has been populated and carries a unique index on plain columns with no `WHERE` clause, and the alert says which of the two is missing when it is dimmed. Tabs showing the view reload when the refresh finishes. A plain view stores nothing, so `Cmd+R` re-runs its query instead.
 
 Comments are edited per object. Right-click a table or view and choose **Edit Comment…**, or open its Structure view with nothing selected and type in the inspector's [**Comment**](/features/table-structure#table-comment) field; saving an empty field removes the comment. Column comments live in the [Columns section](/features/table-structure#columns).
 
@@ -160,12 +160,12 @@ Double-click a sequence to open it. On PostgreSQL the grid shows `last_value`, `
 
 A sequence is a read-only kind: its menu drops **Truncate** and **Import**, the Structure tab offers no edit, and the drop item reads **Drop Sequence**. **Rename** works on both engines.
 
-On PostgreSQL, right-click a sequence for two more commands, also under **Database > Set Next Value…** and **Database > Edit Sequence…**:
+On PostgreSQL, right-click a sequence for two more commands, also under **Database > Object > Set Next Value…** and **Database > Object > Edit Sequence…**:
 
 - **Set Next Value…** sets what the next `nextval` returns. For a sequence a column owns, **After the values already in** moves it one step past that column's highest value, or its lowest for a descending sequence, which repairs a sequence that fell behind its table after a bulk load or a restore. It never moves a sequence back, and it holds inserts into the table until it is done. To move a sequence back, type the value.
 - **Edit Sequence…** shows the data type, start, next value and owner, and changes the increment, minimum, maximum, cache and cycling through `ALTER SEQUENCE`.
 
-Both sheets show the SQL before it runs and go through [Safe Mode](/features/safe-mode). **New Sequence…** under the **+** button at the foot of the sidebar, or **Database > New Sequence…**, opens a `CREATE SEQUENCE` template in a query tab.
+Both sheets show the SQL before it runs and go through [Safe Mode](/features/safe-mode). **New Sequence…** under the **+** button at the foot of the sidebar, or **Database > New > New Sequence…**, opens a `CREATE SEQUENCE` template in a query tab.
 
 MariaDB refuses `UPDATE`, `DELETE` and `TRUNCATE` on a sequence with error 1031, and `ALTER TABLE … ADD COLUMN` with error 4086. Rename goes through `RENAME TABLE`. Change a MariaDB sequence's value with `SETVAL` in the query editor.
 

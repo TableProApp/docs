@@ -5,7 +5,7 @@ description: Each tab keeps its own SQL, results, sorting, and filters, and come
 
 Open a table while the sidebar is on `app` and that tab keeps querying `app`, and its schema, for the rest of its life. Changing the database in the sidebar moves what the sidebar lists and where the next tab opens; it retargets nothing already open.
 
-The tab strip sits below the toolbar and lists the tabs of the database you are on, the entry highlighted in the [connections strip](/features/workspace-rail). Each database keeps its own tabs, and switching to another one shows its tabs instead. Server-wide tabs, such as Server Dashboard and Users & Roles, show in every database. One tab, no strip. [Agent mode](/features/agent-mode) hides it too, along with the content it lists.
+The tab strip sits below the toolbar and lists the tabs of the database you are on, the entry highlighted in the [connections strip](/features/workspace-rail). Each database keeps its own tabs, and switching to another one shows its tabs instead. Server-wide tabs, such as Server Dashboard and Users & Roles, show in every database. The strip shows with a single tab too. **View > Hide Tab Bar** hides it in every connection window until you choose **View > Show Tab Bar**, and the choice survives a relaunch. [Agent mode](/features/agent-mode) hides it as well, along with the content it lists.
 
 Tabs are named after the object they show. When two would draw the same name, both gain their database: two tables called `orders` become `app.orders` and `staging.orders`. A name nothing else uses stays short, and hovering names the database either way.
 
@@ -30,19 +30,20 @@ Both stage cell edits as pending changes. A query tab does it only when its quer
 | New query tab | `Cmd+T` |
 | Close the current tab | `Cmd+W` |
 | Reopen the last closed tab | `Cmd+Shift+T` |
-| Go to a tab by position | `Cmd+1` through `Cmd+9` |
+| Go to one of the first eight tabs | `Cmd+1` through `Cmd+8` |
+| Go to the last tab | `Cmd+9` |
 | Previous tab | `Cmd+Shift+[` |
 | Next tab | `Cmd+Shift+]` |
 | Tab used before this one | `Ctrl+Tab` |
 | Tab used longest ago | `Ctrl+Shift+Tab` |
 
-**Close Other Tabs**, **Close All Tabs**, **Close Tabs for Other Databases**, **Pin Tab**, and **Rename Tab** ship unbound. Bind them in **Settings > Keyboard** under Navigation.
+**Close Other Tabs**, **Close All Tabs**, **Close Tabs for Other Databases**, **Pin Tab**, **Rename Tab** and **Show Tab Bar** ship unbound. Bind them in **Settings > Keyboard** under Navigation.
 
 ## Preview tabs
 
 Clicking a table opens it immediately in a preview tab, which the next click reuses. Double-click a table, or select it and press `Return`, to keep its tab: the next table then opens in one of its own, so double-clicking down a list gives you a tab each. Double-clicking a table already open switches to its tab.
 
-A preview tab's title is italic, which marks the tab the next click takes over. The strip appears once a window holds more than one tab; from there, double-click a preview tab or choose **Keep Open** from its contextual menu to keep it. It holds its place in the strip, and the next table opens in a tab of its own.
+A preview tab's title is italic, which marks the tab the next click takes over. Double-click it in the strip, or choose **Keep Open** from its contextual menu, to keep it. It holds its place in the strip, and the next table opens in a tab of its own.
 
 A preview tab turns permanent as soon as you sort it, filter it, or edit data, and a tab in any of those states is never replaced by a click. One still open at quit comes back permanent, and a table opened from Favorites is permanent from the start. Turn the behavior off in **Settings > Sidebar & Tabs > Enable preview tabs**.
 
@@ -91,7 +92,7 @@ Right-click a tab and choose **Pin Tab**, or choose **Window > Pin Tab**, to kee
 
 Pinning a preview tab keeps it, and a sidebar click never takes over a pinned tab: the table opens in a tab of its own. Drag a pinned tab to reorder it among the other pinned tabs; it never moves past them. Choose **Unpin Tab** to put it back at the start of the unpinned tabs.
 
-The pin is saved with the tab, comes back after a restart, and moves with the tab to a new window or another connection. Pinning results inside a query tab is a separate command, **View > Pin Result** (`Cmd+Option+P`).
+The pin is saved with the tab, comes back after a restart, and moves with the tab to a new window or another connection. Pinning results inside a query tab is a separate command, **Query > Results > Pin Result** (`Cmd+Option+P`).
 
 ## Naming tabs
 
@@ -99,7 +100,7 @@ Double-click a query tab, or choose **Rename Tab** from its contextual menu or *
 
 A name is one line of up to 100 characters. It is saved with the tab, comes back after a restart and with **Reopen Closed Tab**, and moves with the tab to a new window or another connection. A named tab keeps its name even when it reads like `Query 3`, and a sidebar click never takes it over.
 
-Only a query tab that is not saved to a file takes a name. A tab opened from a `.sql` file is named after the file, and saving a named tab to a file gives it the file's name. Like the strip, **Rename Tab** needs two or more tabs.
+Only a query tab that is not saved to a file takes a name. A tab opened from a `.sql` file is named after the file, and saving a named tab to a file gives it the file's name. **Rename Tab** dims while the strip is hidden.
 
 ## Moving a tab to its own window
 
@@ -125,7 +126,7 @@ The strip keeps one row and scrolls it, the way every macOS tab bar does. Tabs n
 
 ## Switching tabs
 
-`Cmd+1` through `Cmd+9` jump by position, `Cmd+Shift+[` and `Cmd+Shift+]` step along the strip, and **Window > Show Previous Tab** and **Window > Show Next Tab** do the same from the menu bar. A tab scrolled out of sight is pulled back into view. Switching keeps SQL, cursor, results, scroll position, sort, filters, and pending changes. A table tab shows the rows it last read until you reload it, as [Reloading](/features/data-grid#reloading) describes.
+With two or more tabs, `Cmd+1` through `Cmd+8` jump by position and `Cmd+9` goes to the last tab. `Cmd+Shift+[` and `Cmd+Shift+]` step along the strip, and **Navigate > Show Previous Tab** and **Navigate > Show Next Tab** do the same from the menu bar. A tab scrolled out of sight is pulled back into view. Switching keeps SQL, cursor, results, scroll position, sort, filters, and pending changes. A table tab shows the rows it last read until you reload it, as [Reloading](/features/data-grid#reloading) describes.
 
 `Ctrl+Tab` goes back to the tab you used before this one, wherever it sits in the strip. Press it again to return. The order covers every connection in the window, so it also bounces between a tab on one connection and a tab on another.
 
@@ -136,13 +137,13 @@ To reach further back, keep `Control` held and press `Tab` again. After a moment
   <img className="hidden dark:block" src="/images/recent-tabs-dark.png" alt="A floating list of five tabs over the connection window, the second one highlighted, each with its database or connection beside it" />
 </Frame>
 
-Both commands are in the **Window** menu as **Switch to Recent Tab** and **Switch to Least Recent Tab**. Chosen there with the pointer, or bound in **Settings > Keyboard** to a function key with no modifier, each one switches straight to its tab without showing the list. Tabs behind Agent mode or a connection that is not connected are left out. A data file window has no editor tabs, so there `Ctrl+Tab` and `Ctrl+Shift+Tab` switch the macOS window tabs of its group instead.
+Both commands are in the **Navigate** menu as **Switch to Recent Tab** and **Switch to Least Recent Tab**. Chosen there with the pointer, or bound in **Settings > Keyboard** to a function key with no modifier, each one switches straight to its tab without showing the list. Tabs behind Agent mode or a connection that is not connected are left out. A data file window has no editor tabs, so there `Ctrl+Tab` and `Ctrl+Shift+Tab` switch the macOS window tabs of its group instead.
 
 ## Where a tab points
 
 A tab is bound to one connection, database, and schema, and every query, refresh, filter, sort, structure read, and structure save it runs uses that binding. Switching tabs never changes the connection's saved default database. To point an existing tab somewhere else, use the database picker in the query editor's toolbar, a schema picker on servers that switch schemas: it moves that one tab to the other database or schema, the window goes with it, and it reruns the tab when it was showing rows. A statement that writes asks before it runs. The picker is dimmed while the tab runs a query, and unsaved edits in its results ask before they are discarded. To point it at another connection, [move the tab](#moving-a-query-tab-to-another-connection).
 
-The centred toolbar control names the frontmost tab's database, and clicking it switches to another. That is how you tell two tabs on one connection apart. On engines with schemas, **Database > Schema** names the one in use and switches it.
+The [activity area](/features/connection-window#the-activity-area) in the centre of the toolbar names the frontmost tab's database and, on engines that switch schemas, its schema. That is how you tell two tabs on one connection apart. Click either name to switch it; **Database > Schema** switches the schema from the menu bar.
 
 <Info>
 PostgreSQL, Redshift, and CockroachDB keep one connection per database in the connections strip, and a tab runs on the connection of the database it is bound to. Temp tables, session variables, and an open transaction stay with that database. See [PostgreSQL](/databases/postgresql#cross-database-tabs).
@@ -162,7 +163,7 @@ The tab set is written when you switch tabs, a second after you stop typing, and
 
 ## Row limits
 
-Table tabs page; query tabs stop at a row cap. Both limits, and what **Fetch All** does about them, are in [Settings > Data](/customization/data-settings).
+Table tabs page; query tabs stop at a row cap. Both limits, and what **Fetch All Rows** does about them, are in [Settings > Data](/customization/data-settings).
 
 ## From external clients
 

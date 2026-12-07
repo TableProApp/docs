@@ -24,16 +24,27 @@ MENU_FILES = {
     "File": "FileMenuBuilder.swift",
     "Edit": "EditMenuBuilder.swift",
     "View": "ViewMenuBuilder.swift",
-    "Database": "DatabaseMenuBuilder.swift",
+    "Navigate": "NavigateMenuBuilder.swift",
     "Query": "QueryMenuBuilder.swift",
+    "Data": "DataMenuBuilder.swift",
+    "Database": "DatabaseMenuBuilder.swift",
+    "Debug": "DebugMenuBuilder.swift",
     "Window": "WindowMenuBuilder.swift",
     "Help": "HelpMenuBuilder.swift",
 }
 
-# Leaves a builder takes from another file: File > Import lists ImportCommand's titles.
+# Leaves a builder takes from another file: File > Import lists ImportCommand's titles, and
+# View > Columns fills from its delegate.
 MENU_EXTRA_FILES = {
     "File": ["ImportCommand.swift"],
+    "View": ["ResultColumnsMenuDelegate.swift"],
 }
+
+# A builder names a rebindable command, `MenuItemFactory.item(.newTab, ...)`, and the registry
+# holds its title and default key once for the menu bar and Settings > Keyboard.
+COMMAND_REGISTRY = Path("TablePro") / "Core" / "Commands" / "CommandRegistry.swift"
+
+MODIFIERS = (("control", "Ctrl"), ("option", "Option"), ("shift", "Shift"), ("command", "Cmd"))
 
 # A page under windows/ describes the Windows app, whose menu bar is MainWindow.xaml with its titles in the
 # en-US resources, keyed by each item's x:Uid.
@@ -48,15 +59,7 @@ XAML_UID = "{http://schemas.microsoft.com/winfx/2006/xaml}Uid"
 # is still checked. A row with no alias and no exact title match is reported as
 # unchecked rather than passing silently.
 SHORTCUT_ALIASES = {
-    "Toggle filter bar (table tab)": "toggleFilters",
-    "Toggle sidebar": "toggleTableBrowser",
-    "Toggle inspector": "toggleInspector",
-    "Toggle history": "toggleHistory",
-    "Toggle results": "toggleResults",
-    "Find": "find",
-    "Jump to column": "jumpToColumn",
-    "Export tables": "export",
-    "Export results": "exportResults",
+    "Show filter bar (table tab)": "toggleFilters",
 }
 
 RUNTIME_LEAVES = {
@@ -66,12 +69,13 @@ RUNTIME_LEAVES = {
 }
 
 
+def bare(text: str) -> str:
+    return text.removesuffix("...").rstrip("…").rstrip()
+
+
 # The style guide drops a trailing ellipsis when the sentence instructs, the Windows app's
 # three periods too, and AppKit flips a Show item to Hide once its pane is open.
 def leaf_forms(leaf: str) -> set[str]:
-    def bare(text: str) -> str:
-        return text.removesuffix("...").rstrip("…").rstrip()
-
     forms = {leaf, bare(leaf)}
     for a, b in (("Show ", "Hide "), ("Hide ", "Show ")):
         if leaf.startswith(a):
@@ -93,6 +97,58 @@ def app_root(path: str) -> Path:
 
 def localized_strings(path: Path) -> set[str]:
     return set(re.findall(r'String\(localized:\s*"((?:[^"\\]|\\.)*)"', path.read_text()))
+
+
+def chord(key: str, modifiers: str) -> frozenset:
+    held = {label for name, label in MODIFIERS if re.search(name + r":\s*true", modifiers)}
+    return frozenset(held | {key.upper() if len(key) == 1 else key})
+
+
+class Registry:
+    def __init__(self, root: Path):
+        source = (root / COMMAND_REGISTRY).read_text()
+        # Settings > Keyboard names a command by its title, the menu bar by its menu title.
+        self.names: dict[str, str] = {}
+        self.menu_titles: dict[str, str] = {}
+        self.chords: dict[str, frozenset] = {}
+
+        entries = source.split("private static func entry", 1)[1].split("private static func viewAs", 1)[0]
+        for chunk in re.split(r"\n\s*case \.", entries)[1:]:
+            case = chunk.split(":", 1)[0].strip()
+            title = re.search(r'String\(localized:\s*"([^"]+)"\)', chunk)
+            if title:
+                self.names[case] = title.group(1)
+                # viewAs and a menuTitle argument draw a different word in the menu than the title.
+                if "viewAs(" not in chunk and "menuTitle:" not in chunk:
+                    self.menu_titles[case] = title.group(1)
+            helper = re.search(r'(viewAs|focus)\(action,(?:\s*\.\w+,)?\s*String\([^)]*\),\s*"(.)"\)', chunk)
+            key = re.search(r'key:\s*\.character\("((?:[^"\\]|\\.)+)"([^)]*)\)', chunk)
+            if helper:
+                held = "command: true, option: true" + (", control: true" if helper.group(1) == "focus" else "")
+                self.chords[case] = chord(helper.group(2), held)
+            elif key:
+                self.chords[case] = chord(key.group(1), key.group(2))
+
+        # FixedCommand: keys no setting moves, such as Settings… and Select Last Tab.
+        fixed = source.split("enum FixedCommand", 1)[1].split("enum CommandRegistry", 1)[0]
+        for case, title in re.findall(r'case \.(\w+): return String\(localized: "([^"]+)"\)', fixed):
+            self.names[case] = title
+            self.menu_titles[case] = title
+        keys = fixed.split("var keyEquivalent", 1)[1].split("var modifiers", 1)[0]
+        held_by = fixed.split("var modifiers", 1)[1].split("var key:", 1)[0]
+        for cases, key in re.findall(r'case ((?:\.\w+,?\s*)+): return "([^"]+)"', keys):
+            for case in re.findall(r"\.(\w+)", cases):
+                held = next(
+                    (mods for listed, mods in re.findall(r"case ((?:\.\w+,?\s*)+): return \[([^\]]*)\]", held_by)
+                     if case in re.findall(r"\.(\w+)", listed)),
+                    ".command",
+                )
+                spelled = ", ".join(f"{name}: true" for name in re.findall(r"\.(\w+)", held))
+                self.chords[case] = chord(key, spelled)
+
+    def leaves(self, builder: Path) -> set[str]:
+        named = re.findall(r"MenuItemFactory\.item\(\s*\.(\w+)\s*,", builder.read_text())
+        return localized_strings(builder) | {self.menu_titles[case] for case in named if case in self.menu_titles}
 
 
 def doc_pages(docs: Path) -> list[Path]:
@@ -120,10 +176,11 @@ def windows_menus(checkout: Path) -> dict[str, set[str]]:
 
 def check_menu_paths(root: Path, docs: Path) -> list[str]:
     menu_dir = root / "TablePro" / "Core" / "Menu"
+    registry = Registry(root)
     mac = {}
     for menu, file in MENU_FILES.items():
         forms: set[str] = set()
-        for leaf in localized_strings(menu_dir / file):
+        for leaf in registry.leaves(menu_dir / file):
             forms |= leaf_forms(leaf)
         # A missing extra file only drops its leaves, which then fail as unknown.
         for extra in MENU_EXTRA_FILES.get(menu, []):
@@ -157,30 +214,8 @@ def check_menu_paths(root: Path, docs: Path) -> list[str]:
 
 
 def check_shortcuts(root: Path, docs: Path) -> list[str]:
-    models = root / "TablePro" / "Models" / "UI" / "KeyboardShortcutModels.swift"
-    source = models.read_text()
-
-    titles = dict(
-        re.findall(r'case \.(\w+):\s*return String\(localized:\s*"([^"]+)"\)', source)
-    )
-    bindings = {}
-    for case, args in re.findall(r"\.(\w+):\s*\.character\(([^)]*)\)", source):
-        key = re.match(r'"([^"]+)"', args.strip())
-        if not key:
-            continue
-        chord = {
-            label
-            for modifier, label in (
-                ("control", "Ctrl"),
-                ("option", "Option"),
-                ("shift", "Shift"),
-                ("command", "Cmd"),
-            )
-            if re.search(modifier + r":\s*true", args)
-        }
-        literal = key.group(1)
-        chord.add(literal.upper() if len(literal) == 1 else literal)
-        bindings[case] = frozenset(chord)
+    registry = Registry(root)
+    bindings = registry.chords
 
     documented = {}
     table_row = re.compile(r"^\|\s*([^|]+?)\s*\|\s*`([^`]+)`\s*\|")
@@ -190,14 +225,18 @@ def check_shortcuts(root: Path, docs: Path) -> list[str]:
         if row:
             documented.setdefault(row.group(1).strip(), (row.group(2).strip(), line_no))
 
-    by_title = {title: case for case, title in titles.items()}
+    # Rows are sentence case and drop the ellipsis, so "New connection" names New Connection….
+    def joined(text: str) -> str:
+        return bare(text).lower()
+
+    by_title = {joined(title): case for case, title in registry.names.items()}
     for label, case in SHORTCUT_ALIASES.items():
-        by_title.setdefault(label, case)
+        by_title.setdefault(joined(label), case)
 
     failures = []
     checked = 0
     for label, (written, line_no) in documented.items():
-        case = by_title.get(label)
+        case = by_title.get(joined(label))
         if case is None or case not in bindings:
             continue
         checked += 1

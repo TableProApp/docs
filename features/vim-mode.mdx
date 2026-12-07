@@ -213,7 +213,7 @@ Outside insert mode, a `Ctrl` letter goes to vim, never to the editor's own bind
 | `Ctrl+R` | Redo | Nothing |
 | `Ctrl+H` `Ctrl+N` `Ctrl+P` | Same as `h`, `j`, `k` | Same as `h`, `j`, `k` |
 
-Any other `Ctrl` letter does nothing. That includes `Ctrl+E` and `Ctrl+Y`, which like `zt`, `zz` and `zb` are read and discarded: the view scrolls only to follow the cursor. `Ctrl+Space` still opens completions, and `Ctrl+Tab` and `Ctrl+Shift+Tab` still [switch tabs](/features/tabs#switching-tabs). To leave the editor from the keyboard, use a command under **View > Focus**. A shortcut of `Ctrl` and a letter assigned in **Settings > Keyboard** does not fire from the SQL editor outside insert mode.
+Any other `Ctrl` letter does nothing. That includes `Ctrl+E` and `Ctrl+Y`, which like `zt`, `zz` and `zb` are read and discarded: the view scrolls only to follow the cursor. `Ctrl+Space` still opens completions, and `Ctrl+Tab` and `Ctrl+Shift+Tab` still [switch tabs](/features/tabs#switching-tabs). To leave the editor from the keyboard, use a command under **Navigate > Focus**. A shortcut of `Ctrl` and a letter assigned in **Settings > Keyboard** does not fire from the SQL editor outside insert mode.
 
 In insert and replace mode, vim takes these and leaves every other `Ctrl` combination to the editor:
 
@@ -267,7 +267,7 @@ Indent and outdent work in normal mode only (`>>`, `<<`, `>{m}`, `<{m}`).
 | `:tabn[ext] +{N}` `:tabn[ext] -{N}` | N tabs forward, N tabs back |
 | `:tabp[revious] [N]` `:tabN[ext] [N]` | Previous tab, or N tabs back |
 
-The part in brackets is optional, so `:tabn`, `:tabne` and `:tabnext` are one command. Tabs are counted along the strip, the same tabs `Cmd+1` through `Cmd+9` count, and a number past the last one selects the last tab. `gt` and `gT` work in normal mode only.
+The part in brackets is optional, so `:tabn`, `:tabne` and `:tabnext` are one command. Tabs are counted along the strip, the same tabs `Cmd+1` through `Cmd+8` count, and a number past the last one selects the last tab. `gt` and `gT` work in normal mode only.
 
 ## Command line
 

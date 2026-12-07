@@ -3,9 +3,7 @@ title: Data Grid
 description: Sort, size, hide, highlight, chart, map and copy the rows a table or a query puts in the grid
 ---
 
-Most of the grid's controls sit in the status bar beneath it. The view switcher is at the leading edge, followed by the row count and, while cells are selected, their [sum](#selection-summary). The columns, highlight, [auto refresh](#auto-refresh), filter and page buttons sit at the trailing edge.
-
-A narrow window trims that bar rather than cutting it off. The Columns, Auto Refresh and Filters buttons drop their titles first, and **First** and **Last** leave with them; the Query menu still carries all four page commands. Narrower still, the view switcher becomes a pull-down naming the current mode and rows-per-page moves into the page indicator's menu. Everything else keeps its place.
+The status bar beneath the grid reports on the result: the row count, the [sum](#selection-summary) of the selected cells, how long the query took, and on a table tab the [page controls](#pages-and-row-counts) at its trailing edge. The commands are in the menu bar: **View > Columns**, **Data > Highlight Rules…**, **Data > Auto Refresh** and **Data > Page**. The [filter bar](/features/filtering) and the [view modes](#view-modes) are in the toolbar.
 
 <Frame caption="Data grid with query results">
   <img className="block dark:hidden" src="/images/data-grid.png" alt="Data grid" />
@@ -46,13 +44,13 @@ The cell menu has a third: **Filter** turns the clicked cell's value into a cond
   <img className="hidden dark:block" src="/images/value-filter-popover-dark.png" alt="Value filter popover" />
 </Frame>
 
-A value filter stays until you clear it or the tab shows something else: another table, a query you run, or another result. Saving, `Cmd+R`, sorting, paging, the filter bar and **Fetch All** keep it and apply it to the rows they load. Hiding a filtered column keeps it filtered. Edit a cell so its row no longer matches and the row stays where it is until the rows load again. The filter also runs again when you change it or the column's display format.
+A value filter stays until you clear it or the tab shows something else: another table, a query you run, or another result. Saving, `Cmd+R`, sorting, paging, the filter bar and **Fetch All Rows** keep it and apply it to the rows they load. Hiding a filtered column keeps it filtered. Edit a cell so its row no longer matches and the row stays where it is until the rows load again. The filter also runs again when you change it or the column's display format.
 
 ## Highlighting
 
 Right-click a cell and open **Highlight**. A color under **Rows Where status = “paid”** tints every row holding that value; a color under **Cells Where status = “paid”** tints only that cell. The palette marks the color a matching rule already uses, and **Remove Highlight** takes the rule away.
 
-For anything other than an exact match, click the highlighter button in the status bar or choose **View > Highlight Rules**. A rule is a column, an operator from the [filter bar](/features/filtering), a value, a color, and **Row** or **Cell**. **Highlight Values…** in the header menu starts a rule on that column. A rule left without a value is dropped when the popover closes. A rule is marked in the popover, and colors nothing, when its column is not in this result or when its regular expression will not compile.
+For anything other than an exact match, choose **Data > Highlight Rules…** in the Data view. A rule is a column, an operator from the [filter bar](/features/filtering), a value, a color, and **Row** or **Cell**. **Add Rule** adds one, and **Highlight Values…** in the header menu opens the sheet with a rule started on that column. The grid recolors as you edit, and **Done** closes the sheet. A rule left without a value is dropped when the sheet closes. A rule is marked in the sheet, and colors nothing, when its column is not in this result or when its regular expression will not compile.
 
 <Frame caption="US invoices in green, Canadian in blue, and customer IDs under 10 in orange">
   <img className="block dark:hidden" src="/images/highlight-rules.png" alt="Highlight Rules popover listing three rules over an Invoice grid with tinted rows and cells" />
@@ -63,7 +61,7 @@ Rules run top to bottom and the first match colors the row, so drag the rule tha
 
 A row waiting to be inserted or deleted keeps its [change tracking](/features/change-tracking) tint over any rule, and a selected row shows the selection. On a table you edit, give row rules a color other than the green and red those tints use, so a highlight never reads as a pending change.
 
-Rules belong to the table, scoped to the connection, database, and schema, and follow the table through a rename. A query result that comes from one table uses that table's rules. Rules on any other query result are not saved, and go when the tab closes or the app quits. Saved rules stay on this Mac and do not sync.
+Rules belong to the table, scoped to the connection, database, and schema, and follow the table through a rename. A query result that comes from one table uses that table's rules. Rules on any other query result are not saved, as a line at the foot of the sheet says, and go when the tab closes or the app quits. Saved rules stay on this Mac and do not sync.
 
 ## Columns
 
@@ -71,9 +69,9 @@ Drag a border to resize a column, or double-click it to fit the content; **Size 
 
 Point at a header for the column's type and, with **Show comments** on in [Sidebar & Tabs settings](/customization/sidebar-and-tabs#objects), its comment.
 
-Hide columns from the columns button in the status bar or from the header menu. A hidden column is not fetched, so hiding a large one makes the table load faster; the primary key and the sorted column are fetched either way. On a schemaless store the popover lists every field the grid can draw, including ones that turn up only in later documents.
+Hide columns from **View > Columns** or from the header menu. **View > Columns** works in the Data and JSON views: it checks each column on show, and carries **Show All Columns**, **Hide All Columns** and **Reset Columns**. A hidden column is not fetched, so hiding a large one makes the table load faster; the primary key and the sorted column are fetched either way. On a schemaless store the menu lists every field the grid can draw, including ones that turn up only in later documents.
 
-Widths, order, hidden and frozen columns are remembered per table, scoped to the connection, database, and schema; **Reset Columns** in the popover puts them back. Right-click a header and choose **Display As** to read a column's stored values in a different form; [Cell and Row Viewers](/features/json-viewer) lists the formats.
+Widths, order, hidden and frozen columns are remembered per table, scoped to the connection, database, and schema; **View > Columns > Reset Columns** puts them back. Right-click a header and choose **Display As** to read a column's stored values in a different form; [Cell and Row Viewers](/features/json-viewer) lists the formats.
 
 ### Wrap text
 
@@ -102,7 +100,7 @@ Find and the selection summary skip a value until it loads, and the JSON view sh
 
 ### Jump to a column
 
-`Cmd+Shift+J`, or **Edit > Find > Jump to Column**, lists every column of the result with its type and its place in the grid. Type part of a name; matching is fuzzy, so `crat` finds `created_at`. `Return` scrolls the selected column into view and puts the cell cursor in it, on the selected row. A hidden column is listed too, marked **Hidden**, and jumping to it shows it first. **Jump to Column** at the foot of the columns popover opens the same panel with the popover's search carried over.
+`Cmd+Shift+J`, or **Navigate > Jump to Column…**, lists every column of the result with its type and its place in the grid. Type part of a name; matching is fuzzy, so `crat` finds `created_at`. `Return` scrolls the selected column into view and puts the cell cursor in it, on the selected row. A hidden column is listed too, marked **Hidden**, and jumping to it shows it first.
 
 <Frame caption="Jump to Column ranking a fuzzy match">
   <img className="block dark:hidden" src="/images/column-jump.png" alt="A floating panel over the data grid listing columns with their types and positions" />
@@ -128,7 +126,7 @@ A column of a foreign key that spans several columns keeps the text editor. The 
 
 The inspector's **JSON** view follows a key without leaving the row: see [Row as JSON](/features/json-viewer#row-as-json).
 
-Step back with **View > Back** (`Ctrl+Cmd+[`) and **View > Forward** (`Ctrl+Cmd+]`), or with the same pair under **Actions** in the toolbar. Add the buttons to the toolbar with [Customize Toolbar](/features/connection-window#add-a-control-back) to keep them in reach. Back restores the table you came from as you left it: same filters, sort, page, and selected row. Each tab keeps its own history and Back never closes a tab. With unsaved edits in the tab, Back asks to discard them first; with a staged structure edit it stands down, because that work cannot be discarded from here.
+Step back with **Navigate > Back** (`Ctrl+Cmd+[`) and **Navigate > Forward** (`Ctrl+Cmd+]`), or with the pair at the leading end of the [toolbar](/features/connection-window#the-toolbar). Back restores the table you came from as you left it: same filters, sort, page, and selected row. Each tab keeps its own history and Back never closes a tab. With unsaved edits in the tab, Back asks to discard them first; with a staged structure edit it stands down, because that work cannot be discarded from here.
 
 <Frame caption="Foreign key lookup">
   <img className="block dark:hidden" src="/images/fk-lookup-popover.png" alt="Foreign key lookup" />
@@ -169,15 +167,15 @@ In an editable table, select **Replace** in the bar to show the replacement fiel
 
 ## Pages and row counts
 
-A table tab pages. The status bar offers 5, 10, 20, 100, 500 or 1,000 rows per page, **Custom…** up to 1,000,000, and **All rows…**, plus First, Previous, Next and Last; `Cmd+[` and `Cmd+]` step pages, and clicking the page indicator (`3 / 12`) jumps to a page number. In a narrow window that indicator is a menu carrying **Go to page…** and the row-count choices together. The size a table opens with is a [data setting](/customization/data-settings).
+A table tab pages. The status bar ends in Previous, the page indicator (`3 of 12`) and Next. Click the indicator for **Go to Page…**, 5, 10, 20, 100, 500 or 1,000 rows per page, **All rows…**, and **Custom…** up to 1,000,000. `Cmd+[` and `Cmd+]` step pages, and **Data > Page** adds **First Page** (`Cmd+Option+Up`) and **Last Page** (`Cmd+Option+Down`). The size a table opens with is a [data setting](/customization/data-settings).
 
-A large table shows an estimated total prefixed with `~` instead of running a slow `COUNT(*)`. **Count Exactly** beside it runs the real count in the background, and `Cmd+.` cancels that. While a total is an estimate, **Last** and **All rows…** stay unavailable and **Next** works as long as the last page came back full.
+A large table shows an estimated total prefixed with `~` instead of running a slow `COUNT(*)`. Click the row count and choose **Count Rows Exactly**, or choose **Data > Count Rows Exactly**, to run the real count in the background; `Cmd+.` cancels that. While a total is an estimate, **Last Page** and **All rows…** stay unavailable and **Next** works as long as the last page came back full.
 
-Cassandra, ScyllaDB, Bigtable and the Firebase Realtime Database have no estimate, and their count reads every partition or key, so a table there shows no total until you click **Count Exactly**.
+Cassandra, ScyllaDB, Bigtable and the Firebase Realtime Database have no estimate, and their count reads every partition or key, so a table there shows no total until you choose **Count Rows Exactly**.
 
-A query tab does not page, and the Query menu's page commands are unavailable there. It stops at the [row cap](/customization/data-settings) instead and offers **Fetch All** to load the rest, and a query carrying its own `LIMIT`, `FETCH FIRST`, or `TOP` is never capped. `Cmd+.` cancels a running query or a Fetch All.
+A query tab does not page, and **Data > Page** is unavailable there. It stops at the [row cap](/customization/data-settings) instead. Click the row count and choose **Fetch All Rows**, or choose **Query > Fetch All Rows**, to load the rest. A query carrying its own `LIMIT`, `FETCH FIRST`, or `TOP` is never capped. `Cmd+.` cancels a running query or a Fetch All Rows.
 
-Some engines cannot skip rows and return a fixed maximum from one query. On those, a table tab shows its leading rows only: First, Previous, Next, Last and **All rows…** are gone, the rows-per-page menu stops at the engine's maximum, and the total is counted only when you click **Count Exactly**. Filter or sort to decide which rows load. [Cloudflare R2 SQL](/databases/cloudflare-r2-sql#pagination) works this way.
+Some engines cannot skip rows and return a fixed maximum from one query. On those, a table tab shows its leading rows only: the status bar keeps only the rows-per-page menu, which stops at the engine's maximum, and the total is counted only when you choose **Count Rows Exactly**. Filter or sort to decide which rows load. [Cloudflare R2 SQL](/databases/cloudflare-r2-sql#pagination) works this way.
 
 ## Reloading
 
@@ -196,9 +194,9 @@ When another session changes a table's columns or primary key after the schema l
 
 ### Auto Refresh
 
-To watch a table change, click the clock button in the status bar, or open **Database > Auto Refresh**, and pick **Every 5 Seconds**, **Every 10 Seconds**, **Every 30 Seconds**, **Every Minute** or **Every 5 Minutes**. **Off** stops it. Each refresh reads the rows the way `Cmd+R` does and keeps your place, but leaves the row count as it was and adds nothing to [query history](/features/query-history). `Cmd+R` recounts and starts the wait over.
+To watch a table change, open **Data > Auto Refresh** and pick **Every 5 Seconds**, **Every 10 Seconds**, **Every 30 Seconds**, **Every Minute** or **Every 5 Minutes**. **Off** stops it. Each refresh reads the rows the way `Cmd+R` does and keeps your place, but leaves the row count as it was and adds nothing to [query history](/features/query-history). `Cmd+R` recounts and starts the wait over.
 
-Each table tab keeps its own interval, and only the tab in front refreshes. The interval is not saved: opening another table in the tab, closing the tab or quitting turns it off. Query tabs have no Auto Refresh, and the button shows only in **Data** view.
+Each table tab keeps its own interval, and only the tab in front refreshes. The interval is not saved: opening another table in the tab, closing the tab or quitting turns it off. Query tabs have no Auto Refresh.
 
 A refresh never asks or interrupts. It waits for the next interval while:
 
@@ -210,7 +208,7 @@ A refresh never asks or interrupts. It waits for the next interval while:
 - the tab is not the one in front, or its window is not on screen
 - the tab is in another view mode, you are scrolling or dragging a selection, or a value viewer or value filter is open
 
-For the first five, the clock button's tooltip names the reason. Another app in front does not stop it while the window stays on screen. A refresh that fails turns Auto Refresh off and leaves the error in the tab.
+For the first five, and for a value open in its own window, a note under the intervals in **Data > Auto Refresh** names the reason. Another app in front does not stop it while the window stays on screen. A refresh that fails turns Auto Refresh off and leaves the error in the tab.
 
 ## Copying
 
@@ -250,7 +248,7 @@ Select two or more cells and the status bar shows their **Sum**, **Average** and
 
 ## View modes
 
-Switch between **Data**, **Structure**, **JSON**, **Chart**, **Map**, and **Output** with the switcher at the leading edge of the status bar, or from **View > Result View**. Query tabs have no Structure mode, Map appears only while the result holds a column of drawable geometry, Output appears only when the statement printed something on the server (see [Server output](/features/query-results#server-output)), the mode is remembered per tab, and [Cell and Row Viewers](/features/json-viewer) covers JSON mode.
+Switch between **Data**, **Structure**, **JSON**, **Chart**, **Map**, and **Output** with the **View** control in the [toolbar](/features/connection-window#the-toolbar), from **View > View As**, or with `Cmd+Option+1` through `Cmd+Option+6`. Query tabs have no Structure mode, Map appears only while the result holds a column of drawable geometry, Output appears only when the statement printed something on the server (see [Server output](/features/query-results#server-output)), the mode is remembered per tab, and [Cell and Row Viewers](/features/json-viewer) covers JSON mode.
 
 ### Chart mode
 
@@ -260,7 +258,7 @@ Pick a bar, line, area, or scatter chart, then a numeric Y column. X takes row n
 
 **Facet** takes another text, boolean, enum, or set column and draws one chart per value, in a grid with one legend under it. The panels share their Y axis and their X axis, except for row numbers, which each panel counts on its own. Panels follow the order the rows name their values, so `ORDER BY` sets it, and NULL gets a panel titled "No value". A series keeps its color, symbol, and dash in every panel, and a re-sort or a page turn does not change them.
 
-A chart draws the loaded rows, up to 2,000 points, 20 series, 12 facets, and 50,000 inspected rows, and the toolbar says when it hit one: "Showing the first 2,000 points of 8,431 loaded rows". Null, binary, and unrepresentable axis values are skipped and counted. Grid selection, Find, hidden columns, and value filters do not narrow a chart, and the page controls and **Fetch All** stay in the status bar. Chart type and axes belong to the tab and follow the column names, so they survive a page turn, a sort, and a re-run.
+A chart draws the loaded rows, up to 2,000 points, 20 series, 12 facets, and 50,000 inspected rows, and the toolbar says when it hit one: "Showing the first 2,000 points of 8,431 loaded rows". Null, binary, and unrepresentable axis values are skipped and counted. Grid selection, Find, hidden columns, and value filters do not narrow a chart, and the page controls and **Fetch All Rows** stay in the status bar. Chart type and axes belong to the tab and follow the column names, so they survive a page turn, a sort, and a re-run.
 
 ### Map mode
 
@@ -270,7 +268,7 @@ Points, lines and polygons draw over Apple's own tiles. Nothing about the result
 
 For one row's geometry on its own, select the row and open the inspector: a [geometry field](/features/json-viewer#geometry-fields) there draws that value alone, in any view mode.
 
-Values are read as WKT, EWKT, WKB and EWKB hex, GeoJSON, ClickHouse point and ring tuples, and all six spellings of an Elasticsearch `geo_point`, so PostGIS, MySQL, MariaDB, MongoDB, Snowflake, Elasticsearch and ClickHouse draw without any setup. The map draws the rows the grid is showing, so a value filter narrows it and the page controls and **Fetch All** stay in the status bar.
+Values are read as WKT, EWKT, WKB and EWKB hex, GeoJSON, ClickHouse point and ring tuples, and all six spellings of an Elasticsearch `geo_point`, so PostGIS, MySQL, MariaDB, MongoDB, Snowflake, Elasticsearch and ClickHouse draw without any setup. The map draws the rows the grid is showing, so a value filter narrows it and the page controls and **Fetch All Rows** stay in the status bar.
 
 The toolbar says what was drawn and what was not: `Drawing 4,102 shapes in SRID 4326. 88 rows in other coordinate systems are not drawn.` One coordinate system is drawn at a time, whichever most of the column uses. A member of a multi-part geometry that the map cannot place is left out and counted in the same line, and the rest of that value still draws.
 

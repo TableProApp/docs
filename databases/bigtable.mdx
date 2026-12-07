@@ -13,7 +13,7 @@ Every row comes back in ascending key order, with its key in `_key` and one colu
 
 Click **New Connection…**, select **Google Cloud Bigtable**, pick an **Auth Method**, then click **Save & Connect**.
 
-The toolbar's **Instance** switcher moves between the project's instances without reconnecting, and an open tab stays on the instance it opened on. See [Tabs](/features/tabs#where-a-tab-points).
+The instance name in the toolbar moves between the project's instances without reconnecting, and an open tab stays on the instance it opened on. See [Tabs](/features/tabs#where-a-tab-points).
 
 ## Connection settings
 
@@ -44,7 +44,7 @@ Keys, qualifiers and values are bytes. UTF-8 text with no control characters oth
 
 A table's grid keeps key order: clicking a column header does not sort it. A request's results in the editor sort on screen when you click a header. A later page starts after the last key of the page before, and a page jumped to directly skips the rows before it by reading their keys alone.
 
-The status bar's total stays blank until **Count Exactly** reads the key of every row the filters admit. See [Pages and row counts](/features/data-grid#pages-and-row-counts).
+The status bar's total stays blank until **Count Rows Exactly** reads the key of every row the filters admit. See [Pages and row counts](/features/data-grid#pages-and-row-counts).
 
 ## Filtering
 

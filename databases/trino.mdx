@@ -79,7 +79,7 @@ The Structure tab creates tables and adds, drops, renames, and retypes columns, 
 
 ## Session and query control
 
-`SET SESSION` in the editor holds for the rest of the connection: the properties the coordinator reports back are sent with every later request, and `RESET SESSION` clears one. **Query > Cancel Query** (`Cmd+.`) tells the coordinator to kill the running query, which matters where a runaway query burns real compute.
+`SET SESSION` in the editor holds for the rest of the connection: the properties the coordinator reports back are sent with every later request, and `RESET SESSION` clears one. **Query > Stop** (`Cmd+.`) tells the coordinator to kill the running query, which matters where a runaway query burns real compute.
 
 ## EXPLAIN variants
 

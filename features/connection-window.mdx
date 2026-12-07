@@ -1,26 +1,31 @@
 ---
 title: Connection window
-description: The toolbar, the Actions menu, the sidebar's list chooser, filters, folders and temporary tables, and the trailing pane
+description: The toolbar and its activity area, the sidebar's list chooser, filters, folders and temporary tables, and the trailing pane
 ---
 
-Nothing in the titlebar is fixed furniture. The toolbar carries the commands for the tab you are on, and what it leaves out is one click away under **Actions** or in the menu bar.
+The toolbar carries the commands for the tab you are on. Everything else is in the menu bar.
 
 ## The toolbar
 
-Eight controls, laid out by pane: the sidebar toggle over the sidebar, the connection and its database in the centre, the tab's own commands after them, and the trailing pane's toggle at the end.
+Laid out by pane: the sidebar toggle and Back and Forward over the sidebar, the activity area in the centre, the tab's own commands after it, and the trailing pane's toggle at the end.
 
 | Control | What it does |
 |---|---|
 | Sidebar | Shows and hides the sidebar (`Cmd+0`) |
-| Connection | The engine's glyph and the connection's name. Click for the [connection switcher](/connections#switch-connections-and-databases) (`Ctrl+Cmd+C`) |
-| Database | The database this window is browsing. Click for the list (`Cmd+K`) |
-| Refresh | Reloads what the tab is showing (`Cmd+R`) |
-| Actions | The rest of the commands for this tab and this connection |
-| Safe Mode | A padlock carrying the current [level](/features/safe-mode), open for **Silent** and closed for **Read-Only** |
-| Save Changes | Commits the tab's staged changes (`Cmd+S`), in a section of its own |
+| Navigation | Back and Forward, as one pair (`Ctrl+Cmd+[` and `Ctrl+Cmd+]`) |
+| Activity | The database, the schema, the connection's status and the Safe Mode level. See [The activity area](#the-activity-area) |
+| Filter | Shows and hides a table tab's [filter bar](/features/filtering) (`Cmd+Shift+F`). Its icon fills while a filter applies |
+| View | Switches the tab's result between the views it offers, such as Data, Structure, JSON and Chart (`Cmd+Option+1` through `Cmd+Option+6`) |
+| Save Changes | Commits the tab's staged changes (`Cmd+S`) |
+| Stop | Stops the running query (`Cmd+.`) |
+| Run | Runs the query (`Cmd+Enter`) |
 | Inspector | Opens and closes the [trailing pane](#the-trailing-pane) (`Cmd+Option+I`) |
 
-Two of them change their name. The database control follows the engine's own word: **Schema** on [Oracle](/databases/oracle), **Catalog** on [Trino](/databases/trino), **Keyspace** on [Cassandra](/databases/cassandra). The commit control follows the tab: **Create Table** on a new table's tab, **Apply Changes** on [Users & Roles](/features/users-roles), **Save Changes** everywhere else.
+**View** dims its segments until the tab has a result: Data, Structure, JSON and Chart on a table tab, Data, JSON and Chart on a query tab. Map joins when the result holds a spatial column, and Output when the server sent output with it. **View > View As** is the same choice from the menu bar.
+
+**Run** is the prominent control on a query tab. Once a change is staged, the commit control is the prominent one, and **Save Changes** counts what it will save, as in **Save 3 Changes**. Unsaved text in a query file leaves Run in front. The commit control follows the tab: **Create Table** on a new table's tab, where it stays prominent, **Apply Changes** on [Users & Roles](/features/users-roles), **Save Changes** everywhere else.
+
+With the [Routine Debugger](/features/routine-debugger) on, **Continue** and **Stop** sit before **View**.
 
 ### What each context leaves out
 
@@ -28,41 +33,42 @@ A control the tab cannot use leaves the toolbar rather than standing there dimme
 
 | Where you are | Not there |
 |---|---|
-| A new table's tab | Refresh. The definition is not on the server yet |
-| ER diagram, Server Dashboard, Query Insights, a DDL tab, a history tab | The commit control. None of them stages an edit of its own |
-| [Agent mode](/features/agent-mode) | Refresh and the commit control. The grid and the object browser are behind the conversation |
-| An engine with nothing to switch between | The database control. On [SQLite](/databases/sqlite) and [DuckDB](/databases/duckdb) the file beside it is the database; on an engine with a single namespace there is no second level to name |
+| Any tab but a query tab | Run and Stop |
+| Any tab but a table tab | Filter |
+| Any tab but a table or query tab | View |
+| Any tab but a debug tab | The debugger's controls |
+| Nothing staged | The commit control, except on a new table's tab |
+| Server Dashboard, Query Insights, Table Health, Live Messages, a debug tab, a history tab, a DDL tab you are only reading | The commit control, even with a change staged. None of them stages an edit of its own |
+| [Agent mode](/features/agent-mode) | Filter, View, the commit control, Run and Stop. The grid and the editor are behind the conversation |
 
-That needs macOS 15. On macOS 13 and 14 the same eight stand in every context and dim where they cannot act, except in two places. Refresh stays enabled on a new table's tab. So does the commit control on an ER diagram, Server Dashboard, Query Insights, DDL or history tab while a **Truncate** or a **Delete** is staged in the sidebar: that queue belongs to the connection, not to the tab in front of it.
+That needs macOS 15. On macOS 13 and 14 the same controls stand in every context and dim where they cannot act.
 
-The shape settles on a tab switch, a mode switch and a connection switch, and at no other moment. A staged edit, a running query or a dropped connection dims a control; it never moves one.
+The shape changes on a tab switch, a mode switch and a connection switch, and when the first change is staged or the last one leaves. A running query or a dropped connection dims a control; it never moves one.
 
-## Actions
+Finish or close the current dialog before opening another in the same window. Commands such as **Restore Previous Values** and **Export Tables** stay dimmed in the menu bar and the toolbar while a dialog is attached.
 
-One pull-down, rebuilt from the tab you are on each time it opens. Every entry is also a menu-bar command, so nothing lives only here.
+### The activity area
 
-Finish or close the current dialog before opening another in the same window. Commands such as **Restore Previous Values** and **Export Tables** stay dimmed in the menu bar and **Actions** while a dialog is attached.
+The centre of the toolbar names what the window is browsing and what its connection is doing.
 
-| On | Actions carries |
+| Part | Shows |
 |---|---|
-| A table tab | **Add Row** while the Data view is showing, **Restore Previous Values**, **Back**, **Forward**, **Preview SQL**, **Export Results**, **Show DDL**, **Copy DDL** |
-| A query tab | **Restore Previous Values**, **Preview SQL**, **Show Results**, **Export Results** |
-| A new table's tab | **Preview SQL** |
-| A DDL tab | **Show DDL**, **Copy DDL** |
-| Every browse tab | **Export Tables**, **Import Data** and its format list where the driver imports, **Show Query History**, **Users & Roles**, **Query Insights**, **Server Dashboard** where the engine has one, **New Tab**, **Open Quickly** |
-| Agent mode | **New Session**, **Open Session**, **Close Session**, **Delete Session**, **New Conversation** |
+| Database | The database this window is browsing. Click for the list with the current one checked, and **Other…** for the full [switcher](/connections#switch-connections-and-databases) (`Cmd+K`) |
+| Schema | The schema in use, after a chevron, on an engine that switches schemas. Click for the list, and **Other…** for the schema switcher |
+| Status | **Connected**, **Running** with the seconds so far, **Connecting**, **Reconnecting** or **Disconnected**. A spinner turns beside it while it connects, reconnects or runs. Hover **Disconnected** for the error that dropped the connection |
+| Safe Mode | The current [Safe Mode](/features/safe-mode) level's icon. Click it to change the level |
 
-Every context ends with **Mode**, **Switch Connection** and **Close Connection**, and **Reconnect** joins them while the connection is down. A window that has not connected carries those alone, and **Mode** is absent with AI features off in **Settings > AI**.
+Each part's tooltip uses the engine's own word, such as **Switch Catalog** on [Trino](/databases/trino) and **Switch Keyspace** on [Cassandra](/databases/cassandra). The database part is not there on [SQLite](/databases/sqlite) and [DuckDB](/databases/duckdb), where the file is the database, or on an engine that cannot switch databases. On [Oracle](/databases/oracle) the schema part does the switching. The parts dim while the connection is connecting or down.
 
-**Import Data** takes the format from the file you pick and **Import Data From** beside it names the format and offers every file, which is the same pair the menu bar draws under **File > Import**.
+The window's title names the tab in front, and its subtitle names the connection and its database. With no tab open, the title names the connection. **Database > Switch Connection…** (`Ctrl+Cmd+C`) opens the [connection switcher](/connections#switch-connections-and-databases).
 
 ## Add a control back
 
-The toolbar is still yours to arrange. Choose **View > Customize Toolbar**, or right-click the toolbar, and drag in any of these.
+The toolbar is still yours to arrange. Choose **View > Customize Toolbar…**, or right-click the toolbar, and drag in any of these.
 
 | Tile | Runs |
 |---|---|
-| **Navigation** | Back and Forward, as one pair (`Ctrl+Cmd+[` and `Ctrl+Cmd+]`) |
+| **Refresh** | Reloads what the tab is showing (`Cmd+R`) |
 | **New Tab** | A query tab (`Cmd+T`) |
 | **Open Quickly** | The object and query search (`Cmd+Shift+O`) |
 | **Add Row** | A row at the end of the grid (`Cmd+Shift+N`) |
@@ -73,10 +79,12 @@ The toolbar is still yours to arrange. Choose **View > Customize Toolbar**, or r
 | **Import** | The import format list (`Cmd+Shift+I`) |
 | **History** | The [query history](/features/query-history) drawer (`Cmd+Y`) |
 
-A control you add yourself stays put. It stands in every context and dims when it has nothing to do, rather than leaving the way the default eight do. Your arrangement, and the **Show** setting in the same sheet, survive a relaunch.
+With the Routine Debugger on, the palette adds **Step Over**, **Step Into** and **Step Out**.
+
+A control you add yourself stays put. It stands in every context and dims when it has nothing to do, rather than leaving the way the default controls do. Your arrangement, and the **Show** setting in the same sheet, survive a relaunch.
 
 <Note>
-The palette offers a tile for a control the tab you are on has hidden. Drag **Refresh** in while a new table's tab is in front and nothing appears until you switch tabs.
+The palette offers a tile for a default control the tab you are on has hidden. Drag **Run** in while a table tab is in front and nothing appears until you switch to a query tab.
 </Note>
 
 ## The sidebar's list chooser
@@ -132,7 +140,7 @@ A folder groups the tables and views of one database or schema. It exists only i
 
 <Steps>
   <Step title="Make a folder">
-    Click **+** at the foot of the sidebar and choose **New Folder**, or choose **Database > New Folder**. Right-click a table and choose **Move to > New Folder** to file it in the new folder straight away. Type a name and press `Return`.
+    Click **+** at the foot of the sidebar and choose **New Folder**, or choose **Database > New > New Folder**. Right-click a table and choose **Move to > New Folder** to file it in the new folder straight away. Type a name and press `Return`.
   </Step>
   <Step title="File objects into it">
     Drag tables and views onto the folder, or right-click one and choose **Move to** and the folder. A selection moves together.

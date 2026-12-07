@@ -74,7 +74,7 @@ The next page starts from where the previous one stopped rather than reading the
 
 ### Row counts
 
-The total under the grid is DynamoDB's own item count, which it refreshes about every six hours. No count runs on its own. **Count Exactly** reads every item your filters match with `Select: COUNT`, so it is billed as a full read of those items. The query timeout does not stop it; `Cmd+.` does.
+The total under the grid is DynamoDB's own item count, which it refreshes about every six hours. No count runs on its own. **Count Rows Exactly** reads every item your filters match with `Select: COUNT`, so it is billed as a full read of those items. The query timeout does not stop it; `Cmd+.` does.
 
 ## Items in the grid
 
