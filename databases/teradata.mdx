@@ -28,7 +28,7 @@ Click **New Connection…**, select **Teradata**, enter the host, username, and 
 | **Username / Password** | Teradata credentials |
 | **Logon Mechanism** | **Advanced** tab. `TD2` or `TDNEGO`, uppercase. Default `TD2` |
 | **Transaction Mode** | **Advanced** tab. `DEFAULT`, `ANSI`, or `TERA`, uppercase |
-| **SSL Mode** | **General**, or **SSL/TLS** on the **Network** tab. **Disabled** by default |
+| **SSL Mode** | **SSL/TLS** on the **Network** tab. **Disabled** by default |
 
 Leave **Transaction Mode** on `DEFAULT`, which takes whatever the system is configured for, unless a script needs `ANSI` or `TERA` case sensitivity and commit rules on the session. With `DEFAULT`, the mode the session got is read from `HELP SESSION` at logon. In an `ANSI` session a save commits with `COMMIT WORK` and sends no `BT` or `ET`, and a save never commits or rolls back changes you ran in the editor and have not committed yet. A system reachable only through a bastion works over an [SSH tunnel](/connections/ssh-tunneling).
 

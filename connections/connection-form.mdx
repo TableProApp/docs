@@ -18,7 +18,7 @@ The header names the connection and where it goes, such as **PostgreSQL on db.ex
 
 | Tab | Holds | Left out when |
 |-----|-------|---------------|
-| **General** | [Name, type, environment, where the database lives, the sign-in](#general) and **SSL Mode**, then [**Appearance**](#appearance) | Never |
+| **General** | [Name, type, environment, where the database lives, the sign-in](#general), then [**Appearance**](#appearance) | Never |
 | **Network** | [**Connect Via**](#network): directly, through an SSH tunnel, a proxy, or a tunnel command. Then [**SSL/TLS**](#ssl%2Ftls), with **SSL Mode** and the certificate files | The driver has no transport and no SSL settings, or a PostgreSQL connection uses a socket |
 | **Safety** | [Safe Mode, **Manual Commit** and **Masking**](#safe-mode), then [**External Clients**, **AI** and **AI Rules**](#external-clients-and-ai) | Never |
 | **Advanced** | [Startup commands and connection scripts](#startup), then [driver options, timeouts, and settings most connections leave alone](#advanced) | Never |
@@ -116,7 +116,7 @@ A connection with **Address** set to **Unix Socket** has no **Connect Via**, sin
 
 ### SSL/TLS
 
-**SSL Mode**, under **SSL/TLS** on the **Network** tab, picks how the connection is encrypted, and the certificate rows under it appear once the mode is anything but **Disabled**. **SSL Mode** on **General** is the same setting. [SSL/TLS](/connections/ssl) covers the modes, each driver's default, and what each certificate field takes.
+**SSL Mode**, under **SSL/TLS** on the **Network** tab, picks how the connection is encrypted, and the certificate rows under it appear once the mode is anything but **Disabled**. [SSL/TLS](/connections/ssl) covers the modes, each driver's default, and what each certificate field takes.
 
 ## Safety
 
