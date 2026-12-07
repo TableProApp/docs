@@ -1,13 +1,13 @@
 ---
 title: General Settings
-description: Language, startup behavior, software updates, the command line tool, usage data, and reset
+description: Language, startup behavior, software updates, the command line tool, the sidebar, tabs, usage data, and reset
 ---
 
-A new language waits for a relaunch. Everything else on this pane takes effect the moment you click. Sidebar, tab and connection settings have panes of their own: [Sidebar & Tabs](/customization/sidebar-and-tabs) and [Connections](/customization/connection-settings).
+A new language waits for a relaunch. Everything else on this pane takes effect the moment you click, in every connection window at once, except **Default layout**, which a connection reads when it opens. Connection settings have a pane of their own: [Connections](/customization/connection-settings).
 
 <Frame caption="The General pane">
-  <img className="block dark:hidden" src="/images/settings-general.png" alt="General pane with Language, When TablePro starts, the Software Update and Command Line Tool rows, Privacy and Reset all settings" />
-  <img className="hidden dark:block" src="/images/settings-general-dark.png" alt="General pane with Language, When TablePro starts, the Software Update and Command Line Tool rows, Privacy and Reset all settings" />
+  <img className="block dark:hidden" src="/images/settings-general.png" alt="General pane with Language, When TablePro starts, the Software Update and Command Line Tool rows, and the Sidebar section" />
+  <img className="hidden dark:block" src="/images/settings-general-dark.png" alt="General pane with Language, When TablePro starts, the Software Update and Command Line Tool rows, and the Sidebar section" />
 </Frame>
 
 ## Language
@@ -54,13 +54,32 @@ The button takes one of two names:
 - **Update Available**: a background check found a new version that has not downloaded, which is what happens with **Download and install updates automatically** off. Click it to open the update window.
 - **Relaunch to Update**: a new version downloaded in the background, or plugin updates are staged. It opens a popover with the version, **Release Notes**, the plugins that update too, **Later** and **Relaunch Now**.
 
-The menu item follows the same state: **Check for Updates…**, **Update Available…** or **Relaunch to Update**. So do the button on a plugin that needs a newer app, in **Settings > Extensions**, and the one on the iCloud **Update Required** notice.
+The menu item follows the same state: **Check for Updates…**, **Update Available…** or **Relaunch to Update**. So do the button on a plugin that needs a newer app, in **Settings > Plugins**, and the one on the iCloud **Update Required** notice.
 
 A relaunch quits the usual way: unsaved edits and a running sync still ask first, and backing out leaves the update waiting. Otherwise a downloaded update installs, staged plugins load, and TablePro opens on your last session.
 
 ## Command line tool
 
 Click **Command Line Tool** for a page that shows whether the `tablepro` command links to this copy of the app, with the Terminal line to install or remove the link. See [Terminal](/integrations/terminal#install) for installation and commands.
+
+## Sidebar
+
+Icons, comments, system databases and schemas, partitions, and row size are also under **View Options**, the button beside the sidebar's filter field, and right-clicking the empty space below the object list reaches the same options. Both places change the same setting.
+
+| Setting | Default | What it does |
+|---------|---------|--------------|
+| **Show connections** | On | The [connections strip](/features/workspace-rail) on the window's leading edge. It appears once more than one connection or database is open |
+| **Show recent tables** | Off | A [Recent section](/features/favorites#recent-tables) at the top of the sidebar |
+| **Default layout** | List | List or Tree, on servers with a database tree. Used when a connection opens, unless you picked a layout for that connection from the **View** menu |
+| **Show icons** | On | A type icon before each object name. Off gives a plain list of names |
+| **Show comments** | On | Database object comments beside tables in the sidebar, in the inspector, and in a grid column header's tooltip |
+| **Show system databases and schemas** | Off | `mysql`, `information_schema`, `master` and the other system databases and schemas in the sidebar tree and its database and schema filters. The database switcher lists them either way |
+| **Show partitions** | On | A partitioned table's partitions listed under it, and how many it holds beside its name |
+| **Row size** | Match System | Match System follows **Sidebar icon size** in **System Settings > Appearance**. Small, Medium, or Large overrides it to fit more objects on screen |
+
+## Tabs
+
+**Enable preview tabs** is on out of the box. Clicking a table opens it in a preview tab that the next click reuses; double-click a table, or select it and press `Return`, to keep its tab. When a preview tab turns permanent on its own is under [Preview tabs](/features/tabs#preview-tabs).
 
 ## Privacy
 

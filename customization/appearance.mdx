@@ -1,13 +1,13 @@
 ---
 title: Appearance
-description: Appearance mode, built-in themes, the Theme Editor, VS Code theme import, theme files, and connection colors
+description: Appearance mode, fonts, built-in themes, the Theme Editor, VS Code theme import, theme files, and connection colors
 ---
 
 Three controls in **Settings > Appearance** decide the colors. **Appearance** picks **System** to follow macOS, or **Light** or **Dark**, and applies to this Mac only. **Light theme** and **Dark theme**, under **Themes**, each hold the theme drawn in that appearance, so setting your dark theme never means leaving Light mode.
 
 <Frame caption="Manage Themes opens the theme list">
-  <img className="block dark:hidden" src="/images/settings-appearance.png" alt="Appearance pane with the System, Light and Dark control, the Light theme and Dark theme popups, and the Manage Themes row" />
-  <img className="hidden dark:block" src="/images/settings-appearance-dark.png" alt="Appearance pane with the System, Light and Dark control, the Light theme and Dark theme popups, and the Manage Themes row" />
+  <img className="block dark:hidden" src="/images/settings-appearance.png" alt="Appearance pane with the System, Light and Dark control, the Light theme and Dark theme popups, the Manage Themes row, and the Editor font and Grid font rows under Fonts" />
+  <img className="hidden dark:block" src="/images/settings-appearance-dark.png" alt="Appearance pane with the System, Light and Dark control, the Light theme and Dark theme popups, the Manage Themes row, and the Editor font and Grid font rows under Fonts" />
 </Frame>
 
 Each theme popup lists only the themes made for its appearance: the built-in ones, then yours after a divider. The two theme choices and your custom themes sync between Macs under **Settings** in [iCloud Sync](/features/icloud-sync); **Appearance** does not. When the theme a popup holds cannot be used on this Mac, for example because its file did not load or has not synced yet, the popup shows the theme in use and says why.
@@ -22,7 +22,18 @@ Controls, Settings, the welcome window, the connection form, sheets and popovers
 
 With Increase Contrast on, the window background goes back to the macOS color and the rest of the theme stays.
 
-Fonts are not part of a theme. The editor font is under **Font** in [Editor settings](/customization/editor-settings#font) and the grid font under **Grid** in [Data settings](/customization/data-settings#grid), and both stay on the Mac you set them on.
+Fonts are not part of a theme. They are under [Fonts](#fonts) on the same pane.
+
+## Fonts
+
+Each row under **Fonts** has a family pop-up, listing the monospaced families installed on your Mac, and a size pop-up from 10 to 24 pt. Both fonts stay on the Mac you set them on and do not sync.
+
+| Setting | Default | Applies to |
+|---------|---------|------------|
+| Editor font | System Mono, 13 pt | The SQL editor, the JSON viewer's Text mode, and the DDL, trigger and import previews. `Cmd+=` and `Cmd+-` change the size, except while a diagram or a data grid has focus |
+| Grid font | System Mono, 13 pt | Grid cells, the inspector, the cell popovers and the Compare row diff. With a data grid focused, `Cmd+=` and `Cmd+-` change the size |
+
+A saved family that is no longer installed stays in its pop-up as "Name (Not Installed)" until you pick another.
 
 ## Built-in themes
 
