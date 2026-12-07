@@ -25,7 +25,7 @@ A line above the transcript names the connection, the session, and what is holdi
 
 Agent mode holds the connection at Safe Mode **Ask First** for as long as the mode is on, whatever level the connection itself is set to. Every `INSERT`, `UPDATE` and `DELETE` the assistant proposes waits on its card for **Run** or **Reject**.
 
-Nothing below **Ask First** is offered while the mode is on: the padlock and **Database > Safe Mode Level** list **Alert** and the levels above it and print the reason underneath, and the padlock's tooltip carries the same sentence. A connection already at Ask First or stricter keeps its own level, and **Read-Only** stays read-only. Leaving Agent mode hands back the level you set, and nothing is written to the connection.
+Nothing below **Ask First** is offered while the mode is on: the toolbar's Safe Mode button and **Database > Safe Mode** list **Ask First** and the choices above it and print the reason underneath, and the button's tooltip carries the same sentence. A connection already at Ask First or stricter keeps its own level, and **Read-Only** stays read-only. Leaving Agent mode hands back the level you set, and nothing is written to the connection.
 
 Each card names the statement and the connection it will run against, and shows the database when the assistant named one. The full request is one click away under the tool name.
 
@@ -89,7 +89,7 @@ A run with no rows to draw says which of three things happened: **No Rows** for 
 
 ## When the connection drops
 
-While the connection [reconnects](/connections#when-a-connection-drops), the conversation stays and the reconnect bar sits above it, with **Cancel**. Once the connection is lost or a connect fails, the column is replaced by the same unavailable screen browsing shows: the error itself, **Manage Connections…**, and **Reconnect** for a connection that dropped or **Try Again** for one that failed. Reconnecting puts the same session and the same transcript back.
+While the connection [reconnects](/connections#when-a-connection-drops), the conversation stays and the reconnect bar sits above it, with **Cancel**. Once the connection is lost or a connect fails, the column is replaced by the same unavailable screen browsing shows: the error itself, **Show Connections**, and **Reconnect** for a connection that dropped or **Try Again** for one that failed. Reconnecting puts the same session and the same transcript back.
 
 ## What Agent mode dims
 
@@ -97,7 +97,7 @@ The tabs, the grid, the editor and the object browser stay where you left them, 
 
 The [toolbar](/features/connection-window#what-each-context-leaves-out) drops Filter, View, the commit control, Run and Stop outright, and dims Back, Forward and any control you added from the palette.
 
-Everything that acts on the window, the connection or the session stays live: **Switch Connection…**, **Close Connection**, **Open Database…**, **Safe Mode Level**, **Release File Lock**, **Mode**, **Undo** and **Redo**, and every command under **File > Session**.
+Everything that acts on the window, the connection or the session stays live: **Switch Connection…**, **Close Connection**, **Open Database…**, **Safe Mode**, **Release File Lock**, **Mode**, **Undo** and **Redo**, and every command under **File > Session**.
 
 `Cmd+W` closes the database or the connection, as it does in a window with no tab left. The tabs behind the conversation are never closed by it.
 
