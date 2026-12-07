@@ -146,7 +146,9 @@ Nothing is inserted, except where the message says rows stay in.
 | *"This connection is read only for external clients."* | The Mac connection's **External Clients** level is Read Only. |
 | *"A transaction is open on this connection. Commit or roll it back in TablePro, then run the shortcut again."* | A query tab holds a transaction open on a Mac connection whose engine allows only one connection, such as DuckDB. |
 | *"This connection's startup commands leave a transaction open…"* | A startup command such as `BEGIN` leaves a transaction open on the Mac connection. |
-| *"…is read-only, so rows cannot be added."* | The iOS connection's safe mode blocks writes. A connection set to Confirm Writes asks first instead. |
+| *"…is read-only, so rows cannot be added."* | The iOS connection's safe mode blocks writes. A connection set to an Ask choice asks first instead. |
+| *"TablePro could not confirm it's you, so no rows were added."* | The iOS connection is set to **Ask with Face ID or Passcode**, and the check was canceled or failed. |
+| *"This connection's Safe Mode checks it's you before a change, and this device has no passcode."* | The same level, on a device with no passcode. Set one in the Settings app. |
 | *"…has no column named …"* | A key in the data matches no column. |
 | *"The data has no values to insert into …"* | Nothing in the data maps to a column. |
 | *"No data was provided to add."* | Both the text field and the file were empty. |

@@ -82,7 +82,7 @@ It also sees your account, your devices with their names, platforms and app vers
 | **Recovery Key Needed** | Your account has no keys yet. **Set Up Recovery Key…** makes them |
 | **Removed from Your Account**, **Keys Couldn't Be Restored** | Nothing personal syncs here. The line under it says to sign out and sign in again |
 
-Under **Some Changes Not Synced**, a Mac on a company server says to ask your administrator to check the server. On tablepro.app, an item changed on the server, sent again in an older version or sent with replaced keys says to report it to security@tablepro.app, and anything else to contact support at hello@tablepro.app. The welcome window links a key state that stops personal sync to this pane.
+Under **Some Changes Not Synced**, a Mac on a company server says to ask your administrator to check the server. On tablepro.app, an item changed on the server, sent again in an older version or sent with replaced keys says to report it to security@tablepro.app, and anything else to contact support at hello@tablepro.app. A key state that stops personal sync also shows in the bar over the welcome window's list, with **Open Sync Settings**.
 
 **Last synced** is the last pass that got through. It stays after you quit, so a Mac that starts offline still shows it. **Sync Now** runs a pass at once; offline, it says "TablePro Sync cannot be reached. Your data stays on this Mac; try again once you are online." iCloud has statuses of its own, on [iCloud Sync](/features/icloud-sync#troubleshooting).
 
@@ -95,18 +95,13 @@ Changes from your own devices apply on this Mac as they arrive, with no approval
 
 A Team Library connection new to this Mac waits whole: it appears once you approve it.
 
-While changes wait, **Status** reads **N changes need your approval** in place of **Up to Date**, with **Review…** under it. The welcome window shows the same line; click it to review. When the status says something else, such as **Syncing…**, the count shows under it. With sync **Off**, Team Library changes that wait get a row of their own.
+While changes wait, **Status** reads **N changes need your approval** in place of **Up to Date**, with **Review…** under it. The bar over the welcome window's list shows the same line, with **Review…**. When the status says something else, such as **Syncing…**, the count shows under it. With sync **Off**, Team Library changes that wait get a row of their own.
 
 [Team Library conflicts](/features/team#library-conflicts) show the same way: **N Team Library conflicts**, with **Resolve…** beside **Review…**. With changes and conflicts both waiting, the changes take the place of **Up to Date** and the conflicts show under them.
 
 <Frame caption="The count takes the place of Up to Date">
   <img className="block dark:hidden" src="/images/sync-status-approvals.png" alt="Sync pane on TablePro Sync whose Status row reads 4 changes need your approval with a Review button, above Last synced Today at 09:41 and Sync Now" />
   <img className="hidden dark:block" src="/images/sync-status-approvals-dark.png" alt="Sync pane on TablePro Sync whose Status row reads 4 changes need your approval with a Review button, above Last synced Today at 09:41 and Sync Now" />
-</Frame>
-
-<Frame caption="On the welcome window, the line sits under the app version">
-  <img className="block dark:hidden" src="/images/sync-approvals-welcome.png" alt="Welcome window sidebar with the TablePro icon and version, the links Sign In, 2 changes need your approval and Support TablePro, and New Connection, Open File and Import at the bottom" />
-  <img className="hidden dark:block" src="/images/sync-approvals-welcome-dark.png" alt="Welcome window sidebar with the TablePro icon and version, the links Sign In, 2 changes need your approval and Support TablePro, and New Connection, Open File and Import at the bottom" />
 </Frame>
 
 **Review…** opens **Changes Waiting for Your Approval**. Each item shows this Mac's value beside the new one. A new item shows only the new values.

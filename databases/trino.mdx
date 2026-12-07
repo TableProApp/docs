@@ -14,7 +14,7 @@ What a write does depends on the catalog's connector, not on TablePro. A stateme
 
 ## Quick setup
 
-Click **New Connection…**, select **Trino** or **Presto**, enter the coordinator host and port, set **Username**, and click **Save & Connect**. A cluster with no authentication needs nothing else, and **Catalog** and **Schema** are optional starting points.
+Click **New Connection…**, select **Trino** or **Presto**, enter the coordinator host and port, set **Username**, and click **Connect**. A cluster with no authentication needs nothing else, and **Catalog** and **Schema** are optional starting points.
 
 <RegistryPlugin name="Trino" plugin="Trino Driver" />
 
@@ -29,7 +29,7 @@ Click **New Connection…**, select **Trino** or **Presto**, enter the coordinat
 | **Schema** | Default schema. Optional |
 | **Auth Method** | **Authentication** section on General. `Username & Password` or `JWT Access Token` |
 | **Password / Access Token** | The credential the chosen method needs: the account password, or the JWT in **Access Token** |
-| **Time Zone** | **Advanced** pane. Optional IANA zone (`America/New_York`) for the session |
+| **Time Zone** | **Advanced** tab. Optional IANA zone (`America/New_York`) for the session |
 
 ## Connection URL
 
@@ -48,7 +48,7 @@ A password or an access token goes only over TLS, as with the Trino JDBC driver.
 | --- | --- |
 | **Username & Password** | HTTP Basic auth, for LDAP or password-file authentication |
 | **JWT Access Token** | The token as a bearer credential |
-| Client certificate | **Certificate** and **Key** under **Client Certificates** on the **SSL/TLS** pane, for mutual TLS. PEM or DER, with an unencrypted RSA or EC (P-256, P-384, P-521) key, and the certificate file may carry its chain. Works with any SSL mode other than Disabled. A key with no certificate is ignored |
+| Client certificate | **Certificate** and **Key** under **Client Certificates** on the **Network** tab, for mutual TLS. PEM or DER, with an unencrypted RSA or EC (P-256, P-384, P-521) key, and the certificate file may carry its chain. Works with any SSL mode other than Disabled. A key with no certificate is ignored |
 
 ## Catalogs, schemas, and tables
 

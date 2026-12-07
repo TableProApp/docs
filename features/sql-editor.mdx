@@ -98,7 +98,7 @@ While a session holds a transaction, a bar above every tab of the connection say
 
 **Database > Transaction > Commit Transaction** and **Database > Transaction > Roll Back Transaction** do what the buttons do, for the database of the tab in front. Neither has a shortcut until you record one in **Settings > Keyboard**.
 
-**Transaction Failed** means a statement inside it failed and it can no longer commit, so only **Roll Back** is offered. On PostgreSQL any failed statement does this, reads included: a typo in a filter leaves nothing to commit. **Roll Back** asks first at every [Safe Mode](/features/safe-mode) level. **Commit** asks what a typed `COMMIT` asks: nothing at **Silent**, a confirmation at the Alert levels, a confirmation and Touch ID at the Safe Mode levels. At **Read-Only** it is hidden, and **Commit Transaction** is dimmed.
+**Transaction Failed** means a statement inside it failed and it can no longer commit, so only **Roll Back** is offered. On PostgreSQL any failed statement does this, reads included: a typo in a filter leaves nothing to commit. **Roll Back** asks first at every [Safe Mode](/features/safe-mode) level. **Commit** asks what a typed `COMMIT` asks: nothing at **Off**, a confirmation at **Ask First**, a confirmation and Touch ID at **Ask with Touch ID or Password**. At **Read-Only** it is hidden, and **Commit Transaction** is dimmed.
 
 Commit and Roll Back act on the connection the bar names. When other work ran there after you clicked, they do nothing and say so: check the transaction and try again.
 
@@ -106,7 +106,7 @@ The server rolls back what a session leaves open, so closing, disconnecting, qui
 
 ### Manual Commit
 
-With **Manual Commit** on, nothing you change is saved until you commit it. A new connection starts with it off. Turn it on in the connection editor's [**Safe Mode**](/connections/connection-form#safe-mode) pane, or choose **Database > Transaction > Manual Commit** while connected: both change the one setting saved with the connection.
+With **Manual Commit** on, nothing you change is saved until you commit it. A new connection starts with it off. Turn it on in the connection editor's [**Safety**](/connections/connection-form#safe-mode) tab, or choose **Database > Transaction > Manual Commit** while connected: both change the one setting saved with the connection.
 
 MySQL, MariaDB, TiDB, OceanBase, Oracle, ClickHouse, Redshift and CockroachDB commit schema and maintenance statements on their own, so Manual Commit is not offered there. The toggle and the menu item are dimmed, with "This database commits schema and maintenance statements on its own, so changes can't wait for Commit." under them, and a connection saved with Manual Commit on runs as if it were off.
 

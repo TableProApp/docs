@@ -3,20 +3,20 @@ title: Safe Mode
 description: Per-connection query execution controls, from no restrictions to full read-only lockdown
 ---
 
-Six levels, one per connection. In the [connection editor](/connections/connection-form#safe-mode), select the **Safe Mode** pane and set **Safe Mode**. The level decides what stands between a query and the server: nothing, a confirmation, Touch ID, or a refusal.
+Set it per connection, on the **Safety** tab of the [connection editor](/connections/connection-form#safe-mode): four choices, and a switch for the two that ask. The level decides what stands between a query and the server: nothing, a confirmation, Touch ID or your password, or a refusal.
 
 ## Levels
 
-| Level | Write queries | Read queries | Authentication |
-|-------|--------------|--------------|----------------|
-| **Silent** | Execute immediately | Execute immediately | None |
-| **Alert** | Confirmation dialog | Execute immediately | None |
-| **Alert (Full)** | Confirmation dialog | Confirmation dialog | None |
-| **Safe Mode** | Confirmation + Touch ID | Execute immediately | Touch ID / password |
-| **Safe Mode (Full)** | Confirmation + Touch ID | Confirmation + Touch ID | Touch ID / password |
+| Choice | Write queries | Read queries | Authentication |
+|--------|--------------|--------------|----------------|
+| **Off** | Execute immediately | Execute immediately | None |
+| **Ask First** | Confirmation dialog | Execute immediately | None |
+| **Ask with Touch ID or Password** | Confirmation + Touch ID | Execute immediately | Touch ID / password |
 | **Read-Only** | Blocked entirely | Execute immediately | None |
 
-New connections start at **Silent**, which is the right choice for a local database you own, or at **Alert** when **Environment** on General is set to **Production** before you pick a level. Move a shared staging connection to **Alert** and anything with real customer data in it to **Safe Mode** or **Read-Only**.
+**Ask for every statement, not only changes**, the switch under the choices, makes either Ask choice ask before reads too, Touch ID included. On a Mac without Touch ID the third choice reads **Ask with Password**.
+
+New connections start at **Off**, which is the right choice for a local database you own, or at **Ask First** when **Environment** on **General** is set to **Production** before you pick a level. Move a shared staging connection to **Ask First** and anything with real customer data in it to **Ask with Touch ID or Password** or **Read-Only**.
 
 Four things the table cannot carry. The confirmation dialog is titled by what it runs, such as **Run 1 Statement That Changes Data?** or **Run 3 Statements?**, and shows every statement whole, syntax highlighted, with a **Copy All** button and a line naming the connection and whatever asked to run it. The statement area grows with the text up to 24 lines, then scrolls, and shrinks on a short screen so the buttons stay in the window. `Return` does nothing there: click **Run**, or press `Escape` to cancel. Touch ID falls back to your macOS password on a Mac without it.
 
@@ -24,13 +24,26 @@ Four things the table cannot carry. The confirmation dialog is titled by what it
   <img className="block dark:hidden" src="/images/safe-mode-confirmation.png" alt="Confirmation dialog over a query tab, showing a fourteen line UPDATE with Cancel and Execute" />
   <img className="hidden dark:block" src="/images/safe-mode-confirmation-dark.png" alt="Confirmation dialog over a query tab, showing a fourteen line UPDATE with Cancel and Execute" />
 </Frame>
- **Silent** is not a free pass: `DROP`, `TRUNCATE`, `CREATE OR REPLACE` of a table, schema or database, `INSERT OVERWRITE`, and a `DELETE` with no `WHERE` still raise the built-in dangerous query warning even there. On an engine without SQL, so do deleting an index, a collection, a table, many items at once or the items a query or prefix matches; deleting one item by its ID is an ordinary write. So does a [Structure](/features/table-structure#saving-changes) save that drops a column, changes a column's type or character set, adds NOT NULL, changes the primary key, adds or rewrites a check constraint, converts a table's existing columns to another character set, or removes a MongoDB field. And **Read-Only** goes past queries to the interface itself, disabling inline cell editing, adding, deleting and duplicating rows, table truncate and drop, and import.
+ **Off** is not a free pass: `DROP`, `TRUNCATE`, `CREATE OR REPLACE` of a table, schema or database, `INSERT OVERWRITE`, and a `DELETE` with no `WHERE` still raise the built-in dangerous query warning even there. On an engine without SQL, so do deleting an index, a collection, a table, many items at once or the items a query or prefix matches; deleting one item by its ID is an ordinary write. So does a [Structure](/features/table-structure#saving-changes) save that drops a column, changes a column's type or character set, adds NOT NULL, changes the primary key, adds or rewrites a check constraint, converts a table's existing columns to another character set, or removes a MongoDB field. And **Read-Only** goes past queries to the interface itself, disabling inline cell editing, adding, deleting and duplicating rows, table truncate and drop, and import.
 
 A statement **Read-Only** blocks in a query tab leaves the tab as it was, under a notice that names the connection, such as "Production is read-only. The statement was not run." When a function call is the reason, the notice says so under that line. **Change Safe Mode…** there opens the level menu, and **Copy Statement** copies what was refused.
 
+### Names in the menus
+
+The toolbar padlock, **Database > Safe Mode Level** and the messages that name a level use six names, one for each choice and switch position:
+
+| Menu name | Connection editor |
+|-----------|-------------------|
+| **Silent** | **Off** |
+| **Alert** | **Ask First** |
+| **Alert (Full)** | **Ask First**, switch on |
+| **Safe Mode** | **Ask with Touch ID or Password** |
+| **Safe Mode (Full)** | **Ask with Touch ID or Password**, switch on |
+| **Read-Only** | **Read-Only** |
+
 ## Connections that are always read-only
 
-A connection that cannot take a write runs at **Read-Only** whatever level it was given. The connection editor shows the level as fixed text, and **Read-Only** is the only level the padlock and **Database > Safe Mode Level** offer. The level you chose stays saved and applies again once the condition no longer holds.
+A connection that cannot take a write runs at **Read-Only** whatever level it was given. The connection editor dims the other choices and the switch, and **Read-Only** is the only level the padlock and **Database > Safe Mode Level** offer. The level you chose stays saved and applies again once the condition no longer holds.
 
 | Connection | Condition |
 |------------|-----------|
@@ -40,7 +53,7 @@ A connection that cannot take a write runs at **Read-Only** whatever level it wa
 
 ## Agent mode raises the level
 
-A connection open in [Agent mode](/features/agent-mode) runs at **Alert** or stricter for as long as the mode is on, so every write the assistant proposes waits for an answer. The level you chose is untouched and applies again on the way out. A connection already at Alert or stricter keeps its own.
+A connection open in [Agent mode](/features/agent-mode) runs at **Ask First** or stricter for as long as the mode is on, so every write the assistant proposes waits for an answer. The level you chose is untouched and applies again on the way out. A connection already at Ask First or stricter keeps its own.
 
 The reason for the floor shows in three places while the mode is on: under the level list, in the padlock's tooltip, and on the line above the agent's transcript.
 
@@ -52,11 +65,11 @@ It does not sit in front of reading metadata. Loading the sidebar, opening a tab
 
 ## What counts as a read
 
-A statement runs as a read only when TablePro can tell for certain that it reads. Anything it cannot tell counts as a write: confirmed at the Alert and Safe Mode levels, blocked at Read-Only.
+A statement runs as a read only when TablePro can tell for certain that it reads. Anything it cannot tell counts as a write: confirmed by the two Ask choices, blocked at Read-Only.
 
 A read can still call a function that writes, such as `SELECT purge_orders()`. At **Read-Only** on PostgreSQL, PGlite, CockroachDB, KingbaseES, MySQL 5.6.5 and later, MariaDB 10.0 and later, SQLite, DuckDB and ClickHouse, the server refuses that write. Every read TablePro runs for you there runs in the engine's own read-only mode: Run, Run Selection, Run All, Explain, opening a table or view with its row counts and page turns, Fetch All Rows, exports, Transfer, Data Compare, Copy Objects and dashboard tiles. Run All then opens no transaction of its own, and a SQL export reads table by table with no snapshot across tables. DuckDB and KingbaseES do this once their plugin in **Settings > Extensions** is updated for this release.
 
-Oracle, Dameng, OceanBase, MySQL before 5.6.5 and MariaDB before 10.0 have no such mode, and their functions can write. At **Read-Only** there, a query that calls a function outside TablePro's list of built-ins is blocked, and so is a raw filter or the filter of an export, a Transfer, a Data Compare or a Copy Objects, before any row is read. The message names the level to switch to: **Alert**, or the lowest level a [configuration profile](#managed-by-an-organization) or Agent mode still offers, and it says the level is held when nothing below Read-Only is offered. Below Read-Only the query counts as a read, so only the two Full levels ask before it runs. The automatic row count of such a browse shows no total. On Oracle, `MATCH_RECOGNIZE` runs: inside it `PREV`, `NEXT`, `FIRST`, `LAST`, `CLASSIFIER` and `MATCH_NUMBER` are the clause's own, and outside it they are your functions.
+Oracle, Dameng, OceanBase, MySQL before 5.6.5 and MariaDB before 10.0 have no such mode, and their functions can write. At **Read-Only** there, a query that calls a function outside TablePro's list of built-ins is blocked, and so is a raw filter or the filter of an export, a Transfer, a Data Compare or a Copy Objects, before any row is read. The message names the level to switch to: **Alert**, or the lowest level a [configuration profile](#managed-by-an-organization) or Agent mode still offers, and it says the level is held when nothing below Read-Only is offered. Below Read-Only the query counts as a read, so it asks first only with **Ask for every statement, not only changes** on. The automatic row count of such a browse shows no total. On Oracle, `MATCH_RECOGNIZE` runs: inside it `PREV`, `NEXT`, `FIRST`, `LAST`, `CLASSIFIER` and `MATCH_NUMBER` are the clause's own, and outside it they are your functions.
 
 Oracle and Dameng also run a function named without parentheses, as in `SELECT purge_orders FROM dual`, when no table the query reads has a column of that name. At **Read-Only** that name is blocked like a call: the database's own catalog says which names the session can call, read again at most once a minute per schema. A name that is a column of a table in the query, or a select-list alias in `ORDER BY`, runs. A dotted name that no table in the query starts, such as `pkg.purge_orders`, is blocked without asking the catalog. When the catalog cannot be read, the query is blocked.
 
@@ -78,7 +91,7 @@ Where a string, a quoted name or a comment ends depends on the engine. A backsla
 
 A padlock in the toolbar carries the current level: open for **Silent**, closed for **Read-Only**, a warning triangle for the two Alert levels and a shield for the two Safe Mode levels. The icon is filled at the two **Full** levels, the ones that also ask before a read. Click it for the levels this connection may run at, with the current one ticked. **Database > Safe Mode Level** is the same list.
 
-Four things can hold the level above the one you chose: a read-only engine, a read-only copy of a [remote database file](/connections/remote-database-files), a [managed policy](#managed-by-an-organization), and [Agent mode](/features/agent-mode). The weaker levels are then left out of both lists, the reason sits under them, and the padlock's tooltip carries the same sentence. Picking the level already in force writes nothing.
+Four things can hold the level above the one you chose: a read-only engine, a read-only copy of a [remote database file](/connections/remote-database-files), a [managed policy](#managed-by-an-organization), and [Agent mode](/features/agent-mode). The weaker levels are then left out of both lists, the reason sits under them, and the padlock's tooltip carries the same sentence. For the first three, the connection editor keeps them in place, dimmed, with the reason under the section. Picking the level already in force writes nothing.
 
 <Frame caption="The padlock reads the level without opening the menu">
   <img className="block dark:hidden" src="/images/safe-mode-toolbar-badge.png" alt="Toolbar padlock with the six Safe Mode levels listed beneath it" />
@@ -126,7 +139,7 @@ An administrator can impose a minimum level through a macOS configuration profil
 |---|---|---|
 | `com.TablePro.policy.minimumSafeModeLevel` | String | `silent`, `alert`, `alertFull`, `safeMode`, `safeModeFull`, or `readOnly` |
 
-The key counts only when the profile forces it; the same key written with `defaults write` sets no floor. A connection set below the floor runs at it, and a stricter choice is left alone: the policy is a floor, never a ceiling. A value TablePro does not recognize imposes no floor at all. While the policy is in force, the padlock, **Database > Safe Mode Level** and the connection form each list only the levels at or above it. The level you chose stays saved and applies again once the profile is removed.
+The key counts only when the profile forces it; the same key written with `defaults write` sets no floor. A connection set below the floor runs at it, and a stricter choice is left alone: the policy is a floor, never a ceiling. A value TablePro does not recognize imposes no floor at all. While the policy is in force, the padlock and **Database > Safe Mode Level** list only the levels at or above it. The connection editor dims the choices below it and names the minimum, such as **at least Ask First, for every statement**. The level you chose stays saved and applies again once the profile is removed.
 
 This is a floor on TablePro's own behavior, not on the database. It stops the app issuing a write; it does not stop the same person connecting with `psql`. Pair it with server-side privileges for anything that has to hold.
 
@@ -134,7 +147,7 @@ This is a floor on TablePro's own behavior, not on the database. It stops the ap
 
 A write from an external client (Raycast, Cursor, Claude Desktop, any MCP client) clears three locks in order:
 
-1. **External Clients** (per connection: **Blocked** / **Read Only** / **Read & Write**), the **Access** setting on the connection editor's [**AI & MCP**](/connections/connection-form#ai-%26-mcp) pane. A Read Only connection rejects a write before the request reaches the database. Reads also use the driver's read-only mode where supported; see [What Read Only allows](/developers#what-read-only-allows).
+1. **External Clients** (per connection: **Blocked** / **Read Only** / **Read & Write**), the **Access** setting under **External Clients** on the connection editor's [**Safety**](/connections/connection-form#external-clients-and-ai) tab. A Read Only connection rejects a write before the request reaches the database. Reads also use the driver's read-only mode where supported; see [What Read Only allows](/developers#what-read-only-allows).
 2. **Token scope** (per integration: `readOnly` / `readWrite` / `fullAccess`), issued by the [pairing flow](/developers/pairing). The effective permission is `MIN(token.scope, connection.externalAccess)`.
 3. **Safe Mode**, per query. Everything on this page then applies, Touch ID prompts and confirmation dialogs included.
 

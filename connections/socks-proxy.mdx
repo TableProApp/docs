@@ -5,7 +5,7 @@ description: Route a database connection through a SOCKS5 proxy, with remote DNS
 
 Leave the database's **Host** and **Port** on **General** exactly as they are. The proxy resolves that name and dials it from its own side. A hostname that exists only inside the private network works, and no DNS query for the database leaves your Mac.
 
-<Frame caption="SOCKS Proxy selected on the SSH & Proxies pane">
+<Frame caption="SOCKS Proxy selected in Connect Via">
   <img className="block dark:hidden" src="/images/socks-proxy-pane.png" alt="Proxy server host and port with a username and password below" />
   <img className="hidden dark:block" src="/images/socks-proxy-pane-dark.png" alt="Proxy server host and port with a username and password below" />
 </Frame>
@@ -38,7 +38,7 @@ When an [Oracle listener redirects](/databases/oracle#listener-redirect-not-foll
 
 <Steps>
   <Step title="Choose the transport">
-    On the **SSH & Proxies** pane, set **Connect Via** to **SOCKS Proxy**. A connection uses one transport, so choosing this one switches off whichever was selected before.
+    On the **Network** tab, set **Connect Via** to **SOCKS Proxy**. A connection uses one transport, so choosing this one switches off whichever was selected before.
   </Step>
   <Step title="Enter the proxy address">
     **Host** and **Port** under **Proxy Server**, plus **Username** and **Password** under **Credentials** if the proxy authenticates.

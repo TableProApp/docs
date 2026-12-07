@@ -3,40 +3,46 @@ title: Managing Connections
 description: Create, organize, and switch database connections
 ---
 
-Press `Cmd+N` anywhere in the app to start a connection. **New Connection…** on the welcome window does the same, and the **Import** menu under it takes one from a URL, [another client](/features/connection-sharing), an exported file, or a [project folder](/features/project-folder-import). Saved connections fill the right side of that window. The search field in its toolbar, focused by `Cmd+F`, matches name, host, database, username, type, tag and group. The window keeps one size and remembers where you left it on screen. Until you save a connection, that side offers **Open Sample Database** instead, plus **Import from Other App…** when a client TablePro imports from is installed.
+Press `Cmd+N` anywhere in the app to start a connection. On the welcome window, **New Connection…** does the same, **Open Sample Database** opens the bundled sample, and **Import Connections…** takes one from a URL, [another client](/features/connection-sharing), an exported file, or a [project folder](/features/project-folder-import). **Window > Welcome to TablePro** (`Cmd+Shift+1`) brings the window back. It resizes, and remembers its size and place.
+
+Saved connections fill the right side of that window. Under each name, a row shows the engine and where it lives: the host, or the folder that holds the file. The toolbar holds the [project](/connections/projects) pop-up, a **Tags** menu that filters the list, a **Sort By** menu, and a search field, focused by `Cmd+F`, that matches name, host, database, username, type, tag and group. Until you save a connection, the list reads **Connect to a Database**, with **Import from Other App…** when a client TablePro imports from is installed.
+
+Sync, key, license and Team Library notices show in one bar over the list, the most serious first, with the button that deals with it. If TablePro cannot read your saved connections, the list says **Can't Read Your Connections** and why, with **Try Again** and **Show in Finder**, and TablePro saves nothing over the file.
 
 <Frame caption="Welcome window">
-  <img className="block dark:hidden" src="/images/welcome-screen.png" alt="Welcome window with the app version and New Connection, Open File and Import on the left, and a search field over an empty connection list offering the sample database" />
-  <img className="hidden dark:block" src="/images/welcome-screen-dark.png" alt="Welcome window with the app version and New Connection, Open File and Import on the left, and a search field over an empty connection list offering the sample database" />
+  <img className="block dark:hidden" src="/images/welcome-screen.png" alt="Welcome window with the app icon, version, New Connection, Open Sample Database and Import Connections on the left, and Connect to a Database with Import from Other App over an empty connection list" />
+  <img className="hidden dark:block" src="/images/welcome-screen-dark.png" alt="Welcome window with the app icon, version, New Connection, Open Sample Database and Import Connections on the left, and Connect to a Database with Import from Other App over an empty connection list" />
 </Frame>
 
 ## Create a connection
 
 <Steps>
   <Step title="Pick a database type">
-    The **Choose a Database** sheet groups drivers as Relational, Document, Key-Value, Analytical, Wide-Column, Cloud Native, Coordination & Config, and Other, and filters as you type. Picking a driver badged **Not Installed** offers the download before the editor opens. See [Plugins](/features/plugins).
+    The New Connection sheet opens on the window you are in. It lists drivers under Relational, Files, Cloud, Analytics, Key-Value and Document, and Other, and the search field filters as you type. Select one and click **Continue**. A driver that is not installed yet has an **Install** button in its row, and **Continue** reads **Install and Continue**. See [Plugins](/features/plugins).
   </Step>
   <Step title="Fill in the connection details">
-    The editor opens on **General**, which holds the host, port, and credentials, with the cursor in **Host**. The other panes in its sidebar hold the transport, SSL, appearance, Safe Mode and the rest; see [Connection form](/connections/connection-form).
+    The form opens in the same sheet, on **General**, which holds the host, port, and credentials, with the cursor in **Host**. The **Network**, **Safety** and **Advanced** tabs hold the transport, SSL, Safe Mode and the rest; see [Connection form](/connections/connection-form). **Back** returns to the list of types.
   </Step>
   <Step title="Click Test Connection">
-    The result shows beside the button, such as **Connected to MySQL 8.4.3 in 38 ms**. A failed test names the step that failed, and its info button opens the driver's own message. For errors the driver recognizes a diagnostic sheet appears instead, with suggested fixes and **Copy Diagnostic Info**.
+    The result shows beside the button, such as **Connected to MySQL 8.4.3 in 38 ms**. A failed test names the step that failed, and its **Details** link opens the driver's own message. For errors the driver recognizes a diagnostic sheet appears instead, with suggested fixes and **Copy Diagnostic Info**.
   </Step>
-  <Step title="Click Save & Connect">
-    The connection is saved and the window opens on it. **Save** alone keeps it without connecting.
+  <Step title="Click Connect">
+    The connection is saved and the window opens on it. **Save Without Connecting**, in the **More** menu beside **Cancel**, keeps it without connecting.
   </Step>
 </Steps>
 
 <Frame caption="Database type chooser">
-  <img className="block dark:hidden" src="/images/database-type-chooser.png" alt="Database type chooser" />
-  <img className="hidden dark:block" src="/images/database-type-chooser-dark.png" alt="Database type chooser" />
+  <img className="block dark:hidden" src="/images/database-type-chooser.png" alt="New Connection sheet listing database types under Relational, with a search field, Import from URL, Cancel and Continue" />
+  <img className="hidden dark:block" src="/images/database-type-chooser-dark.png" alt="New Connection sheet listing database types under Relational, with a search field, Import from URL, Cancel and Continue" />
 </Frame>
 
 Every driver's default port, and which of SSH tunnel, SSL/TLS, Cloudflare Tunnel, Cloud SQL Proxy, and SOCKS Proxy it accepts, is in the [connection form reference](/connections/connection-form#which-drivers-get-which-transports).
 
 ### Import from URL
 
-Paste a connection string instead of typing the fields. Click **Import from URL…** in the chooser sheet footer, paste, check the parsed preview, and click **Import**. The editor opens filled in, ready to save. A URL pasted into **Host** in an open editor fills it the same way; see [Pasting a connection URL](/connections/connection-form#pasting-a-connection-url). Schemes, query parameters, and the `+ssh` form are in the [Connection URL Reference](/connections/urls).
+Paste a connection string instead of typing the fields. Paste it into the New Connection sheet's search field, or anywhere in its list, and a bar reads **Detected PostgreSQL URL**, naming the URL's database type, with **Use URL**. Click it, or **Continue** with that type selected, and the form opens filled in, ready to save.
+
+**Import from URL…** at the bottom left of the sheet turns it into the **Import from URL** page: paste into **URL**, check what it read under **Found in the URL**, and click **Continue**. **Back** returns to the list of types. **Import from URL…** on the welcome window's **Import Connections…** menu, and **File > Import > Import from URL…**, open this page directly. A URL pasted into **Host** in an open editor fills it the same way; see [Pasting a connection URL](/connections/connection-form#pasting-a-connection-url). Schemes, query parameters, and the `+ssh` form are in the [Connection URL Reference](/connections/urls).
 
 <Frame caption="Import from URL sheet with parsed preview">
   <img className="block dark:hidden" src="/images/import-from-url.png" alt="Import from URL" />
@@ -57,15 +63,15 @@ A confirmation alert names the target first. Matching a saved connection on type
 
 ## Organize connections
 
-The **Appearance** pane of the connection editor holds **Icon**, **Color**, **Tags** and **Group**. Give two connections to the same engine different icons, such as a flame for production, to tell them apart at a glance. The color tints the toolbar while the connection is open.
+**Appearance**, at the end of the connection editor's **General** tab, holds **Color**, **Icon**, **Group** and **Tags**. Give two connections to the same engine different icons, such as a flame for production, to tell them apart at a glance. The color tints the toolbar while the connection is open.
 
-<Frame caption="Color, tags and group on the Appearance pane">
+<Frame caption="Color, tags and group under Appearance">
   <img className="block dark:hidden" src="/images/connection-customization.png" alt="The Appearance pane with an Icon well, a Color menu, a Tags field and a Group menu" />
   <img className="hidden dark:block" src="/images/connection-customization-dark.png" alt="The Appearance pane with an Icon well, a Color menu, a Tags field and a Group menu" />
 </Frame>
 
 <Tip>
-Red for production, green for development. On production, set **Safe Mode** to **Read-Only** on the **Safe Mode** pane to block accidental writes. See [Safe Mode](/features/safe-mode).
+Red for production, green for development. On production, choose **Read-Only** on the **Safety** tab to block accidental writes. See [Safe Mode](/features/safe-mode).
 </Tip>
 
 | | How it works |

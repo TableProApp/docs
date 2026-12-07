@@ -11,7 +11,7 @@ One connection is one database, reached over Google's REST API: no host, no port
 
 ## Quick setup
 
-Click **Create Connection…**, select **Spanner**, pick an auth method, fill in Project ID, Instance ID and Database, then click **Save & Connect**.
+Click **New Connection…**, select **Spanner**, pick an auth method, fill in Project ID, Instance ID and Database, then click **Connect**.
 
 ## Connection settings
 
@@ -24,7 +24,7 @@ Click **Create Connection…**, select **Spanner**, pick an auth method, fill in
 | **Service Account Key** | Service account only | A `.json` key file path, or the key JSON itself |
 | **OAuth Client ID**, **OAuth Client Secret** | OAuth only | From Google Cloud Console > APIs & Services > Credentials |
 | **OAuth Refresh Token** | No | OAuth only. Tried before the token saved by sign-in |
-| **REST Endpoint** | No | **Advanced** pane. Empty means `https://spanner.googleapis.com` |
+| **REST Endpoint** | No | **Advanced** tab. Empty means `https://spanner.googleapis.com` |
 
 A custom **REST Endpoint** has to be an `https` address under `googleapis.com`, such as a regional or Private Service Connect endpoint. Credentials are never sent anywhere else. Any Spanner version works; it is a managed service.
 

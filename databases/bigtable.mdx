@@ -11,7 +11,7 @@ Every row comes back in ascending key order, with its key in `_key` and one colu
 
 ## Quick setup
 
-Click **New Connection…**, select **Google Cloud Bigtable**, pick an **Auth Method**, then click **Save & Connect**.
+Click **New Connection…**, select **Google Cloud Bigtable**, pick an **Auth Method**, then click **Connect**.
 
 The instance name in the toolbar moves between the project's instances without reconnecting, and an open tab stays on the instance it opened on. See [Tabs](/features/tabs#where-a-tab-points).
 
@@ -23,7 +23,7 @@ The instance name in the toolbar moves between the project's instances without r
 | **Service Account Key** | A path to the JSON key file, or the JSON pasted in. Stored in the Keychain |
 | **Project ID** | The Google Cloud project. Empty takes the project the key names. Under Application Default Credentials, empty takes the credentials file's project, then `GOOGLE_CLOUD_PROJECT` |
 | **Instance ID** | The Bigtable instance. Empty opens the instance whose ID sorts first |
-| **App Profile ID** | **Advanced** pane. Routes reads and writes through that app profile. The instance's default profile when empty |
+| **App Profile ID** | **Advanced** tab. Routes reads and writes through that app profile. The instance's default profile when empty |
 
 **Project ID** and **Instance ID** stand in for a host, a port and the Database field. Any instance connects, no connection URL opens one, and [SSH Tunnel](/connections/ssh-tunneling) is not offered.
 
