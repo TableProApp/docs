@@ -81,6 +81,10 @@
       "destination": "/customization/settings"
     },
     {
+      "source": "/customization/sidebar-and-tabs",
+      "destination": "/customization/general-settings"
+    },
+    {
       "source": "/features/quick-switcher",
       "destination": "/features/open-quickly"
     },
@@ -427,7 +431,6 @@
               "customization/appearance",
               "customization/notifications",
               "customization/connection-settings",
-              "customization/sidebar-and-tabs",
               "customization/editor-settings",
               "customization/data-settings"
             ]

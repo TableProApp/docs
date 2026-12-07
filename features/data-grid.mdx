@@ -94,7 +94,7 @@ Rules belong to the table, scoped to the connection, database, and schema, and f
 
 Drag a border to resize a column, or double-click it to fit the content; **Size to Fit** and **Size All Columns to Fit** on the header menu do the same. A fitted column stops at half the visible grid width.
 
-Point at a header for the column's type and, with **Show comments** on in [Sidebar & Tabs settings](/customization/sidebar-and-tabs#objects), its comment.
+Point at a header for the column's type and, with **Show comments** on in [General settings](/customization/general-settings#sidebar), its comment.
 
 Hide columns from **View > Columns** or from the header menu. **View > Columns** works in the Data and JSON views: it checks each column on show, and carries **Show All Columns**, **Hide All Columns** and **Reset Columns**. A hidden column is not fetched, so hiding a large one makes the table load faster; the primary key and the sorted column are fetched either way. On a schemaless store the menu lists every field the grid can draw, including ones that turn up only in later documents.
 
@@ -315,7 +315,7 @@ SQL Server, Oracle, SpatiaLite, Teradata, Trino, Presto, Spanner, Cassandra and 
 
 Double-click a cell, or press `Return` on it, to edit it in place. A value that holds a line break, or runs past 256 characters, opens in a larger editor anchored to the cell instead: `Return` saves, `Option+Enter` starts a new line and `Escape` cancels. `Option+Enter` while editing in the cell moves the text into that editor. In a grid you cannot edit, the same gestures open the value in a viewer. Nothing reaches the database until you save, and [Change Tracking](/features/change-tracking) covers the type-specific editors, the row operations, and what a Save runs.
 
-With the grid focused, `Cmd+=` and `Cmd+-` make its text bigger or smaller. They change **Font size** in [data settings](/customization/data-settings#grid), so every grid, the inspector and the cell popovers follow, and the size is kept between launches.
+With the grid focused, `Cmd+=` and `Cmd+-` make its text bigger or smaller. They change the size of **Grid font** in [Appearance settings](/customization/appearance#fonts), so every grid, the inspector and the cell popovers follow, and the size is kept between launches.
 
 NULL renders as styled `NULL` text. That text, the date format, row height, row numbers, and alternate row backgrounds are [data settings](/customization/data-settings). Every shortcut the grid answers to, and how to rebind it, is in [Keyboard Shortcuts](/features/keyboard-shortcuts).
 

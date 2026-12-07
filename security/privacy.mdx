@@ -18,7 +18,7 @@ Turn off app usage data in the privacy settings if you do not want to send it. M
 | [AI model catalog](#the-ai-model-catalog), Mac, Linux and Windows | `updates.tablepro.app` | Only when a provider's model list loads; no provider on a fresh install |
 | [iCloud sync](#icloud-sync) | Your iCloud account | Off; **Settings > Sync** |
 | [TablePro Sync](#tablepro-sync) | `api.tablepro.app`, or your organization's server | Off; **Settings > Sync** |
-| [MCP clients](#the-mcp-server) | Local HTTP and a private Unix socket | Off; **Settings > MCP** |
+| [MCP clients](#the-mcp-server) | Local HTTP and a private Unix socket | Off; **Settings > AI** |
 | [Accounts and Team Library](#accounts-and-the-team-library) | `api.tablepro.app` | Account requests after sign-in; content uploads when published |
 | [Shared links](#shared-links) | `api.tablepro.app`; link pages on `s.tablepro.app` | Only when you open a share sheet, create or revoke a link, or open one |
 | [Database connections](#your-database-connections) | Your configured servers | When you connect |
@@ -95,7 +95,7 @@ A chat turn carries:
 - The connection's [AI Rules](/features/ai-assistant#per-connection-ai-rules) text, if you wrote any.
 - Any images you paste into the composer, and the conversation so far.
 
-In Edit and Agent modes the model calls `execute_query` itself, and the rows it gets back become part of the conversation, so they go to the provider on the next turn. Those results are capped by the row limits in **Settings > MCP**: 500 rows by default, 10,000 at most.
+In Edit and Agent modes the model calls `execute_query` itself, and the rows it gets back become part of the conversation, so they go to the provider on the next turn. Those results are capped by the row limits in **Settings > AI**: 500 rows by default, 10,000 at most.
 
 Per connection, the **Policy** picker under **AI** on the connection editor's **Safety** tab takes **Use Default**, **Always Allow**, **Ask Each Time**, or **Never**. The app-wide default is **Ask Each Time**, which asks once per connection per chat session before the first send. **Never** blocks the chat panel and external AI tool calls against that connection.
 
@@ -138,7 +138,7 @@ It is off by default, and nothing starts it while the **MCP server** switch is o
 1. A token on every request. One that arrives without an `Authorization` header is refused, from your own Mac too, and no setting changes that.
 2. The token's scope and its connection allowlist.
 3. The connection's **External Clients** level: **Blocked**, **Read Only** (the default for a new connection), or **Read & Write**. The effective permission is the lower of that and the token's scope.
-4. The connection's AI **Policy** of **Never**, its [Safe Mode](/features/safe-mode) level, and the **Approval** setting under **Settings > MCP**, which decides how often a client is asked before it reaches a connection.
+4. The connection's AI **Policy** of **Never**, its [Safe Mode](/features/safe-mode) level, and the **Approval** setting under **Settings > AI**, which decides how often a client is asked before it reaches a connection.
 
 Loopback-only describes where the server binds, not everything that can reach it. The server returns CORS headers for two remote origins, `claude.ai` and `app.cursor.com`, so a page you have open there can call your local server from your own browser. The four gates above are what stands between such a call and your data, and the first one means a page without a token gets nothing.
 

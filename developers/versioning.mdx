@@ -78,7 +78,7 @@ the specification froze, for `-33000` and above; a client that matched on the ol
 updating once. The current table is in [MCP Protocol](/developers/mcp-protocol#errors).
 
 The default port is not the port on every Mac. The user can set another under
-**Settings > MCP**, and when `23508` is taken at start the server binds a free port instead.
+**Settings > AI**, and when `23508` is taken at start the server binds a free port instead.
 Treat the port as a setting that defaults to `23508`; the pane's **Status** row shows the one in use.
 
 ### The tablepro command and the app's identity
@@ -118,7 +118,7 @@ These can change in any release, without notice:
   available through public HTTP. See [Revoking a token](/developers/pairing#revoking-a-token).
 - The [handshake file and private socket](/developers/mcp-protocol#local-socket-and-handshake). Use the bundled
   `tablepro-mcp` bridge, which finds the server on its own, or connect over HTTP to the port on the
-  **Status** row in **Settings > MCP**, `23508` by default.
+  **Status** row in **Settings > AI**, `23508` by default.
 - The connections file at `~/Library/Application Support/TablePro/connections.json`. List
   connections with `list_connections` or AppleScript instead.
 - The preferences in `~/Library/Preferences/com.TablePro.plist`, including the connection groups
@@ -126,7 +126,7 @@ These can change in any release, without notice:
 - Keychain items the app writes, such as connection passwords and token hashes.
 - The app's SQLite databases. Read query history with `search_query_history`, and the audit log at
   `mcp-audit.db` in the **MCP Activity** window.
-- Token storage. Tokens are managed in **Settings > MCP**.
+- Token storage. Tokens are managed in **Settings > AI**.
 - Where the app is installed.
 
 The [directory](/developers/listing-policy#rules) refuses an integration that reads the files,

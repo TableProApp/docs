@@ -6,8 +6,8 @@ description: Connection checks, the query timeout, recent connections, linked fo
 **Settings > Connections** holds what every connection shares. One connection can override the query timeout on its own **Advanced** tab.
 
 <Frame caption="The Connections pane">
-  <img className="block dark:hidden" src="/images/settings-connections.png" alt="Connections pane with Check open connections, Query timeout, the Recent Connections section, and the Linked Folders and Trusted Links rows" />
-  <img className="hidden dark:block" src="/images/settings-connections-dark.png" alt="Connections pane with Check open connections, Query timeout, the Recent Connections section, and the Linked Folders and Trusted Links rows" />
+  <img className="block dark:hidden" src="/images/settings-connections.png" alt="Connections pane with Check open connections, Query timeout, the Recent Connections section, the Credential Profiles and SSH Profiles rows, and the Linked Folders and Trusted Links rows" />
+  <img className="hidden dark:block" src="/images/settings-connections-dark.png" alt="Connections pane with Check open connections, Query timeout, the Recent Connections section, the Credential Profiles and SSH Profiles rows, and the Linked Folders and Trusted Links rows" />
 </Frame>
 
 ## Connection checks
@@ -33,6 +33,10 @@ On InfluxDB and Typesense such a read is one HTTP response that lasts as long as
 ## Recent connections
 
 **Show recent connections** is on out of the box and puts a [Recent section](/connections#organize-connections) in the welcome window and **Switch Connection**. Turning it off hides the section and keeps the history. **Clear Recent**, on the **Connection history** row, forgets it, which also starts sorting by **Last Connected** over. The switch and the history both stay on this Mac.
+
+## Profiles
+
+**Credential Profiles** and **SSH Profiles** open the profile lists; each row shows how many profiles there are. See [Credential Profiles](/connections/credential-profiles) and [SSH Profiles](/connections/ssh-profiles).
 
 ## Linked folders
 

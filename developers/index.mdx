@@ -94,7 +94,7 @@ lower Safe Mode, such as with `safeModeLevel=0`, only for local development data
 directory page says so.
 
 Each request lands in the activity log with the token behind it, and a statement is stored as a
-SHA-256 digest rather than as text. Open **Settings > MCP** and click **View Activity** to
+SHA-256 digest rather than as text. Open **Settings > AI** and click **View Activity** to
 read it.
 
 ### What Read Only allows
@@ -107,7 +107,7 @@ not turn an approved read into a write: the driver receives it as read-only.
 The driver uses the engine's read-only mode where supported. Some engines still allow session or
 temporary-object changes; others depend on command checks and the database login's privileges.
 The note under **External Clients** on the connection editor's **Safety** tab describes that engine's limit. Use a
-login that can only read when that limit matters. Update the driver in **Settings > Extensions**
+login that can only read when that limit matters. Update the driver in **Settings > Plugins**
 to get its current enforcement.
 
 A read that needs its own read-only transaction fails while the session has a transaction open.

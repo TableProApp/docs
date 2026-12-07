@@ -5,16 +5,16 @@ description: Built-in Model Context Protocol server that lets AI clients query y
 
 Use the bundled `tablepro-mcp` bridge to connect an AI client to your saved connections. The bridge and the `tablepro` command use a private Unix socket. Direct HTTP clients use `127.0.0.1`. Neither listener opens to your network.
 
-This page covers the **Settings > MCP** pane. The protocol itself, the tool catalog, the prompts and the token model live under [Developers](/developers).
+This page covers the MCP sections of **Settings > AI**, under **MCP Server**. The protocol itself, the tool catalog, the prompts and the token model live under [Developers](/developers).
 
 <Frame caption="MCP server settings">
-  <img className="block dark:hidden" src="/images/mcp-settings.png" alt="MCP pane with the MCP server switch on, a Running status, Connect a Client and View Activity buttons, and the Access section with Approval and Tokens" />
-  <img className="hidden dark:block" src="/images/mcp-settings-dark.png" alt="MCP pane with the MCP server switch on, a Running status, Connect a Client and View Activity buttons, and the Access section with Approval and Tokens" />
+  <img className="block dark:hidden" src="/images/mcp-settings.png" alt="AI pane at the MCP Server section with the MCP server switch on, a Running status, Connect a Client and View Activity buttons, and the Access section with Approval and Tokens" />
+  <img className="hidden dark:block" src="/images/mcp-settings-dark.png" alt="AI pane at the MCP Server section with the MCP server switch on, a Running status, Connect a Client and View Activity buttons, and the Access section with Approval and Tokens" />
 </Frame>
 
 ## Starting and stopping
 
-Open **Settings > MCP** and turn on **MCP server**. The **Status** row underneath is how you check it before touching a client config: it reads **Running on port 23508**, or **Stopped**, or **Couldn't start** with the reason below it. **Try Again** beside a failure starts the server again. **Status**, **Clients**, **Activity** and the **Access** and **Server** sections show only while the switch is on; **Outside MCP Servers** shows either way.
+Open **Settings > AI** and turn on **MCP server**. The **Status** row underneath is how you check it before touching a client config: it reads **Running on port 23508**, or **Stopped**, or **Couldn't start** with the reason below it. **Try Again** beside a failure starts the server again. **Status**, **Clients**, **Activity** and the **Access** and **Server** sections show only while the switch is on; **Outside MCP Servers**, the last row of the pane, shows either way. All of them stay on the pane while **Enable AI features** is off.
 
 With the toggle off, nothing starts the server. A client that launches the bundled `tablepro-mcp` bridge gets "The TablePro MCP server is turned off" within a second instead of a timeout, and pairing an extension stops at the same message with **Open MCP Settings**. With the toggle on and a server that fails to start, the bridge reports that failure instead of a timeout.
 
@@ -51,27 +51,26 @@ The first time a client reaches one of your connections, TablePro asks. **Approv
 |---|---|
 | **Ask Every Time** | Every call that names a connection asks first |
 | **Ask Once for Each Connection** | The first call asks, and the answer is kept for that client until you forget it. The default |
-| **Never Ask** | Connections are reached without asking |
+| **Allow Without Asking** | Connections are reached without asking |
 
-Leave it at **Ask Once for Each Connection** unless a client runs unattended, in which case **Never
-Ask** stops the prompt from waiting for someone who is not there. Click **Approved connections**,
+Leave it at **Ask Once for Each Connection** unless a client runs unattended, in which case **Allow
+Without Asking** stops the prompt from waiting for someone who is not there. Click **Approved connections**,
 under **Approval**, for the approvals already given, each with **Forget**; **Forget All** clears them
 after a confirmation. A row names the connection and the client it was given to: a token's name,
 **Built-in CLI** for the bundled bridge, or [**Claude Agent**](/features/ai-assistant#claude-agent).
 
-**Default AI policy** shows under **Access** too, read only. **Change…** beside it opens the AI pane,
-where it is set.
+**Default AI policy** is under **Policy**, on the same pane above **MCP Server**.
 
 A call that spans connections never asks. Searching query history or listing open tabs without
 naming a connection covers only the connections the client reaches without a question: every one at
-**Never Ask**, and otherwise those whose AI policy is **Always Allow**, plus, at **Ask Once for Each
+**Allow Without Asking**, and otherwise those whose AI policy is **Always Allow**, plus, at **Ask Once for Each
 Connection**, the ones you already allowed for that client. A call that names the connection asks as
 usual.
 
 Approval decides only whether you are asked. It grants nothing: a connection **Blocked** for
 external clients stays blocked, a **Read Only** one stays read only, a connection whose AI policy is
 **Never** is refused, and [Safe Mode](/features/safe-mode#external-clients) still confirms
-destructive statements. **Never Ask** is not a way to skip any of those.
+destructive statements. **Allow Without Asking** is not a way to skip any of those.
 
 The question always arrives as a dialog on your Mac, never through the client. A client that could
 answer it in its own interface could also answer it without asking you, and this is the gate that
