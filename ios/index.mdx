@@ -310,7 +310,7 @@ After `BEGIN` in **Query**, a bar sits at the bottom of every section until the 
 | --- | --- |
 | **Off** | Commits at once |
 | **Ask First** | Asks first |
-| **Ask with Face ID or Passcode** | Asks first, without checking it's you |
+| **Ask with Face ID or Passcode** | Asks first, then checks it's you |
 | **Read-Only** | Hidden |
 
 **Transaction Failed** means a PostgreSQL statement inside it failed, and the server keeps none of it. Only **Roll Back** is offered, and a typed `COMMIT` rolls it back as well.
