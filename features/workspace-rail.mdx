@@ -1,26 +1,32 @@
 ---
 title: Connections strip
-description: Switch between every connection and database you have open from a narrow strip on the leading edge of the window
+description: Switch between every connection and database you have open from the strip on the leading edge of the window
 ---
 
-Click an icon in the strip down the leading edge and you land back where you left off, on the tab you last used there. Each icon is one connection plus a database in it, and each has its own tabs, so two connections make two icons and moving one to a second database makes three. Clicking an entry shows its tabs, returns you to the one you last used there, and closes nothing.
+The strip down the leading edge lists every connection you have open, with the databases you opened in each under it. Click a row and you land back where you left off, on the tab you last used there. Each database you open is an entry with its own tabs, so two connections make two entries and moving one to a second database makes three. Clicking an entry shows its tabs, returns you to the one you last used there, and closes nothing.
 
-<Frame caption="The connections strip beside the object browser, with two connections open">
+<Frame caption="The connections strip beside the object browser, one connection with two databases open">
   <img className="block dark:hidden" src="/images/workspace-rail.png" alt="Connections strip" />
   <img className="hidden dark:block" src="/images/workspace-rail-dark.png" alt="Connections strip" />
 </Frame>
 
 The strip is on by default and appears once a second entry exists. Hide it with **View > Hide Connections**, `Cmd+Option+0`, or **Settings > Sidebar & Tabs > Show connections**. A hidden strip stays hidden when a connection goes down.
 
-## What an entry shows
+## What a row shows
 
-The icon is the database engine's symbol on a rounded tile, the same tile the welcome window and the connection switcher draw. A connection you gave a color fills the tile with it. The first line under the icon names the connection, the second names the database or schema it browses, and each line shortens in the middle when long. To read more of a long name, drag the line between the strip and the object browser to widen the strip, up to 240 points. New windows open the strip at its last saved width. Hovering gives the full connection name, engine, host, database or schema, color, and any state or transaction the entry carries, with its cause; VoiceOver reads all of it but the host. The entry you are in is highlighted, in each window separately.
+Each connection has one row: the database engine's symbol on a rounded tile, the same tile the welcome window and the connection switcher draw, then the connection name, with its environment, such as **Staging**, below it. A connection you gave a color fills the tile with it. With two or more databases open, each has a row of its own under the connection, a database symbol and its name. With one, the connection's row stands for it and names the database on its second line.
 
-On servers that group objects by schema, an entry stands for a schema. On an engine that switches neither databases nor schemas, such as SQLite or Redis, a connection has one entry and one line, the connection name.
+Clicking a connection row opens the database you last used on that connection; clicking a database row opens that one. The row you are in is highlighted, in each window separately. Hovering gives the full connection name, engine, host, database or schema, environment, and any state or transaction, with its cause; VoiceOver reads all of it but the host.
+
+On servers that group objects by schema, a row stands for a schema. On an engine that switches neither databases nor schemas, such as SQLite or Redis, a connection has one row.
+
+## A narrow strip
+
+Drag the line between the strip and the object browser to set its width, from about 90 points up to 240. Below about 160 points, the width at which a tile, a name and a state mark fit, the strip shows tiles only: one per database, the name of the database or schema under each, shortened in the middle when long. A connection's tiles sit closer together than the next connection's, so each connection reads as one stack. The width is shared by every window and kept across launches; the strip first opens at 206 points. The narrow widths follow the sidebar icon size in **System Settings > Appearance**.
 
 ## Connection state
 
-A mark before the name carries the state, and the welcome window and the connection switcher show the same marks. Shape tells the states apart, not only color.
+A mark at the trailing end of a connection's row carries the state, on the tile's corner when the strip shows tiles only. The welcome window and the connection switcher show the same marks. Shape tells the states apart, not only color.
 
 | Mark | State | What to do |
 |------|-------|------------|
@@ -49,17 +55,21 @@ Each entry keeps its own tabs. Clicking one shows its tabs and returns you to th
 
 Moving between schemas inside one database, such as PostgreSQL's, keeps the entry and its tabs. Tables of the same name in two schemas are told apart by their schema-qualified tab titles.
 
-On PostgreSQL, Redshift, and CockroachDB every database entry keeps its own server connection, so moving between two entries reconnects nothing and leaves each database's open transaction and temp tables where they were. Closing an entry closes its connection and rolls back a transaction still open there, so it asks first when there is one, with **Commit**, **Roll Back** and **Cancel**. A badge on the corner of the entry's icon marks a transaction: an orange hourglass while one is open, a red warning triangle once a statement in it failed and only a rollback is left. On other engines the badge marks every entry of the connection, since one connection holds the transaction for all of them.
+On PostgreSQL, Redshift, and CockroachDB every database entry keeps its own server connection, so moving between two entries reconnects nothing and leaves each database's open transaction and temp tables where they were. Closing an entry closes its connection and rolls back a transaction still open there, so it asks first when there is one, with **Commit**, **Roll Back** and **Cancel**. A mark at the end of the database's row, or on its tile's corner, shows a transaction: an orange hourglass while one is open, a red warning triangle once a statement in it failed and only a rollback is left. On other engines the mark shows on every database of the connection, since one connection holds the transaction for all of them.
 
-The strip takes the keyboard too. Click into it, then use the arrow keys to move the highlight. Type the start of a connection, database, or schema name to jump to it, and press `Return` to open the entry.
+The strip takes the keyboard too. Click into it, or choose **View > Focus > Focus Connections**, then use the arrow keys to move the highlight. Type the start of a connection, database, or schema name to jump to it, and press `Return` to open the row.
 
-More entries than fit the window means the strip scrolls, and it settles on whole entries rather than halfway through one. Switching to an entry that is off screen brings it into view.
+More rows than fit the window means the strip scrolls. Switching to an entry that is off screen brings it into view, and a strip showing tiles only settles on whole tiles rather than halfway through one.
+
+## Opening another connection
+
+The **+** button under the strip opens **Open Connection…**, the searchable list of your connections, **New Connection…**, and **Welcome to TablePro**.
 
 ## Windows
 
 One window hosts every connection you have open, and the tab strip below the toolbar lists only the tabs of the entry you are on: one connection and one database, or one schema on servers that group objects by schema. Opening a table or query on a connection already open adds a tab there rather than opening a second window.
 
-To put two connections side by side, right-click an entry and choose **Open in New Window**. It moves with its tabs, its session, and anything unsaved. The item is absent when the window has no other connection left to show.
+To put two connections side by side, right-click an entry and choose **Open in New Window**, or drag its row out of the window and let go. It moves with its tabs, its session, and anything unsaved. Neither works when the window has no other connection left to show.
 
 On a live connection the same menu opens **Server Dashboard** and **Query Insights** for that connection, switching to it first. Server Dashboard is listed only on servers that have one, and neither is listed while the connection is in [Agent mode](/features/agent-mode).
 
@@ -67,7 +77,7 @@ A first window opens at 1200x800 and goes no smaller than 720x480; later windows
 
 ## Closing and disconnecting
 
-Right-click an entry and choose **Close Database “\<name\>”** to close that database: its tabs go, its entry goes, and the connection keeps everything it has open elsewhere. Unsaved work in those tabs is confirmed first, and the strip lands on the next entry. Middle-clicking does the same without the menu, and so does `Cmd+W` while the strip holds the keyboard, or while the entry you are on has no tab left. On servers that group objects by schema the item reads **Close Schema “\<name\>”**.
+Right-click a database row and choose **Close Database “\<name\>”** to close that database: its tabs go, its entry goes, and the connection keeps everything it has open elsewhere. Unsaved work in those tabs is confirmed first, and the strip lands on the next entry. Middle-clicking a database row does the same without the menu, and so does `Cmd+W` while the strip holds the keyboard, or while the entry you are on has no tab left. On servers that group objects by schema the item reads **Close Schema “\<name\>”**. A connection row with databases under it names no single one, so its menu has no Close Database item and a middle-click there does nothing.
 
 **Close Connection “\<name\>”**, below it, closes the whole connection: every tab across every database it has open, its session, and all of its entries. The window closes too if that was its last connection, and **File > Close Connection** does the same for the connection on screen. A connection down to one entry has nothing else left, so closing that entry closes it. Nothing is lost for good: reopen the connection, from the connection list or **Database > Switch Connection…**, and its tabs come back as they were.
 
@@ -75,7 +85,7 @@ Right-click an entry and choose **Close Database “\<name\>”** to close that 
 
 ## Reordering
 
-Drag entries to arrange them. The order is shared by every window, kept across launches, and an entry returns to its slot when you reopen it. Until you drag anything, entries follow the order their connections opened, one connection's databases grouped by name, and a connection you disconnect keeps its place. Reopening the last session keeps that order.
+Drag a connection's row to move the connection, with every database under it. Drag a database's row to move it among that connection's databases; it does not leave its connection. With tiles only, a connection's single tile moves the connection, and one of several tiles moves within its stack. The order is shared by every window, kept across launches, and an entry returns to its slot when you reopen it. Until you drag anything, connections follow the order they opened, one connection's databases grouped by name, and a connection you disconnect keeps its place. Reopening the last session keeps that order.
 
 Deleting a connection takes its entries out of the saved order. The rest is kept to 500 entries, dropping the ones you no longer have open, oldest first, so a database renamed or dropped on the server does not hold a slot forever.
 
@@ -84,6 +94,7 @@ Deleting a connection takes its entries out of the saved order. The rest is kept
 | Action | Shortcut |
 |--------|----------|
 | Toggle connections | `Cmd+Option+0` |
+| Focus connections | `Ctrl+Cmd+Option+0` |
 | Show previous connection | `Ctrl+Cmd+Up` |
 | Show next connection | `Ctrl+Cmd+Down` |
 
