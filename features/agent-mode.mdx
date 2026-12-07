@@ -23,9 +23,9 @@ A line above the transcript names the connection, the session, and what is holdi
 
 ## Writes wait for you
 
-Agent mode holds the connection at Safe Mode **Alert** for as long as the mode is on, whatever level the connection itself is set to. Every `INSERT`, `UPDATE` and `DELETE` the assistant proposes waits on its card for **Run** or **Reject**.
+Agent mode holds the connection at Safe Mode **Ask First** for as long as the mode is on, whatever level the connection itself is set to. Every `INSERT`, `UPDATE` and `DELETE` the assistant proposes waits on its card for **Run** or **Reject**.
 
-Nothing below **Alert** is offered while the mode is on: the padlock and **Database > Safe Mode Level** list the levels at or above it and print the reason underneath, and the padlock's tooltip carries the same sentence. A connection already at Alert or stricter keeps its own level, and **Read-Only** stays read-only. Leaving Agent mode hands back the level you set, and nothing is written to the connection.
+Nothing below **Ask First** is offered while the mode is on: the padlock and **Database > Safe Mode Level** list **Alert** and the levels above it and print the reason underneath, and the padlock's tooltip carries the same sentence. A connection already at Ask First or stricter keeps its own level, and **Read-Only** stays read-only. Leaving Agent mode hands back the level you set, and nothing is written to the connection.
 
 Each card names the statement and the connection it will run against, and shows the database when the assistant named one. The full request is one click away under the tool name.
 

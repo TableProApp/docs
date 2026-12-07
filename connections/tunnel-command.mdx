@@ -14,7 +14,7 @@ A `kubectl port-forward` running in a terminal is a window you cannot close for 
 
 <Steps>
   <Step title="Choose the transport">
-    On the **SSH & Proxies** pane, set **Connect Via** to **Tunnel Command**. A connection uses one transport, so choosing this one switches off whichever was selected before.
+    On the **Network** tab, set **Connect Via** to **Tunnel Command**. A connection uses one transport, so choosing this one switches off whichever was selected before.
   </Step>
   <Step title="Pick a method">
     Set **Method**. **kubectl port-forward** and **AWS SSM Session** ask for the two or three things that vary. **Custom Command** takes a command line.
@@ -71,7 +71,7 @@ Substitution happens after the split, so a value carrying a space stays a single
 
 The process is held for the life of the connection and killed with its whole process group on disconnect, which is what takes an `aws ssm` session's helper down with it. If it exits on its own while the connection is still open, the connection starts it again and [reconnects](/connections#when-a-connection-drops), with its rows still on screen. That covers an SSM session hitting its idle timeout and a `kubectl port-forward` losing its pod.
 
-The local port shares the connection's **Connect Timeout** on the **Advanced** pane, which uses 30 seconds
+The local port shares the connection's **Connect Timeout** on the **Advanced** tab, which uses 30 seconds
 when empty. Past that deadline the connect fails, and the error carries the last lines the command
 printed to standard error, which is usually where the real reason is.
 

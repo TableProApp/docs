@@ -113,14 +113,14 @@ Every engine follows one rule: reads, plus the commands that change data. Anythi
 
 ### Tool calling
 
-In Edit and Agent modes each tool call appears as a card in the reply. Read-only tools run immediately. Write tools wait for **Run**, for **Always Allow** (which lets that one tool run on that one connection without asking from then on, and syncs with the connection over iCloud), or for **Reject**, which hands the model an error result and lets it carry on. To take an **Always Allow** back, click **Forget** beside the tool under **Policy** on the connection editor's [AI & MCP](/connections/connection-form#ai-%26-mcp) pane, then **Save**.
+In Edit and Agent modes each tool call appears as a card in the reply. Read-only tools run immediately. Write tools wait for **Run**, for **Always Allow** (which lets that one tool run on that one connection without asking from then on, and syncs with the connection over iCloud), or for **Reject**, which hands the model an error result and lets it carry on. To take an **Always Allow** back, click **Forget** beside the tool under **Policy** on the connection editor's [**Safety**](/connections/connection-form#external-clients-and-ai) tab, then **Save**.
 
 <Frame caption="Per-card tool approval">
   <img className="block dark:hidden" src="/images/ai-chat-tool-approval.png" alt="Per-card tool approval" />
   <img className="hidden dark:block" src="/images/ai-chat-tool-approval-dark.png" alt="Per-card tool approval" />
 </Frame>
 
-Safe Mode **Silent** auto-approves write tools and **Read-Only** auto-denies them, an **Always Allow** one too. Destructive operations are the exception: `confirm_destructive_operation` always needs a click, Silent does not auto-approve it, its card has no **Always Allow**, and the model must pass the verbatim phrase `I understand this is irreversible`.
+Safe Mode **Off** auto-approves write tools and **Read-Only** auto-denies them, an **Always Allow** one too. Destructive operations are the exception: `confirm_destructive_operation` always needs a click, Off does not auto-approve it, its card has no **Always Allow**, and the model must pass the verbatim phrase `I understand this is irreversible`.
 
 **Stop Generating** does not stop a write the database is already running. The write runs to the end, and the tool result in the reply says it may have been applied: check before you run it again.
 
@@ -178,7 +178,7 @@ The reply comes back as a walkthrough. Optimize and Fix diff your statement agai
 
 ## Per-connection AI rules
 
-Pin plain-text context to a connection so the AI sees it every turn: open the connection's editor, select **AI & MCP**, and fill in **AI Rules**. Use it for what the schema cannot show, like `Always filter orders by deleted_at IS NULL` or `Never select users.ssn`. The text joins the system prompt and syncs with the connection over iCloud.
+Pin plain-text context to a connection so the AI sees it every turn: open the connection's editor, click the **Safety** tab, and fill in **AI Rules**. Use it for what the schema cannot show, like `Always filter orders by deleted_at IS NULL` or `Never select users.ssn`. The text joins the system prompt and syncs with the connection over iCloud.
 
 ## Inline suggestions
 
@@ -201,4 +201,4 @@ Every message carries a system prompt built from **Settings > AI > Context**, so
 
 Apple Intelligence runs inside macOS and sends nothing over the network. Ollama, llama.cpp, and MLX run on your own machine, so nothing reaches a third party. Every other provider is a network call to that vendor under the terms of your account with them.
 
-Per connection, **Policy** under **AI** on the connection editor's **AI & MCP** pane takes **Use Default**, **Always Allow**, **Ask Each Time**, or **Never**. A change applies to an open connection from the next message or tool call. The app-wide default is **Default AI policy** under **Privacy** in **Settings > AI**, **Ask Each Time** out of the box: the chat asks before its first message on a connection, and one **Allow** covers every chat and the inline suggestions on that connection until it disconnects. **Never** also blocks external AI tool calls against that connection. External clients such as Raycast and Claude Desktop reach the same tools through the [MCP server](/features/mcp), bounded by the connection's **External Clients** level and the token's scope.
+Per connection, **Policy** under **AI** on the connection editor's **Safety** tab takes **Use Default**, **Always Allow**, **Ask Each Time**, or **Never**. A change applies to an open connection from the next message or tool call. The app-wide default is **Default AI policy** under **Privacy** in **Settings > AI**, **Ask Each Time** out of the box: the chat asks before its first message on a connection, and one **Allow** covers every chat and the inline suggestions on that connection until it disconnects. **Never** also blocks external AI tool calls against that connection. External clients such as Raycast and Claude Desktop reach the same tools through the [MCP server](/features/mcp), bounded by the connection's **External Clients** level and the token's scope.

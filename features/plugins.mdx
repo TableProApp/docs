@@ -5,7 +5,7 @@ description: Install database drivers and Parquet export from the plugin registr
 
 import DriverCounts from "/snippets/driver-counts.mdx";
 
-Pick a database type badged **Not Installed** in the chooser and the download runs before the connection opens, with no restart. Parquet export installs the same way from the Export dialog.
+Select a database type whose driver is not installed in the New Connection sheet and click **Install and Continue**: the download runs before the form opens, with no restart. Parquet export installs the same way from the Export dialog.
 
 <DriverCounts />
 
@@ -58,11 +58,11 @@ These install from the registry when you need them:
 
 A registry plugin installs where you need it:
 
-- A database type badged **Not Installed** in the connection chooser.
+- **Install** beside a database type in the New Connection sheet, or **Install and Continue** with the type selected. The row shows the progress, with a button that cancels it.
 - A `.duckdb` file opened from Finder, which asks for the DuckDB driver.
 - **Install Parquet Export…** at the end of the format menu in the Export dialog. Parquet is selected once the download finishes.
 
-A sheet shows the download and then the install. **Cancel**, or Escape, stops the download and leaves nothing behind; once the install step starts it runs to the end. **Settings > Extensions** shows the same install at the top of the pane, with its own **Cancel**.
+Elsewhere, a sheet shows the download and then the install. **Cancel**, or Escape, stops the download and leaves nothing behind; once the install step starts it runs to the end. **Settings > Extensions** shows the same install at the top of the pane, with its own **Cancel**.
 
 On a Mac with no network, install from a file: drag a `.tableplugin` or `.zip` onto **Settings > Extensions**, or click **Install from File…** at the bottom of the pane, which takes several files at once. The original file stays where it was, and installing one file opens its plugin's page. A file for a plugin that is already loaded replaces it the next time TablePro starts. User-installed plugins live in `~/Library/Application Support/TablePro/Plugins`.
 

@@ -87,7 +87,7 @@ AppleScript has no token. macOS asks the sending app for Automation permission i
 connection's **External Clients** level and Safe Mode apply exactly as they do over MCP. The AI
 policy does not: it governs the assistant, not other apps.
 
-A database URL that matches no saved connection opens at **Silent** unless it sets
+A database URL that matches no saved connection opens at **Off** unless it sets
 `safeModeLevel`: `1` asks before each write and `2` refuses writes. A URL that matches a saved
 connection runs at that connection's own level and ignores the parameter. A listed integration may
 lower Safe Mode, such as with `safeModeLevel=0`, only for local development databases, and its
@@ -106,7 +106,7 @@ not turn an approved read into a write: the driver receives it as read-only.
 
 The driver uses the engine's read-only mode where supported. Some engines still allow session or
 temporary-object changes; others depend on command checks and the database login's privileges.
-The note under **External Clients** on the connection editor's **AI & MCP** pane describes that engine's limit. Use a
+The note under **External Clients** on the connection editor's **Safety** tab describes that engine's limit. Use a
 login that can only read when that limit matters. Update the driver in **Settings > Extensions**
 to get its current enforcement.
 

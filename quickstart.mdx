@@ -13,7 +13,7 @@ The welcome window offers **Open Sample Database**, a bundled Chinook SQLite fil
   </Step>
 
   <Step title="Create a connection">
-    Click **New Connection…** in the welcome window, pick a type in the **Choose a Database** sheet, then click **Continue**. A type badged **Not Installed** downloads its driver before the editor opens, with no restart.
+    Click **New Connection…** in the welcome window, pick a type in the New Connection sheet, then click **Continue**. For a type whose driver is not installed yet, the button reads **Install and Continue** and downloads the driver first, with no restart.
 
     <Frame caption="Pick a database type">
       <img
@@ -29,12 +29,12 @@ The welcome window offers **Open Sample Database**, a bundled Chinook SQLite fil
     </Frame>
 
     <Tip>
-    Already have a connection URL, another client's connections, or a repository with a `.env`? The **Import** menu under **New Connection…** takes all three. See [Switching to TablePro](/switching).
+    Already have a connection URL, another client's connections, or a repository with a `.env`? The welcome window's **Import Connections…** menu takes all three. A URL pasted into the sheet's search field works too. See [Switching to TablePro](/switching).
     </Tip>
   </Step>
 
   <Step title="Fill in the form, test it, save it">
-    The editor opens on **General** with the cursor in **Host**. Leave it empty for `localhost`; the port starts at the engine's default. Name and Username are optional: an empty name takes the suggestion shown in the field, and an empty username the database's own default. SQLite asks for a `.sqlite` or `.db` file instead of a host, with no credentials.
+    The form opens in the same sheet, on **General** with the cursor in **Host**. Leave it empty for `localhost`; the port starts at the engine's default. Name and Username are optional: an empty name takes the suggestion shown in the field, and an empty username the database's own default. SQLite asks for a `.sqlite` or `.db` file instead of a host, with no credentials.
 
     <Frame caption="PostgreSQL connection form">
       <img
@@ -49,7 +49,7 @@ The welcome window offers **Open Sample Database**, a bundled Chinook SQLite fil
       />
     </Frame>
 
-    Click **Test Connection** on the bar along the bottom. A line such as **Connected to PostgreSQL 16.4 in 42 ms** appears beside it. Now click **Save & Connect**.
+    Click **Test Connection** on the bar along the bottom. A line such as **Connected to PostgreSQL 16.4 in 42 ms** appears beside it. Now click **Connect**.
 
     <Frame caption="Test Connection succeeded">
       <img

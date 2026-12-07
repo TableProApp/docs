@@ -19,7 +19,7 @@ Pick a `.duckdb` file to open a database, or a `.parquet`, `.csv`, `.tsv`, `.jso
     Leave **Connection Type** on **Local File** and click **Choose…**, or **New…** to name a `.duckdb` file that does not exist yet. Type `:memory:` in the field instead for a database that lasts as long as the session.
   </Step>
   <Step title="Connect">
-    Click **Save & Connect**.
+    Click **Connect**.
   </Step>
 </Steps>
 
@@ -36,7 +36,7 @@ Pick a `.duckdb` file to open a database, or a `.parquet`, `.csv`, `.tsv`, `.jso
 | `.parquet`, `.csv`, `.tsv`, `.json`, `.jsonl`, `.ndjson`, also gzip or zstd compressed | An in-memory database holding two read-only views over the file, one named `file` and one named after the file. A path that does not exist is reported instead of created |
 | `:memory:` | An empty database, discarded on disconnect |
 
-In Local File mode the path is the whole connection, and it is required; the form shows no host, port or Database field, and the editor has no **SSH & Proxies** pane.
+In Local File mode the path is the whole connection, and it is required; the form shows no host, port or Database field, and the editor has no **Network** tab.
 
 Double-click a `.duckdb` or `.ddb` file in Finder to open it here. `.parquet` files list TablePro under **Open With** rather than taking the association; to make a double-click open them here, select one in Finder, press `Cmd+I`, set **Open with** to TablePro, and click **Change All…**. `.csv`, `.tsv`, `.json` and `.ndjson` open from the connection form only.
 
@@ -56,9 +56,9 @@ Quack is DuckDB's client-server protocol, served by `quack_serve`. Set **Connect
 | **CA Certificate** | Under Verify Identity only. The PEM file of the CA that signed the server's certificate. Optional |
 | **Certificate Fingerprint** | Under Verify Fingerprint only. The SHA-256 fingerprint of the server's certificate. Required |
 
-**Save & Connect** attaches the remote to an in-memory DuckDB. Reach it through the alias: `SELECT * FROM remotedb.main.orders`. **Token**, **SSL Mode** and the certificate fields are all the connection uses: a remote session reads no secret saved with `CREATE PERSISTENT SECRET` in `~/.duckdb/stored_secrets`, so a token or pin stored there for the server has no effect.
+**Connect** attaches the remote to an in-memory DuckDB. Reach it through the alias: `SELECT * FROM remotedb.main.orders`. **Token**, **SSL Mode** and the certificate fields are all the connection uses: a remote session reads no secret saved with `CREATE PERSISTENT SECRET` in `~/.duckdb/stored_secrets`, so a token or pin stored there for the server has no effect.
 
-For a server this Mac cannot reach directly, Remote mode adds an **SSH & Proxies** pane with [SSH Tunnel](/connections/ssh-tunneling), [Cloudflare Tunnel](/connections/cloudflare-tunnel), [SOCKS Proxy](/connections/socks-proxy) and [Tunnel Command](/connections/tunnel-command). **Host** and **Port** stay the server's own, named as the far end of the tunnel reaches it: `localhost` for a server on the SSH server itself. Then pick the SSL Mode from [Through a tunnel](#through-a-tunnel).
+For a server this Mac cannot reach directly, Remote mode adds a **Network** tab with [SSH Tunnel](/connections/ssh-tunneling), [Cloudflare Tunnel](/connections/cloudflare-tunnel), [SOCKS Proxy](/connections/socks-proxy) and [Tunnel Command](/connections/tunnel-command). **Host** and **Port** stay the server's own, named as the far end of the tunnel reaches it: `localhost` for a server on the SSH server itself. Then pick the SSL Mode from [Through a tunnel](#through-a-tunnel).
 
 <Info>
 The macOS build links neither the `quack` extension nor `httpfs`, which carries HTTPS under every SSL Mode but Verify Fingerprint. DuckDB downloads each from `extensions.duckdb.org` the first time a connection needs it and caches it under `~/.duckdb`, so that connect needs to reach that host.
@@ -73,7 +73,7 @@ Set **Connection Type** to **MotherDuck** and paste an access token, which Mothe
 | **Access Token** | Required. Kept in the Keychain, never in the connection's URL |
 | **Database** | One database, `my_db`, or a share, `_share/<name>/<id>`. Leave it empty to attach every database in the account's workspace |
 
-**Save & Connect** attaches MotherDuck to an in-memory DuckDB and lands on the named database, or on the account's default when **Database** is empty: `my_db` on a new account. Each MotherDuck database is a database in the sidebar, and `Cmd+K` moves between them. Files listed under **Attached Databases** on the **Advanced** pane attach beside them, so a local table and a cloud one join in one query.
+**Connect** attaches MotherDuck to an in-memory DuckDB and lands on the named database, or on the account's default when **Database** is empty: `my_db` on a new account. Each MotherDuck database is a database in the sidebar, and `Cmd+K` moves between them. Files listed under **Attached Databases** on the **Advanced** tab attach beside them, so a local table and a cloud one join in one query.
 
 The first connect downloads the `motherduck` extension, about 80 MB, from `extensions.duckdb.org` and `ext.motherduck.com`. Every connect after that still checks `api.motherduck.com`.
 
@@ -98,7 +98,7 @@ A connection opens one database named after the file: `analytics.duckdb` becomes
 ATTACH 'warehouse.duckdb' AS warehouse;
 ```
 
-Press `Cmd+K` to move between them, in place, with no reconnect. An `ATTACH` typed in the editor lasts until the next connect. To keep a file attached, add it under **Attached Databases** on the connection's **Advanced** pane: every connect attaches it again, named after its file without the extension, and a file that is missing is named in a warning while the rest attach. With **Open the File Read-Only** on, they attach read-only as well. `system` and `temp` are hidden, and with them `information_schema` and `pg_catalog`.
+Press `Cmd+K` to move between them, in place, with no reconnect. An `ATTACH` typed in the editor lasts until the next connect. To keep a file attached, add it under **Attached Databases** on the connection's **Advanced** tab: every connect attaches it again, named after its file without the extension, and a file that is missing is named in a warning while the rest attach. With **Open the File Read-Only** on, they attach read-only as well. `system` and `temp` are hidden, and with them `information_schema` and `pg_catalog`.
 
 Any connection can also read a file straight from SQL:
 
@@ -111,7 +111,7 @@ SELECT * FROM read_parquet('analytics.parquet');
 
 One process writes a DuckDB file at a time, and the lock lasts as long as the connection. While a tab is open on `sales.duckdb`, `duckdb sales.duckdb` in a terminal is refused, and so is a notebook, a dbt run, or a second TablePro window.
 
-Three ways out, on the connection's **Advanced** pane:
+Three ways out, on the connection's **Advanced** tab:
 
 | Setting | What happens | Pick this when |
 |---|---|---|
@@ -301,7 +301,7 @@ The file under **CA Certificate** starts like PEM, and DuckDB still rejected it.
 
 ### Verify Identity does not work through a tunnel
 
-**SSL Mode** is Verify Identity and the **SSH & Proxies** pane has a tunnel selected. DuckDB dials the tunnel on `127.0.0.1`, so the certificate would be checked against that rather than the server's name. Set **SSL Mode** to **Verify Fingerprint**, or to **Required (skip verify)**.
+**SSL Mode** is Verify Identity and **Connect Via** on the **Network** tab has a tunnel selected. DuckDB dials the tunnel on `127.0.0.1`, so the certificate would be checked against that rather than the server's name. Set **SSL Mode** to **Verify Fingerprint**, or to **Required (skip verify)**.
 
 ### Automatic does not work through a tunnel to …
 

@@ -18,7 +18,7 @@ Unlike MySQL, PostgreSQL will not connect without a **Database**, and a connecti
 | **Username** | - | Not pre-filled; most servers use `postgres`. Empty signs in as your macOS login name |
 | **Database** | - | **Required** |
 
-Fill in the form and click **Save & Connect**. For remote servers use [SSH tunneling](/connections/ssh-tunneling); Google Cloud SQL instances can connect through the [Cloud SQL Auth Proxy](/connections/cloud-sql-proxy).
+Fill in the form and click **Connect**. For remote servers use [SSH tunneling](/connections/ssh-tunneling); Google Cloud SQL instances can connect through the [Cloud SQL Auth Proxy](/connections/cloud-sql-proxy).
 
 Any server from 9.1 on works. A feature the server predates stays out of the sidebar and the structure editor:
 
@@ -36,7 +36,7 @@ Any server from 9.1 on works. A feature the server predates stays out of the sid
 
 ## Unix socket
 
-A server on this Mac listens on a socket as well as a port, and a server with `listen_addresses = ''` listens only there. Set **Address** to **Unix Socket** and enter the folder that holds the socket in **Socket**. Host leaves the form, and so does the **SSH & Proxies** pane, since only a direct connection reaches the socket.
+A server on this Mac listens on a socket as well as a port, and a server with `listen_addresses = ''` listens only there. Set **Address** to **Unix Socket** and enter the folder that holds the socket in **Socket**. Host leaves the form, and so does **Connect Via**, since only a direct connection reaches the socket.
 
 The socket file is named after the port, `.s.PGSQL.5432` for port `5432`, so **Port** stays and picks the server. Entering the file itself, such as `/tmp/.s.PGSQL.5433`, saves its folder and sets **Port** from the name. The server lists its folders:
 
@@ -53,7 +53,7 @@ The **Socket** field suggests both. The note under it names the socket file and 
 
 A `local` line in `pg_hba.conf` decides who signs in. With `peer`, leave **Username** empty to sign in as your macOS login name.
 
-No SSL Mode applies: a socket connection never leaves this Mac, so the **SSL/TLS** pane leaves the sidebar. Backup and restore reach the server through the same socket, and `~/.pgpass` matches it the way `psql` does: the `/tmp` folder as `localhost`, any other folder by its path.
+No SSL Mode applies: a socket connection never leaves this Mac, so **SSL Mode** leaves the form, and the editor has no **Network** tab. Backup and restore reach the server through the same socket, and `~/.pgpass` matches it the way `psql` does: the `/tmp` folder as `localhost`, any other folder by its path.
 
 ## Connection URL
 

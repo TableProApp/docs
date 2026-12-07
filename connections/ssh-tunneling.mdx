@@ -14,7 +14,7 @@ flowchart LR
 
 <Steps>
   <Step title="Turn the tunnel on">
-    In the connection editor, select **SSH & Proxies** in the sidebar and set **Connect Via** to **SSH Tunnel**. A connection uses one transport, so choosing this one switches off whichever was selected before.
+    In the connection editor, click the **Network** tab and set **Connect Via** to **SSH Tunnel**. A connection uses one transport, so choosing this one switches off whichever was selected before.
   </Step>
   <Step title="Name the SSH server">
     Under **Server**, fill in **Host**, **Port** (22 by default), and **Username**. With `~/.ssh/config` entries present, a **Config Host** menu sits above them; an alias picked there takes the place of **Host**.
@@ -30,7 +30,7 @@ flowchart LR
   </Step>
 </Steps>
 
-To share one SSH config across connections, choose **Save These as a Profile…** from the **SSH Profile** menu, or pick a saved profile there; see [SSH Profiles](/connections/ssh-profiles). To fill the fields from a string instead, paste a `scheme+ssh://` URL into the [Import from URL…](/connections/urls#ssh-tunnel-format) sheet.
+To share one SSH config across connections, choose **Save These as a Profile…** from the **SSH Profile** menu, or pick a saved profile there; see [SSH Profiles](/connections/ssh-profiles). To fill the fields from a string instead, paste a `scheme+ssh://` URL into [Import from URL](/connections/urls#ssh-tunnel-format).
 
 <Frame caption="Reusing a saved SSH profile">
   <img className="block dark:hidden" src="/images/ssh-tunnel-config.png" alt="SSH & Proxies pane with SSH Tunnel selected and a saved profile chosen in the SSH Profile menu" />

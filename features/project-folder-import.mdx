@@ -18,7 +18,7 @@ Point TablePro at a checkout and it reads the database settings out of the confi
     Each row shows the database type, host, port, user, and database, plus the file and key behind it. Select one and click **Continue**.
   </Step>
   <Step title="Review and save">
-    The connection form opens filled in. Nothing is saved and nothing connects until you click **Save**.
+    The connection form opens filled in. Nothing is saved and nothing connects until you click **Connect**, or choose **Save Without Connecting** from the **More** menu.
   </Step>
 </Steps>
 
@@ -36,7 +36,7 @@ Passwords are never displayed. A row says **Password found** when the file has o
 | Host and port assumed | The file had credentials but no address, so `127.0.0.1` and the default port were used. |
 | No published port, may be unreachable | A Compose service with no `ports:` mapping, so your Mac may not reach it. |
 
-A connection starts at the **Alert** [Safe Mode](/features/safe-mode) level rather than Silent when `prod`, `production`, or `live` appears as a whole word in the file path, the host, or the database name.
+A connection starts at the **Ask First** [Safe Mode](/features/safe-mode) level rather than **Off** when `prod`, `production`, or `live` appears as a whole word in the file path, the host, or the database name.
 
 ## Files it reads
 

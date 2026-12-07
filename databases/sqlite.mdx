@@ -7,7 +7,7 @@ To start a new database, click **New…** beside the file path, name the file, a
 
 ## Quick setup
 
-Click **New Connection…**, select **SQLite**, pick the file with **Choose…** or name a new one with **New…**, and click **Save & Connect**. There is no host, port, or credential to fill in. The driver ships inside TablePro with its own SQLite 3.53.4, whatever macOS version you run, so there is no server version to match.
+Click **New Connection…**, select **SQLite**, pick the file with **Choose…** or name a new one with **New…**, and click **Connect**. There is no host, port, or credential to fill in. The driver ships inside TablePro with its own SQLite 3.53.4, whatever macOS version you run, so there is no server version to match.
 
 `.db`, `.db3`, `.s3db`, `.sl3`, `.sqlite`, `.sqlite3`, and `.sqlitedb` files list TablePro under Finder's **Open With**, as an alternate handler rather than the default one. To make a double-click open them here, select one in Finder, press `Cmd+I`, set **Open with** to TablePro, and click **Change All…**.
 
@@ -51,7 +51,7 @@ Change the schema outside TablePro, such as a migration that adds a table, and t
 
 ## Attached databases
 
-A schema split across files, such as `app.db`, `auth.db` and `audit.db`, fits in one connection. Open the connection's **Advanced** pane, click **Attach Database…** under **Attached Databases**, and choose the other files. Each one is named after its file without the extension, so `auth.db` attaches as `auth`. Type over the name at the start of its row to change it; `main` and `temp` are taken. Each row's circled-ellipsis menu holds **Change File…**, **Move Up**, **Move Down** and **Remove**.
+A schema split across files, such as `app.db`, `auth.db` and `audit.db`, fits in one connection. Open the connection's **Advanced** tab, click **Attach Database…** under **Attached Databases**, and choose the other files. Each one is named after its file without the extension, so `auth.db` attaches as `auth`. Type over the name at the start of its row to change it; `main` and `temp` are taken. Each row's circled-ellipsis menu holds **Change File…**, **Move Up**, **Move Down** and **Remove**.
 
 ```sql
 SELECT u.email, e.action
@@ -68,14 +68,14 @@ A file that is missing when the connection opens is named in a warning at the to
 A database built with sqlite-vec, SpatiaLite or another loadable extension cannot be read until that extension is loaded: a statement touching its tables fails with `no such module: vec0` or `no such function: ST_AsText`.
 
 <Steps>
-  <Step title="Open the connection's Advanced pane">
-    Right-click the connection in the welcome window, choose **Edit…**, and select **Advanced** in the sidebar. A new connection from **File > New Connection…** has the same pane.
+  <Step title="Open the connection's Advanced tab">
+    Right-click the connection in the welcome window, choose **Edit…**, and click the **Advanced** tab. A new connection from **File > New Connection…** has the same tab.
   </Step>
   <Step title="Add the library">
     Click **Add Extension…** under **Extensions** and choose the file: `vec0.dylib` from a [sqlite-vec release](https://github.com/asg017/sqlite-vec/releases), or `/opt/homebrew/lib/mod_spatialite.dylib` after `brew install libspatialite`. The file panel hides `/opt`: press `Cmd+Shift+G` in the panel and type the folder. To point a row at another file later, choose **Change File…** from its circled-ellipsis menu.
   </Step>
   <Step title="Save and connect">
-    Click **Save**, then connect. The extension's functions and virtual tables answer in the editor, the sidebar and the Structure tab.
+    Click **Save**, then connect, or **Connect** on a new connection. The extension's functions and virtual tables answer in the editor, the sidebar and the Structure tab.
   </Step>
 </Steps>
 
@@ -108,7 +108,7 @@ A release built for the other processor fails with `mach-o file, but is an incom
 
 ## A database on another machine
 
-On the **Location** pane, **Location** set to **Remote Server over SSH** points the connection at a database on an SSH server, and the **Open** menu under the path decides how it is reached. **On the Server** runs your statements on the server against the live file, so reads and writes land on the database the server's own programs are using. **As a Read-Only Copy** fetches a snapshot over SFTP and opens it on this Mac, and the original is never touched.
+On the **Network** tab, **Location** set to **Remote Server over SSH** points the connection at a database on an SSH server, and the **Open** menu under the path decides how it is reached. **On the Server** runs your statements on the server against the live file, so reads and writes land on the database the server's own programs are using. **As a Read-Only Copy** fetches a snapshot over SFTP and opens it on this Mac, and the original is never touched.
 
 On the Server needs `python3` on the host, which every mainstream cloud image already carries, and nothing is installed. The read-only copy needs only SFTP, and it runs at Safe Mode [**Read-Only**](/features/safe-mode#connections-that-are-always-read-only). See [Remote Database Files](/connections/remote-database-files).
 
