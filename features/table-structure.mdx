@@ -7,29 +7,28 @@ import StagedUntilSave from "/snippets/staged-until-save.mdx";
 
 This is a DDL editor with a grid in front of it. Rename a column, add an index, change a key, and what you get is a pending `ALTER TABLE` you can read before it runs; the table on the server is untouched until you apply it.
 
-<Frame caption="Every section on one page, with the inspector editing what is selected">
-  <img className="block dark:hidden" src="/images/table-structure.png" alt="The Definition tab of a MySQL orders table: Columns, Indexes, Foreign Keys and Check Constraints stacked with their counts, each with + and − under its table, beside the inspector editing a column just added, with Name, Type, Nullable, Default, Generated, Expression, Primary Key and Comment" />
-  <img className="hidden dark:block" src="/images/table-structure-dark.png" alt="The Definition tab of a MySQL orders table: Columns, Indexes, Foreign Keys and Check Constraints stacked with their counts, each with + and − under its table, beside the inspector editing a column just added, with Name, Type, Nullable, Default, Generated, Expression, Primary Key and Comment" />
+<Frame caption="One kind of definition at a time, with the inspector editing what is selected">
+  <img className="block dark:hidden" src="/images/table-structure.png" alt="The Columns item of a PostgreSQL orders table: the switcher reading Columns, Indexes, Foreign Keys, Checks, Triggers and DDL, a filter field with the column count, and the columns filling the pane with + and − under them" />
+  <img className="hidden dark:block" src="/images/table-structure-dark.png" alt="The Columns item of a PostgreSQL orders table: the switcher reading Columns, Indexes, Foreign Keys, Checks, Triggers and DDL, a filter field with the column count, and the columns filling the pane with + and − under them" />
 </Frame>
 
 Open a table and switch the result view to **Structure**, or right-click it in the sidebar and choose **Show Structure**.
 
-The tabs are **Definition**, **Triggers**, **DDL**, and **Parts** (ClickHouse only). **Triggers** is hidden on an engine without triggers, such as Redshift.
+The switcher at the top reads **Columns**, **Indexes**, **Foreign Keys**, **Check Constraints**, **Triggers**, **DDL**, and **Parts** (ClickHouse only). An item the engine has no concept of is hidden: ClickHouse has no Foreign Keys, Redis no Check Constraints, Redshift no Triggers.
 
-## Definition tab
+## Columns, indexes, foreign keys and check constraints
 
-**Definition** is one scrolling page of four sections: **Columns**, **Indexes**, **Foreign Keys** and **Check Constraints**. A section the engine has no concept of is hidden: ClickHouse has no Foreign Keys, Redis no Check Constraints. Each section has a disclosure triangle, a count, its own table, and its own **+** and **−** under the table.
+Each of the four shows its definitions in a table that fills the pane, with a count beside the **Filter** field and **+** and **−** under the table. A kind with nothing in it says so, with a button to add the first one.
 
-- Click a section's header to collapse it. It stays collapsed on every table until you open it again.
-- The **Filter** field at the top filters every section at once, and opens collapsed ones while it holds text. It matches names, and a column's comment too, so `email` finds `eml_adr` when its comment reads Email address.
-- Click a column header to sort that section by the one column.
-- A section the server fails to read shows the error and **Try Again**, and the other sections load as usual. The **Triggers** and **DDL** tabs do the same.
+- The **Filter** field matches names, and a column's comment too, so `email` finds `eml_adr` when its comment reads Email address. Its text stays as you switch between the four.
+- Click a column header to sort by the one column.
+- A kind the server fails to read shows the error and **Try Again**, and the others load as usual. **Triggers** and **DDL** do the same.
 
 Each table shows the fields read at a glance. Columns hides **On Update**, **Auto Inc**, **Charset**, **Collation**, **Generated** and **Expression** until you show them, and Foreign Keys hides **Ref Schema**. Right-click a column header and choose **Show All Columns** to bring them in, or **Hide Column** to take one out. The choice holds for every table, and the inspector always shows every field.
 
 ## The inspector
 
-Select a row in any section and the inspector (**View > Show Inspector**, `Cmd+Option+I`) edits it as a form, with the same menus and pickers its cells use. Each field you change is one undo step. Selecting a row in one section clears the selection in the others. With several rows selected the inspector counts them instead, and a row marked for deletion stays read-only there until you undo the delete.
+Select a row and the inspector (**View > Show Inspector**, `Cmd+Option+I`) edits it as a form, with the same menus and pickers its cells use. Each field you change is one undo step. Switching to another kind clears the selection you leave. With several rows selected the inspector counts them instead, and a row marked for deletion stays read-only there until you undo the delete.
 
 With nothing selected, the inspector shows the table itself: **Comment** where the engine stores table comments, the [table options](#table-options) on MySQL and MariaDB, then its size, row count and metadata.
 
@@ -231,7 +230,7 @@ SQLite also accepts two constraints under one name, treats `c` and `C` as the sa
 
 ## Table options
 
-A MySQL or MariaDB table has a default character set and collation, the pair a new column takes when it names none, and an AUTO_INCREMENT counter. Change any of the three under **Options** in the inspector, with nothing selected on the Definition tab. Views, temporary tables, and tables on TiDB or OceanBase have no **Options**.
+A MySQL or MariaDB table has a default character set and collation, the pair a new column takes when it names none, and an AUTO_INCREMENT counter. Change any of the three under **Options** in the inspector, with no definition selected. Views, temporary tables, and tables on TiDB or OceanBase have no **Options**.
 
 Edits queue with the rest of the structure: **Preview SQL** shows the `ALTER TABLE`, **Save Changes** runs it, and `Cmd+Z` takes it back. At the **Read-Only** [safe mode](/features/safe-mode) level the fields are dimmed, with the reason under them.
 
@@ -266,6 +265,8 @@ The server never sets the counter at or below the highest value already in the c
 <StagedUntilSave what="Column, index and key changes" />
 
 [Change Tracking](/features/change-tracking) covers the queue, undo (`Cmd+Z`) and redo (`Cmd+Shift+Z`). **Edit > Undo** names the step it takes back, such as **Undo Add Column** or **Undo Change Primary Key**. A save runs on the tab's own connection, database, and schema, the ones it was opened on, and never moves the sidebar or the toolbar.
+
+While anything is queued, a bar under the Structure view counts it, such as **3 changes: 2 added, 1 deleted**, with **Review**, **Discard** and **Save**, the same three commands as below.
 
 - **Save Changes** (`Cmd+S` or the toolbar checkmark) applies the queue.
 - **Preview SQL** (`Cmd+Shift+P`) shows the statements **Save Changes** would run, on the tab's own schema. **Save Changes** on its sheet runs them, and **Cancel** runs none. A queue holding an incomplete change, which **Save Changes** would refuse, opens **Some Changes Are Incomplete** instead. A save that recreates the table previews as its rebuild script, with what the rebuild cannot carry over.
@@ -302,7 +303,7 @@ Triggers are available for MySQL, MariaDB, PostgreSQL, SQLite, SQL Server, Oracl
 
 ## DDL tab
 
-Read-only `CREATE TABLE` with syntax highlighting and font size controls. **Copy**, **Export** as a `.sql` file, and **Open in Editor** send it onward. On PostgreSQL the `CREATE SEQUENCE` and `CREATE TYPE … AS ENUM` statements the table depends on are prepended, so the script runs on an empty database, and the table's `COMMENT ON` statements follow it.
+Read-only `CREATE TABLE` with syntax highlighting. The font size buttons, or **View > Zoom In** and **Zoom Out** after clicking the text, change its size. **Copy**, **Export** as a `.sql` file, and **Open in Editor** send it onward. On PostgreSQL the `CREATE SEQUENCE` and `CREATE TYPE … AS ENUM` statements the table depends on are prepended, so the script runs on an empty database, and the table's `COMMENT ON` statements follow it.
 
 Open the tab on a view and it carries that view's own `CREATE VIEW` or `CREATE MATERIALIZED VIEW` instead, the same statement **Show DDL** opens. A materialized view's indexes follow it.
 
@@ -312,9 +313,9 @@ Lists partitions and parts from `system.parts`. **Optimize** merges parts; **Dro
 
 ## Creating a new table
 
-Click **+** at the foot of the sidebar and choose **New Table…**, or choose **Database > New > New Table…**. The tab opens on **Definition**, the same page an existing table's structure uses, with a **Table Name** field at the top and one empty column to fill in. **DDL** beside it shows the statements the new table takes, and follows every edit. On an engine with a form of its own, such as DynamoDB, the pair reads **Form** and **DDL**.
+Click **+** at the foot of the sidebar and choose **New Table…**, or choose **Database > New > New Table…**. The tab is the Structure view in create mode: a **Table Name** field at the top beside the schema or database the table goes into, the same items an existing table's structure uses, and one empty column to fill in. **DDL** shows the statements the new table takes, and follows every edit. On an engine with a form of its own, such as DynamoDB, the items read **Form** and **DDL**.
 
-Click **Create Table** in the toolbar, or press `Cmd+S` or `Cmd+Enter`, to run it. The new table opens in a tab of its own. Where the engine cannot roll DDL back, as on MySQL, a statement that fails after `CREATE TABLE` leaves the table created: it opens on its Structure tab with the error, so finish the change there.
+A bar under the definitions says what the new table holds, such as **New table with 3 columns and 1 index**. Click **Create Table** there or in the toolbar, or press `Cmd+S` or `Cmd+Enter`, to run it. **Review** shows the statements first. The new table opens in a tab of its own. Where the engine cannot roll DDL back, as on MySQL, a statement that fails after `CREATE TABLE` leaves the table created: it opens on its Structure tab with the error, so finish the change there.
 
 A row that is started and unfinished is never dropped from the generated SQL. A list under **Table Name** names what still stands in the way, section and row first, such as **Foreign Keys row 1: This foreign key needs a referenced table.**, and **Create Table** stays dimmed until the list is empty. Click an entry that names a row to select that row.
 

@@ -39,12 +39,12 @@ Then compare estimate against measurement. A node whose **Rows** estimate is ord
   <img
     className="block dark:hidden"
     src="/images/explain-diagram.png"
-    alt="EXPLAIN diagram view"
+    alt="A PostgreSQL plan diagram from Limit down to the scans, the Limit step selected and its cost, rows and width in the inspector"
   />
   <img
     className="hidden dark:block"
     src="/images/explain-diagram-dark.png"
-    alt="EXPLAIN diagram view"
+    alt="A PostgreSQL plan diagram from Limit down to the scans, the Limit step selected and its cost, rows and width in the inspector"
   />
 </Frame>
 
@@ -54,11 +54,13 @@ The segmented control above the results switches between three views. A plan the
 
 `EXPLAIN ANALYZE` and an actual plan run the statement, so a plan whose statement printed on the server, such as a function's `RAISE NOTICE`, also offers **Output**. See [Server output](/features/query-results#server-output).
 
+On an engine with both an estimated and a measured plan, such as PostgreSQL, **Analyze** in the plan's bar runs the other one on the same statement. Turning it on runs the statement, so [safe mode](/features/safe-mode) asks first as it does for `EXPLAIN ANALYZE`. The bar also shows the plan's total cost and, where the plan reports them, its planning and execution times.
+
 The mode and the Compare baseline stay with the editor tab, so another plan in it opens in the same mode. Each plan keeps its own selected step, zoom and scroll position while its result is open. Running the statement again replaces an unpinned plan with a new one at 100%.
 
 ### Diagram
 
-Boxes joined by arrows, top to bottom. Zoom with a trackpad pinch, a two-finger double tap, or Cmd and scroll; the controls in the bottom-right corner zoom, reset to 100%, and fit the plan to the window. Click the plan to give it focus, and `Cmd+=`, `Cmd+-` and `Cmd+C` act on it instead of on the editor above. Right-click copies a step, and the export button saves the diagram as a PNG.
+Boxes joined by arrows, top to bottom. Zoom with a trackpad pinch, a two-finger double tap, or Cmd and scroll; the controls in the bottom-right corner zoom, reset to 100%, and fit the plan to the window. Click the plan to give it focus, and `Cmd+=`, `Cmd+-` and `Cmd+C` act on it instead of on the editor above. With the plan focused, the arrow keys move the selection: up to the parent step, down to its first child, left and right between siblings. Right-click copies a step, and the export button saves the diagram as a PNG.
 
 <Frame caption="EXPLAIN tree view">
   <img
@@ -75,7 +77,7 @@ Boxes joined by arrows, top to bottom. Zoom with a trackpad pinch, a two-finger 
 
 ### Tree
 
-An expandable outline with a chart column beside **Operation**, **Cost**, **Rows**, and **Actual Time**. Drag a column edge to resize it and the width is remembered. Clicking a header sorts the steps under each parent without flattening the plan. Arrow keys move between steps, right-click copies one, and the divider resizes the detail panel.
+An expandable outline with a chart column beside **Operation**, **Cost**, **Rows**, and **Actual Time**. Drag a column edge to resize it and the width is remembered. Clicking a header sorts the steps under each parent without flattening the plan. Arrow keys move between steps, and right-click copies one.
 
 Only the columns the plan can fill are shown. A SQLite plan reports no cost, rows or timing, so it lists its steps and nothing else.
 
@@ -93,7 +95,7 @@ The menu offers only the metrics the plan reports, and the chart column sorts by
 
 ### Raw
 
-The original EXPLAIN output as text, with a copy button and a font size stepper. Planning and execution times, where the plan reports them, sit beside the view switcher in every mode.
+The original EXPLAIN output as text, with a copy button. Click the text and **View > Zoom In** (`Cmd+=`) or **Zoom Out** (`Cmd+-`) changes its size. The size is the one the DDL and other read-only SQL use, so changing it in one place changes it in all of them.
 
 ## Compare
 
@@ -121,7 +123,7 @@ A plan over 2 MB is not saved, and neither is the plan of a query that carries p
 
 ## Node details
 
-Selecting a node in either view fills the detail panel:
+Selecting a node in either view shows its details in the inspector (**View > Show Inspector**, `Cmd+Option+I`), which opens if it was closed:
 
 | Field | What it holds |
 |---|---|
