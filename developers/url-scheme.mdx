@@ -85,8 +85,8 @@ open "tablepro://connect/9f1f0c3e-2e3d-4b14-9c3a-1d2f4ad1f6f1/database/app/schem
 tablepro://connect/<connection-uuid>/query?sql=<percent-encoded-sql>
 ```
 
-A dialog titled **Open Query from Link** appears first, previewing the first 300 characters of the
-SQL; **Open Query** opens the tab, and Return or Escape cancels. Nothing executes, the user runs it from the editor. A tab already
+A dialog titled **Open a Query from a Link?** appears first, naming the connection and showing the whole SQL, highlighted.
+**Open in New Tab** opens the tab and **Cancel** (`Escape`) drops the link; `Return` presses neither. Nothing executes, the user runs it from the editor. A tab already
 holding exactly this SQL comes to front instead of a second one opening.
 
 `sql` is required and caps at 51,200 UTF-16 units. Longer than that and the link is dropped.
