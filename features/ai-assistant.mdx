@@ -65,7 +65,7 @@ Press `Cmd+Option+A`, or choose **View > Show Assistant**, to open the assistant
 
 Whichever segment you pick is remembered for that connection, and only a segment you pick counts: opening the pane for a row you clicked, with **Show inspector when a row is selected** on, leaves a pane you left on the assistant alone. The assistant has no toolbar button of its own: the pane toggle opens the column and the picker chooses what it draws.
 
-With AI features off in **Settings > AI**, the command is dimmed and the picker is gone, so the pane holds the inspector alone. In [Agent mode](/features/agent-mode) the command is dimmed too, because the conversation is the window's content column there; **View > Focus > Focus Assistant** (`Ctrl+Cmd+Option+A`) puts the insertion point in its composer.
+With AI features off in **Settings > AI**, the command is dimmed and the picker is gone, so the pane holds the inspector alone. In [Agent mode](/features/agent-mode) the command is dimmed too, because the conversation is the window's content column there; **Navigate > Focus > Focus Assistant** (`Ctrl+Cmd+Option+A`) puts the insertion point in its composer.
 
 <Frame caption="A schema question answered against the connected database">
   <img className="block dark:hidden" src="/images/ai-chat-panel.png" alt="Assistant pane holding a chat thread beside a data grid" />
@@ -158,9 +158,9 @@ Put the cursor in a statement, or select the part you want, then pick an action.
 
 | Action | Where to find it | What comes back |
 |--------|------------------|-----------------|
-| **Review with AI** | **Review** in the query bar, **Query > Review with AI** (`Cmd+Option+Shift+L`), the editor's context menu | Findings ranked by severity, each with its fix |
-| **Explain with AI** | **Query > Explain with AI** (`Cmd+L`), the context menu, the menu beside **Review** | What the statement does, step by step |
-| **Optimize with AI** | **Query > Optimize with AI** (`Cmd+Option+L`), the context menu, the menu beside **Review** | A rewrite or an index to add, with the reason |
+| **Review with AI** | **Review** in the query bar, **Query > Assistant > Review with AI** (`Cmd+Option+Shift+L`), the editor's context menu | Findings ranked by severity, each with its fix |
+| **Explain with AI** | **Query > Assistant > Explain with AI** (`Cmd+L`), the context menu, the menu beside **Review** | What the statement does, step by step |
+| **Optimize with AI** | **Query > Assistant > Optimize with AI** (`Cmd+Option+L`), the context menu, the menu beside **Review** | A rewrite or an index to add, with the reason |
 | **Fix with AI** | The error banner after a query fails | The failed statement, corrected against its error |
 
 Start with **Review with AI** when you are unsure what to ask: it checks correctness, cost and safety in one pass, and says so when the statement is fine.

@@ -81,7 +81,7 @@ Values are never recorded in [query history](/features/query-history), so loadin
 
 ## Several statements at once
 
-**Execute All Statements** (`Cmd+Shift+Enter`) collects every unique name across the whole script into one panel. Each statement binds only the parameters it uses.
+**Run All** (`Cmd+Shift+Enter`) collects every unique name across the whole script into one panel. Each statement binds only the parameters it uses.
 
 ```sql
 INSERT INTO users (id, name) VALUES (:id, :name);
@@ -92,7 +92,7 @@ Both use `:id`. Only the INSERT uses `:name`.
 
 ## Where it applies
 
-Parameters are read when a query tab runs: `Cmd+Enter`, **Execute All Statements**, and the [run buttons in the gutter](/features/sql-editor#statement-markers). A parameterized query still goes through [safe mode](/features/safe-mode), so DROP, TRUNCATE, and DELETE without WHERE still ask first.
+Parameters are read when a query tab runs: `Cmd+Enter`, **Run All**, and the [run buttons in the gutter](/features/sql-editor#statement-markers). A parameterized query still goes through [safe mode](/features/safe-mode), so DROP, TRUNCATE, and DELETE without WHERE still ask first.
 
 Sorting a parameterized result by a column header binds the values it ran with, not the ones in the fields now.
 

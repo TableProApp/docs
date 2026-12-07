@@ -37,7 +37,7 @@ The window works on a private copy of the file taken when it opens, so another a
 
 Two columns with the same header, or an empty one, get unique names such as `amount (2)` and `Column 3`. A row with more fields than the first row widens the table, and the status bar counts how many rows differ. A byte the encoding cannot read shows as `�`. In a Shift JIS, EUC-JP, GB 18030, Big5, EUC-KR or UTF-16 file, the status bar also counts the lines that hold one.
 
-When a guess is wrong, choose **Edit > Data > File Properties…** to set the delimiter, quote, escape character, encoding, line ending and header row by hand, then click **Reload**. The window keeps those settings when it reloads the file after another app changes it. To flip only the header, choose **Edit > Data > Switch First Row Between Header and Data** (`Cmd+Shift+H`). **Change Type** on a column header overrides an inferred type, which changes how the column sorts, filters and appears in statistics, never what is written to disk.
+When a guess is wrong, choose **Data > File Properties…** to set the delimiter, quote, escape character, encoding, line ending and header row by hand, then click **Reload**. The window keeps those settings when it reloads the file after another app changes it. To flip only the header, choose **Data > Switch First Row Between Header and Data** (`Cmd+Shift+H`). **Change Type** on a column header overrides an inferred type, which changes how the column sorts, filters and appears in statistics, never what is written to disk.
 
 ## Filter, search and sort
 
@@ -68,7 +68,7 @@ The options menu beside the field turns on **Match Case**, **Whole Words** and *
   <img className="hidden dark:block" src="/images/data-files-statistics-dark.png" alt="Statistics popover under the status column listing count, empty, distinct and length, then four top values with their counts and shares" />
 </Frame>
 
-Right-click a column header and choose **Column Statistics…**, or select a cell and choose **Edit > Data > Column Statistics…**. The popover shows:
+Right-click a column header and choose **Column Statistics…**, or select a cell and choose **Data > Column Statistics…**. The popover shows:
 
 - the row count, empty cells and distinct values
 - minimum, maximum, sum, mean and median for a number column, plus how many cells are not numbers
@@ -94,7 +94,7 @@ Right-click a column header, or use the **Columns** menu in the toolbar, to rena
 
 ## Clean up data
 
-These commands are on **Edit > Data** and on the column header's context menu. **Set Cells to Value…** is on **Edit > Set Value** instead of Edit > Data, and on a cell's **Set Value** menu too. **Edit > Data** appears only while a data file window is in front. With a whole column selected they change every visible row; with cells selected they change only those cells. Each one is a single undo step.
+These commands are in the **Data** menu and on the column header's context menu. **Set Cells to Value…** is on **Data > Set Value**, and on a cell's **Set Value** menu too. The Data menu lists the file commands only while a data file window is in front. With a whole column selected they change every visible row; with cells selected they change only those cells. Each one is a single undo step.
 
 | Command | Does |
 |---|---|
@@ -139,4 +139,4 @@ To write another format, choose **File > Export > Export Results…** (`Cmd+Opti
 
 ### Import into a table
 
-To load the file into a database, open a connection first, then choose **Edit > Data > Import into Table…** and pick the connection. Its import sheet opens with the rows of this file, unsaved edits included, and maps them onto a table the usual way. Read-only connections are not offered. See [Import and Export](/features/import-export).
+To load the file into a database, open a connection first, then choose **Data > Import into Table…** and pick the connection. Its import sheet opens with the rows of this file, unsaved edits included, and maps them onto a table the usual way. Read-only connections are not offered. See [Import and Export](/features/import-export).

@@ -269,7 +269,7 @@ The server never sets the counter at or below the highest value already in the c
 
 - **Save Changes** (`Cmd+S` or the toolbar checkmark) applies the queue.
 - **Preview SQL** (`Cmd+Shift+P`) shows the statements **Save Changes** would run, on the tab's own schema. **Save Changes** on its sheet runs them, and **Cancel** runs none. A queue holding an incomplete change, which **Save Changes** would refuse, opens **Some Changes Are Incomplete** instead. A save that recreates the table previews as its rebuild script, with what the rebuild cannot carry over.
-- **File > Discard Changes…** empties the queue after a confirmation that counts the changes it drops.
+- **Data > Discard Changes…** empties the queue after a confirmation that counts the changes it drops.
 
 Switch the tab to **Data** with changes queued and **Save Changes** still applies them, as long as the grid holds no edits of its own.
 
@@ -312,7 +312,7 @@ Lists partitions and parts from `system.parts`. **Optimize** merges parts; **Dro
 
 ## Creating a new table
 
-Click **+** at the foot of the sidebar and choose **New Table…**, or choose **Database > New Table…**. The tab opens on **Definition**, the same page an existing table's structure uses, with a **Table Name** field at the top and one empty column to fill in. **DDL** beside it shows the statements the new table takes, and follows every edit. On an engine with a form of its own, such as DynamoDB, the pair reads **Form** and **DDL**.
+Click **+** at the foot of the sidebar and choose **New Table…**, or choose **Database > New > New Table…**. The tab opens on **Definition**, the same page an existing table's structure uses, with a **Table Name** field at the top and one empty column to fill in. **DDL** beside it shows the statements the new table takes, and follows every edit. On an engine with a form of its own, such as DynamoDB, the pair reads **Form** and **DDL**.
 
 Click **Create Table** in the toolbar, or press `Cmd+S` or `Cmd+Enter`, to run it. The new table opens in a tab of its own. Where the engine cannot roll DDL back, as on MySQL, a statement that fails after `CREATE TABLE` leaves the table created: it opens on its Structure tab with the error, so finish the change there.
 
@@ -346,4 +346,4 @@ Edit a field's **Name** to rename it in every document, or remove its row to rem
 
 ## Refreshing
 
-**Database > Refresh** (`Cmd+R`) or the toolbar refresh button reloads structure from the server; changes made through TablePro refresh on their own. A refresh reads the tab's own database and schema, not the sidebar's current selection. A tab with queued changes keeps them when another tab or window changes the table, and refreshes once they are saved, undone or discarded.
+**Data > Refresh** (`Cmd+R`) reloads structure from the server; changes made through TablePro refresh on their own. A refresh reads the tab's own database and schema, not the sidebar's current selection. A tab with queued changes keeps them when another tab or window changes the table, and refreshes once they are saved, undone or discarded.

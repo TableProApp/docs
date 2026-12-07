@@ -57,7 +57,7 @@ Moving between schemas inside one database, such as PostgreSQL's, keeps the entr
 
 On PostgreSQL, Redshift, and CockroachDB every database entry keeps its own server connection, so moving between two entries reconnects nothing and leaves each database's open transaction and temp tables where they were. Closing an entry closes its connection and rolls back a transaction still open there, so it asks first when there is one, with **Commit**, **Roll Back** and **Cancel**. A mark at the end of the database's row, or on its tile's corner, shows a transaction: an orange hourglass while one is open, a red warning triangle once a statement in it failed and only a rollback is left. On other engines the mark shows on every database of the connection, since one connection holds the transaction for all of them.
 
-The strip takes the keyboard too. Click into it, or choose **View > Focus > Focus Connections**, then use the arrow keys to move the highlight. Type the start of a connection, database, or schema name to jump to it, and press `Return` to open the row.
+The strip takes the keyboard too. Click into it, or choose **Navigate > Focus > Focus Connections**, then use the arrow keys to move the highlight. Type the start of a connection, database, or schema name to jump to it, and press `Return` to open the row.
 
 More rows than fit the window means the strip scrolls. Switching to an entry that is off screen brings it into view, and a strip showing tiles only settles on whole tiles rather than halfway through one.
 

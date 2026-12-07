@@ -14,10 +14,10 @@ description: Write and run SQL with syntax highlighting, multi-statement executi
 
 <Steps>
   <Step title="Open a query tab">
-    Press `Cmd+T`, or choose **File > New Tab**.
+    Press `Cmd+T`, or choose **File > New Query Tab**.
   </Step>
   <Step title="Check the database picker">
-    The toolbar picker binds this tab to one database. Changing it later affects this tab only.
+    The picker in the editor toolbar binds this tab to one database. Changing it later affects this tab only.
   </Step>
   <Step title="Type a statement">
     Suggestions arrive as you type: tables after FROM and JOIN, a table's columns after its alias and a dot. See [Autocomplete](/features/autocomplete).
@@ -33,7 +33,7 @@ Instead of hardcoding a value, write `:name` and fill it in when the query runs.
 
 ## Running several statements
 
-To run the whole tab, press `Cmd+Shift+Enter`, choose **Run All Statements** from the **Run** button's menu, or use **Query > Execute All Statements**. Nothing needs to be selected first. Select text and `Cmd+Enter` runs the selection instead.
+To run the whole tab, press `Cmd+Shift+Enter` or choose **Query > Run All**. Nothing needs to be selected first. Select text and `Cmd+Enter` runs the selection instead.
 
 A batch runs top to bottom and stops at the first statement that fails. The error names its place in the run: "Statement 3/5 failed: …". Each statement is recorded separately in [query history](/features/query-history).
 
@@ -86,7 +86,7 @@ If the connection dies while the commit is in flight, the result says the statem
 
 ### Each tab runs its own queries
 
-Stop and `Cmd+.` act on the tab you are looking at. A query started in another tab, or on the same connection in another window, waits for the running one rather than stopping it: the waiting tab shows the ordinary **Executing…** spinner and a live Stop for as long as the other one runs, and a table opened in a new tab shows an empty grid with a spinner. Stopping the waiting tab leaves the running batch alone.
+Stop and `Cmd+.` act on the tab you are looking at. A query started in another tab, or on the same connection in another window, waits for the running one rather than stopping it: the waiting tab's status bar shows the ordinary **Running** line and a live stop button for as long as the other one runs, and a table opened in a new tab shows an empty grid with a spinner. Stopping the waiting tab leaves the running batch alone.
 
 ## Transactions
 
@@ -94,7 +94,7 @@ Stop and `Cmd+.` act on the tab you are looking at. A query started in another t
 
 While a session holds a transaction, a bar above every tab of the connection says **Transaction Open**, names the database, and offers **Roll Back** and **Commit**. It shows whoever opened the transaction: a `BEGIN` you ran, a write under [Manual Commit](#manual-commit), a grid save inside one, or an [MCP client's](/developers/mcp-tools) `transaction_control`. It goes once the transaction ends, by its buttons, by a typed `COMMIT` or `ROLLBACK`, or with the session. On PostgreSQL, Redshift and CockroachDB each database keeps its own connection, so two databases with open transactions show a row each. The [connections strip](/features/workspace-rail) marks the entry with an hourglass, so you see it from another connection.
 
-**Database > Commit Transaction** and **Database > Roll Back Transaction** do what the buttons do, for the database of the tab in front. Neither has a shortcut until you record one in **Settings > Keyboard**.
+**Database > Transaction > Commit Transaction** and **Database > Transaction > Roll Back Transaction** do what the buttons do, for the database of the tab in front. Neither has a shortcut until you record one in **Settings > Keyboard**.
 
 **Transaction Failed** means a statement inside it failed and it can no longer commit, so only **Roll Back** is offered. On PostgreSQL any failed statement does this, reads included: a typo in a filter leaves nothing to commit. **Roll Back** asks first at every [Safe Mode](/features/safe-mode) level. **Commit** asks what a typed `COMMIT` asks: nothing at **Silent**, a confirmation at the Alert levels, a confirmation and Touch ID at the Safe Mode levels. At **Read-Only** it is hidden, and **Commit Transaction** is dimmed.
 
@@ -104,7 +104,7 @@ The server rolls back what a session leaves open, so closing, disconnecting, qui
 
 ### Manual Commit
 
-With **Manual Commit** on, nothing you change is saved until you commit it. A new connection starts with it off. Turn it on in the connection editor's [**Safe Mode**](/connections/connection-form#safe-mode) pane, or choose **Database > Manual Commit** while connected: both change the one setting saved with the connection.
+With **Manual Commit** on, nothing you change is saved until you commit it. A new connection starts with it off. Turn it on in the connection editor's [**Safe Mode**](/connections/connection-form#safe-mode) pane, or choose **Database > Transaction > Manual Commit** while connected: both change the one setting saved with the connection.
 
 MySQL, MariaDB, TiDB, OceanBase, Oracle, ClickHouse, Redshift and CockroachDB commit schema and maintenance statements on their own, so Manual Commit is not offered there. The toggle and the menu item are dimmed, with "This database commits schema and maintenance statements on its own, so changes can't wait for Commit." under them, and a connection saved with Manual Commit on runs as if it were off.
 
@@ -119,7 +119,7 @@ A change Manual Commit cannot hold is refused before anything runs, with a messa
 - a save that sets session options around its statements, as putting back rows with their identity values does on SQL Server
 - an import that turns off foreign key checks, as **Disable foreign key checks** does by default, or runs with **Wrap in transaction** off or **On error** set to **Skip and Continue**
 
-Of the other engines, the ones that report what their session holds are named under [Which transaction the batch runs in](#which-transaction-the-batch-runs-in). Once a connection has shown it cannot report, **Database > Manual Commit** is dimmed while it is off, with "This database can't report an open transaction, so it commits each change." under it. While it is on, the item stays available to turn it off.
+Of the other engines, the ones that report what their session holds are named under [Which transaction the batch runs in](#which-transaction-the-batch-runs-in). Once a connection has shown it cannot report, **Database > Transaction > Manual Commit** is dimmed while it is off, with "This database can't report an open transaction, so it commits each change." under it. While it is on, the item stays available to turn it off.
 
 ### Schema changes while a transaction is open
 
@@ -244,7 +244,7 @@ While the tab is on screen, `Cmd+Z` undoes **Clear Query**, a loaded query, **Ap
 
 ## Formatting
 
-Press `Cmd+Shift+L` to format the statement at the cursor. The toolbar's format button and **Query > Format Query** do the same, and the shortcut is rebindable in **Settings > Keyboard**.
+Press `Cmd+Shift+L` to format the statement at the cursor. The editor toolbar's format button and **Query > Format Query** do the same, and the shortcut is rebindable in **Settings > Keyboard**.
 
 The formatter breaks a line per clause and keeps your comments, string literals, cursor position and each engine's quoted names: MySQL backticks, PostgreSQL double quotes, SQL Server brackets. A dollar-quoted body, such as a PL/pgSQL function or `DO` block, stays exactly as written. So does a line the client reads rather than the server: `GO` in a SQL Server script, `DELIMITER` in a MySQL one, a lone `/` in an Oracle one. A keyword or type name used as a column name, such as `date` in `SELECT date FROM events`, keeps the case you typed.
 

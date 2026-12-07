@@ -91,7 +91,7 @@ Imported or synced password-file settings need [approval on this Mac](/connectio
 
 ## Databases and schemas
 
-Every database on the server is listed, `postgres` included; `template0` and `template1` are not. The sidebar shows every schema you have access to, and in each one the tables, views, materialized views and foreign tables you own or hold any privilege on, a column privilege included. To list fewer schemas, choose **View > Filter Schemas**; see [Filtering schemas](/features/connection-window#filtering-schemas). The toolbar's centred control names the active database: click it, or press `Cmd+K`, for the list. The active schema has a picker at the foot of the object list in the flat layout, and **Database > Schema** everywhere.
+Every database on the server is listed, `postgres` included; `template0` and `template1` are not. The sidebar shows every schema you have access to, and in each one the tables, views, materialized views and foreign tables you own or hold any privilege on, a column privilege included. To list fewer schemas, choose **View > Filter Schemas**; see [Filtering schemas](/features/connection-window#filtering-schemas). The toolbar's [activity area](/features/connection-window#the-activity-area) names the active database and schema: click either for its list, or press `Cmd+K` for the database switcher. The active schema also has a picker at the foot of the object list in the flat layout, and **Database > Schema** everywhere.
 
 Right-click a schema to drop it. The statement is `DROP SCHEMA … CASCADE`, so views and functions in *other* schemas that depend on it go too; the confirmation says so before it runs.
 
@@ -189,7 +189,7 @@ Sessions run in `UTF8` whatever encoding the database was created with, and the 
 
 ## Tools
 
-`EXPLAIN` and `EXPLAIN ANALYZE` run with `FORMAT JSON` and render as a plan diagram or tree. See [EXPLAIN Visualization](/features/explain-visualization). **Database > Users & Roles** shows where each privilege comes from before you grant or revoke it. **Backup Dump** and **Restore Dump** shell out to your local `pg_dump` and `pg_restore`; see [Backup & Restore](/features/backup-restore). The [Routine Debugger](/features/routine-debugger) steps through PL/pgSQL functions and procedures once the server has the `pldbgapi` extension. A [Live tab](/features/live-messages) runs `LISTEN` on a session of its own and shows each `NOTIFY` as it arrives.
+`EXPLAIN` and `EXPLAIN ANALYZE` run with `FORMAT JSON` and render as a plan diagram or tree. See [EXPLAIN Visualization](/features/explain-visualization). **Database > Server > Users & Roles** shows where each privilege comes from before you grant or revoke it. **Backup Dump** and **Restore Dump** shell out to your local `pg_dump` and `pg_restore`; see [Backup & Restore](/features/backup-restore). The [Routine Debugger](/features/routine-debugger) steps through PL/pgSQL functions and procedures once the server has the `pldbgapi` extension. A [Live tab](/features/live-messages) runs `LISTEN` on a session of its own and shows each `NOTIFY` as it arrives.
 
 ## SSL/TLS
 

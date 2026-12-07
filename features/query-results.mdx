@@ -32,8 +32,8 @@ The result pull-down lists every result and holds the commands for the one on sc
 | Action | How |
 |---|---|
 | Switch result | Click its tab, press `Cmd+Option+[` or `Cmd+Option+]`, or pick it from the pull-down |
-| Pin | Pull-down > **Pin Result**, `Cmd+Option+P`, or **View > Pin Result** |
-| Compare with another result | Pull-down > **Compare Result With…**, or **View > Compare Result With…** |
+| Pin | Pull-down > **Pin Result**, `Cmd+Option+P`, or **Query > Results > Pin Result** |
+| Compare with another result | Pull-down > **Compare Result With…**, or **Query > Results > Compare Result With…** |
 | Close | Pull-down > **Close Result**, or `Cmd+Shift+W` |
 | Close the rest | Pull-down > **Close Other Results** |
 | Show or hide the panel | `Cmd+Option+R`, or **View > Show Results** |
@@ -44,7 +44,7 @@ The next query opens a new result instead of overwriting a pinned one. Pinned re
 
 Picking a result moves the editor cursor to the statement that produced it and unfolds that statement if it was collapsed. Picking the result already showing does nothing, so clicking between pinned results never moves the editor under you. A statement you have since edited away leaves the cursor where it is.
 
-The results panel expands itself when a query runs. **Query > Clear Results** empties it and leaves the query alone; **Query > Clear Query** empties the editor and leaves the results. Both are also on the **Run** button's menu.
+The results panel expands itself when a query runs. **Query > Clear Results** empties it and leaves the query alone; **Query > Clear Query** empties the editor and leaves the results.
 
 ## Comparing two results
 
@@ -63,7 +63,7 @@ To check that a rewritten query returns the same rows, run the old one and pin i
 - Columns match by name. A column in one result only is listed over the grid and not compared.
 - NULL matches only NULL. Two spellings of the same timestamp match.
 - **Show** narrows the grid to differences, one status, or every row.
-- A result cut off at the row cap is compared on the rows it holds, and the window says so. Click **Fetch All** first to compare every row.
+- A result cut off at the row cap is compared on the rows it holds, and the window says so. Choose **Fetch All Rows** first to compare every row.
 
 The comparison reads only the rows the two results already hold, runs no SQL, and works on results that cannot be edited. It keeps the rows as they were when the window opened.
 
@@ -90,7 +90,7 @@ A query that returns rows and carries no `LIMIT`, `FETCH FIRST` or `TOP` of its 
 
 <RowCap />
 
-When the cap trims a result the status bar reads **Showing N rows** and offers **Fetch All**, which extends the result in place. To skip the cap for one run, press `Cmd+Option+Enter` or choose **Run Without Limit** from the **Run** button's menu.
+When the cap trims a result the status bar reads **Showing N rows**. Click it and choose **Fetch All Rows**, or choose **Query > Fetch All Rows**, to extend the result in place. To skip the cap for one run, press `Cmd+Option+Enter` or choose **Query > Run Without Limit**.
 
 ## Statements that return no rows
 
@@ -109,7 +109,7 @@ Lines a statement prints on the server show with that statement's result.
 - A block or procedure call that returns no rows shows its lines under the success message.
 - A query that returned rows and also printed gains an **Output** mode beside **Data**.
 - A plan from `EXPLAIN ANALYZE` or an actual plan gains **Output** beside its views, since the statement ran. See [EXPLAIN Visualization](/features/explain-visualization#view-modes).
-- **Fetch All** runs the query again and shows what that run printed.
+- **Fetch All Rows** runs the query again and shows what that run printed.
 - A statement that fails lists the first 20 lines it printed before the error, inside the error banner.
 
 Each result holds only what its own statement printed. When a script runs inside a transaction the app opens, what its closing commit prints, such as a deferred trigger's notices, shows with the last statement's result. Lines printed by anything else on the connection are not shown: a trigger fired by saving a grid edit, **Commit** in the toolbar, or a statement an AI assistant or MCP client ran. Past the limit, the result reads "The output was cut short." and the rest is discarded.

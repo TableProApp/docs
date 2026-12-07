@@ -133,7 +133,7 @@ Once set, the value renders as `LegacyJavaUUID("…")` and reads that way everyw
 
 ## Creating a collection
 
-Choose **Database > New Table…**. Each row of the grid is a field, and its type is one of the BSON types in the list: `objectId`, `string`, `int`, `long`, `double`, `decimal`, `date`, `bool`, `array`, `object` and the rest. **Create Table** turns the rows into a `$jsonSchema` validator and runs `db.createCollection("articles", {"validator": …})`, which the **DDL** tab shows first.
+Choose **Database > New > New Table…**. Each row of the grid is a field, and its type is one of the BSON types in the list: `objectId`, `string`, `int`, `long`, `double`, `decimal`, `date`, `bool`, `array`, `object` and the rest. **Create Table** turns the rows into a `$jsonSchema` validator and runs `db.createCollection("articles", {"validator": …})`, which the **DDL** tab shows first.
 
 <Frame caption="Nullable fields also accept null; NOT NULL ones go in required">
   <img className="block dark:hidden" src="/images/mongodb-create-collection.png" alt="DDL tab of Create Table showing db.createCollection for articles with a $jsonSchema listing _id, title, tags, date and schemaVersion" />
@@ -153,7 +153,7 @@ Each row on the **Indexes** tab runs as a `createIndex` after the collection is 
 
 ## Inserting documents
 
-A field exists only in the documents that hold it, so a collection with no documents and no validator shows `_id` alone and has no column to type a field into. Choose **Edit > Insert Document…** to write a whole document instead. It is on a row's context menu too, and on the context menu of an empty grid.
+A field exists only in the documents that hold it, so a collection with no documents and no validator shows `_id` alone and has no column to type a field into. Choose **Data > Insert Document…** to write a whole document instead. It is on a row's context menu too, and on the context menu of an empty grid.
 
 <Frame caption="The first document of an empty collection">
   <img className="block dark:hidden" src="/images/mongodb-insert-document.png" alt="Insert Document sheet over the empty events collection, holding a document with a name, a channel, a date, a count and a list of tags" />
@@ -166,7 +166,7 @@ Every field name is stored as typed, an empty name, a dotted name such as `a.b` 
 
 ## Editing documents
 
-A cell edits one value. To add, rename or remove a field, select one row and choose **Edit > Edit Document…**, or choose **Edit Document…** on the row's context menu. It works on a collection tab with no unsaved grid edits, not on a query tab.
+A cell edits one value. To add, rename or remove a field, select one row and choose **Data > Edit Document…**, or choose **Edit Document…** on the row's context menu. It works on a collection tab with no unsaved grid edits, not on a query tab.
 
 The sheet reads the document from the server again, so it shows what is stored now rather than what the grid loaded. A value reads as plain JSON when that stores the same type, and keeps its wrapper when it would not: a 64-bit integer small enough for 32 bits stays `{"$numberLong": "5"}`, and a date before 1970 or after 9999 stays `{"$date": {"$numberLong": "…"}}`.
 
@@ -431,4 +431,4 @@ The MongoDB driver is compiled into TablePro Mobile, with the same C driver and 
 
 **A collection is slow to open**: a sort or filter on an unindexed field makes MongoDB read every document, even for 20 rows. Check the Structure tab for an index on that field. `Cmd+.` stops the query on the server.
 
-**The row total shows `~`**: that is the instant estimate from collection metadata. The automatic count is capped at 5 seconds and keeps the estimate if the server is slower; **Count Exactly** runs a real count against your query timeout. Views and time-series collections have no metadata count, so their estimate can be missing altogether.
+**The row total shows `~`**: that is the instant estimate from collection metadata. The automatic count is capped at 5 seconds and keeps the estimate if the server is slower; **Count Rows Exactly** runs a real count against your query timeout. Views and time-series collections have no metadata count, so their estimate can be missing altogether.

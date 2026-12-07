@@ -3,9 +3,9 @@ title: Table Health
 description: Check a PostgreSQL, MySQL or MariaDB database for bloat, wasted and invalid indexes, missing keys, counters near their limit and stale statistics, then track and export what you find
 ---
 
-Each Table Health tab checks one database, in every schema, and stays on it. Choose **Database > Table Health** and the tab opens on the database the window is on. The item is dimmed until a database is selected, and on engines other than PostgreSQL, MySQL and MariaDB. Choose it again for the same database and that tab comes forward, in whichever window holds it. Moving the sidebar to another database later leaves the tab where it was: choose the item again to open a tab for the other one.
+Each Table Health tab checks one database, in every schema, and stays on it. Choose **Database > Server > Table Health** and the tab opens on the database the window is on. The item is dimmed until a database is selected, and on engines other than PostgreSQL, MySQL and MariaDB. Choose it again for the same database and that tab comes forward, in whichever window holds it. Moving the sidebar to another database later leaves the tab where it was: choose the item again to open a tab for the other one.
 
-The checks read catalogs and statistics and change nothing. Press `Cmd+R` (**Database > Refresh**) or click the refresh button in the tab's bar to run them again.
+The checks read catalogs and statistics and change nothing. Press `Cmd+R` (**Data > Refresh**) or click the refresh button in the tab's bar to run them again.
 
 <Frame caption="One tab per database: the checks on the left, their findings on the right, the selected finding's fix under them">
   <img
@@ -122,7 +122,7 @@ The history is kept on this Mac, per connection and database. It is not part of 
 
 ## Export and copy
 
-Choose **File > Export > Export Results…** (`Cmd+Option+Shift+E`), **Export Results…** under **Actions** in the toolbar, or **Export…** in the tab's bar. The export dialog offers the formats a [data file](/features/data-files#save-and-export) exports to, and asks which rows to write:
+Choose **File > Export > Export Results…** (`Cmd+Option+Shift+E`), or **Export…** in the tab's bar. The export dialog offers the formats a [data file](/features/data-files#save-and-export) exports to, and asks which rows to write:
 
 - **All Findings**: every current finding, ignored ones included.
 - **Shown Findings**: what the table shows, after the check, **Filter** and **Show Ignored**, or the **Resolved** list. Offered, and selected first, when the table shows fewer than all findings.
