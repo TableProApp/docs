@@ -52,7 +52,7 @@ When two or more editors hold changes, quitting first asks **Review Changes…**
 |-------|-------------|
 | **Name** | Optional. Left empty, the connection saves under the suggestion shown in the field: the host and database (`db.example.com/shop`), the file's name for a database file, or the type. A saved connection with its name cleared keeps the name it had |
 | **Type** | The database type. **Change…** picks another; see [Changing the type](#changing-the-type) |
-| **Environment** | **Production**, **Staging**, **Development**, **Local**, or **None**. Shows with a colored symbol beside the connection's name in the welcome window and in **Switch Connection**. Choosing **Production** on a new connection sets **Safe Mode** to **Ask First** until you pick a level yourself |
+| **Environment** | **Production**, **Staging**, **Development**, **Local**, or **None**. Shows as text, with the connection's Safe Mode symbol, under the connection's name in the welcome window and in **Switch Connection**. Choosing **Production** on a new connection sets **Safe Mode** to **Ask First** until you pick a level yourself |
 | **Address** | MySQL, MariaDB, and PostgreSQL. **Host and Port**, or **Unix Socket** for a server on this Mac. See Unix socket for [MySQL](/databases/mysql#unix-socket) and [PostgreSQL](/databases/postgresql#unix-socket) |
 | **Host** | Empty falls back to the driver's own default, usually `localhost`. A connection URL pasted here fills the form; see [Pasting a connection URL](#pasting-a-connection-url) |
 | **Port** | Pre-filled from the database type |
@@ -193,7 +193,7 @@ A script still running at **Timeout** is stopped and the connect fails. Raise it
 scutil --nc stop "Office VPN"
 ```
 
-Neither script runs unprompted. A **Pre-Connect Script** alert shows both scripts and waits for **Run Script**, every time, whatever opens the connection: its window, a link, Compare, **Copy To**, the AI assistant, an MCP client or a script. With no answer in 60 seconds the alert closes as **Cancel**.
+Neither script runs unprompted. A **Pre-Connect Script** alert shows each script in its own scrolling box, with invisible characters spelled out, and waits for **Run Script**, every time, whatever opens the connection: its window, a link, Compare, **Copy To**, the AI assistant, an MCP client or a script. With no answer in 60 seconds the alert closes as **Cancel**.
 
 A connect you did not start never runs the script. A restored window at launch, a table loading on its own and a reconnect after a tunnel drops all stop at a **Connect** button instead. Links, exports and the Team Library carry neither script.
 
