@@ -9,16 +9,16 @@ Right-click the empty space below the sidebar’s object list and choose **View 
   <img
     className="block dark:hidden"
     src="/images/er-diagram.png"
-    alt="ER diagram"
+    alt="The public schema as an ER diagram, with zoom, Reset Layout, Export and Diagram Options grouped at the bottom right"
   />
   <img
     className="hidden dark:block"
     src="/images/er-diagram-dark.png"
-    alt="ER diagram"
+    alt="The public schema as an ER diagram, with zoom, Reset Layout, Export and Diagram Options grouped at the bottom right"
   />
 </Frame>
 
-After a change made elsewhere, click **Refresh** in the diagram's toolbar or press `Cmd+R`. Every table stays where it is, and a table that is new since the last load is placed to the right of the others.
+After a change made elsewhere, press `Cmd+R`, or choose **Refresh** from the **Diagram Options** menu (the `...` button) or the canvas's right-click menu. Every table stays where it is, and a table that is new since the last load is placed to the right of the others.
 
 ## Reading the diagram
 
@@ -43,7 +43,7 @@ Hold the pointer over a line to highlight the rows it joins on both tables. A he
 
 ## Column connections
 
-**Connect to Columns**, the connected-dots button in the toolbar, is on by default. Turn it off to have every line meet the edges of its tables rather than their rows, which can read more easily on a crowded schema. Hovering and selecting a line still highlight its rows.
+**Connect to Columns**, in the **Diagram Options** menu, is on by default. Turn it off to have every line meet the edges of its tables rather than their rows, which can read more easily on a crowded schema. Hovering and selecting a line still highlight its rows.
 
 A row the diagram does not draw has no place for a line to end. A key column or referenced column that [compact mode](#compact-mode) hides, and the many-to-many line of a collapsed junction table, meet the table at its name.
 
@@ -53,8 +53,8 @@ A row the diagram does not draw has no place for a line to end. A key column or 
 |--------|-------|
 | Pan | Click and drag on empty space, or scroll wheel / trackpad |
 | Zoom | Pinch on trackpad, or Cmd + scroll wheel |
-| Zoom in / out | `Cmd+=` and `Cmd+-`, or the **+** and **-** toolbar buttons |
-| Fit to window | Fit toolbar button |
+| Zoom in / out | `Cmd+=` and `Cmd+-`, or the **Zoom In** and **Zoom Out** buttons |
+| Fit to window | **Fit to Window** button |
 | Reset to 100% | Click the zoom percentage label |
 | Copy diagram | `Cmd+C` |
 
@@ -62,7 +62,7 @@ The buttons and keyboard commands step through fixed levels from 5% to 300%. A p
 
 The keyboard commands act on the diagram while it has focus. Opening or returning to the tab gives it focus unless the sidebar or another pane holds it, and a click anywhere in the diagram takes it back.
 
-Drag a node to move it, toward the edge of the viewport to auto-scroll. Positions are saved and survive across sessions; **Reset Layout**, the circular arrow button, puts every table back where the automatic layout had it.
+Drag a node to move it, toward the edge of the viewport to auto-scroll. Positions are saved and survive across sessions; **Reset Layout**, the circular arrow button beside the zoom controls, puts every table back where the automatic layout had it.
 
 VoiceOver reads the diagram as a layout area of tables. Each table announces its name, its column
 count and what it is joined to; step into one to hear each column with its type, whether it is a
@@ -92,11 +92,11 @@ To drop a foreign key, click its relationship line and press `Delete`.
 
 ## Saving diagram edits
 
-Nothing runs until you save. A key you add or drop is drawn dashed, red when dropped. A column you add is tinted green, a dropped one red and struck through, a renamed one yellow.
+Nothing runs until you save. A key you add or drop is drawn dashed, red when dropped. A column you add is tinted green, a dropped one red and struck through, a renamed one yellow. A bar under the diagram counts the staged edits, with **Review**, **Discard** and **Save**.
 
-- **Preview SQL** (`Cmd+Shift+P`) shows the statements, the same ones the table's [Structure tab](/features/table-structure#saving-changes) builds for the same change.
-- **Save Changes** (`Cmd+S`) applies them one table at a time, in the order you first edited them, then reloads the diagram with every table in place. Each table's save asks the way a Structure tab save does under [Safe Mode](/features/safe-mode), and on SQLite a key change is shown as a table rebuild to confirm first.
-- `Cmd+Z` undoes the last edit. **Discard Changes** in the diagram's toolbar drops all of them.
+- **Preview SQL** (`Cmd+Shift+P`) or **Review** shows the statements, the same ones the table's [Structure tab](/features/table-structure#saving-changes) builds for the same change.
+- **Save Changes** (`Cmd+S`) or **Save** applies them one table at a time, in the order you first edited them, then reloads the diagram with every table in place. Each table's save asks the way a Structure tab save does under [Safe Mode](/features/safe-mode), and on SQLite a key change is shown as a table rebuild to confirm first.
+- `Cmd+Z` undoes the last edit. **Discard** in the bar under the diagram drops all of them after asking.
 
 Closing the tab or the window with edits staged asks to save them first.
 
@@ -104,11 +104,11 @@ An item an engine cannot carry out is left out of the menu: on an engine that ca
 
 ## Build a join query
 
-Command-click or Shift-click tables to select more than one. Click **Build Join Query** in the toolbar, or right-click a selected table and choose **Build Join Query…**, to open the [Join Builder](/features/join-builder) on them.
+Command-click or Shift-click tables to select more than one. Choose **Build Join Query…** from the **Diagram Options** menu or the **Database** menu, or right-click a selected table and choose it there, to open the [Join Builder](/features/join-builder) on them.
 
 ## Compact mode
 
-The compress button in the toolbar cuts every table down to its primary key and foreign key columns, which is what makes a wide schema fit on screen.
+**Compact Mode**, in the **Diagram Options** menu, cuts every table down to its primary key and foreign key columns, which is what makes a wide schema fit on screen.
 
 ## Junction tables
 
@@ -116,7 +116,7 @@ A table whose primary key is made of two foreign keys, `user_roles` and its like
 
 ## Export
 
-**Export**, the last button in the toolbar, opens a menu of formats. Every format holds the whole diagram, whatever the current zoom and scroll position, and compact mode and expanded junction tables carry into it, so set the view up first.
+**Export**, the share button beside the zoom controls, opens a menu of formats. Every format holds the whole diagram, whatever the current zoom and scroll position, and compact mode and expanded junction tables carry into it, so set the view up first.
 
 | Format | File | Contents |
 |--------|------|----------|
