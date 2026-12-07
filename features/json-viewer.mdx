@@ -166,7 +166,7 @@ A value that refuses to open in one mode still opens in another.
 
 ## Row details inspector
 
-**View > Show Inspector** (`Cmd+Option+I`), or the toolbar button at the trailing end, opens it. The table and which row of how many is selected sit under the [pane's header](/features/connection-window#the-trailing-pane), then the fields. Each field carries its column name and type on one line, with the value on the line beneath, so the value gets the row's full width however long the column name is. A field's editor follows its content, with no **Display As** step, and the first match wins.
+**View > Show Inspector** (`Cmd+Option+I`), or the toolbar button at the trailing end, opens it. The table and which row of how many is selected sit under the [pane's header](/features/connection-window#the-trailing-pane), then the **Fields** and **JSON** switcher when the row has a JSON form, then the fields. Each field carries its column name and type on one line, with the value on the line beneath, so the value gets the row's full width however long the column name is. A field's editor follows its content, with no **Display As** step, and the first match wins.
 
 | Content | Editor |
 | --- | --- |
@@ -193,7 +193,7 @@ The text box, the JSON editor and the map each carry a drag handle under them. D
 
 **Open in Window** detaches a JSON, PHP, decoded binary or text value into its own resizable window; on an editable row, edits there join the same pending changes as the field. An image and a map detach read-only. The text window's status bar counts the value's characters, as the Unicode code points `CHAR_LENGTH` counts, and its bytes in UTF-8, and warns when the value holds a bidirectional control that can reorder how the text reads. The expand button on a JSON, PHP, decoded binary, long text or geometry field grows it to fill the inspector's height with the other fields still listed around it, and the field stays expanded as you select other rows, until the result's columns change; click it again to shrink it back. Binary and image fields draw at a fixed height and carry no expand button, and neither does a geometry field stored as bytes, whose map still takes the drag handle.
 
-Every field carries a menu at its trailing edge, and right-clicking the field opens the same one. **Set NULL**, **Set DEFAULT**, **Set EMPTY**, **Generate UUID**, **Generate UUIDv7** and **SQL Functions** need an editable field and appear only where the column takes them, as in [Set Value](/features/change-tracking#editing-a-cell); `Ctrl+Option+N` and `Ctrl+Option+D` set NULL and DEFAULT from the keyboard. **Copy Value** is always there, and a read-only field keeps its text selectable.
+Every field carries a menu at its trailing edge, and right-clicking the field opens the same one. **Set NULL**, **Set DEFAULT**, **Set EMPTY**, **Generate UUID**, **Generate UUIDv7** and **SQL Functions** need an editable field and appear only where the column takes them, as in [Set Value](/features/change-tracking#editing-a-cell); `Ctrl+Option+N` and `Ctrl+Option+D` set NULL and DEFAULT from the keyboard. **Copy Value** is always there, and a read-only field keeps its text selectable. On a foreign key the menu adds **Go to** with the referenced table and value, which is also a link under the field: see [Inspector](/features/data-grid#inspector).
 
 With no row selected, the inspector describes the table the tab is bound to: data, index and total size, row count, average row size, engine, collation, and creation and update dates, as far as the database reports them. A tab with no table of its own, such as a query, leaves it empty. On a Structure tab it edits the selected column, index, foreign key or check constraint as a form, and with nothing selected puts the table's comment and options ahead of these figures. See [Table Structure](/features/table-structure#the-inspector).
 
@@ -211,9 +211,9 @@ A value with nothing to draw opens on **Text**, and **Map** says why in a senten
 
 ## Row as JSON
 
-Right-click a row and choose **Show Row as JSON**, or open the inspector and pick **JSON** from the ellipsis menu at the trailing end of the pane's header. The row prints as one JSON object, keys in the result's own column order: numbers and booleans unquoted, NULL as `null`, binary as hex. Like **Fields** beside it, it prints every column the result carries, including any hidden in the grid. A JSON column, and a text column holding a document, arrive as nested keys instead of as a string.
+Right-click a row and choose **Show Row as JSON**, or open the inspector and pick **JSON** in the switcher at its top. The row prints as one JSON object, keys in the result's own column order: numbers and booleans unquoted, NULL as `null`, binary as hex. Like **Fields** beside it, it prints every column the result carries, including any hidden in the grid. A JSON column, and a text column holding a document, arrive as nested keys instead of as a string.
 
-The pair is offered for a data-grid row and for nothing else. A Structure tab's column definition has no JSON form, and neither does the table information the inspector shows with no row selected, so the choice is not in the menu there.
+The pair is offered for a data-grid row and for nothing else. A Structure tab's column definition has no JSON form, and neither does the table information the inspector shows with no row selected, so the switcher is not there.
 
 <Frame caption="A Track row as JSON, with its AlbumId key opened onto the Album row">
   <img className="block dark:hidden" src="/images/row-as-json.png" alt="Row as JSON" />
@@ -222,9 +222,9 @@ The pair is offered for a data-grid row and for nothing else. A Structure tab's 
 
 A foreign key carries a disclosure control. Click it and the referenced row is fetched and printed underneath; a foreign key inside that row expands the same way, five levels down. A key pointing back at a row already open in the tree, and one past the fifth level, carry a warning icon that says which. A NULL foreign key has no control.
 
-**Always Expand Foreign Keys**, in the same header menu, fetches the first level on every row selected from then on. It starts off and stays off until you turn it on, every session, since each key it follows is a query. **Copy Visible** puts the printed lines on the pasteboard as they stand, and **Collapse All** and **Expand All** sit beside it. All four appear only while the JSON rendering is on screen. Long text wraps rather than being cut.
+**Always Expand Foreign Keys**, in the ellipsis menu at the trailing end of the pane's header, fetches the first level on every row selected from then on. It starts off and stays off until you turn it on, every session, since each key it follows is a query. **Copy Visible** puts the printed lines on the pasteboard as they stand, and **Collapse All** and **Expand All** sit beside it. All four appear only while the JSON rendering is on screen. Long text wraps rather than being cut.
 
-The filter field takes text, or a regular expression wrapped in slashes such as `/^rental/`. It matches keys and values, keeps the keys that lead to a match along with everything under a key that matches, and opens what was collapsed. `Escape` clears it. An invalid expression outlines the field in red and filters nothing.
+The filter field takes text, or a regular expression wrapped in slashes such as `/^rental/`. It matches keys and values, keeps the keys that lead to a match along with everything under a key that matches, and opens what was collapsed. `Escape` clears it. An invalid expression shows **Not a valid regular expression** under the field and filters nothing.
 
 Under a filter, the disclosure controls close and reopen what the filter kept. A foreign key that matches only by its value has no control until you clear the filter.
 

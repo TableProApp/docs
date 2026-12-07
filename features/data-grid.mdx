@@ -28,23 +28,50 @@ Sorting on a `BLOB`, `JSON`, or spatial column the server cannot order on fails 
 
 ## Filtering
 
-The header menu carries two filters that answer different questions.
+The header menu carries two filters.
 
 | Header menu item | What it filters |
 |---|---|
-| **Filter Values…** | The rows already loaded, without a re-query. A filtered column shows a funnel after its name |
-| **Filter with column** | The whole table. It adds a row to the [filter bar](/features/filtering) and opens it |
+| **Filter by Value…** | On a table tab, the whole table: the values you pick become one condition in the [filter bar](/features/filtering). Anywhere else, such as a query result or a [data file](/features/data-files), the rows already loaded, without a re-query, and the column shows a funnel after its name |
+| **Filter with column** | The whole table. It adds a row to the filter bar and opens it |
 
 The cell menu has a third: **Filter** turns the clicked cell's value into a condition such as `status = “paid”` and runs it against the whole table. [Filter by cell value](/features/filtering#filter-by-cell-value) lists what it offers.
 
-**Filter Values…** lists every value in the column with its count, NULL and empty among them. Select the values to keep and click **Apply**. To keep one value out of hundreds, type part of it in the search field and press `Return`: the search selects every value that contains what you typed and leaves out the rest, so `paid` keeps `unpaid` too. **Select All Results** selects or deselects only the values found, and clearing the search brings back what was selected before it. Filter several columns and a row has to match all of them; **Clear Value Filter** and **Clear All Value Filters** are on the same menu.
+**Filter by Value…** lists every value in the loaded rows with its count, NULL and empty among them. Select the values to keep and click **Apply**. To keep one value out of hundreds, type part of it in the search field and press `Return`: the search selects every value that contains what you typed and leaves out the rest, so `paid` keeps `unpaid` too. **Select All Results** selects or deselects only the values found, and clearing the search brings back what was selected before it.
 
 <Frame caption="Filter a column by its values">
   <img className="block dark:hidden" src="/images/value-filter-popover.png" alt="Value filter popover" />
   <img className="hidden dark:block" src="/images/value-filter-popover-dark.png" alt="Value filter popover" />
 </Frame>
 
-A value filter stays until you clear it or the tab shows something else: another table, a query you run, or another result. Saving, `Cmd+R`, sorting, paging, the filter bar and **Fetch All Rows** keep it and apply it to the rows they load. Hiding a filtered column keeps it filtered. Edit a cell so its row no longer matches and the row stays where it is until the rows load again. The filter also runs again when you change it or the column's display format.
+### On a table tab
+
+The picks become one condition on that column, which runs against every row in the table:
+
+| Picked | Condition |
+|---|---|
+| One value | **equals** |
+| Several values | **in list** |
+| NULL alone | **is NULL** |
+| Values and NULL | **in list**, with NULL in the list |
+
+The list shows each value as stored, not in its **Display As** format, and opens on the picks of the condition that is running. A new pick replaces that condition, and keeping every value leaves it in place. To drop it, remove its row in the filter bar.
+
+A pick no condition can match exactly is refused, with the reason beside **Apply**, which is dimmed:
+
+| Reason | What to do |
+|---|---|
+| `This column's values can't be compared exactly.` | Pick NULL alone, or type a condition into the filter bar |
+| `An empty value, or one with spaces at either end, can't be matched exactly.` | Leave that value out, or type the condition into the filter bar |
+| `A value with a comma can be matched only on its own.` | Pick that value alone |
+| `In a text column, choose NULL on its own or only values.` | Pick NULL alone, or only values |
+| `Choose at least one value.` | Pick a value |
+
+### On other results
+
+On a query result or a data file, filter several columns and a row has to match all of them. **Clear Value Filter** and **Clear All Value Filters** appear in the header menu while a filter is on.
+
+A value filter there stays until you clear it or the tab shows something else: another table, a query you run, or another result. Saving, `Cmd+R`, sorting, paging, the filter bar and **Fetch All Rows** keep it and apply it to the rows they load. Hiding a filtered column keeps it filtered. Edit a cell so its row no longer matches and the row stays where it is until the rows load again. The filter also runs again when you change it or the column's display format.
 
 ## Highlighting
 
@@ -94,7 +121,9 @@ Frozen columns cover at most two thirds of the grid's width. The menu item is di
 
 On PostgreSQL, MySQL, MariaDB and SQLite, a text, JSON, XML or binary value larger than the connection's limit stays on the server until you need it, in any table with a primary key. A text or JSON cell shows its first 256 characters in italics, ending with an ellipsis; a binary cell, or any cell in a masked column, shows the value's size, such as *5.2 MB*. On PostgreSQL, MySQL and MariaDB, a column whose declared size fits under the limit, such as `varchar(255)`, always loads whole. Set the limit with **Large Value Limit**, under **Table Data** on the connection editor's [Advanced](/connections/connection-form#advanced) pane; it is 64 KB until you change it.
 
-The value is read by its primary key when you open the cell, copy it, show its row in the inspector with one row selected, duplicate the row, list the column's values with **Filter Values…**, or export the rows with **Export Results…**. **File > Export** reads every value as before. Set NULL, paste and **Fill Column** read the value first, so undo puts it back. A table without a primary key, a sorted column and a column under a value filter load every value with the page.
+The value is read by its primary key when you open the cell, copy it, show its row in the inspector with one row selected, duplicate the row, list the column's values with **Filter by Value…**, or export the rows with **Export Results…**. **File > Export** reads every value as before. Set NULL, paste and **Fill Column** read the value first, so undo puts it back. A table without a primary key, a sorted column and a column under a value filter load every value with the page.
+
+When a read fails, the inspector shows **Could Not Load Value** over the row, with the error's own fixes, **Try Again**, and **Show Details** when the error carries details. A read started anywhere else shows the same title in an alert.
 
 Find and the selection summary skip a value until it loads, and the JSON view shows it as *Not loaded* with its size. Deleting a row whose value never loaded saves normally, but [Data Rewind](/features/change-tracking#restoring-a-save) cannot put that row back.
 
@@ -135,11 +164,13 @@ Step back with **Navigate > Back** (`Ctrl+Cmd+[`) and **Navigate > Forward** (`C
 
 ## Inspector
 
-Press `Cmd+Option+I`, or click the button at the trailing end of the toolbar, to open the inspector beside the grid. The table and which row of how many is selected sit under the [pane's header](/features/connection-window#the-trailing-pane), and **Fields** and **JSON** are the two renderings of that row, picked from the header's ellipsis menu. [Cell and Row Viewers](/features/json-viewer) covers both. Turn on **Show inspector when a row is selected** in [Settings > Data](/customization/data-settings) to open it whenever a row is picked, in a query result as well as a table.
+Press `Cmd+Option+I`, or click the button at the trailing end of the toolbar, to open the inspector beside the grid. The table and which row of how many is selected sit under the [pane's header](/features/connection-window#the-trailing-pane), and **Fields** and **JSON** are the two renderings of that row, picked with the switcher under them. The switcher shows only for a row that has a JSON form. [Cell and Row Viewers](/features/json-viewer) covers both. Turn on **Show inspector when a row is selected** in [Settings > Data](/customization/data-settings) to open it whenever a row is picked, in a query result as well as a table.
 
 Short values sit on one line, label leading and value trailing. Long text, JSON, PHP, binary and images take the full width. Long text and JSON carry a resize handle; PHP, binary and images draw at a fixed height. `Tab` and `Shift+Tab` move between fields; the menu at the trailing edge of each field carries the same values as [Set Value](/features/change-tracking#editing-a-cell): **Set NULL**, **Set DEFAULT**, **Set EMPTY**, **Generate UUID** and **Generate UUIDv7** where the column takes them, and **SQL Functions** with the date and time functions that fit it. `Ctrl+Option+N` and `Ctrl+Option+D` set NULL and DEFAULT. With several rows selected, Generate UUID gives each row its own value. Search filters the list by column name or stored value, and the pencil button narrows it to fields already edited.
 
-With no row selected and a table open, the inspector shows that table's size, row count, engine, collation and timestamps, as far as the database reports them. They are read only while the inspector is open. **Engine** is the table's own storage engine or access method, such as InnoDB, MergeTree or heap.
+A foreign key field carries a link under its value, such as **Go to customers 42**, that opens the referenced row the way the cell's arrow does; its value menu holds the same item. The link is not there when the selected rows hold different values, the value is empty or not loaded, the key is binary, or the field waits on a NULL, DEFAULT, SQL function or removal.
+
+With no row selected and a table open, the inspector shows that table's size, row count, engine, collation and timestamps, as far as the database reports them. They are read only while the inspector is open. When the read fails, the pane says **Couldn't Load Table Info** and offers **Try Again**, unless numbers from an earlier read are there to show instead. **Engine** is the table's own storage engine or access method, such as InnoDB, MergeTree or heap.
 
 Under **Server**, **Version** names the server the connection reached, such as PostgreSQL 17.2, or MariaDB 11.4.5 on a MySQL connection. Hover it for the full string the server sent. A SQLite file or a local DuckDB database shows **Library** instead, with the version TablePro runs. A query tab shows the same section above **No Row Selected**.
 
