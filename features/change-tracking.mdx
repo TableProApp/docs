@@ -18,7 +18,7 @@ A queued change also marks the value itself, so it stays legible once the row is
 
 ## Editing a cell
 
-Double-click a cell, or press `Return` on it, and type. `Return` queues the edit and `Escape` cancels it; `Tab`, `Shift+Tab`, `Up` and `Down` queue it and edit the neighboring cell. A value that holds a line break, or runs past 256 characters, opens in a multi-line editor anchored to the cell, where `Option+Enter` starts a new line. Setting a value back to what it was drops it from the queue again. Delete the text of a date, number, boolean, JSON, array or vector cell to store NULL. In a NOT NULL column of those types the cell keeps its value, and an emptied text cell stores an empty string. Some types open an editor of their own:
+Double-click a cell, or press `Return` on it, and type. `Return` queues the edit and `Escape` cancels it; `Tab`, `Shift+Tab`, `Up` and `Down` queue it and edit the neighboring cell. A value that holds a line break, or runs past 256 characters, opens in a multi-line editor anchored to the cell, where `Cmd+Enter` saves and `Option+Enter` starts a new line; when the value already holds a line break, `Return` starts one too. Setting a value back to what it was drops it from the queue again. Delete the text of a date, number, boolean, JSON, array or vector cell to store NULL. In a NOT NULL column of those types the cell keeps its value, and an emptied text cell stores an empty string. Some types open an editor of their own:
 
 | Column type | Editor |
 |---|---|
@@ -124,11 +124,15 @@ Such a statement is held to the other end too. Finding fewer rows than it was wr
 
 Where the key alone cannot name one row, the row is looked up right before the statement runs: on ClickHouse, Snowflake and Trino for every edit and delete, and on Dameng for a table without a primary key. Finding no row, or more than the change was made on, stops the save before anything is written and keeps the queue. Snowflake and Dameng then hold the statement to its count as well. A ClickHouse statement is also limited to the data part its row was found in, and the row is checked after it runs. See [ClickHouse](/databases/clickhouse#running-queries).
 
-To drop the whole queue, choose **Data > Discard Changes…** and confirm; a staged truncate or drop goes with it. Undoing the edits clears them too, and so does the **Discard Unsaved Changes?** prompt that appears when you refresh, sort, filter, change page, or close the tab with edits pending.
+A bar above the grid's status bar counts what is staged, as in **3 changes: 2 edited, 1 deleted**, and names any truncate, drop or comment the sidebar staged. **Review** opens the statements, **Discard** drops the queue, and **Save** writes it, as `Cmd+S` does.
+
+To drop the whole queue, choose **Data > Discard Changes…** and confirm; a staged truncate, drop or comment goes with it. Undoing the edits clears them too.
+
+Refreshing, sorting, filtering, changing page, running the query again or moving the tab to another database with edits pending asks first: **Save** (`Return`) writes the edits and then goes ahead, **Don't Save** (`Cmd+D`) drops them and goes ahead, and **Cancel** (`Escape`) keeps them and stays. The prompt says what goes ahead, as in **Sorting reloads the rows.** When the edits cannot be saved right now, because the connection is read-only or not connected, the prompt says why and offers only **Cancel** and **Don't Save**, with no default button. Switching to another tab asks nothing: its edits stay with it.
 
 ## Previewing the SQL
 
-`Cmd+Shift+P`, or **Query > Preview SQL**, lists the statements with their parameter values inlined, so the preview reads as what will run. **Copy All** copies every statement.
+`Cmd+Shift+P`, or **Query > Preview SQL**, lists the statements with their parameter values inlined, so the preview reads as what will run. **Copy All** copies every statement, and **Save Changes** writes what the sheet shows.
 
 ## Undo and redo
 

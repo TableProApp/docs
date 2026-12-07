@@ -141,7 +141,7 @@ Click **+** at the foot of the sidebar and choose **New View…** to write a new
 
 A materialized view holds stored rows, so refreshing it is a server operation. Right-click one and choose **Refresh Materialized View…**, or use **Database > Object > Refresh Materialized View…**. The confirmation names the view and warns that other sessions cannot read it while the refresh runs. **Refresh concurrently** leaves readers alone; it is available on PostgreSQL for a view that has been populated and carries a unique index on plain columns with no `WHERE` clause, and the alert says which of the two is missing when it is dimmed. Tabs showing the view reload when the refresh finishes. A plain view stores nothing, so `Cmd+R` re-runs its query instead.
 
-Comments are edited per object. Right-click a table or view and choose **Edit Comment…**, or open its Structure view with nothing selected and type in the inspector's [**Comment**](/features/table-structure#table-comment) field; saving an empty field removes the comment. Column comments live in the [Columns section](/features/table-structure#columns).
+Comments are edited per object. Right-click a table or view and choose **Edit Comment…**, or open its Structure view with nothing selected and type in the inspector's [**Comment**](/features/table-structure#table-comment) field; an empty field removes the comment. **Done** in the Edit Comment sheet stages the comment, and `Cmd+S` writes it. Column comments live in the [Columns section](/features/table-structure#columns).
 
 | Engine | Comments on |
 |--------|-------------|
@@ -184,7 +184,7 @@ A MariaDB table declared `WITH SYSTEM VERSIONING` stays an ordinary table: row e
 
 **New Database…** at the bottom of the switcher creates one. Its fields come from the driver: MySQL and MariaDB ask for a name, character set, and collation; other engines show their own. The button is absent where the engine cannot create databases.
 
-To drop one, right-click it in the switcher or the sidebar tree and choose **Drop Database “name”…**. The item is missing for system databases and for the database you are connected to, so switch away first.
+To drop one, right-click it in the switcher or the sidebar tree and choose **Drop Database “name”…**. The item is missing for system databases and for the database you are connected to, so switch away first. Confirming stages the drop, as a table drop is staged: nothing reaches the server until `Cmd+S`, **Preview SQL** lists it, and **Discard Changes…** takes it back.
 
 <Danger>
 Dropping a database permanently deletes every table in it. The server rejects the drop if your account lacks the privilege.
@@ -194,7 +194,7 @@ Dropping a database permanently deletes every table in it. The server rejects th
 
 Shift-click for a range, Cmd-click to add or remove one, and the menu counts what it covers: **Drop 3 Databases…**, **Copy 3 Names**. **Refresh** reloads every selected database. **Export…** opens the export dialog with every table of the selected database already selected, one database at a time; it is absent on DuckDB and PGlite for any database other than the active one. **Use as Active Database** appears only when a single row is selected and it is not already active.
 
-Databases the server will not drop are left out of the drop item. A drop that fails partway finishes the rest, then reports which ones failed and why.
+Databases the server will not drop are left out of the drop item. Save runs the staged drops in the order they were staged and stops at the first one that fails, which stays staged with the ones after it.
 
 ### Schemas
 

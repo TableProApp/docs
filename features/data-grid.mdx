@@ -313,7 +313,7 @@ SQL Server, Oracle, SpatiaLite, Teradata, Trino, Presto, Spanner, Cassandra and 
 
 ## Editing and display
 
-Double-click a cell, or press `Return` on it, to edit it in place. A value that holds a line break, or runs past 256 characters, opens in a larger editor anchored to the cell instead: `Return` saves, `Option+Enter` starts a new line and `Escape` cancels. `Option+Enter` while editing in the cell moves the text into that editor. In a grid you cannot edit, the same gestures open the value in a viewer. Nothing reaches the database until you save, and [Change Tracking](/features/change-tracking) covers the type-specific editors, the row operations, and what a Save runs.
+Double-click a cell, or press `Return` on it, to edit it in place. A value that holds a line break, or runs past 256 characters, opens in a larger editor anchored to the cell instead. In a value that already holds a line break, `Return` starts a new line and `Cmd+Enter` saves; in one that does not, `Return` saves and `Option+Enter` starts a new line. `Cmd+S` saves the cell and then the queue, and `Escape` cancels. `Option+Enter` while editing in the cell moves the text into that editor. In a grid you cannot edit, the same gestures open the value in a viewer. Nothing reaches the database until you save, and [Change Tracking](/features/change-tracking) covers the type-specific editors, the row operations, and what a Save runs.
 
 With the grid focused, `Cmd+=` and `Cmd+-` make its text bigger or smaller. They change the size of **Grid font** in [Appearance settings](/customization/appearance#fonts), so every grid, the inspector and the cell popovers follow, and the size is kept between launches.
 

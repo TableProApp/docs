@@ -117,6 +117,7 @@ Every row except the five find rows is built into the editor and cannot be rebou
 | Save and edit the next / previous cell | `Tab` / `Shift+Tab` |
 | Save and edit the cell above / below | `Up` / `Down` |
 | Open the multi-line editor while editing, or start a new line in it | `Option+Enter` |
+| Save the cell in the multi-line editor | `Cmd+Enter` |
 | Cancel edit | `Escape` |
 | Add row | `Cmd+Shift+N` |
 | Duplicate row | `Cmd+Shift+D` |
@@ -134,7 +135,7 @@ Every row except the five find rows is built into the editor and cannot be rebou
 | Undo change | `Cmd+Z` |
 | Redo change | `Cmd+Shift+Z` |
 
-`Tab`, `Shift+Tab`, `Up` and `Down` save the cell before they move. In the multi-line editor, `Up` and `Down` move between its lines and leave it only from the first or last one, `Return` saves, and a click outside it saves too.
+`Tab`, `Shift+Tab`, `Up` and `Down` save the cell before they move. In the multi-line editor, `Up` and `Down` move between its lines and leave it only from the first or last one, and a click outside it saves. `Return` saves too, unless the value already holds a line break: then it starts a new line, and `Cmd+Enter` saves.
 
 Truncate table opens a dialog with **Cascade** and **Ignore foreign key checks**, then stages a pending truncate that `Cmd+S` runs.
 
