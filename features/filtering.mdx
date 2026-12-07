@@ -1,34 +1,46 @@
 ---
 title: Filtering
-description: Build a WHERE clause from the filter bar, or write one by hand, and save it as a preset
+description: Build a WHERE clause from conditions or write one by hand, and save it for every table
 ---
 
-A filter is a WHERE clause, and it runs at the database. That is the difference between filtering and the find bar: matches come from every row in the table, not from the page you are looking at. Open the filter bar with `Cmd+Shift+F` or **Filter** in the [toolbar](/features/connection-window#the-toolbar), type a condition into the row that appears, and press `Enter`.
+A filter is a WHERE clause, and it runs at the database. That is the difference between filtering and the find bar: matches come from every row in the table, not from the page you are looking at. Open the filter bar with `Cmd+Shift+F` or **Filter** in the [toolbar](/features/connection-window#the-toolbar), type a condition, and press `Enter`.
 
 <Frame caption="Three rows under Match any, with the title row applied alone">
   <img className="block dark:hidden" src="/images/filter-panel.png" alt="Filter bar above the album grid, its title row's play button on and the header reading Only one filter applied" />
   <img className="hidden dark:block" src="/images/filter-panel-dark.png" alt="Filter bar above the album grid, its title row's play button on and the header reading Only one filter applied" />
 </Frame>
 
-Each row has a drag grip, a checkbox, a column picker, an operator, a value field, a play button, and **−**/**+** buttons. Right-clicking a column header in the grid and choosing **Filter with column** pre-fills a row for that column. A value field suggests column names and keywords as you type; `Enter` runs what you typed, and `Down` then `Enter` takes a suggestion instead.
+The bar has two modes. Switch between them with the segmented control at its right end:
+
+| Mode | What it runs |
+|---|---|
+| **Conditions** | Rows of column, operator and value, joined with AND or OR |
+| **SQL** | One WHERE condition you write. See [SQL mode](#sql-mode) |
+
+The control shows only where the database takes a written condition; elsewhere the bar has **Conditions** alone. Where it shows, an empty bar opens in **SQL** while **Default column** in the [settings](#settings) is Raw SQL, the default; set it to a column to open in **Conditions**. A mode you pick stays while you edit, and a table reopens in the mode its filter ran in.
+
+An edit waits for **Apply** or `Enter`. Until then, turning a page, sorting, refreshing or counting rows reruns the filter that last ran, not the edit. The bar says **Not applied** while checked rows have not run yet, **Changes not applied** once the bar no longer matches what the grid shows, and **Only one condition applied** while a row runs alone. `Escape` puts the bar back the way the filter last ran; with nothing to put back, it closes the bar.
+
+Filters are saved per connection, database, schema, and table, and survive a relaunch, unchecked rows and rows you never applied included. ⋯ > **Turn Off Filter** shows every row and keeps the filter, so its rows are still in the bar when you reopen the table. **Clear** removes every condition, the SQL one included, and shows all rows; the bar stays open. A table with an active filter opens in a new tab rather than replacing the current one. Renaming or dropping a column in the Structure tab updates the filter rows on it.
+
+<Info>
+On Redis the bar searches keys by pattern instead: see [Key patterns](#key-patterns). In a [data file](/features/data-files) window the same filter bar runs over the file itself, in **Conditions** only.
+</Info>
+
+## Conditions
+
+The header reads **Show rows where all of the following are true**. Choose **any** in place of **all** to join the rows with OR; the menu is dimmed until there are two rows. The checkbox at the start of the header selects or deselects every row.
+
+Each row has a drag grip, a checkbox, a column picker, an operator, a value field, a play button, and **−**/**+** buttons. Right-clicking a column header in the grid and choosing **Filter with column** adds a row for that column. A value field suggests column names and keywords as you type; `Enter` runs what you typed, and `Down` then `Enter` takes a suggestion instead.
 
 | Control | What it does |
 |---------|--------------|
-| Header **Apply**, or `Cmd+Enter` | Runs every checked row |
+| **Apply**, or `Cmd+Enter` | Runs every checked row |
 | `Enter` in a value field | Runs the rows again the way they are applied: a row applied alone stays alone, otherwise every checked row runs |
 | Row checkbox | Turns that row off without deleting it. Press **Apply** to re-run |
 | Row play button, `Option+Cmd+Enter` in its value field, or right-click > **Apply Only This Filter** | Filters by that row alone, checked or not, without touching any checkbox. Turn the button off, or press **Apply**, to run the checked rows again |
-| **Turn Off** | Shows every row again and keeps the filter rows |
 | Row grip | Reorders the list. Order never changes the result |
-| ⋯ > **Remove All Filters…** | After a confirmation, deletes every saved row for this table and closes the bar |
-
-An edit to a row waits for **Apply** or `Enter`. Until then, turning a page, sorting, refreshing or counting rows reruns the filter that last ran, not the edited rows. The header says **Not applied** while checked rows have not run yet, **Changes not applied** once the rows no longer match what the grid shows, and **Only one filter applied** while a row runs alone.
-
-Filters are saved per connection, database, schema, and table, and survive a relaunch, unchecked rows and rows you never applied included. **Turn Off** keeps the rows and stops filtering, so they come back when you reopen the table. A table with an active filter opens in a new tab rather than replacing the current one. Renaming or dropping a column in the Structure tab updates the filter rows on it.
-
-<Info>
-Redis shows a key-pattern search bar (`user:*` and the like) with a key-type picker instead of the filter bar. In a [data file](/features/data-files) window the same filter bar runs over the file itself, with no raw SQL row.
-</Info>
+| Row **−**, or right-click > **Remove Filter** | Removes the row. Removing the last one closes the bar |
 
 ## Filter by cell value
 
@@ -45,9 +57,11 @@ Right-click a cell in a table and open **Filter**. The conditions it offers are 
   <img className="hidden dark:block" src="/images/cell-filter-menu-dark.png" alt="Cell context menu with the Filter submenu open, listing AlbumId = 3, != 3, > 3 and < 3" />
 </Frame>
 
-Choose one and it lands in the filter bar as a checked row and runs. It narrows what the grid already shows: rows that were running stay checked, and every other row is unchecked, including the ones **Turn Off** left behind. Under **Match any**, with two or more rows running, the new condition runs alone. A `!=` condition also leaves out rows where the column is NULL.
+Choose one and it lands in the filter bar as a checked row and runs. It narrows what the grid already shows: rows that were running stay checked, and every other row is unchecked, including the ones **Turn Off Filter** left behind. Under **any**, with two or more rows running, the new condition becomes the only checked row. A running SQL condition stops, and the bar switches to **Conditions**. A `!=` condition also leaves out rows where the column is NULL.
 
 There is no **Filter** item on a query result, on Redis, or on a new row or an edited cell. Binary, JSON, XML, spatial, array and large-object columns have none either, and neither does text with a leading or trailing space or over 10,000 characters: type those conditions into the filter bar instead.
+
+**Filter by Value…** in a column header's menu adds a condition the same way, built from the values you pick. See [Filtering in the data grid](/features/data-grid#filtering).
 
 ## Operators
 
@@ -75,13 +89,13 @@ On MySQL, MariaDB, SQL Server, SQLite, libSQL, and Cloudflare D1 the column's co
 
 ## Combining conditions
 
-**Match all** and **Match any** in the header join every row with AND or OR. Cassandra, ScyllaDB and the Firebase Realtime Database have no OR, so their filter bar offers **Match all** only. There is no per-row choice and no grouping, so a mixed expression cannot be built out of rows. Put the parentheses in a raw SQL row instead, which enters the WHERE clause as a single parenthesized condition:
+**all** or **any** in the header joins every row with AND or OR. Cassandra, ScyllaDB and the Firebase Realtime Database have no OR, so their header reads **all** with no menu. There is no per-row choice and no grouping, so a mixed expression cannot be built out of rows. Write it in [SQL mode](#sql-mode) instead:
 
 ```sql
 (status = 'open' AND priority > 3) OR escalated
 ```
 
-⋯ > **Preview Query** shows the WHERE clause the rows produce, with a copy button.
+⋯ > **Preview Query** shows the WHERE clause the filter produces, with a copy button.
 
 An applied filter reaches an export only through the grid. **File > Export > Export Results…** writes the rows the grid holds; **Export Tables…** beside it reads the table itself and ignores the filter bar. See [Import & Export](/features/import-export).
 
@@ -112,42 +126,57 @@ Filtering `items.price` greater than 500 and `items.name` equal to `Laptop` with
   <img className="hidden dark:block" src="/images/filter-array-element-scope-dark.png" alt="Filter rows on an array field showing the any element and same element control" />
 </Frame>
 
-Rows sharing an array and set to **same element** group together, and **Match all** / **Match any** applies inside the group too.
+Rows sharing an array and set to **same element** group together, and **all** or **any** applies inside the group too.
 
-## Raw SQL
+## SQL mode
 
-A new row starts in raw SQL, unless **Default column** in the settings says otherwise. Type one WHERE condition:
+**SQL** takes one WHERE condition. Type it after the `WHERE` in front of the field:
 
 ```sql
 created_at > NOW() - INTERVAL 7 DAY
 ```
 
+The condition always runs on its own: the rows in **Conditions** wait there and never join it. A long condition wraps onto more lines. To order the rows, click a column header: the filter is the WHERE clause only.
+
 One condition means no comment, no second statement, and every quote and parenthesis closed. **Apply** refuses anything else with `A raw SQL filter must be one condition: no comment, no second statement, and every quote and parenthesis closed.` and the rows on screen stay as they were.
 
 <Warning>
-A condition that passes that check runs as written. Syntax the database does not accept fails the query.
+A condition that passes that check runs as written. Syntax the database does not accept fails the query, and the server's error shows in red under the field.
 </Warning>
 
-As you type, `(` `[` `{` `"` and `'` close themselves with the caret between, typing the closer in front of an inserted one steps over it, and a backspace between an empty pair removes both. `Cmd+Z` and `Shift+Cmd+Z` undo and redo within the field. To order the rows, click a column header: the filter is the WHERE clause only.
+As you type, `(` `[` `{` `"` and `'` close themselves with the caret between, typing the closer in front of an inserted one steps over it, and a backspace between an empty pair removes both. `Cmd+Z` and `Shift+Cmd+Z` undo and redo within the field.
 
 Autocomplete offers the table's columns and SQL keywords, after AND and OR included, on the same rules as the [query editor](/features/autocomplete): a typed character opens it, so does a dot and a `::` cast, and a position where the whole column list would be noise stays shut. With nothing selected, `Tab` inserts the first match while `Return` applies the filter; `Up` or `Down` selects a row, and then `Return` or `Tab` inserts it. `Escape` dismisses the list without closing the filter bar.
 
-The column picker moves a row between raw SQL and a column, or from one column to another, and the text stays exactly as you typed it. Type `paid` into a new row, then pick `status`, and the row compares `status` with `paid`.
+On a database that does not speak SQL the mode is **Raw Filter**, with no `WHERE` in front, and takes that database's own syntax: on MongoDB, a filter document such as `{"customer.country": "US"}`. etcd, DynamoDB, Memcached, Weaviate, InfluxDB and Kafka have **Conditions** only, and [Kafka](/databases/kafka#limitations) cannot filter a topic at all.
 
-On a database that does not speak SQL the row is labeled **Raw Filter** and takes that database's own syntax: on MongoDB, a filter document such as `{"customer.country": "US"}`. etcd, DynamoDB, Memcached, Weaviate, InfluxDB and Kafka have no raw row, and [Kafka](/databases/kafka#limitations) cannot filter a topic at all.
+A filter saved by an earlier version with several raw SQL rows opens as one condition: each row in parentheses, joined with AND or OR the way they ran.
 
-## Presets and settings
+## Key patterns
 
-Presets live in the ⋯ menu. **Save as Preset…** stores the current rows with **Match all** or **Match any**, clicking a preset name loads it, and **Delete Preset** removes one.
+On Redis the filter bar is a key pattern search, `user:*` and the like, with a key type menu beside it. Press `Enter` in the field, or **Apply** (`Cmd+Enter`), to show the keys that match. Picking a type from the menu applies at once, and **All Types** lifts it. **Clear** empties both and shows every key. See [Redis](/databases/redis#filtering) for the pattern syntax.
 
-The settings live in **Settings > Data > Filters**, and ⋯ > **Filter Settings…** opens that page. **Default column** sets what a new row starts as: Raw SQL, Primary Key, or Any Column, and **Default operator** is Equal or Contains. **Column order** lists the column picker in table order or alphabetically; ⋯ > **List Columns Alphabetically** switches it from the filter bar. A new row's default column still follows table order. **Always show the filter bar** keeps the bar open on a table that has no filter.
+## Saving a filter
 
-**Saved filters** decides what reopening a table does with the rows saved for it.
+A filter you save by name lives in the ⋯ menu and appears there for every table. **Save Filter…** asks for a name and stores what the current mode runs: the conditions with **all** or **any**, or the SQL condition. Choose a name to load it, and remove one from the **Delete Saved Filter** submenu. A warning sign beside a name means some of its columns are not in the current table.
+
+## Settings
+
+The settings live in **Settings > Data > Filters**, and ⋯ > **Filter Settings…** opens that page.
+
+| Setting | Options |
+|---|---|
+| **Default column** | **Raw SQL**, the default, opens an empty bar in SQL mode, and a new condition row starts on the primary key. **Primary Key** and **First Column** open it in **Conditions** with a row on that column |
+| **Default operator** | Equal or Contains |
+| **Column order** | The column picker in table order or alphabetically. ⋯ > **List Columns Alphabetically** switches it from the bar. A new row's default column still follows table order |
+| **Always show the filter bar** | Keeps the bar open on a table that has no filter |
+
+**Saved filters** decides what reopening a table does with the filter saved for it.
 
 | Option | Reopening a table |
 |---|---|
 | **Restore and apply** | Runs the filter the table was last showing, a row applied alone included |
-| **Restore without applying** | Brings the rows back in the filter bar over unfiltered results. Press **Apply** to run them |
+| **Restore without applying** | Brings the filter back in the bar over unfiltered results. Press **Apply** to run it |
 | **Don't save** | Opens unfiltered. Filters last as long as the tab, and rows already saved are kept rather than deleted |
 
 **Restore and apply** is the default. Pick **Restore without applying** to see a table whole before deciding to filter it.

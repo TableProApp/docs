@@ -234,7 +234,7 @@ native ones.
 `$type`, `$regex` and `$options` objects reach the server as the operator documents they are
 written as, the same as in mongosh: `{tags: {$type: ["array", "null"]}}` and
 `{name: {$regex: "^a", $options: "i"}}` filter in a query tab and in the filter bar's
-**Raw Filter** row. Such an object is a document everywhere, so `insertOne` stores
+**Raw Filter** mode. Such an object is a document everywhere, so `insertOne` stores
 `{$regex: "a", $options: "i"}` as an embedded document and MongoDB refuses it inside `$in`. Write
 a regular expression value as a literal, `/^a/i`.
 

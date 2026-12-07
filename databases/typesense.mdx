@@ -59,9 +59,9 @@ Column filters become a `filter_by` expression.
 | contains, not contains | ``field:`word` ``, ``field:!`word` ``, matched a whole word at a time |
 | starts with | ``field:`val`* `` |
 
-Rows join with `&&` or `||` to match the filter bar's **All** and **Any**.
+Rows join with `&&` or `||` to match **all** and **any** in the filter bar's header.
 
-The **Raw SQL** filter column is the exception: its text is sent as `filter_by` verbatim, so write a Typesense filter expression there, `year:>2000 && tag:=[fiction]`.
+The filter bar's **Raw Filter** mode is the exception: its text is sent as `filter_by` verbatim, so write a Typesense filter expression there, `year:>2000 && tag:=[fiction]`.
 
 String matching in Typesense always ignores case. The filter bar's case control is dimmed, and reads **Not supported by this database**.
 
@@ -140,7 +140,7 @@ The connection's SSL mode picks the scheme: **Disabled** talks HTTP, anything el
 - The structure editor is read-only. Change a schema with `POST /collections` and the collection alias endpoints in the console.
 - No import. Load documents with `POST /collections/:name/documents/import` in the console.
 - is NULL, is not NULL, is empty, is not empty, matches regex and ends with are refused in the filter bar. Ends with needs a field created with `infix: true`, which the filter bar cannot reach.
-- A filter value containing a backtick is refused. Match on a value without one, or write the filter in the **Raw SQL** column.
+- A filter value containing a backtick is refused. Match on a value without one, or write the filter in **Raw Filter** mode.
 - The console takes a method and a path, not SQL. `DELETE FROM books` looks like an HTTP verb and a path, so it is refused rather than sent.
 
 ## Troubleshooting

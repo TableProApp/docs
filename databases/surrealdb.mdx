@@ -71,7 +71,7 @@ Changing a cell runs an `UPDATE` that sets only the fields you touched, leaving 
 
 Each filter bar operator becomes SurrealQL. **matches regex** runs `string::matches` and passes over records where the field is missing or NULL. **between** includes both bounds. **is empty** matches a missing field, NULL, or `''`.
 
-A **Raw SQL** row takes one SurrealQL condition, placed in parentheses in the `WHERE` clause:
+The filter bar's **SQL** mode takes one SurrealQL condition, placed in parentheses in the `WHERE` clause:
 
 ```sql
 ->likes->person CONTAINS person:alice
@@ -88,7 +88,7 @@ SELECT * FROM person LIMIT 100;
 RELATE person:alice->wrote->article:one SET time = time::now();
 ```
 
-The Explain button offers **Explain** and **Explain Full**, which rerun the current query with `EXPLAIN` and `EXPLAIN FULL` to show how it resolves, including whether an index is used.
+**Query > Explain With** offers **Explain** and **Explain Full**, which rerun the current query with `EXPLAIN` and `EXPLAIN FULL` to show how it resolves, including whether an index is used. **Query > Explain Query** runs **Explain**.
 
 ## SSL/TLS
 

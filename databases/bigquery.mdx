@@ -63,7 +63,7 @@ One OAuth client signs in one Google account, shared by every connection that us
 
 Every query is billed on bytes scanned, so there are three places to control it.
 
-- Before running, pick **Dry Run (Cost)** from the Explain dropdown. It asks BigQuery what the query would scan without executing it.
+- Before running, choose **Query > Explain Query**, which runs **Dry Run (Cost)**. It asks BigQuery what the query would scan without executing it.
 - After running, the status bar shows bytes processed, bytes billed, and an estimate at the on-demand rate of $6.25 per TB: `Processed: 1.5 MB | Billed: 10 MB | ~$0.0001`. A cache hit is marked `(cached)`.
 - As a hard ceiling, set **Max Bytes Billed**: BigQuery rejects a query that would exceed it.
 

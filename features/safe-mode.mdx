@@ -18,13 +18,15 @@ Six levels, one per connection. In the [connection editor](/connections/connecti
 
 New connections start at **Silent**, which is the right choice for a local database you own, or at **Alert** when **Environment** on General is set to **Production** before you pick a level. Move a shared staging connection to **Alert** and anything with real customer data in it to **Safe Mode** or **Read-Only**.
 
-Four things the table cannot carry. The confirmation dialog shows the whole statement, syntax highlighted and scrollable, with a **Copy All** button and a line naming the connection and whatever asked to run it. Touch ID falls back to your macOS password on a Mac without it.
+Four things the table cannot carry. The confirmation dialog is titled by what it runs, such as **Run 1 Statement That Changes Data?** or **Run 3 Statements?**, and shows every statement whole, syntax highlighted, with a **Copy All** button and a line naming the connection and whatever asked to run it. The statement area grows with the text up to 24 lines, then scrolls, and shrinks on a short screen so the buttons stay in the window. `Return` does nothing there: click **Run**, or press `Escape` to cancel. Touch ID falls back to your macOS password on a Mac without it.
 
 <Frame caption="The statement arrives whole, however long it is">
   <img className="block dark:hidden" src="/images/safe-mode-confirmation.png" alt="Confirmation dialog over a query tab, showing a fourteen line UPDATE with Cancel and Execute" />
   <img className="hidden dark:block" src="/images/safe-mode-confirmation-dark.png" alt="Confirmation dialog over a query tab, showing a fourteen line UPDATE with Cancel and Execute" />
 </Frame>
  **Silent** is not a free pass: `DROP`, `TRUNCATE`, `CREATE OR REPLACE` of a table, schema or database, `INSERT OVERWRITE`, and a `DELETE` with no `WHERE` still raise the built-in dangerous query warning even there. On an engine without SQL, so do deleting an index, a collection, a table, many items at once or the items a query or prefix matches; deleting one item by its ID is an ordinary write. So does a [Structure](/features/table-structure#saving-changes) save that drops a column, changes a column's type or character set, adds NOT NULL, changes the primary key, adds or rewrites a check constraint, converts a table's existing columns to another character set, or removes a MongoDB field. And **Read-Only** goes past queries to the interface itself, disabling inline cell editing, adding, deleting and duplicating rows, table truncate and drop, and import.
+
+A statement **Read-Only** blocks in a query tab leaves the tab as it was, under a notice that names the connection, such as "Production is read-only. The statement was not run." When a function call is the reason, the notice says so under that line. **Change Safe Mode…** there opens the level menu, and **Copy Statement** copies what was refused.
 
 ## Connections that are always read-only
 

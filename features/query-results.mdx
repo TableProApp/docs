@@ -94,7 +94,9 @@ When the cap trims a result the status bar reads **Showing N rows**. Click it an
 
 ## Statements that return no rows
 
-INSERT, UPDATE, DELETE and DDL show a success view with the affected row count and the execution time. Two or more of them in one run share one result, named after how many there were, with the row counts and times added up.
+INSERT, UPDATE, DELETE and DDL show **Statement Ran** with how many rows changed and how long it took; one that changed no rows shows only the time. A status message the server sent back shows under it. Two or more of them in one run share one result, named after how many there were, with the row counts and times added up.
+
+Before a query tab's first run, the results pane reads **Run a Query to See Results** with a **Run** button that shows its shortcut. The button is not there without a live connection.
 
 ## Server output
 

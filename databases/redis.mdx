@@ -118,7 +118,7 @@ Change the other types with a command: `HSET myhash field1 "value1"` rewrites on
 
 ### Filtering
 
-Toggle the filter bar to search keys by pattern. Patterns are Redis glob (`*` any sequence, `?` one character, `[ae]` a character set) and case-sensitive, as in `redis-cli`. The type scope narrows to String, Hash, List, Set, Sorted Set, or Stream. Matching runs server-side with `SCAN MATCH` and `SCAN TYPE`.
+Toggle the filter bar to search keys by pattern; [Key patterns](/features/filtering#key-patterns) covers its controls. Patterns are Redis glob (`*` any sequence, `?` one character, `[ae]` a character set) and case-sensitive, as in `redis-cli`. The type menu narrows to String, Hash, List, Set, Sorted Set, or Stream, and **All Types** lifts it. Matching runs server-side with `SCAN MATCH` and `SCAN TYPE`.
 
 ## Redis CLI
 

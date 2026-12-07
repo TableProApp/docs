@@ -53,12 +53,16 @@ The centre of the toolbar names what the window is browsing and what its connect
 
 | Part | Shows |
 |---|---|
-| Database | The database this window is browsing. Click for the list with the current one checked, and **Other…** for the full [switcher](/connections#switch-connections-and-databases) (`Cmd+K`) |
+| Database | The database this window is browsing, or the one a query tab in front runs in. Click for the list with the current one checked, and **Other…** for the full [switcher](/connections#switch-connections-and-databases) (`Cmd+K`) |
 | Schema | The schema in use, after a chevron, on an engine that switches schemas. Click for the list, and **Other…** for the schema switcher |
 | Status | **Connected**, **Running** with the seconds so far, **Connecting**, **Reconnecting** or **Disconnected**. A spinner turns beside it while it connects, reconnects or runs. Hover **Disconnected** for the error that dropped the connection |
 | Safe Mode | The current [Safe Mode](/features/safe-mode) level's icon. Click it to change the level |
 
 Each part's tooltip uses the engine's own word, such as **Switch Catalog** on [Trino](/databases/trino) and **Switch Keyspace** on [Cassandra](/databases/cassandra). The database part is not there on [SQLite](/databases/sqlite) and [DuckDB](/databases/duckdb), where the file is the database, or on an engine that cannot switch databases. On [Oracle](/databases/oracle) the schema part does the switching. The parts dim while the connection is connecting or down.
+
+With a query tab in front, the database and schema parts name that tab's own, where its SQL runs, and a pick moves the tab; the window follows the tab's database. On [SQL Server](/databases/mssql) a schema switch leaves unqualified names in the user's default schema, so there the schema part stays the window's and a schema pick moves the window. Any other tab in front moves the window.
+
+A move asks before discarding the tab's unsaved changes. The tab then reruns when it was showing rows, asking first when the statement writes. After a database pick on an engine whose schema decides how unqualified names resolve, such as [PostgreSQL](/databases/postgresql), it waits for you to run it instead. While the tab runs, a part that would move it is dimmed, with the tooltip **Stop the query in this tab to switch Database** in the engine's own word, and so are the matching items in the **Database** menu.
 
 The window's title names the tab in front, and its subtitle names the connection and its database. With no tab open, the title names the connection. **Database > Switch Connection…** (`Ctrl+Cmd+C`) opens the [connection switcher](/connections#switch-connections-and-databases).
 
@@ -180,7 +184,7 @@ One column on the trailing edge, holding one surface at a time. Its header keeps
 
 The picker at the leading end of the header moves between **Inspector** and **Assistant**, and the segment you pick is remembered for that connection. Where there is nothing to pick the header draws the surface's name instead: with AI features off in **Settings > AI** the pane holds the inspector alone, and Agent mode fixes it on **Result**.
 
-The ellipsis at the trailing end holds that surface's own commands: **Fields** and **JSON** plus the JSON reader's options on the inspector, **New Conversation**, **Conversation History** and **Clear Recents** on the assistant, and **SQL** and **Results** on the result column.
+The ellipsis at the trailing end holds that surface's own commands: the JSON reader's options on the inspector while it shows **JSON**, **New Conversation**, **Conversation History** and **Clear Recents** on the assistant, and **SQL** and **Results** on the result column.
 
 `Cmd+Option+I` opens and closes the pane, and `Cmd+Option+A` swaps an open inspector for the assistant rather than closing the column. **View > Show Inspector** and **View > Show Assistant** are the same two, each reading **Hide** once its surface is on screen.
 

@@ -16,8 +16,8 @@ description: Write and run SQL with syntax highlighting, multi-statement executi
   <Step title="Open a query tab">
     Press `Cmd+T`, or choose **File > New Query Tab**.
   </Step>
-  <Step title="Check the database picker">
-    The picker in the editor toolbar binds this tab to one database. Changing it later affects this tab only.
+  <Step title="Check the database">
+    The toolbar's [activity area](/features/connection-window#the-activity-area) names the database this tab runs in. Pick another there to move the tab.
   </Step>
   <Step title="Type a statement">
     Suggestions arrive as you type: tables after FROM and JOIN, a table's columns after its alias and a dot. See [Autocomplete](/features/autocomplete).
@@ -26,6 +26,8 @@ description: Write and run SQL with syntax highlighting, multi-statement executi
     The statement under the cursor runs. Rows land in the grid below, under a tab named after the table they came from. See [Query Results](/features/query-results).
   </Step>
 </Steps>
+
+Right-click in the editor for **Run Statement**, or **Run Selection** with text selected, and **Explain**, which shows the [plan](/features/explain-visualization) for the same text. Both are dimmed with no live connection or while the tab runs a query, and **Explain** is not there on an engine with no plan. The same menu holds **Format SQL**, **Save as Favorite…**, **Share Query…** and the [AI actions](#ai-assistance).
 
 Instead of hardcoding a value, write `:name` and fill it in when the query runs. See [Query Parameters](/features/query-parameters).
 
@@ -208,11 +210,11 @@ Switching tabs or loading a query checks the new text the same way, without a ke
 
 On MongoDB connections the query parser runs as well, so an unknown collection method or a query that does not start with `db.` is underlined with the reason. Where the parser names the method, the method name itself is what gets marked.
 
-## Per-tab database picker
+## Which database a tab runs in
 
-The editor toolbar carries a database picker, or a schema picker depending on the engine. Each tab binds to its own database, and switching the active database elsewhere leaves existing tabs on theirs. The picker lists the databases the sidebar's database filter keeps, then the system databases after a divider.
+Each query tab binds to its own database and schema, and switching the database from the sidebar leaves existing tabs on theirs. With the tab in front, the toolbar's [activity area](/features/connection-window#the-activity-area) names them, and a pick there moves the tab, as does one from **Database > Schema** or the switcher (`Cmd+K`). The names are dimmed while the tab runs a query. [Where a tab points](/features/tabs#where-a-tab-points) covers the rest.
 
-PostgreSQL, Redshift and CockroachDB reconnect the session to change database, so their picker shows a lock instead of a menu. The tab keeps the database it opened with, and a tab bound to anything other than the connection's active database runs on a separate connection. See [Cross-Database Tabs](/databases/postgresql#cross-database-tabs).
+On PostgreSQL, Redshift and CockroachDB a tab bound to anything other than the connection's active database runs on a separate connection. See [Cross-Database Tabs](/databases/postgresql#cross-database-tabs).
 
 ## Undo
 
@@ -244,7 +246,7 @@ While the tab is on screen, `Cmd+Z` undoes **Clear Query**, a loaded query, **Ap
 
 ## Formatting
 
-Press `Cmd+Shift+L` to format the statement at the cursor. The editor toolbar's format button and **Query > Format Query** do the same, and the shortcut is rebindable in **Settings > Keyboard**.
+Press `Cmd+Shift+L` to format the statement at the cursor. **Query > Format Query** and **Format SQL** in the editor's right-click menu do the same, with or without a live connection, and the shortcut is rebindable in **Settings > Keyboard**.
 
 The formatter breaks a line per clause and keeps your comments, string literals, cursor position and each engine's quoted names: MySQL backticks, PostgreSQL double quotes, SQL Server brackets. A dollar-quoted body, such as a PL/pgSQL function or `DO` block, stays exactly as written. So does a line the client reads rather than the server: `GO` in a SQL Server script, `DELIMITER` in a MySQL one, a lone `/` in an Oracle one. A keyword or type name used as a column name, such as `date` in `SELECT date FROM events`, keeps the case you typed.
 
@@ -312,7 +314,7 @@ To hide the marks in the editor, turn off **Show invisible characters** in **Set
 
 ## AI assistance
 
-**Review** in the query bar sends the statement at the cursor, with the structure of the tables it names, for a review. Its menu holds **Explain with AI** (`Cmd+L`) and **Optimize with AI** (`Cmd+Option+L`), which send the same statement. When a query fails, **Fix with AI** in the error banner rewrites it. Inline suggestions complete your SQL as ghost text: `Tab` accepts, `Escape` dismisses. See [AI Assistant](/features/ai-assistant#review-explain-optimize-and-fix) for what each action sends.
+**Query > Assistant > Review with AI** (`Cmd+Option+Shift+L`) sends the statement at the cursor, with the structure of the tables it names, for a review. **Explain with AI** (`Cmd+L`) and **Optimize with AI** (`Cmd+Option+L`) beside it send the same statement, and the editor's right-click menu carries all three. When a query fails, **Fix with AI** in the error banner rewrites it. Inline suggestions complete your SQL as ghost text: `Tab` accepts, `Escape` dismisses. See [AI Assistant](/features/ai-assistant#review-explain-optimize-and-fix) for what each action sends.
 
 For the execution plan rather than an opinion, press `Cmd+Option+E` and see [Explain Visualization](/features/explain-visualization).
 

@@ -3,7 +3,7 @@ title: EXPLAIN Visualization
 description: View query execution plans as diagrams, trees, or raw output
 ---
 
-**EXPLAIN** estimates. **EXPLAIN ANALYZE** runs the query and reports what actually happened. Choose between them from the dropdown beside **Explain** in the query editor toolbar, or use **Query > Explain Query** (`Cmd+Option+E`); engines with a single variant show a plain button instead.
+**EXPLAIN** estimates. **EXPLAIN ANALYZE** runs the query and reports what actually happened. **Query > Explain Query** (`Cmd+Option+E`) runs the engine's first variant, and **Query > Explain With** lists them all on an engine that has more than one. **Explain** in the editor's right-click menu runs the first variant on the selection or the statement you clicked.
 
 The plan arrives as a result beside your query results, so going back to the data costs nothing, and pinning it keeps a plan while you try another query. Typing an `EXPLAIN` statement in the editor and running it opens the same viewer.
 
