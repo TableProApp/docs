@@ -41,13 +41,13 @@ When a guess is wrong, choose **Data > File Properties…** to set the delimiter
 
 ## Filter, search and sort
 
-`Cmd+Shift+F` shows the filter bar. It is the filter bar a table tab uses, run over the file instead of a database: all 18 operators, **Match all** or **Match any**, a checkbox per row, **Match Case**, and saved presets. See [Filtering](/features/filtering) for how each operator reads a value.
+`Cmd+Shift+F` shows the filter bar. It is the filter bar a table tab uses, in **Conditions** only, run over the file instead of a database: all 18 operators, **all** or **any**, a checkbox per row, **Match Case**, and saved filters. See [Filtering](/features/filtering) for how each operator reads a value.
 
-There is no raw SQL row to add, but presets are shared with table tabs, so a preset can bring in a raw SQL row or a row on a column the file lacks. **Apply** refuses either one with `This file cannot filter rows with these conditions.` in the status bar, and the rows stay as they were. Delete that row, or pick one of the file's columns for it. A running filter stops with the same message when the file no longer has its column, after switching the header row for instance.
+There is no SQL mode. Saved filters are shared with table tabs: loading one here leaves out its SQL condition, and a row on a column the file lacks makes **Apply** refuse with `This file cannot filter rows with these conditions.` in the status bar, and the rows stay as they were. Delete that row, or pick one of the file's columns for it. A running filter stops with the same message when the file no longer has its column, after switching the header row for instance.
 
 A comparison is numeric whenever the cell and the value both read as numbers, so `> 50` keeps `100` and drops `9`. Anything else compares as text. A CSV cell is never NULL, so **is NULL** matches nothing and **is empty** matches blank cells. In JSON, a `null` value and a missing key are both NULL.
 
-Right-click a cell and choose **Filter** to add a condition built from its value. The **Search All Columns** field in the toolbar keeps the rows where any column contains the text, ignoring case and accents, and works alongside the filter bar.
+Right-click a cell and choose **Filter** to add a condition built from its value. The **Search All Columns** field in the toolbar keeps the rows where any visible column contains the text, ignoring case and accents. It is a condition in the filter bar, on **Any Column**, so it shows, saves and clears with the others, and runs after a pause in typing; the bar stays open or closed as it was. Pick **Any Column** in a row's column picker to write the same condition there.
 
 Click a column header to sort by it and click it again to reverse it; `Option`-click another header to add a tie-breaker. Numbers sort by value, text sorts naturally so `Item 2` comes before `Item 10`, and blank cells always sort last.
 
