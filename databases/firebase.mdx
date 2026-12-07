@@ -66,9 +66,9 @@ Filters and sorts run as one structured query. A filter value takes the type the
 | contains | `ARRAY_CONTAINS`, on an array field only |
 | is NULL, is not NULL | `IS_NULL`, `IS_NOT_NULL` |
 
-**contains** and **not contains** on a string field, **ends with**, the empty checks and **REGEX** are refused with the reason, since Firestore has no text search. Matching is always case-sensitive. **Match any** joins the rows with OR.
+**contains** and **not contains** on a string field, **ends with**, the empty checks and **REGEX** are refused with the reason, since Firestore has no text search. Matching is always case-sensitive. **any** in the filter bar's header joins the rows with OR.
 
-A raw filter row takes one `Filter` object from the Firestore REST API, which reaches nested fields: `{"fieldFilter": {"field": {"fieldPath": "address.city"}, "op": "EQUAL", "value": {"stringValue": "Milan"}}}`.
+The filter bar's **Raw Filter** mode takes one `Filter` object from the Firestore REST API, which reaches nested fields: `{"fieldFilter": {"field": {"fieldPath": "address.city"}, "op": "EQUAL", "value": {"stringValue": "Milan"}}}`.
 
 A sort on a field leaves out the documents that do not have it, and the row count leaves them out too.
 
@@ -128,7 +128,7 @@ Every grid has `$key` first. Children that are objects add their fields as colum
 
 ### Filtering and sorting
 
-Filter on one column, `$key`, `$value` or a child field, and sort only by that column. The filter bar offers **Match all** only.
+Filter on one column, `$key`, `$value` or a child field, and sort only by that column. The filter bar's header reads **all** with no **any**.
 
 | Operators | What the Realtime Database runs |
 |-----------|---------------------------------|
@@ -141,7 +141,7 @@ Filter on one column, `$key`, `$value` or a child field, and sort only by that c
 
 Other operators are refused with the reason. Ordering by a child field needs `.indexOn` for it in the database rules.
 
-A raw filter row takes a query string as written, such as `orderBy="age"&startAt=18`. When it names no limit, `limitToFirst` is added for the page, and `orderBy="$key"` too when it names no order.
+The filter bar's **Raw Filter** mode takes a query string as written, such as `orderBy="age"&startAt=18`. When it names no limit, `limitToFirst` is added for the page, and `orderBy="$key"` too when it names no order.
 
 Each page asks for every child up to the end of that page and drops the ones before it. Counting lists every key, so a grid shows no total until you choose **Count Rows Exactly**, and a filtered grid shows none at all.
 

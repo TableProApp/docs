@@ -55,7 +55,7 @@ Opening a table, filtering it and paging it all go through one planner. It picks
 | Filters | Read |
 |---------|------|
 | Partition key `=` one value | **Query on the table** |
-| Partition key `IN` a list, or several partition keys joined by **Match Any** | One Query per partition, or **Get by key** when the table has no sort key |
+| Partition key `IN` a list, or several partition keys joined by **any** | One Query per partition, or **Get by key** when the table has no sort key |
 | A global index's partition key `=`, with a filter on each of its sort keys | **Query on index** |
 | The partition key `=` and a key-condition filter on a local index's sort key | **Query on index** for that local index |
 | Anything else | **Scan with filters** |
