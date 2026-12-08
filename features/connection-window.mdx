@@ -48,13 +48,13 @@ Finish or close the current dialog before opening another in the same window. Co
 
 ### The activity area
 
-The centre of the toolbar names what the window is browsing. It says nothing about a connection that is up: a status shows only while work is in flight or the connection needs you.
+The centre of the toolbar names what the window is browsing and the state of its connection: **Connected** while it is up, on every engine.
 
 | Part | Shows |
 |---|---|
 | Database | The database this window is browsing, or the one a query tab in front runs in. Click for the list with the current one checked, and **Other…** for the full [switcher](/connections#switch-connections-and-databases) (`Cmd+K`) |
 | Schema | The schema in use, after a chevron, on an engine that switches schemas. Click for the list, and **Other…** for the schema switcher |
-| Status | **Connecting**, **Reconnecting (2 of 10)** with the attempt, or **Switching to** and the database on an engine that reconnects to change database, each with a spinner. A query that runs past half a second shows a spinner alone; the seconds so far are in the status bar and in the spinner's tooltip. **Connection lost**, **Couldn't connect** and **Not Connected** are a button that runs **Database > Reconnect** or **Connect**; hover it for the error |
+| Status | **Connected** while the connection is up. **Connecting**, **Reconnecting (2 of 10)** with the attempt, or **Switching to** and the database on an engine that reconnects to change database, each with a spinner. A query that runs past half a second shows a spinner in place of **Connected**; the seconds so far are in the status bar and in the spinner's tooltip. **Connection lost**, **Couldn't connect** and **Not Connected** are a button that runs **Database > Reconnect** or **Connect**; hover it for the error |
 | Safe Mode | The current [Safe Mode](/features/safe-mode) level's icon, with the connection's [Environment](/connections/connection-form#general) beside it when one is set. Click it to change the level |
 
 Each part's tooltip uses the engine's own word, such as **Switch Catalog** on [Trino](/databases/trino) and **Switch Keyspace** on [Cassandra](/databases/cassandra). The database part is not there on [SQLite](/databases/sqlite) and [DuckDB](/databases/duckdb), where the file is the database, or on an engine that cannot switch databases. On [Oracle](/databases/oracle) the schema part does the switching. The parts dim while the connection is connecting or down.
