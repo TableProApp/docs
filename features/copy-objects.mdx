@@ -16,6 +16,9 @@ written until you have read the script.
 
     **Database > Object > Copy To…** and **Database > Object > Duplicate Database…** reach the same sheet from the
     keyboard, acting on the database being browsed.
+
+    On a connection whose queries are not SQL, such as MongoDB or Redis, **Copy To…** copies rows
+    into tables the destination already has: [Copy rows to another connection](/features/import-export#copy-rows-to-another-connection).
   </Step>
   <Step title="Choose the destination">
     **Copy To…** opens a picker that walks connection, then database, then schema, the same picker
@@ -93,6 +96,16 @@ On Oracle, **Replace it** replaces a view, routine or trigger with its own `CREA
 
 **Add rows to it** writes only the columns both sides have, matched without regard to case. A column
 the target does not have is not written; one the source does not have keeps its default.
+
+To pair columns whose names differ, click **Columns…** beside the table in the review. Each source
+column picks the target column it writes, or **Skip**. **Match Columns** pairs them by name or by
+position, or puts back the mapping saved for the target table. **Apply** reads both databases again
+and updates the script. A mapping changed by hand is saved for the target table when the copy
+starts, the same saved mapping [an import](/features/import-export#map-fields-to-columns) uses.
+
+**Delete existing rows first**, offered under **Add rows to it** when rows are copied, empties each
+target table before its rows go in. Under **Stop and roll back** the deletes and the rows are one
+transaction, so a failure leaves the target as it was.
 
 Pick **Skip it** unless you are refreshing a copy you made earlier. It is the only one of the three
 that cannot lose anything already in the target.
@@ -363,6 +376,11 @@ Dameng reads a table whole before the first batch is written, because its driver
 rows. There, a table larger than memory is a table this cannot copy, and **Stop** waits for the read.
 
 Read-only connections are dimmed in the target picker with the reason shown.
+
+A destination this copy cannot write, one whose engine speaks no SQL or has a type system TablePro
+cannot translate to, keeps **Continue** off with the reason beside it, and offers **Copy Rows
+Instead…**. That opens [the row copy](/features/import-export#copy-rows-to-another-connection) aimed
+at the same destination, with the tables you ticked, for tables the destination already has.
 
 ## Related
 

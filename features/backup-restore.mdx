@@ -77,10 +77,10 @@ Each database runs on its own. A failure stops that one and the run carries on, 
 
 <Steps>
   <Step title="Pick the dump file">
-    Choose **File > Restore Database…** and select a file the matching backup tool wrote. The panel names the formats this connection's engine accepts.
+    Choose **File > Restore Database…** and select a file the matching backup tool wrote. The panel names the formats this connection's engine accepts. The restore sheet then shows the file; **Change File…** or a file dropped on the sheet replaces it.
   </Step>
   <Step title="Pick the target database">
-    Engines with more than one database ask which. SQLite and DuckDB reach exactly one, so they skip straight to the confirmation.
+    Engines with more than one database pick it in **Restore Into**. SQLite and DuckDB reach exactly one, so the sheet names it.
 
     `pg_restore` runs with `--no-owner --no-acl`, so the connection user ends up owning the restored objects. `mongorestore` is scoped with `--nsInclude` to the database picked.
   </Step>

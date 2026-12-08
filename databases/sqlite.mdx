@@ -131,7 +131,7 @@ A virtual table, such as an FTS5 table, cannot be recreated from what SQLite sto
 - Encrypted databases do not open. The driver's SQLite takes no key, and the form has nowhere to put one. Decrypt a SQLCipher file with the `sqlcipher` tool first.
 - Extensions load only for a file opened on this Mac. A connection that runs **On the Server** refuses a list with `Extensions load only for a database file on this Mac`: remove the list, or open the file **As a Read-Only Copy**, which loads it.
 - Attached databases also open only on this Mac, and a connection that runs **On the Server** refuses the list the same way.
-- A table in an attached database has a read-only Structure tab, and its sidebar menu offers no Export, Import, Transfer or Copy To. Do those from a connection that opens that file.
+- A table in an attached database has a read-only Structure tab, and its sidebar menu offers no Export, Import or Copy To. Do those from a connection that opens that file.
 - A column that is `INTEGER PRIMARY KEY` cannot be retyped: the key would stop generating values and start storing NULL. The save is refused and names the column.
 - A primary key cannot be added, removed or moved.
 
