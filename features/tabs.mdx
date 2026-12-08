@@ -5,13 +5,17 @@ description: Each tab keeps its own SQL, results, sorting, and filters, and come
 
 Open a table while the sidebar is on `app` and that tab keeps querying `app`, and its schema, for the rest of its life. Changing the database in the sidebar moves what the sidebar lists and where the next tab opens; it retargets nothing already open.
 
-The tab strip sits below the toolbar and lists the tabs of the database you are on, the entry highlighted in the [connections strip](/features/workspace-rail). Each database keeps its own tabs, and switching to another one shows its tabs instead. Server-wide tabs, such as Server Dashboard and Users & Roles, show in every database. The strip shows with a single tab too. **View > Hide Tab Bar** hides it in every connection window until you choose **View > Show Tab Bar**, and the choice survives a relaunch.
+The tab strip sits at the top of the content, under the toolbar, and lists the tabs of the database you are on, the entry highlighted in the [connections strip](/features/workspace-rail). Each database keeps its own tabs, and switching to another one shows its tabs instead. Server-wide tabs, such as Server Dashboard and Users & Roles, show in every database.
+
+The strip appears once the database has a second tab and goes away when one is left. Choose **View > Always Show Tab Bar** to keep it over a single tab too. The choice applies to every connection window and survives a relaunch.
+
+Each tab shows a symbol for its kind and its title. The selected tab sits on a capsule that slides to the next tab you pick, and **+** at the end opens a new query tab.
 
 Tabs are named after the object they show. When two would draw the same name, both gain their database: two tables called `orders` become `app.orders` and `staging.orders`. A name nothing else uses stays short, and hovering names the database either way.
 
 <Frame caption="Tab strip with query and table tabs">
-  <img className="block dark:hidden" src="/images/tabs.png" alt="Tab strip with query and table tabs" />
-  <img className="hidden dark:block" src="/images/tabs-dark.png" alt="Tab strip with query and table tabs" />
+  <img className="block dark:hidden" src="/images/tabs.png" alt="Tab strip under the toolbar with the track and invoice table tabs and the selected revenue-by-genre.sql query tab" />
+  <img className="hidden dark:block" src="/images/tabs-dark.png" alt="Tab strip under the toolbar with the track and invoice table tabs and the selected revenue-by-genre.sql query tab" />
 </Frame>
 
 ## Tab types
@@ -27,7 +31,7 @@ Both stage cell edits as pending changes. A query tab does it only when its quer
 
 | Action | Shortcut |
 |--------|----------|
-| New query tab | `Cmd+T` |
+| New tab (**File > New Tab**) | `Cmd+T` |
 | Close the current tab | `Cmd+W` |
 | Reopen the last closed tab | `Cmd+Shift+T` |
 | Go to one of the first eight tabs | `Cmd+1` through `Cmd+8` |
@@ -37,13 +41,13 @@ Both stage cell edits as pending changes. A query tab does it only when its quer
 | Tab used before this one | `Ctrl+Tab` |
 | Tab used longest ago | `Ctrl+Shift+Tab` |
 
-**Close Other Tabs**, **Close All Tabs**, **Close Tabs for Other Databases**, **Pin Tab**, **Rename Tab** and **Show Tab Bar** ship unbound. Bind them in **Settings > Keyboard** under Navigation.
+**Close Other Tabs**, **Close All Tabs**, **Close Tabs for Other Databases**, **Pin Tab**, **Rename Tab**, **Keep Tab Open** and **Always Show Tab Bar** ship unbound. Bind them in **Settings > Keyboard** under Navigation.
 
 ## Preview tabs
 
 Clicking a table opens it immediately in a preview tab, which the next click reuses. Double-click a table, or select it and press `Return`, to keep its tab: the next table then opens in one of its own, so double-clicking down a list gives you a tab each. Double-clicking a table already open switches to its tab.
 
-A preview tab's title is italic, which marks the tab the next click takes over. Double-click it in the strip, or choose **Keep Open** from its contextual menu, to keep it. It holds its place in the strip, and the next table opens in a tab of its own.
+A preview tab's title is italic, which marks the tab the next click takes over. Double-click it in the strip, choose **Keep Open** from its contextual menu, or choose **Window > Keep Tab Open**, to keep it. It holds its place in the strip, and the next table opens in a tab of its own. The Window menu command also works while the strip is hidden, so a lone preview tab can be kept too.
 
 A preview tab turns permanent as soon as you sort it, filter it, or edit data, and a tab in any of those states is never replaced by a click. One still open at quit comes back permanent, and a table opened from Favorites is permanent from the start. Turn the behavior off in **Settings > Sidebar & Tabs > Enable preview tabs**.
 
@@ -70,7 +74,7 @@ Closing asks **Do you want to save changes?** when the tab holds unsaved cell ed
 
 A bulk close asks once, and Cancel stops the rest. Save writes what it can reach in every tab it is closing: their `.sql` files and their staged structure changes, plus everything in the tab on screen. Cell edits, Create Table drafts, and staged user and role changes can only be saved from their own tab, so those tabs stay open instead and the alert says so. **Don't Save** closes all of them.
 
-A dot on the tab marks unsaved text or unsaved edits. It is deliberately wider than the prompt: a scratch query tab shows the dot and still closes without asking.
+A tab holding work the save prompt would ask about shows a dot where its close button goes. Point at the tab and the dot turns into the close button. VoiceOver reads the tab as having unsaved changes.
 
 ## Reopening closed tabs
 
@@ -82,7 +86,7 @@ Pending cell edits are the one thing that does not come back: they are never wri
 
 Drag a tab along the strip to move it; the others slide out of the way as it passes their middle. Press `Esc` before letting go to put it back where it started. The new order is saved when you release, so a drag you abandon leaves nothing behind.
 
-Hold the drag near either end of the strip and the track scrolls under it, so a tab reaches a place that is not currently on screen.
+Hold the drag near either end of the strip and the strip scrolls under it, so a tab reaches a place that is not currently on screen.
 
 Right-click a tab for **Move Tab Left** and **Move Tab Right**, which move it one place at a time, dim at the ends of the strip, and are offered to VoiceOver as actions on the tab.
 
@@ -100,13 +104,13 @@ Double-click a query tab, or choose **Rename Tab** from its contextual menu or *
 
 A name is one line of up to 100 characters. It is saved with the tab, comes back after a restart and with **Reopen Closed Tab**, and moves with the tab to a new window or another connection. A named tab keeps its name even when it reads like `Query 3`, and a sidebar click never takes it over.
 
-Only a query tab that is not saved to a file takes a name. A tab opened from a `.sql` file is named after the file, and saving a named tab to a file gives it the file's name. **Rename Tab** dims while the strip is hidden.
+Only a query tab that is not saved to a file takes a name. A tab opened from a `.sql` file is named after the file, and saving a named tab to a file gives it the file's name. With the strip hidden, **Rename Tab** shows it while you type the name.
 
 ## Moving a tab to its own window
 
 Drag a tab out of the strip and let go over empty space, or right-click it and choose **Move Tab to New Window**, to open it in a window of its own. Both windows work on the same connection and the same session, so closing one leaves the other connected.
 
-Drop a tab on the strip of another window of the same connection to move it there.
+Drop a tab on the strip of another window of the same connection to move it there. A window whose strip is hidden shows it while the tab is over the window.
 
 The command dims for a window's only tab, for a tab with a query or a table load still running, and while the connection is down. **Move Connection to New Window**, on the connections strip, moves a whole connection instead.
 
@@ -122,7 +126,7 @@ On the new connection the tab points at the database the sidebar is browsing. Re
 
 ## Tabs that stop fitting
 
-The strip keeps one row and scrolls it, the way every macOS tab bar does. Tabs narrow toward the ends of the strip to show that more are there. Scroll over it with two fingers to reach the rest.
+The strip keeps one row. Tabs share its width equally until each is down to its minimum width, and from there the row scrolls: scroll over it with two fingers to reach the rest. Selecting a tab scrolls it into view.
 
 ## Switching tabs
 
