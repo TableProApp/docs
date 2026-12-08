@@ -245,7 +245,7 @@ As SQL, a results export writes `INSERT` statements only. A result set is the ou
     The destination list holds the connections that are already open. A connection that is not open does not appear.
   </Step>
   <Step title="Pick the destination, its database and schema">
-    On an engine with schemas, **Schema** picks where the rows land. It starts on the source table's schema when the destination has one by that name, otherwise on the schema the destination is browsing. Then tick the tables to copy.
+    On an engine with schemas, **Schema** picks where the rows land. It starts on the source table's schema when the destination has one by that name, otherwise on the schema the destination is browsing. Then tick the tables to copy. From **Copy Rows Instead…** the destination, its database and schema, and the ticked tables are already picked.
   </Step>
   <Step title="Copy">
     The destination's [Safe Mode](/features/safe-mode) covers the whole copy, with one confirmation and one Touch ID prompt where its level asks for them. Each table is wrapped in its own transaction by default, so a table that fails leaves its own rows untouched and the ones before it committed.

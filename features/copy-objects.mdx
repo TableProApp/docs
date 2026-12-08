@@ -310,8 +310,10 @@ have none, so the command does not appear on them.
 
 Copying is SQL only. MongoDB, Redis, DynamoDB, Firestore, the Firebase Realtime Database, Bigtable, Elasticsearch,
 Typesense, Kafka, etcd and SurrealDB have no
-`CREATE TABLE` and no row writer to copy through, so neither command appears on them, and neither
-end of a copy may be one of them.
+`CREATE TABLE` and no row writer to copy through, so neither end of this copy may be one of them.
+**Copy To…** copies rows there instead: on a connection whose queries are not SQL it opens
+[the row copy](/features/import-export#copy-rows-to-another-connection) straight away, and a destination
+this copy refuses offers **Copy Rows Instead…**, which hands the ticked tables of one schema to it.
 
 A crossing translates types, defaults and indexes, and nothing else. Check constraints, partitioning,
 table options, an index's `INCLUDE` columns and anything the source expressed as an expression,
