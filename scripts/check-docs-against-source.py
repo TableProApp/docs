@@ -112,14 +112,15 @@ class Registry:
         self.menu_titles: dict[str, str] = {}
         self.chords: dict[str, frozenset] = {}
 
-        entries = source.split("private static func entry", 1)[1].split("private static func viewAs", 1)[0]
+        # Up to the helper after entry, whichever it is, so the last case never takes in a helper's body.
+        entries = source.split("private static func entry", 1)[1].split("private static func ", 1)[0]
         for chunk in re.split(r"\n\s*case \.", entries)[1:]:
             case = chunk.split(":", 1)[0].strip()
             title = re.search(r'String\(localized:\s*"([^"]+)"\)', chunk)
             if title:
                 self.names[case] = title.group(1)
-                # viewAs and a menuTitle argument draw a different word in the menu than the title.
-                if "viewAs(" not in chunk and "menuTitle:" not in chunk:
+                # viewAs, navigator and a menuTitle argument draw a different word in the menu than the title.
+                if "viewAs(" not in chunk and "navigator(" not in chunk and "menuTitle:" not in chunk:
                     self.menu_titles[case] = title.group(1)
             helper = re.search(r'(viewAs|focus)\(action,(?:\s*\.\w+,)?\s*String\([^)]*\),\s*"(.)"\)', chunk)
             key = re.search(r'key:\s*\.character\("((?:[^"\\]|\\.)+)"([^)]*)\)', chunk)
