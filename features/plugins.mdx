@@ -74,7 +74,7 @@ Every plugin is verified before it loads. A registry download must match the SHA
 Registry plugins follow the app. After a TablePro update, each plugin installed from the registry with an older build than the app is fetched again at launch:
 
 - A plugin that is not loaded, such as one rejected after the update, installs and loads at once.
-- A plugin that is loaded downloads in the background and replaces the old one the next time TablePro starts. Its row in **Settings > Plugins** reads **Downloading update…** while it runs and "Updates when TablePro relaunches" after. **Relaunch to Update**, in a connection window's title bar, loads it now.
+- A plugin that is loaded downloads in the background and replaces the old one the next time TablePro starts. Its row in **Settings > Plugins** reads **Downloading update…** while it runs and "Updates when TablePro relaunches" after. **Install Update**, on the plugin's page or in the **TablePro** menu, loads it now.
 
 An update that fails stays on the plugin's row with the reason, **Try Again** and **Dismiss**, and posts a notification when **Settings > Notifications** has notifications on.
 
@@ -87,7 +87,7 @@ An app update can raise the plugin interface version. A plugin built for an olde
 | Action | Meaning |
 |--------|---------|
 | **Update Now** | A compatible build is in the registry. One click installs it. |
-| **Check for Updates…** | The plugin requires a newer app version. Once one is found or downloaded, the button reads **Update Available…** or **Relaunch to Update**, as the app menu does. |
+| **Check for Updates…** | The plugin requires a newer app version. Once one is found or downloaded, the button reads **Update Available…** or **Install Update**, as the app menu does. |
 | **Try Again** | No compatible build was found, or the registry could not be reached. The update check also keeps trying on its own. |
 | **Move to Trash…** | After a confirmation, moves the rejected plugin to the Trash, where it stays until you empty it. Shown only for a plugin you installed, never a bundled one. |
 

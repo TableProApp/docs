@@ -48,14 +48,14 @@ Finish or close the current dialog before opening another in the same window. Co
 
 ### The activity area
 
-The centre of the toolbar names what the window is browsing and what its connection is doing.
+The centre of the toolbar names what the window is browsing. It says nothing about a connection that is up: a status shows only while work is in flight or the connection needs you.
 
 | Part | Shows |
 |---|---|
 | Database | The database this window is browsing, or the one a query tab in front runs in. Click for the list with the current one checked, and **Other…** for the full [switcher](/connections#switch-connections-and-databases) (`Cmd+K`) |
 | Schema | The schema in use, after a chevron, on an engine that switches schemas. Click for the list, and **Other…** for the schema switcher |
-| Status | **Connected**, **Running** with the seconds so far, **Connecting**, **Reconnecting** or **Disconnected**. A spinner turns beside it while it connects, reconnects or runs. Hover **Disconnected** for the error that dropped the connection |
-| Safe Mode | The current [Safe Mode](/features/safe-mode) level's icon. Click it to change the level |
+| Status | **Connecting**, **Reconnecting (2 of 10)** with the attempt, or **Switching to** and the database on an engine that reconnects to change database, each with a spinner. A query that runs past half a second shows a spinner alone; the seconds so far are in the status bar and in the spinner's tooltip. **Connection lost**, **Couldn't connect** and **Not Connected** are a button that runs **Database > Reconnect** or **Connect**; hover it for the error |
+| Safe Mode | The current [Safe Mode](/features/safe-mode) level's icon, with the connection's [Environment](/connections/connection-form#general) beside it when one is set. Click it to change the level |
 
 Each part's tooltip uses the engine's own word, such as **Switch Catalog** on [Trino](/databases/trino) and **Switch Keyspace** on [Cassandra](/databases/cassandra). The database part is not there on [SQLite](/databases/sqlite) and [DuckDB](/databases/duckdb), where the file is the database, or on an engine that cannot switch databases. On [Oracle](/databases/oracle) the schema part does the switching. The parts dim while the connection is connecting or down.
 
@@ -63,7 +63,7 @@ With a query tab in front, the database and schema parts name that tab's own, wh
 
 A move asks before discarding the tab's unsaved changes. The tab then reruns when it was showing rows, asking first when the statement writes. After a database pick on an engine whose schema decides how unqualified names resolve, such as [PostgreSQL](/databases/postgresql), it waits for you to run it instead. While the tab runs, a part that would move it is dimmed, with the tooltip **Stop the query in this tab to switch Database** in the engine's own word, and so are the matching items in the **Database** menu.
 
-The window's title names the tab in front, and its subtitle names the connection and its database. With no tab open, the title names the connection. **Database > Switch Connection…** (`Ctrl+Cmd+C`) opens the [connection switcher](/connections#switch-connections-and-databases).
+The window's title names the tab in front, and its subtitle names the connection. Where the activity area has no database part, on SQLite, DuckDB and engines that cannot switch databases, the subtitle names the database too. It does the same while the toolbar is hidden or the activity area is out of it. With no tab open, the title names the connection. **Database > Switch Connection…** (`Ctrl+Cmd+C`) opens the [connection switcher](/connections#switch-connections-and-databases).
 
 ## Add a control back
 
@@ -196,7 +196,7 @@ The ellipsis at the trailing end holds that surface's own commands: the JSON rea
 
 ## Work still running
 
-Quit, **Relaunch to Update**, closing a window, a connection or a tab, and Disconnect each check for work still running there and ask once, in one alert that lists it:
+Quit, **Install Update**, closing a window, a connection or a tab, and Disconnect each check for work still running there and ask once, in one alert that lists it:
 
 - a query run from an editor tab
 - a restore, backup, import, export, table transfer or object copy
@@ -219,7 +219,7 @@ A window with nothing to save closes at once.
 
 ## Open transactions
 
-Closing a window, a connection or a database entry, Disconnect, Quit and **Relaunch to Update** end the session that holds a transaction, so they ask about it last, after running work and unsaved edits, for example **Do you want to commit the open transaction before disconnecting from “name”?**
+Closing a window, a connection or a database entry, Disconnect, Quit and **Install Update** end the session that holds a transaction, so they ask about it last, after running work and unsaved edits, for example **Do you want to commit the open transaction before disconnecting from “name”?**
 
 | Button | Result |
 | --- | --- |

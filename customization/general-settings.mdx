@@ -18,7 +18,7 @@ System (the default), English, Tiếng Việt, 简体中文, 繁體中文, 한�
 
 **When TablePro starts** takes **Reopen Last Session** (the default) or **Show Welcome to TablePro**. The welcome window's **Show this window when TablePro opens** checkbox sets the same choice. What a reopened session brings back, and what it does when a server is down, is on [Tabs](/features/tabs#what-survives-a-restart).
 
-A relaunch from **Relaunch to Update**, or from a **Relaunch** button in Settings, reopens the last session once, whichever you pick.
+A relaunch from **Install Update**, or from a **Relaunch** button in Settings, reopens the last session once, whichever you pick.
 
 ## Software update
 
@@ -28,10 +28,12 @@ Click **Software Update** to open its page. The top row says where updates stand
 |-------|---------------|--------|
 | Nothing waiting | TablePro and your version, over "Last checked:" and a date, or "never" | **Check Now** |
 | A background check found a version that has not downloaded | "TablePro … is available" | **Install Update…** opens the update window |
-| A version downloaded in the background | "TablePro … is ready to install" | **Relaunch** |
-| Plugin updates staged, no app update | "… updates when TablePro relaunches.", with the plugin's name and version, or a count for two or more | **Relaunch** |
+| A version downloaded in the background | "TablePro … is ready to install" | **Install Update** |
+| Plugin updates staged, no app update | "… updates when TablePro relaunches.", with the plugin's name and version, or a count for two or more | **Install Update** |
 
 **Check Now** and **TablePro > Check for Updates…** check at once. A check you start ignores the schedule and any staged rollout, so it always offers the newest build.
+
+**Release Notes**, under the status row while an update is waiting, opens that version's notes. The plugins a relaunch updates are listed under **Also Updating**, or **Plugin Updates** when no app update is waiting.
 
 **What's New**, under the status row, opens the highlights of the version you are running in a window of their own, with **View Full Changelog** and **Done**. It is also **Help > What's New**.
 
@@ -47,14 +49,14 @@ Updates arrive through [Sparkle](https://sparkle-project.org/) and are signature
 
 ### When an update is waiting
 
-A waiting update shows in three places: a button at the trailing end of the title bar on each connection window and on the welcome window, the **TablePro > Check for Updates…** menu item, and **Software Update** in Settings, beside its row on the General pane and in the page's top row. There is no notification and no Dock badge. With nothing waiting, the button is gone.
+A waiting update shows in the **TablePro** menu, where **Check for Updates…** takes its place, and in **Software Update** in Settings, beside its row on the General pane and in the page's top row. No window shows it, and there is no Dock badge.
 
-The button takes one of two names:
+- **Update Available…**: a background check found a new version that has not downloaded, which is what happens with **Download and install updates automatically** off. It opens the update window. The General row reads **Update Available**.
+- **Install Update**: a new version downloaded in the background, or plugin updates are staged. It relaunches into them at once. The General row reads **Ready to Install**.
 
-- **Update Available**: a background check found a new version that has not downloaded, which is what happens with **Download and install updates automatically** off. Click it to open the update window.
-- **Relaunch to Update**: a new version downloaded in the background, or plugin updates are staged. It opens a popover with the version, **Release Notes**, the plugins that update too, **Later** and **Relaunch Now**.
+A version that downloads while TablePro is open also posts one notification, with **Install Update** on it, while **Show notifications** is on in [Settings > Notifications](/customization/notifications). It never posts for an update already waiting at launch.
 
-The menu item follows the same state: **Check for Updates…**, **Update Available…** or **Relaunch to Update**. So do the button on a plugin that needs a newer app, in **Settings > Plugins**, and the one on the iCloud **Update Required** notice.
+The button on a plugin that needs a newer app, in **Settings > Plugins**, and the one on the iCloud **Update Required** notice follow the same state.
 
 A relaunch quits the usual way: unsaved edits and a running sync still ask first, and backing out leaves the update waiting. Otherwise a downloaded update installs, staged plugins load, and TablePro opens on your last session.
 
