@@ -6,30 +6,32 @@ description: Find every table and column that holds a value, such as an email ad
 Type the value once and every table is checked for it, one `SELECT` per table. Each result names the
 columns that hold the value and opens the table already filtered to those rows.
 
-<Frame caption="Results list the matching columns and the row count of each table">
-  <img className="block dark:hidden" src="/images/search-database.png" alt="Search Database sheet listing two tables that hold the value" />
-  <img className="hidden dark:block" src="/images/search-database-dark.png" alt="Search Database sheet listing two tables that hold the value" />
+<Frame caption="The Search navigator with the tables that hold the value">
+  <img className="block dark:hidden" src="/images/search-database.png" alt="Search navigator listing the tables that hold the value, each with its matching columns and row count" />
+  <img className="hidden dark:block" src="/images/search-database-dark.png" alt="Search navigator listing the tables that hold the value, each with its matching columns and row count" />
 </Frame>
 
 ## Running a search
 
 <Steps>
-  <Step title="Open the sheet">
-    Choose **Database > Search Database…** to search the database being browsed. In the sidebar,
+  <Step title="Open the Search navigator">
+    Click **Search** in the navigator bar at the top of the sidebar, press `Ctrl+Cmd+4`, or choose
+    **Database > Search Database…**. Each searches the database being browsed. In the sidebar,
     right-click a database row and choose **Search Database…**, or a schema row and choose
-    **Search Schema…**.
+    **Search Schema…**, to search that one instead.
   </Step>
-  <Step title="Type the value">
-    Type it in **Find**, pick a **Match** mode, and select **Match Case** to tell `Ada` from `ada`.
-    Where the column's collation decides case, **Match Case** is dimmed; see
+  <Step title="Pick the match">
+    The menu under the field picks a **Match** mode, and **Match Case** to tell `Ada` from `ada`.
+    Where the column's collation decides case, **Match Case** is dimmed and the menu says why; see
     [Case sensitivity](/features/filtering#case-sensitivity).
   </Step>
   <Step title="Choose the tables">
-    Every table in the database is selected, or every table in the schema you right-clicked. A
-    schema's checkbox selects or deselects all of its tables. **Filter Tables** narrows the list,
-    and **Select All** and **Deselect All** act on what it shows.
+    The menu on the right reads **All Tables**, or the schema you searched from. Pick a schema
+    there, or **Choose Tables…** to tick tables one by one: a schema's checkbox selects or deselects
+    all of its tables, **Filter Tables** narrows the list, and **Select All** and **Deselect All**
+    act on what it shows.
   </Step>
-  <Step title="Click Search">
+  <Step title="Type the value and press Return">
     A progress bar counts the tables done out of the total. **Stop** ends the search after the
     table being read, and keeps what was found so far.
   </Step>
@@ -49,7 +51,7 @@ number, so a longer value that contains it does not match.
 | Date | When the value is a date such as `2024-02-29`, as an exact comparison |
 | Timestamp, datetime | When the value is a date and time such as `2024-02-29 13:45:10`, as an exact comparison |
 | UUID | When the value is a UUID, as an exact comparison |
-| Binary | Only with **Include binary columns** selected, and never with **Matches Exactly** |
+| Binary | Only with **Include Binary Columns** selected in the match menu, and never with **Matches Exactly** |
 | Boolean, time, array, spatial | Never |
 
 With **Matches Exactly**, large text types such as `CLOB` and `NTEXT`, and types stored as text such
@@ -63,16 +65,20 @@ engines outside those families, only text and number columns are searched.
 
 Each table that holds the value shows the matching columns and how many rows match. Counting stops at
 1,000 rows per table, shown as **1,000+ rows**. A table that could not be searched, for lack of
-permission or because the query timed out, is listed with the server's error. Each query runs under
-the connection's query timeout.
+permission or because the query timed out, is listed under **Not Searched** with the server's error.
+Each query runs under the connection's query timeout.
 
-Double-click a table, or select it and click **Open**, to open it in a new tab. The filter bar holds
+Double-click a table, or select it and press `Return`, to open it in a new tab. The filter bar holds
 one condition per matching column, joined with **any**, so the tab shows exactly the rows the
 search counted. When the count reads **1,000+ rows**, the tab gets a condition for every searched
-column instead.
+column instead. Right-click for **Open** and **Copy Name**.
 
-Choose **Search Database…** again on the same database to come back to the results. **Edit Search**
-returns to the form with the value and the tables you chose.
+**Retry** under the summary searches every table under **Not Searched** again, one at a time. `Return`
+on one of them retries that table alone, and its right-click menu adds **Copy Error**.
+
+The results stay in the navigator while you open them, and through a switch to another navigator.
+Change the value or the options and press `Return` to search again. A navigator with no value typed
+follows the database you browse; one you opened on another database's row stays on that database.
 
 <Info>
 Search runs on databases queried in SQL. It is not offered on Cassandra, ScyllaDB or DynamoDB, nor

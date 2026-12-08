@@ -1,6 +1,6 @@
 ---
 title: Connection window
-description: The toolbar and its activity area, the sidebar's list chooser, filters, folders and temporary tables, and the trailing pane
+description: The toolbar and its activity area, the sidebar's navigators, filters, folders and temporary tables, and the trailing pane
 ---
 
 The toolbar carries the commands for the tab you are on. Everything else is in the menu bar.
@@ -80,7 +80,6 @@ The toolbar is still yours to arrange. Choose **View > Customize Toolbar…**, o
 | **Results** | The query editor's results pane (`Cmd+Option+R`) |
 | **Export** | Export Tables (`Cmd+Shift+E`) |
 | **Import** | The import format list (`Cmd+Shift+I`) |
-| **History** | The [query history](/features/query-history) drawer (`Cmd+Y`) |
 
 With the Routine Debugger on, the palette adds **Step Over**, **Step Into** and **Step Out**.
 
@@ -90,28 +89,39 @@ A control you add yourself stays put. It stands in every context and dims when i
 The palette offers a tile for a default control the tab you are on has hidden. Drag **Run** in while a table tab is in front and nothing appears until you switch to a query tab.
 </Note>
 
-## The sidebar's list chooser
+## The sidebar's navigators
 
-**Tables** and **Favorites** sit above the filter field, at the top of the sidebar. **Tables** is the object browser; **Favorites** is the [favorites](/features/favorites) list for this connection.
+The bar at the top of the sidebar switches between four navigators.
 
-**View > Show Tables** and **View > Show Favorites** pick the same two and reveal a collapsed sidebar on the way. Neither ships with a shortcut. Bind one in **Settings > Keyboard**, where they are listed under **Navigation**.
+| Navigator | Holds | Shortcut |
+|---|---|---|
+| **Objects** | The database's tables, views and other objects, with starred tables under **Favorites** | `Ctrl+Cmd+1` |
+| **Queries** | Saved queries, linked folders of `.sql` files and the Team Library. See [Favorites](/features/favorites) | `Ctrl+Cmd+2` |
+| **History** | The [query history](/features/query-history) | `Ctrl+Cmd+3` |
+| **Search** | A value looked for across every table. See [Search database](/features/search-database) | `Ctrl+Cmd+4` |
+
+**View > Navigators** holds the same four, and each reveals a collapsed sidebar on the way.
+
+Objects and Queries share the bar at the foot of the sidebar: **+** for **Add** and the filter field. On Objects it adds the clock for **Show Only Recent Tables**, which narrows the list to the tables you opened lately, and **View Options**. History and Search carry their own field at the top.
+
+**View Options** shows or hides comments, system objects, partitions and row counts in the object list. On a server with a database tree it adds **Show All Databases**, or **Show All Schemas** on an engine that lists schemas with no database above them, which lists every database beside the one you browse, or every schema beside the browsed one. **View > Show All Databases** is the same switch, and **Show all databases** in [General settings](/customization/general-settings#sidebar) sets it for a connection you have not changed it on.
 
 ## Filtering the sidebar
 
-The filter field matches any part of a name or a comment, so `sheet` finds `timesheet`, and `customer` finds `cust_mst` when its comment reads Customer master. Name matches come first, comment matches after them. Recent tables match by name only. How far the filter reaches depends on the layout:
+The filter field matches any part of a name or a comment, so `sheet` finds `timesheet`, and `customer` finds `cust_mst` when its comment reads Customer master. Name matches come first, comment matches after them. Recent tables match by name only. How far the filter reaches depends on **Show All Databases**:
 
-| Layout | Searches |
+| Show All Databases | Searches |
 |---|---|
-| **View > Sidebar as List** | The browsed schema, then every other schema holding a match, listed below it and opened to show the matches |
-| **View > Sidebar as Tree** | Every schema of every database whose schemas the tree has shown, expanded or not |
+| Off | The browsed schema, then every other schema holding a match, listed after it and opened to show the matches |
+| On | Every schema of every database whose schemas the tree has shown, expanded or not |
 
 Neither reaches a schema the [schema filter](#filtering-schemas) hides.
 
-A schema you have not opened is searched from one listing of the whole database, so only its tables and views match. Open the schema to search its procedures, functions, triggers and types too. Until that listing arrives, those schemas stay in the tree, collapsed. Oracle, Snowflake, BigQuery and the other engines whose sidebar lists schemas with no database above them show that tree in both layouts, and the filter checks the tables of every schema in it.
+A schema you have not opened is searched from one listing of the whole database, so only its tables and views match. Open the schema to search its procedures, functions, triggers and types too. Until that listing arrives, those schemas stay in the tree, collapsed. Oracle, Snowflake, BigQuery and the other engines whose sidebar lists schemas with no database above them show that tree while **Show All Schemas** is on, as it starts, and the filter checks the tables of every schema in it.
 
 A refresh, or a change made from TablePro, reads again only the schemas the tree has open. A closed schema is read the next time you open it.
 
-<Frame caption="The List layout filtered by timesheet">
+<Frame caption="The object list filtered by timesheet">
   <img className="block dark:hidden" src="/images/sidebar-filter-other-schemas.png" alt="Sidebar with timesheet in public at the top, and attendance and payroll below it, each opened to its timesheet table" />
   <img className="hidden dark:block" src="/images/sidebar-filter-other-schemas-dark.png" alt="Sidebar with timesheet in public at the top, and attendance and payroll below it, each opened to its timesheet table" />
 </Frame>
@@ -133,7 +143,7 @@ The sidebar and its search, [Open Quickly](/features/open-quickly), the schema p
 
 A hidden schema still shows up in three places. A starred table in it stays in Favorites, the export dialog lists it when you export from it or a saved selection names it, and the type picker offers its types when the table you are editing lives there.
 
-While the filter hides anything, a line above the schema tree counts the schemas it shows. Click **Show All** there, or choose **View > Show All Schemas**, to clear it.
+While the filter hides anything, a line above the schema tree counts the schemas it shows. Click **Show All** there, or choose **View > Clear Schema Filter**, to clear it.
 
 ## Folders
 
@@ -148,7 +158,7 @@ A folder groups the tables and views of one database or schema. It exists only i
   </Step>
 </Steps>
 
-A filed object moves out of its **Tables** or **Views** section and into the folder. With **View > Sidebar as List** the folders sit under **Folders**, above **Tables**. With **View > Sidebar as Tree** each database or schema lists its own folders above its object kinds.
+A filed object moves out of its **Tables** or **Views** section and into the folder. With **Show All Databases** off the folders sit under **Folders**, before **Tables**. With it on, each database or schema lists its own folders before its object kinds.
 
 <Frame caption="Two folders above the Tables section of the sample database">
   <img className="block dark:hidden" src="/images/sidebar-table-folders.png" alt="Sidebar with a Folders section holding Music, with Album and Artist, and Sales, with Invoice and InvoiceLine, above the Tables section" />

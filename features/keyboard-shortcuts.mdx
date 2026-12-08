@@ -254,8 +254,10 @@ See [Filtering](/features/filtering) for the filter bar itself.
 | Copy Relative Path | none by default, rebindable |
 | Show inspector | `Cmd+Option+I` |
 | Show assistant | `Cmd+Option+A` |
-| Show Tables | none by default, rebindable |
-| Show Favorites | none by default, rebindable |
+| Objects navigator | `Ctrl+Cmd+1` |
+| Queries navigator | `Ctrl+Cmd+2` |
+| History navigator | `Ctrl+Cmd+3` |
+| Search navigator | `Ctrl+Cmd+4` |
 | Show results | `Cmd+Option+R` |
 | Show query history | `Cmd+Y` |
 | Zoom in: the focused diagram or data grid, otherwise the editor font | `Cmd+=` |
@@ -283,9 +285,15 @@ It sits under **Query > Assistant** in the menu bar and under **Navigation** in 
 | Pin result | `Cmd+Option+P` |
 | Close result tab | `Cmd+Shift+W` |
 
-### Query history drawer
+### History and Search navigators
 
-With the drawer open (`Cmd+Y`) and its entry list focused, `Return` loads the selected entry into the editor, `Delete` removes it, and `Cmd+C` copies its query. `Cmd+Y` hides the drawer again.
+In the History navigator (`Cmd+Y`) with its list focused, `Return` loads the selected entry into the editor, `Cmd+Enter` runs it in a new tab, `Delete` removes it, and `Cmd+C` copies its query.
+
+In the Search navigator, `Return` in the field starts the search. In the results, `Return` opens the selected table, or searches a table under **Not Searched** again.
+
+### Value windows
+
+In a value window opened from a cell or the inspector, `Cmd+S` stages the edit and keeps the window open, and `Escape` drops the edit and closes it. See [Value windows](/features/json-viewer#value-windows).
 
 ### Inspector fields
 

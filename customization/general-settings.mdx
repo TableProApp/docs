@@ -3,7 +3,7 @@ title: General Settings
 description: Language, startup behavior, software updates, the command line tool, the sidebar, tabs, usage data, and reset
 ---
 
-A new language waits for a relaunch. Everything else on this pane takes effect the moment you click, in every connection window at once, except **Default layout**, which a connection reads when it opens. Connection settings have a pane of their own: [Connections](/customization/connection-settings).
+A new language waits for a relaunch. Everything else on this pane takes effect the moment you click, in every connection window at once, except **Show all databases**, which a connection reads when it opens. Connection settings have a pane of their own: [Connections](/customization/connection-settings).
 
 <Frame caption="The General pane">
   <img className="block dark:hidden" src="/images/settings-general.png" alt="General pane with Language, When TablePro starts, the Software Update and Command Line Tool rows, and the Sidebar section" />
@@ -64,17 +64,17 @@ Click **Command Line Tool** for a page that shows whether the `tablepro` command
 
 ## Sidebar
 
-Icons, comments, system databases and schemas, partitions, and row size are also under **View Options**, the button beside the sidebar's filter field, and right-clicking the empty space below the object list reaches the same options. Both places change the same setting.
+Comments, system databases and schemas, partitions, row counts and **Show all databases** are also under **View Options**, the button beside the sidebar's filter field, and right-clicking the empty space below the object list reaches the same options. Both places change the same setting. Icons and row size are here only.
 
 | Setting | Default | What it does |
 |---------|---------|--------------|
 | **Show connections** | On | The [connections strip](/features/workspace-rail) on the window's leading edge. It appears once more than one connection or database is open |
-| **Show recent tables** | Off | A [Recent section](/features/favorites#recent-tables) at the top of the sidebar |
-| **Default layout** | List | List or Tree, on servers with a database tree. Used when a connection opens, unless you picked a layout for that connection from the **View** menu |
+| **Show all databases** | Off | Every database in the sidebar, not only the one you browse, on servers with a database tree. Used when a connection opens, unless you changed it for that connection in the sidebar's **View Options** |
 | **Show icons** | On | A type icon before each object name. Off gives a plain list of names |
 | **Show comments** | On | Database object comments beside tables in the sidebar, in the inspector, and in a grid column header's tooltip |
 | **Show system databases and schemas** | Off | `mysql`, `information_schema`, `master` and the other system databases and schemas in the sidebar tree and its database and schema filters. The database switcher lists them either way |
 | **Show partitions** | On | A partitioned table's partitions listed under it, and how many it holds beside its name |
+| **Show row counts** | Off | A row count beside each table, when the server reports one. Most servers report an estimate |
 | **Row size** | Match System | Match System follows **Sidebar icon size** in **System Settings > Appearance**. Small, Medium, or Large overrides it to fit more objects on screen |
 
 ## Tabs
