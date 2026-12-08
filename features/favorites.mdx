@@ -5,28 +5,21 @@ description: Pin the databases and tables you keep returning to, save SQL, and l
 
 The query you retype every Monday is worth saving once. Give it the keyword `dau`: type those three letters in the editor and the whole statement expands, cursor already in place.
 
-The Favorites tab holds databases, tables, saved SQL, a **Team Library** when you hold a seat on a team, and any linked folders of `.sql` files.
-
-Reach it from the **Tables** / **Favorites** control at the top of the sidebar, or from **View > Show Favorites**, which reveals a collapsed sidebar on the way. Neither command ships with a shortcut; bind one in **Settings > Keyboard**, under **Navigation**.
+Saved SQL, a **Team Library** when you hold a seat on a team, and linked folders of `.sql` files live in the **Queries** navigator. Click **Queries** in the bar at the top of the sidebar, or press `Ctrl+Cmd+2`. Starred tables sit in the **Objects** navigator, and favorite databases head the database menu in the toolbar.
 
 ## Database favorites
 
 | From | How |
 |------|-----|
-| The sidebar, in Tree layout | Hover a database row and click its star |
+| The sidebar, with **Show All Databases** on | Hover a database row and click its star |
 | The database switcher | Press `Cmd+K`, then right-click a row |
 | The menu bar | **Database > Favorite Database**, on the database you are in |
 
-Start with the star. It lives only in the Tree layout (**View > Sidebar as Tree**), so use the menu bar in a flat list or from the keyboard.
+The star shows only while the sidebar lists every database (**View Options > Show All Databases**), so use the menu bar otherwise, or from the keyboard.
 
 The star files the database under **Unassigned**. A right-click sets the environment in one move: **Add to Favorites > Production**. Once a database is a favorite, that submenu reads **Environment**. Right-clicking inside a multiple selection acts on the whole selection.
 
-In the Favorites tab, databases come first, one row per environment. The **Environment** menu narrows the list to one group; the search field filters by name. Double-click, or press `Return`, to switch to a database. Right-click for **Use as Active Database**, a different environment, or **Remove from Favorites**. `Delete` removes it too.
-
-<Frame caption="Favorite databases grouped by environment">
-  <img className="block dark:hidden" src="/images/favorite-databases.png" alt="Favorite databases grouped into Development, Testing, and Production in the Favorites sidebar" />
-  <img className="hidden dark:block" src="/images/favorite-databases-dark.png" alt="Favorite databases grouped into Development, Testing, and Production in the Favorites sidebar" />
-</Frame>
+Click the database in the toolbar's [activity area](/features/connection-window#the-activity-area) and your favorites come first, one group per environment, ahead of the other databases. Pick one to switch to it.
 
 Database favorites belong to the connection, and go when you delete it. A dropped database stays in the list until you remove it.
 
@@ -34,15 +27,13 @@ Database favorites belong to the connection, and go when you delete it. A droppe
 
 Hover a table row and click the star at its trailing edge, or right-click and choose **Add to Favorites**. A pinned row keeps its star, filled and yellow.
 
-Pinned tables sit under **Tables** in the Favorites tab, from every schema of the database you are browsing. A table outside the schema you browse shows its schema beside its name. Double-click, or press `Return`, to open one in a tab of its own schema; the schema you browse stays where it is. Its right-click menu has **Open Table**, **View ER Diagram**, and **Remove from Favorites**; the diagram is of the table's own schema, and `Delete` removes the selection.
-
-The search field matches table names. Add the schema to narrow by it: `sales.` lists every favorite in `sales`, and `sales.ord` the ones whose names contain `ord`.
+Pinned tables sit under **Favorites** at the top of the Objects navigator, and stay in their own section too, opening the same way. The filter field at the foot of the sidebar narrows **Favorites** with the rest of the list, and `sales.ord` keeps the favorites in `sales` whose names contain `ord`.
 
 Table favorites are scoped to the connection, database, and schema, and sync through [iCloud](/features/icloud-sync). A favorite from another database is listed once you browse that database. One whose table no longer exists is hidden rather than shown broken.
 
 ## Recent tables
 
-Turn on **Show recent tables** in [General settings](/customization/general-settings#sidebar) for a **Recent** section at the top of the object list. It holds the last 10 tables per connection and database, newest first, and stepping through preview tabs records only the one you stop on.
+Click the clock beside the filter field, **Show Only Recent Tables**, to narrow the Objects navigator to a **Recent** section. It holds the last 10 tables per connection and database, newest first, and stepping through preview tabs records only the one you stop on. Click the clock again for the full list.
 
 Click a row to reopen the table. Right-click to remove one entry or clear the list. Recents stay on this Mac.
 
@@ -52,8 +43,8 @@ Click a row to reopen the table. Right-click to remove one entry or clear the li
 |------|-----|
 | The editor | Press `Cmd+D`, choose **Query > Save as Favorite**, or right-click and choose **Save as Favorite** |
 | Selected SQL | Right-click the selection, then **Save as Favorite** |
-| [Query history](/features/query-history) | Right-click an entry, then **Save as Favorite** |
-| The Favorites tab | Click **+** at the foot of the sidebar, then **New Favorite…** |
+| [Query history](/features/query-history) | Right-click an entry, then **Save Query…** |
+| The Queries navigator | Click **+** at the foot of the sidebar, then **New Favorite…** |
 
 The dialog takes a name, the SQL, and an optional keyword, 900 KB at most between them. Keep a bigger script as a `.sql` file in a [linked folder](#linked-sql-folders). Select **Global** for a query that names nothing specific to one database. Leave it off and the favorite belongs to the connection you are in, and goes with it when that connection is deleted.
 
@@ -130,7 +121,7 @@ Saved queries travel in a `.tablepro` file with the connections they belong to, 
 
 ## Team Library
 
-With a seat on a team, the Favorites tab gains a **Team Library** section holding the queries your team published, each labeled with who last changed it. Double-click one, or press `Return`, to run it in a new tab.
+With a seat on a team, the Queries navigator gains a **Team Library** section holding the queries your team published, each labeled with who last changed it. Double-click one, or press `Return`, to run it in a new tab.
 
 Owners and admins publish theirs by right-clicking empty space and choosing **Publish Saved Queries to Team…**. Syncing and conflicts are on [Teams](/features/team#team-library).
 

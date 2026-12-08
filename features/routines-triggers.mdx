@@ -35,12 +35,12 @@ A section appears only when the schema holds at least one object of that kind, s
 
 The engines in this table list one more kind of object in each database:
 
-| Engine | Section | Where it sits in **View > Sidebar as Tree** | Server version | Beside the name |
+| Engine | Section | Where it sits with **Show All Databases** on | Server version | Beside the name |
 |---|---|---|---|---|
 | MySQL, MariaDB | **Events** | After **Triggers** | 5.1.6 and later | **Recurring** or **One Time** |
 | PostgreSQL, PGlite | **Extensions** | After the database's schemas | 9.1 and later | The installed version |
 
-With **View > Sidebar as List** both are sections after the others. The same rules apply as to the rest: a section shows only when it has a row, and a list the server refused shows its error. Point at a row for an event's schedule, status and definer, or an extension's version, schema and owner.
+With **Show All Databases** off both are sections after the others. The same rules apply as to the rest: a section shows only when it has a row, and a list the server refused shows its error. Point at a row for an event's schedule, status and definer, or an extension's version, schema and owner.
 
 Both are read-only here. Return, a double-click or **Show DDL** opens the definition in the same viewer as a routine's source, and **Copy Name** is on the menu. An event opens as the server's `CREATE EVENT`, an extension as `CREATE EXTENSION IF NOT EXISTS … WITH SCHEMA …` with its comment. To enable, disable, create or drop one, run `ALTER EVENT`, `CREATE EXTENSION` or `DROP …` in a query tab.
 

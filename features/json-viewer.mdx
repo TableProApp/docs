@@ -49,6 +49,20 @@ The popover has two modes. **Text** is syntax-highlighted and pretty-printed, an
 
 The mode you switch to becomes the default for the next value, which is the same preference as **Default JSON view** in [Settings > Data](/customization/data-settings#values). The pop-out button detaches the viewer into its own resizable window.
 
+### Value windows
+
+**Open in Window**, the pop-out button, moves the value into a resizable window of its own, along with any edit the popover held. While the window holds an edit the grid does not have yet, its title bar reads **Edited**.
+
+| To | Do |
+|---|---|
+| Stage the edit and keep the window | `Cmd+S` |
+| Stage the edit and close | Close the window |
+| Drop the edit and close | `Escape` |
+
+A staged edit joins the [pending changes](/features/change-tracking) like any cell edit, and `Cmd+S` in the connection window saves it to the server. Text that is not valid JSON asks first: **Keep Anyway**, **Discard Changes** or **Cancel**.
+
+The window follows its row through a refresh or a sort, by primary key, or on a table without one by the values the row held. Once the page no longer holds the row, the window reads **This row is no longer on the page**. The text stays readable, and **Copy Value** puts it on the clipboard; closing with an edit asks before dropping it.
+
 Opening a value and seeing it pretty-printed is not an edit: the row is marked changed only once you alter the content. **Save** commits a compact value, key order and numbers preserved, through the [change tracking](/features/change-tracking) queue. Text that is not valid JSON prompts first.
 
 A NULL or empty cell reads **Empty Value** in **Tree** mode. On an editable cell, switch to **Text** to enter JSON.
@@ -191,7 +205,7 @@ The hex editor shows the first 10 KB of a blob. Past that it reads **Truncated, 
 
 The text box, the JSON editor and the map each carry a drag handle under them. Dragging it sizes that field only. The size belongs to the column's name, so it holds on every row, in every result showing that column, and across a relaunch. A field you never dragged starts at its default height.
 
-**Open in Window** detaches a JSON, PHP, decoded binary or text value into its own resizable window; on an editable row, edits there join the same pending changes as the field. An image and a map detach read-only. The text window's status bar counts the value's characters, as the Unicode code points `CHAR_LENGTH` counts, and its bytes in UTF-8, and warns when the value holds a bidirectional control that can reorder how the text reads. The expand button on a JSON, PHP, decoded binary, long text or geometry field grows it to fill the inspector's height with the other fields still listed around it, and the field stays expanded as you select other rows, until the result's columns change; click it again to shrink it back. Binary and image fields draw at a fixed height and carry no expand button, and neither does a geometry field stored as bytes, whose map still takes the drag handle.
+**Open in Window** detaches a JSON, PHP, decoded binary or text value into its own resizable window; on an editable row, edits there stage the way a [value window](#value-windows) does and join the same pending changes as the field. An image and a map detach read-only. The text window's status bar counts the value's characters, as the Unicode code points `CHAR_LENGTH` counts, and its bytes in UTF-8, and warns when the value holds a bidirectional control that can reorder how the text reads. The expand button on a JSON, PHP, decoded binary, long text or geometry field grows it to fill the inspector's height with the other fields still listed around it, and the field stays expanded as you select other rows, until the result's columns change; click it again to shrink it back. Binary and image fields draw at a fixed height and carry no expand button, and neither does a geometry field stored as bytes, whose map still takes the drag handle.
 
 Every field carries a menu at its trailing edge, and right-clicking the field opens the same one. **Set NULL**, **Set DEFAULT**, **Set EMPTY**, **Generate UUID**, **Generate UUIDv7** and **SQL Functions** need an editable field and appear only where the column takes them, as in [Set Value](/features/change-tracking#editing-a-cell); `Ctrl+Option+N` and `Ctrl+Option+D` set NULL and DEFAULT from the keyboard. **Copy Value** is always there, and a read-only field keeps its text selectable. On a foreign key the menu adds **Go to** with the referenced table and value, which is also a link under the field: see [Inspector](/features/data-grid#inspector).
 
