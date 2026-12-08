@@ -33,8 +33,8 @@ flowchart LR
 To share one SSH config across connections, choose **Save These as a Profile…** from the **SSH Profile** menu, or pick a saved profile there; see [SSH Profiles](/connections/ssh-profiles). To fill the fields from a string instead, paste a `scheme+ssh://` URL into [Import from URL](/connections/urls#ssh-tunnel-format).
 
 <Frame caption="Reusing a saved SSH profile">
-  <img className="block dark:hidden" src="/images/ssh-tunnel-config.png" alt="SSH & Proxies pane with SSH Tunnel selected and a saved profile chosen in the SSH Profile menu" />
-  <img className="hidden dark:block" src="/images/ssh-tunnel-config-dark.png" alt="SSH & Proxies pane with SSH Tunnel selected and a saved profile chosen in the SSH Profile menu" />
+  <img className="block dark:hidden" src="/images/ssh-tunnel-config.png" alt="Network pane with Connect Via set to SSH Tunnel and the Production bastion profile chosen in the SSH Profile menu, its server, authentication and key file below" />
+  <img className="hidden dark:block" src="/images/ssh-tunnel-config-dark.png" alt="Network pane with Connect Via set to SSH Tunnel and the Production bastion profile chosen in the SSH Profile menu, its server, authentication and key file below" />
 </Frame>
 
 Which databases offer **SSH Tunnel** is in the [transport table](/connections/connection-form#which-drivers-get-which-transports). DuckDB offers it once **Connection Type** is **Remote (Quack, experimental)**, and forwards to the **Host** and **Port** that mode shows on General. For SAP HANA, forward the port yourself, as its [Limitations](/databases/sap-hana#limitations) show.
