@@ -21,7 +21,7 @@ description: Export to CSV, JSON, SQL, MQL, XLSX, or a data dictionary. Import S
 
 The last format and its options come back next time, but only after an export succeeds; cancelling discards the changes. **Reset to Defaults** restores the stock settings for the current format.
 
-The bookmark button above the tree saves the current selection under a name and reapplies it later, including each table's options and row filter. A saved selection naming tables the database no longer has says how many it still matches, and applying it selects those and clears the rest.
+**Saved Selections** at the bottom left of the dialog saves the current selection under a name and reapplies it later, including each table's options and row filter. A saved selection naming tables the database no longer has says how many it still matches, and applying it selects those and clears the rest.
 
 <Frame caption="Export dialog">
   <img className="block dark:hidden" src="/images/export-dialog.png" alt="Export dialog" />
@@ -278,7 +278,7 @@ The extension picks the format, so one command covers all of them. A file no for
 
 <Steps>
   <Step title="Pick the file">
-    Choose **File > Import > Import Data…** and select the file. The sheet that opens depends on what you picked. Select several files, or a folder, to [import them together](#import-several-files).
+    Choose **File > Import > Import Data…** and select the file. The sheet that opens depends on what you picked. A SQL file dropped on the SQL import sheet replaces the one it shows, as **Change File…** does. Select several files, or a folder, to [import them together](#import-several-files).
   </Step>
   <Step title="Set the options">
     Encoding, transaction wrapping, and error handling for SQL; parsing and column mapping for CSV and JSON. TablePro remembers the options from your last successful import, and **Reset to Defaults** restores the stock ones.

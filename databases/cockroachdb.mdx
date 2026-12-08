@@ -50,7 +50,7 @@ As on PostgreSQL, each database browsed from the connections strip keeps a conne
 ## Limitations
 
 - No structure editing at all: no column changes, no index changes, no primary key changes. The Structure tab is read-only. Run schema changes as SQL in the editor.
-- No `pg_dump` or `pg_restore`. **File > Backup Dump…** and **File > Restore Dump…** stay dimmed. Use CockroachDB's `BACKUP` and `RESTORE` statements.
+- No `pg_dump` or `pg_restore`. **File > Back Up Database…** and **File > Restore Database…** stay dimmed. Use CockroachDB's `BACKUP` and `RESTORE` statements.
 - No Table Maintenance submenu. CockroachDB garbage-collects on its own and offers no `VACUUM` to run.
 - Foreign key checks cannot be deferred.
 
