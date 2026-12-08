@@ -6,8 +6,8 @@ description: Token model, scopes, connection allowlists, expiry, revocation, and
 **Read Only** is where the **Generate Token** sheet starts, and it is the right level for a client that only reads. Move to **Read & Write** when an agent has to change data, and to **Full Access** for destructive statements through [`confirm_destructive_operation`](/developers/mcp-tools#writing-data). The plaintext is shown once at creation and never again; what persists is a salted SHA-256 hash in the login keychain.
 
 <Frame caption="Settings > AI > Tokens">
-  <img className="block dark:hidden" src="/images/mcp-tokens.png" alt="Tokens page listing each token's name, permission level, connections and last use, with add and remove buttons under the list" />
-  <img className="hidden dark:block" src="/images/mcp-tokens-dark.png" alt="Tokens page listing each token's name, permission level, connections and last use, with add and remove buttons under the list" />
+  <img className="block dark:hidden" src="/images/mcp-tokens.png" alt="Tokens page listing two tokens with their permission, connections, prefix and last use, the add and remove buttons dimmed beside Turn on the MCP server to change tokens" />
+  <img className="hidden dark:block" src="/images/mcp-tokens-dark.png" alt="Tokens page listing two tokens with their permission, connections, prefix and last use, the add and remove buttons dimmed beside Turn on the MCP server to change tokens" />
 </Frame>
 
 ## Permission levels

@@ -322,8 +322,8 @@ To change a saved query's SQL, edit it on the Mac. Version history and linked SQ
 After `BEGIN` in **Query**, a bar sits at the bottom of every section until the transaction ends, by its buttons or by a typed `COMMIT` or `ROLLBACK`. A typed `ROLLBACK` reloads open tables and closes row screens the way **Roll Back** does. On a MySQL or MariaDB server with autocommit off, opening a table is enough to start one. The bar names the database, or the connection on an engine with one database, and the connection list marks the row with an hourglass. Where their titles do not fit, **Roll Back** and **Commit** show as an arrow and a checkmark.
 
 <Frame caption="The mark stays on the list after you leave the connection">
-  <img className="block dark:hidden" src="/images/ios-transaction-bar.png" alt="Orders table with a Transaction Open bar above the tab bar, beside the connection list with an hourglass on the Shop connection" />
-  <img className="hidden dark:block" src="/images/ios-transaction-bar-dark.png" alt="Orders table with a Transaction Open bar above the tab bar, beside the connection list with an hourglass on the Shop connection" />
+  <img className="block dark:hidden" src="/images/ios-transaction-bar.png" alt="Orders table with a Transaction Open bar for Shop at the bottom, holding Roll Back and Commit, beside the connection list with an hourglass on the Shop connection" />
+  <img className="hidden dark:block" src="/images/ios-transaction-bar-dark.png" alt="Orders table with a Transaction Open bar for Shop at the bottom, holding Roll Back and Commit, beside the connection list with an hourglass on the Shop connection" />
 </Frame>
 
 **Roll Back** asks first at every [safe mode](/features/safe-mode) level. **Commit** follows the level:

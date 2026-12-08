@@ -5,7 +5,7 @@ description: Browse and edit columns, indexes, foreign keys, triggers, and DDL w
 
 import StagedUntilSave from "/snippets/staged-until-save.mdx";
 
-This is a DDL editor with a grid in front of it. Rename a column, add an index, change a key, and what you get is a pending `ALTER TABLE` you can read before it runs; the table on the server is untouched until you apply it.
+This is a DDL editor with a grid in front of it. Rename a column, add an index, change a key, and what you get is a pending `ALTER TABLE` to read before it runs; the table on the server is untouched until you apply it.
 
 <Frame caption="One kind of definition at a time, with the inspector editing what is selected">
   <img className="block dark:hidden" src="/images/table-structure.png" alt="The Columns item of a PostgreSQL orders table: the switcher reading Columns, Indexes, Foreign Keys, Checks, Triggers and DDL, a filter field with the column count, and the columns filling the pane with + and − under them" />
@@ -14,7 +14,7 @@ This is a DDL editor with a grid in front of it. Rename a column, add an index, 
 
 Open a table and switch the result view to **Structure**, or right-click it in the sidebar and choose **Show Structure**.
 
-The switcher at the top reads **Columns**, **Indexes**, **Foreign Keys**, **Check Constraints**, **Triggers**, **DDL**, and **Parts** (ClickHouse only). An item the engine has no concept of is hidden: ClickHouse has no Foreign Keys, Redis no Check Constraints, Redshift no Triggers.
+The switcher at the top reads **Columns**, **Indexes**, **Foreign Keys**, **Checks**, **Triggers**, **DDL**, and **Parts** (ClickHouse only). An item the engine has no concept of is hidden: ClickHouse has no Foreign Keys, Redis no Checks, Redshift no Triggers.
 
 ## Columns, indexes, foreign keys and check constraints
 
@@ -170,8 +170,8 @@ A materialized view's indexes list, add and drop the same way a table's do. The 
 The server answers the question, so an index left invalid by a failed `CREATE UNIQUE INDEX CONCURRENTLY` does not count, even though it lists with **Unique** selected. The line updates after every save and every refresh.
 
 <Frame caption="The unique index on day and region is what qualifies the view">
-  <img className="block dark:hidden" src="/images/structure-matview-indexes.png" alt="Indexes of the daily_totals materialized view: a unique index on day and region, an index on lower(region), and a line under the list saying the view can be refreshed concurrently" />
-  <img className="hidden dark:block" src="/images/structure-matview-indexes-dark.png" alt="Indexes of the daily_totals materialized view: a unique index on day and region, an index on lower(region), and a line under the list saying the view can be refreshed concurrently" />
+  <img className="block dark:hidden" src="/images/structure-matview-indexes.png" alt="Indexes of the daily_totals materialized view, opened from Materialized Views in the sidebar: a unique index on day and region, an index on lower(region), and This view can be refreshed concurrently under the list" />
+  <img className="hidden dark:block" src="/images/structure-matview-indexes-dark.png" alt="Indexes of the daily_totals materialized view, opened from Materialized Views in the sidebar: a unique index on day and region, an index on lower(region), and This view can be refreshed concurrently under the list" />
 </Frame>
 
 ## Foreign keys
@@ -209,7 +209,7 @@ Check constraints are table-level, so a rule spanning two columns is one row her
 | **Expression** | The condition every row must satisfy |
 | **Columns** | Columns the expression references, read-only |
 
-<Frame caption="Check Constraints section">
+<Frame caption="The Checks item">
   <img className="block dark:hidden" src="/images/structure-constraints.png" alt="Two check constraints, one of them spanning two columns" />
   <img className="hidden dark:block" src="/images/structure-constraints-dark.png" alt="Two check constraints, one of them spanning two columns" />
 </Frame>
@@ -325,7 +325,7 @@ In the **Foreign Keys** section, **Columns**, **Ref Table**, and **Ref Columns**
 
 **Name** is optional on a foreign key. Left blank, no `CONSTRAINT` clause is written and the engine names the constraint itself.
 
-The **Check Constraints** section appears where the engine can add a check constraint. Indexes and check constraints run as their own statements after the `CREATE TABLE`, in one transaction where the engine has transactional DDL.
+The **Checks** section appears where the engine can add a check constraint. Indexes and check constraints run as their own statements after the `CREATE TABLE`, in one transaction where the engine has transactional DDL.
 
 <Info>
 Visual table creation is supported for MySQL, MariaDB, PostgreSQL, PGlite, SQLite, SQL Server, ClickHouse, DuckDB, Oracle, Snowflake, libSQL, Cloudflare D1, Trino, Presto, Teradata, Dameng, and [MongoDB](/databases/mongodb#creating-a-collection). DynamoDB uses a form instead. On every other engine **New Table…** is dimmed.

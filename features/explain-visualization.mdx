@@ -39,12 +39,12 @@ Then compare estimate against measurement. A node whose **Rows** estimate is ord
   <img
     className="block dark:hidden"
     src="/images/explain-diagram.png"
-    alt="A PostgreSQL plan diagram from Limit down to the scans, the Limit step selected and its cost, rows and width in the inspector"
+    alt="A PostgreSQL plan diagram from Limit through Sort and Aggregate to Hash Join, the Limit step selected and its cost, rows and width in the inspector"
   />
   <img
     className="hidden dark:block"
     src="/images/explain-diagram-dark.png"
-    alt="A PostgreSQL plan diagram from Limit down to the scans, the Limit step selected and its cost, rows and width in the inspector"
+    alt="A PostgreSQL plan diagram from Limit through Sort and Aggregate to Hash Join, the Limit step selected and its cost, rows and width in the inspector"
   />
 </Frame>
 
@@ -66,12 +66,12 @@ Boxes joined by arrows, top to bottom. Zoom with a trackpad pinch, a two-finger 
   <img
     className="block dark:hidden"
     src="/images/explain-tree.png"
-    alt="EXPLAIN tree view"
+    alt="Plan tree from Limit down to three Seq Scans, each row with a Self Cost bar, its cost range and row count, under the Metric menu set to Self Cost"
   />
   <img
     className="hidden dark:block"
     src="/images/explain-tree-dark.png"
-    alt="EXPLAIN tree view"
+    alt="Plan tree from Limit down to three Seq Scans, each row with a Self Cost bar, its cost range and row count, under the Metric menu set to Self Cost"
   />
 </Frame>
 
