@@ -39,7 +39,6 @@ A control the tab cannot use leaves the toolbar rather than standing there dimme
 | Any tab but a debug tab | The debugger's controls |
 | Nothing staged | The commit control, except on a new table's tab |
 | Server Dashboard, Query Insights, Table Health, Live Messages, a debug tab, a history tab, a DDL tab you are only reading | The commit control, even with a change staged. None of them stages an edit of its own |
-| [Agent mode](/features/agent-mode) | Filter, View, the commit control, Run and Stop. The grid and the editor are behind the conversation |
 
 That needs macOS 15. On macOS 13 and 14 the same controls stand in every context and dim where they cannot act.
 
@@ -96,8 +95,6 @@ The palette offers a tile for a default control the tab you are on has hidden. D
 **Tables** and **Favorites** sit above the filter field, at the top of the sidebar. **Tables** is the object browser; **Favorites** is the [favorites](/features/favorites) list for this connection.
 
 **View > Show Tables** and **View > Show Favorites** pick the same two and reveal a collapsed sidebar on the way. Neither ships with a shortcut. Bind one in **Settings > Keyboard**, where they are listed under **Navigation**.
-
-In [Agent mode](/features/agent-mode) the chooser and the filter field go, and the session list takes their height.
 
 ## Filtering the sidebar
 
@@ -174,17 +171,16 @@ PostgreSQL, MySQL, MariaDB, SQL Server and SQLite list their temporary tables. O
 
 ## The trailing pane
 
-One column on the trailing edge, holding one surface at a time. Its header keeps one height across all three, so switching surface moves nothing beneath it.
+One column on the trailing edge, holding one surface at a time. Its header keeps one height across both, so switching surface moves nothing beneath it.
 
 | Surface | Holds |
 |---|---|
 | **Inspector** | The selected row's fields, or the table's own details when nothing is selected. See [Cell and Row Viewers](/features/json-viewer) |
 | **Assistant** | The connection's [chat](/features/ai-assistant#chat) |
-| **Result** | What an agent session proposed, ran and changed |
 
-The picker at the leading end of the header moves between **Inspector** and **Assistant**, and the segment you pick is remembered for that connection. Where there is nothing to pick the header draws the surface's name instead: with AI features off in **Settings > AI** the pane holds the inspector alone, and Agent mode fixes it on **Result**.
+The picker at the leading end of the header moves between **Inspector** and **Assistant**, and the segment you pick is remembered for that connection. Where there is nothing to pick the header draws the surface's name instead: with AI features off in **Settings > AI** the pane holds the inspector alone.
 
-The ellipsis at the trailing end holds that surface's own commands: the JSON reader's options on the inspector while it shows **JSON**, **New Conversation**, **Conversation History** and **Clear Recents** on the assistant, and **SQL** and **Results** on the result column.
+The ellipsis at the trailing end holds that surface's own commands: the JSON reader's options on the inspector while it shows **JSON**, and **New Conversation**, **Conversation History**, **Delete Conversation…** and **Clear Recents…** on the assistant.
 
 `Cmd+Option+I` opens and closes the pane, and `Cmd+Option+A` swaps an open inspector for the assistant rather than closing the column. **View > Show Inspector** and **View > Show Assistant** are the same two, each reading **Hide** once its surface is on screen.
 

@@ -14,7 +14,7 @@ This page covers the MCP sections of **Settings > AI**, under **MCP Server**. Th
 
 ## Starting and stopping
 
-Open **Settings > AI** and turn on **MCP server**. The **Status** row underneath is how you check it before touching a client config: it reads **Running on port 23508**, or **Stopped**, or **Couldn't start** with the reason below it. **Try Again** beside a failure starts the server again. **Status**, **Clients**, **Activity** and the **Access** and **Server** sections show only while the switch is on; **Outside MCP Servers**, the last row of the pane, shows either way. All of them stay on the pane while **Enable AI features** is off.
+Open **Settings > AI** and turn on **MCP server**. The **Status** row underneath is how you check it before touching a client config: it reads **Running on port 23508**, or **Stopped**, or **Couldn't start** with the reason below it. **Try Again** beside a failure starts the server again. **Status**, **Clients**, **Activity** and the **Access** and **Server** sections show only while the switch is on; **Tokens** and **Outside MCP Servers**, the last row of the pane, show either way. All of them stay on the pane while **Enable AI features** is off.
 
 With the toggle off, nothing starts the server. A client that launches the bundled `tablepro-mcp` bridge gets "The TablePro MCP server is turned off" within a second instead of a timeout, and pairing an extension stops at the same message with **Open MCP Settings**. With the toggle on and a server that fails to start, the bridge reports that failure instead of a timeout.
 
@@ -94,14 +94,22 @@ Tokens that hold this grant read **Lists connections hidden from AI** in the tok
 
 ## Tokens
 
-Every request needs a token, including one from your own Mac. The server supplies a token to the bundled bridge, so a client set up through **Connect a Client…** needs nothing from you; an HTTP client or a launcher needs a token you generate or pair. Click **Tokens** under **Access** to create, scope, allowlist, expire and revoke them, as described in [Tokens](/developers/tokens). The row counts the active ones.
+Every request needs a token, including one from your own Mac. The server supplies a token to the bundled bridge, so a client set up through **Connect a Client…** needs nothing from you; an HTTP client or a launcher needs a token you generate or pair. Click **Tokens** under **MCP Server** to create, scope, allowlist, expire and revoke them, as described in [Tokens](/developers/tokens). The row counts the active ones. With the server off the page still lists them, and changes wait until you turn it on.
 
 ## Activity and connected clients
 
 **View Activity…** opens the **MCP Activity** window, also on **TablePro > MCP Activity…**. It has two sections:
 
-- **Activity Log**: every authentication, tool call, resource read and query, with the client and token behind it, the category, the connection, and the outcome. **Client** is the name the client reports for itself; authentication and server rows have none. Filter by time, category, client or token, search, and export the filtered view to CSV. Retained for 90 days. Statements are recorded as a SHA-256 digest, not as text.
+- **Activity Log**: every authentication, tool call, resource read and query, with the client and token behind it, the category, the connection, and the outcome. **Client** is the name the client reports for itself; authentication and server rows have none. Filter by **Range**, **Category**, **Client** or **Token**, search, and export the filtered view to CSV. The range starts at the last 7 days. Retained for 90 days. Statements are recorded as a SHA-256 digest, not as text.
 - **Connected Clients**: clients that have called in the last five minutes, by their app's name and logo where TablePro knows the client, with the token and when they were first and last seen. **Connect a Client…** on its toolbar opens the setup sheet.
+
+An empty log says why:
+
+| Empty state | Meaning | Button |
+|---|---|---|
+| **No Activity Yet** | No client has made a request | **Connect a Client…** |
+| **No Activity in the Last 7 Days** | Older entries exist outside the default range | **Show All Activity** |
+| **No Matching Activity** | The filters you set hide every entry | **Clear Filters** |
 
 **Disconnect** in Connected Clients depends on how the client reaches the server:
 

@@ -95,7 +95,7 @@ A chat turn carries:
 - The connection's [AI Rules](/features/ai-assistant#per-connection-ai-rules) text, if you wrote any.
 - Any images you paste into the composer, and the conversation so far.
 
-In Edit and Agent modes the model calls `execute_query` itself, and the rows it gets back become part of the conversation, so they go to the provider on the next turn. Those results are capped by the row limits in **Settings > AI**: 500 rows by default, 10,000 at most.
+At the Read & Write and Full Access [permission levels](/features/ai-assistant#permission-levels) the model calls `execute_query` itself, and the rows it gets back become part of the conversation, so they go to the provider on the next turn. Those results are capped by the row limits in **Settings > AI**: 500 rows by default, 10,000 at most.
 
 Per connection, the **Policy** picker under **AI** on the connection editor's **Safety** tab takes **Use Default**, **Always Allow**, **Ask Each Time**, or **Never**. The app-wide default is **Ask Each Time**, which asks once per connection per chat session before the first send. **Never** blocks the chat panel and external AI tool calls against that connection.
 
