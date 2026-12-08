@@ -22,22 +22,22 @@ On PostgreSQL that match is checked against the server first, for both direction
 
 DuckDB is the exception: its dump is a statement the engine already in front of TablePro runs, over the connection that is already open.
 
-**File > Backup Dump…** is dimmed on an engine that is not in the table, and on a libSQL connection pointed at a Turso URL rather than a local file, which `sqlite3` cannot reach. For those, use a SQL export from [Import & Export](/features/import-export).
+**File > Back Up Database…** is dimmed on an engine that is not in the table, and on a libSQL connection pointed at a Turso URL rather than a local file, which `sqlite3` cannot reach. For those, use a SQL export from [Import & Export](/features/import-export).
 
 <Info>
 Restore is disabled on a read-only [Safe Mode](/features/safe-mode) connection. Backup is not, because it writes nothing to the database.
 </Info>
 
-<Frame caption="The Backup Dump sheet with its scope tree, format and destination">
-  <img className="block dark:hidden" src="/images/backup-dump-dialog.png" alt="Backup Dump sheet" />
-  <img className="hidden dark:block" src="/images/backup-dump-dialog-dark.png" alt="Backup Dump sheet" />
+<Frame caption="The Back Up sheet with its scope tree, format and destination">
+  <img className="block dark:hidden" src="/images/backup-dump-dialog.png" alt="Back Up sheet" />
+  <img className="hidden dark:block" src="/images/backup-dump-dialog-dark.png" alt="Back Up sheet" />
 </Frame>
 
 ## Backup dump
 
 <Steps>
   <Step title="Open the sheet">
-    Choose **File > Backup Dump…** on a connected session, or right-click one or more databases in the connection tree and choose **Back Up…**. The tree's selection arrives ticked.
+    Choose **File > Back Up Database…** on a connected session, or right-click one or more databases in the connection tree and choose **Back Up…**. The tree's selection arrives ticked.
   </Step>
   <Step title="Tick what goes in">
     The database being browsed starts ticked and whole. Tick more databases to write more files. Open a database's disclosure triangle to reach its tables, all of them ticked, and untick the ones to leave out. Partitioned tables and MariaDB sequences are listed there beside the plain tables.
@@ -77,7 +77,7 @@ Each database runs on its own. A failure stops that one and the run carries on, 
 
 <Steps>
   <Step title="Pick the dump file">
-    Choose **File > Restore Dump…** and select a file the matching backup tool wrote. The panel names the formats this connection's engine accepts.
+    Choose **File > Restore Database…** and select a file the matching backup tool wrote. The panel names the formats this connection's engine accepts.
   </Step>
   <Step title="Pick the target database">
     Engines with more than one database ask which. SQLite and DuckDB reach exactly one, so they skip straight to the confirmation.
@@ -115,7 +115,7 @@ Restore a SQLite dump into an empty database file. Every table TablePro creates 
 
 DuckDB writes one of two things. A `.duckdb` file carries tables, views, indexes, foreign keys and sequences, and only DuckDB reads it, which is also true of `pg_dump`'s archive and MongoDB's. A Parquet folder holds `schema.sql`, `load.sql` and one Parquet file per table, which pandas, Spark and BigQuery read directly. Pick the file to restore into TablePro later, the folder to hand the data to something else.
 
-The folder restores too, except on TablePro 0.83.1 and 0.84.0-beta.2, where **File > Restore Dump…** takes only the `.duckdb` file. The folder is imported first into a separate DuckDB instance that can read nothing outside it, then copied into the database. A `schema.sql` or `load.sql` that reaches for another file, a database or an extension fails there, and the database is left as it was.
+The folder restores too, except on TablePro 0.83.1 and 0.84.0-beta.2, where **File > Restore Database…** takes only the `.duckdb` file. The folder is imported first into a separate DuckDB instance that can read nothing outside it, then copied into the database. A `schema.sql` or `load.sql` that reaches for another file, a database or an extension fails there, and the database is left as it was.
 
 ## SSH tunnels and SSL
 
