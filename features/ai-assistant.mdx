@@ -7,7 +7,7 @@ One provider is active at a time and answers every AI request in the app, from t
 
 ## Configure a provider
 
-Open **Settings > AI** (`Cmd+,`). **Enable AI features** at the top turns the chat, Agent mode, inline suggestions and query actions on or off, and hides the rest of the pane while off. Turning it off also hides **AI Rules** in the connection editor. **Default AI policy**, under **Policy**, and the **MCP Server** sections below it stay either way, and so does each connection's **Policy**, because MCP clients follow them too.
+Open **Settings > AI** (`Cmd+,`). **Enable AI features** at the top turns the Assistant, inline suggestions and query actions on or off, and hides the rest of the pane while off. Turning it off also hides **AI Rules** in the connection editor. **Default AI policy**, under **Policy**, and the **MCP Server** sections below it stay either way, and so does each connection's **Policy**, because MCP clients follow them too.
 
 <Frame caption="AI settings">
   <img className="block dark:hidden" src="/images/ai-chat-settings-provider.png" alt="AI pane with Enable AI features on, Active provider set to None, an empty Providers list with Add Provider, and the Apple Intelligence and Inline Suggestions sections" />
@@ -47,13 +47,13 @@ With no preference, start with Claude or OpenAI on an API key: both take a key, 
 
 Install Claude Code, run `claude /login` in Terminal, then pick Opus, Sonnet, or Haiku. Replies bill against your Claude subscription instead of an API key. The provider answers from your schema when the MCP server is on in **Settings > AI**, and falls back to plain chat when it is off.
 
-Its tools never write and reach only the chat's connection: each reply runs on a [**Read Only**](/developers/tokens) MCP token limited to that connection. The token follows the [chat mode](#chat-modes). In **Ask** it reaches only the seven schema tools that mode lists. In **Edit** and **Agent** it reaches the MCP server's [read tools](/developers/mcp-tools#scopes-and-gates), so it reads rows but never changes them. At **Ask Once for Each Connection** in **Settings > AI**, one **Allow** covers every later reply on the connection until you click **Forget** on its **Claude Agent** row, or end its token with **Revoke**, **Delete** or **Disconnect** while a reply runs.
+Its tools never write and reach only the chat's connection: each reply runs on a [**Read Only**](/developers/tokens) MCP token limited to that connection. The token follows the conversation's [permission level](#permission-levels). At **Schema Only** it reaches only the seven schema tools that level lists. At **Read & Write** and **Full Access** it reaches the MCP server's [read tools](/developers/mcp-tools#scopes-and-gates), so it reads rows but never changes them. At **Ask Once for Each Connection** in **Settings > AI**, one **Allow** covers every later reply on the connection until you click **Forget** on its **Claude Agent** row, or end its token with **Revoke**, **Delete** or **Disconnect** while a reply runs.
 
 The `claude` tool runs headless here. Claude Code is built for you to use directly rather than as a backend for other apps, so this path can break with any Claude Code release. Your subscription is governed by Anthropic's [Consumer Terms](https://www.anthropic.com/legal/consumer-terms) and [Usage Policy](https://www.anthropic.com/legal/aup), which TablePro cannot grant rights under. Replies also count against the limits you share with claude.ai and your own Claude Code sessions, so running out here stops your work there. For a metered path on commercial terms, add the **Claude** provider with an API key.
 
 ## Apple Intelligence
 
-Under **Apple Intelligence** in **Settings > AI**, turn on **Use for inline suggestions and query actions**. Inline suggestions and **Review**, **Explain**, **Optimize**, and **Fix** then run on the model built into macOS: no key, no account, no server, and nothing sent over the network. The chat and [Agent mode](/features/agent-mode) stay on the active provider.
+Under **Apple Intelligence** in **Settings > AI**, turn on **Use for inline suggestions and query actions**. Inline suggestions and **Review**, **Explain**, **Optimize**, and **Fix** then run on the model built into macOS: no key, no account, no server, and nothing sent over the network. The Assistant's conversations stay on the active provider.
 
 The switch needs macOS 26 or later, a Mac that supports Apple Intelligence, Apple Intelligence turned on in **System Settings > Apple Intelligence & Siri**, and its model downloaded. Until all four hold, the switch is dimmed and the line under it names the one missing.
 
@@ -61,11 +61,11 @@ The model reads a few thousand tokens at most, so every request is measured befo
 
 ## Chat
 
-Press `Cmd+Option+A`, or choose **View > Show Assistant**, to open the assistant in the window's [trailing pane](/features/connection-window#the-trailing-pane). It shares that pane with the inspector, and the two-segment picker at the leading end of the pane's header moves between them. Over an open inspector the shortcut swaps rather than closes; over an open assistant it closes the pane.
+Press `Cmd+Option+A`, or choose **View > Show Assistant**, to open the assistant in the window's [trailing pane](/features/connection-window#the-trailing-pane). **Open with Assistant** in a connection's menu in the welcome window connects and opens it there. It shares that pane with the inspector, and the two-segment picker at the leading end of the pane's header moves between them. Over an open inspector the shortcut swaps rather than closes; over an open assistant it closes the pane.
 
 Whichever segment you pick is remembered for that connection, and only a segment you pick counts: opening the pane for a row you clicked, with **Show inspector when a row is selected** on, leaves a pane you left on the assistant alone. The assistant has no toolbar button of its own: the pane toggle opens the column and the picker chooses what it draws.
 
-With AI features off in **Settings > AI**, the command is dimmed and the picker is gone, so the pane holds the inspector alone. In [Agent mode](/features/agent-mode) the command is dimmed too, because the conversation is the window's content column there; **Navigate > Focus > Focus Assistant** (`Ctrl+Cmd+Option+A`) puts the insertion point in its composer.
+With AI features off in **Settings > AI**, the command is dimmed and the picker is gone, so the pane holds the inspector alone. **Navigate > Focus > Focus Assistant** (`Ctrl+Cmd+Option+A`) opens the assistant and puts the insertion point in its composer.
 
 <Frame caption="A schema question answered against the connected database">
   <img className="block dark:hidden" src="/images/ai-chat-panel.png" alt="Assistant pane holding a chat thread beside a data grid" />
@@ -74,27 +74,29 @@ With AI features off in **Settings > AI**, the command is dimmed and the picker 
 
 Type a question and press Return. Code blocks carry **Copy** and **Insert**, and Insert fills the current query tab when it is empty and opens a new one otherwise. A token count sits under each response, a failed one offers **Retry**, a finished one **Regenerate**, and **Stop Generating** cancels a reply mid-stream.
 
-Conversations save themselves and take their title from your first message. The ellipsis menu at the trailing end of the pane's header holds **New Conversation**, **Conversation History** with the current conversation ticked, and **Clear Recents**, which asks before it deletes every one of them. **File > Session** carries the same three, so they work with the pane closed and in [Agent mode](/features/agent-mode). Editing a message you already sent puts its text and attachments back in the composer and drops that turn and everything after it.
+Conversations save themselves and take their title from your first message. The ellipsis menu at the trailing end of the pane's header holds **New Conversation**, **Conversation History** with the current conversation ticked, **Delete Conversation…** for the one on screen, and **Clear Recents…** for every one on the connection. Both deletes ask first. **Query > Assistant** carries the same four, so they work with the pane closed. Editing a message you already sent puts its text and attachments back in the composer and drops that turn and everything after it.
+
+Each tool call in a reply is a card titled with what it does, such as **Describe orders** or **Run a Query**; point at the title for the tool's own name. A query the assistant ran shows its first 5 rows and 6 columns under the card, with the row count, and **Open in Query Tab** puts the statement in a new query tab without running it.
 
 Paste or drag images into the composer on any provider that takes them, which is all of them except GitHub Copilot, ChatGPT, and Claude Agent. On OpenRouter, Requesty and xAI the model decides: one the provider lists as text-only takes no images. A drop that carries files the composer cannot read attaches the rest and says how many it kept.
 
-The focused composer carries a colored highlight. Right-click it and turn **Highlight When Focused** off for the standard macOS focus ring instead. The choice is app-wide and survives restarts. Reduce Transparency and Increase Contrast, both under **System Settings > Accessibility > Display**, also replace the highlight with the focus ring.
+### Permission levels
 
-### Chat modes
+The permission menu in the composer footer sets which tools the assistant can call in this conversation. Each level is listed with what it allows, and with the line Safe Mode adds when it limits the level on this connection.
 
-The mode picker in the composer footer controls which tools the AI can call. It is an app-level setting that survives restarts, and a fresh install starts in **Ask**.
-
-| Mode | Tools available | When to use |
+| Level | Tools available | When to use |
 |------|----------------|-------------|
-| **Ask** | Read-only schema lookups: `list_connections` (this conversation's connection only), `get_connection_status`, `list_databases`, `list_schemas`, `list_tables`, `describe_table`, `get_table_ddl`. | Questions, exploration, drafting queries you run yourself. |
-| **Edit** | All Ask tools, plus `execute_query` for queries and data changes, such as `SELECT`, `INSERT`, `UPDATE`, `DELETE` and `MERGE`. It refuses schema, privilege, session and transaction commands, and changes to the database's own tables; run those in Agent mode or a query tab. [What Edit runs](#what-edit-runs) lists each engine. A function a query calls is not read, so it runs whatever it does. Destructive statements stay blocked; deleting one document, row, key or record by its ID is a data change and runs. See [external query rules](/developers#what-read-only-allows). | Letting the AI run the queries it proposes. |
-| **Agent** | All tools, plus `confirm_destructive_operation` for destructive statements. Runs tools in a loop. | Multi-step migrations and schema changes. |
+| **Schema Only** | Read-only schema lookups: `list_connections` (this conversation's connection only), `get_connection_status`, `list_databases`, `list_schemas`, `list_tables`, `describe_table`, `get_table_ddl`. No query runs. | Questions, exploration, drafting queries you run yourself. |
+| **Read & Write** | All Schema Only tools, plus `execute_query` for queries and data changes, such as `SELECT`, `INSERT`, `UPDATE`, `DELETE` and `MERGE`. It refuses schema, privilege, session and transaction commands, and changes to the database's own tables; run those at Full Access or in a query tab. [What Read & Write runs](#what-read-%26-write-runs) lists each engine. A function a query calls is not read, so it runs whatever it does. Destructive statements stay blocked; deleting one document, row, key or record by its ID is a data change and runs. See [external query rules](/developers#what-read-only-allows). | Letting the assistant run the queries it proposes. |
+| **Full Access** | All tools, plus schema, privilege and session commands, and `confirm_destructive_operation` for destructive statements. | Multi-step migrations and schema changes. |
 
-Mode and [Safe Mode](/features/safe-mode) are independent gates. Agent mode does not bypass Safe Mode.
+The level belongs to the conversation. A new conversation starts at the level you picked last, and a fresh install starts at **Schema Only**. Reopening a conversation from **Conversation History** starts it at the lower of its own level and the one you picked last, so an old conversation never comes back with more than you allow now. Lowering the level while a reply is running stops that reply, since it started at the higher level.
 
-### What Edit runs
+The level and [Safe Mode](/features/safe-mode) are separate gates, and Safe Mode wins: at **Read-Only** the assistant reads but changes nothing at any level. While a conversation at **Read & Write** or **Full Access** is open on a connection, that connection runs at Safe Mode **Ask First** or stricter, so every write the assistant proposes waits for **Run** or **Reject**. Lower the level to **Schema Only**, or close the connection's window, and the level you set for the connection applies again. Nothing is written to the connection.
 
-Every engine follows one rule: reads, plus the commands that change data. Anything else is refused with a message that points to Agent mode, a command the list does not know yet included.
+### What Read & Write runs
+
+Every engine follows one rule: reads, plus the commands that change data. Anything else is refused with a message that points to Full Access, a command the list does not know yet included.
 
 | Database | Runs besides reads | Refused, for example |
 |------|------|------|
@@ -113,7 +115,7 @@ Every engine follows one rule: reads, plus the commands that change data. Anythi
 
 ### Tool calling
 
-In Edit and Agent modes each tool call appears as a card in the reply. Read-only tools run immediately. Write tools wait for **Run**, for **Always Allow** (which lets that one tool run on that one connection without asking from then on, and syncs with the connection over iCloud), or for **Reject**, which hands the model an error result and lets it carry on. To take an **Always Allow** back, click **Forget** beside the tool under **Policy** on the connection editor's [**Safety**](/connections/connection-form#external-clients-and-ai) tab, then **Save**.
+At Read & Write and Full Access each tool call appears as a card in the reply. Read-only tools run immediately. Write tools wait for **Run**, for **Always Allow** (which lets that one tool run on that one connection without asking from then on, and syncs with the connection over iCloud), or for **Reject**, which hands the model an error result and lets it carry on. To take an **Always Allow** back, click **Forget** beside the tool under **Policy** on the connection editor's [**Safety**](/connections/connection-form#external-clients-and-ai) tab, then **Save**.
 
 <Frame caption="Per-card tool approval">
   <img className="block dark:hidden" src="/images/ai-chat-tool-approval.png" alt="Per-card tool approval" />
@@ -128,9 +130,9 @@ Rows from `execute_query` and `confirm_destructive_operation` reach the model he
 
 `execute_query` follows the [external query rules](/developers#what-read-only-allows), including their SQL Server script exception. Text stored in the database can steer the model, so on a connection where an unwanted write matters, connect with a login that can only read: the database holds that limit whatever the model sends.
 
-Every provider can call tools. Claude Agent reaches them through the MCP server, so that has to be on, and it never writes in any mode: see [Claude Agent](#claude-agent). Local models depend on the model.
+Every provider can call tools. Claude Agent reaches them through the MCP server, so that has to be on, and it never writes at any level: see [Claude Agent](#claude-agent). Local models depend on the model.
 
-A reply pauses after 25 tool calls, keeps everything it has done, and offers **Continue** for a fresh budget or **Adjust Limit** to change the number, 5 to 200, under **Agent** in **Settings > AI**. Every call is another request with the schema attached, so a higher limit costs tokens.
+A reply pauses after 25 tool calls, keeps everything it has done, and offers **Continue** for a fresh budget or **Adjust Limit** to change the number, 5 to 200, under **Tool Calls** in **Settings > AI**. Every call is another request with the schema attached, so a higher limit costs tokens.
 
 A reply the provider cut off at the model's output token limit, or because the conversation filled its context window, ends with a note saying so. A tool call cut off with it never runs: its card shows it denied, and the model gets an error asking for the call again with complete arguments.
 
@@ -146,15 +148,11 @@ The command button in the composer's footer lists the built-ins, then yours unde
 
 ### Model picker
 
-The cpu icon beside the mode picker lists every configured provider and its models by name. The model a provider is set to always appears there, even when its list no longer has it. A pick there overrides the active provider for this chat panel until you change it, across turns.
-
-### The whole window
-
-A long job reads badly in a 270pt pane. [Agent mode](/features/agent-mode) (`Cmd+Option+Shift+A`) gives the same session the whole window: the sessions on this connection, the conversation, and a pane holding the SQL it proposed and the rows it read. It is one conversation shown two ways, so switching does not start another.
+The cpu icon beside the permission menu lists every configured provider and its models by name. The model a provider is set to always appears there, even when its list no longer has it. A pick there overrides the active provider for this chat panel until you change it, across turns.
 
 ## Review, explain, optimize, and fix
 
-Put the cursor in a statement, or select the part you want, then pick an action. Each one sends what **Run** would run, never the whole tab, and opens a new conversation. While the assistant is still replying or waiting on your approval, the action opens a new session instead, and the busy one keeps running under **File > Session > Recent Sessions**.
+Put the cursor in a statement, or select the part you want, then pick an action. Each one sends what **Run** would run, never the whole tab, and opens a new conversation. While the assistant is still replying or waiting on your approval, the action opens a new conversation beside it, and the busy one keeps running. Pick it in **Conversation History** to see it again.
 
 | Action | Where to find it | What comes back |
 |--------|------------------|-----------------|

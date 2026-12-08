@@ -45,6 +45,10 @@
   },
   "redirects": [
     {
+      "source": "/features/agent-mode",
+      "destination": "/features/ai-assistant"
+    },
+    {
       "source": "/linux",
       "destination": "/linux/install"
     },
@@ -364,7 +368,6 @@
             "icon": "sparkles",
             "pages": [
               "features/ai-assistant",
-              "features/agent-mode",
               "features/mcp",
               "features/mcp-outside-servers"
             ]

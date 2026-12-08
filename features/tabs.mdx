@@ -5,7 +5,7 @@ description: Each tab keeps its own SQL, results, sorting, and filters, and come
 
 Open a table while the sidebar is on `app` and that tab keeps querying `app`, and its schema, for the rest of its life. Changing the database in the sidebar moves what the sidebar lists and where the next tab opens; it retargets nothing already open.
 
-The tab strip sits below the toolbar and lists the tabs of the database you are on, the entry highlighted in the [connections strip](/features/workspace-rail). Each database keeps its own tabs, and switching to another one shows its tabs instead. Server-wide tabs, such as Server Dashboard and Users & Roles, show in every database. The strip shows with a single tab too. **View > Hide Tab Bar** hides it in every connection window until you choose **View > Show Tab Bar**, and the choice survives a relaunch. [Agent mode](/features/agent-mode) hides it as well, along with the content it lists.
+The tab strip sits below the toolbar and lists the tabs of the database you are on, the entry highlighted in the [connections strip](/features/workspace-rail). Each database keeps its own tabs, and switching to another one shows its tabs instead. Server-wide tabs, such as Server Dashboard and Users & Roles, show in every database. The strip shows with a single tab too. **View > Hide Tab Bar** hides it in every connection window until you choose **View > Show Tab Bar**, and the choice survives a relaunch.
 
 Tabs are named after the object they show. When two would draw the same name, both gain their database: two tables called `orders` become `app.orders` and `staging.orders`. A name nothing else uses stays short, and hovering names the database either way.
 
@@ -137,7 +137,7 @@ To reach further back, keep `Control` held and press `Tab` again. After a moment
   <img className="hidden dark:block" src="/images/recent-tabs-dark.png" alt="A floating list of five tabs over the connection window, the second one highlighted, each with its database or connection beside it" />
 </Frame>
 
-Both commands are in the **Navigate** menu as **Switch to Recent Tab** and **Switch to Least Recent Tab**. Chosen there with the pointer, or bound in **Settings > Keyboard** to a function key with no modifier, each one switches straight to its tab without showing the list. Tabs behind Agent mode or a connection that is not connected are left out. A data file window has no editor tabs, so there `Ctrl+Tab` and `Ctrl+Shift+Tab` switch the macOS window tabs of its group instead.
+Both commands are in the **Navigate** menu as **Switch to Recent Tab** and **Switch to Least Recent Tab**. Chosen there with the pointer, or bound in **Settings > Keyboard** to a function key with no modifier, each one switches straight to its tab without showing the list. Tabs of a connection that is not connected are left out. A data file window has no editor tabs, so there `Ctrl+Tab` and `Ctrl+Shift+Tab` switch the macOS window tabs of its group instead.
 
 ## Where a tab points
 
