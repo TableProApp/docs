@@ -67,13 +67,13 @@ Team and Enterprise Self-Hosted include everything in Pro. A seat on a team give
 
 The table describes macOS features. The [Linux beta](/linux/install) uses the same plans and accounts; its [account guide](https://github.com/TableProApp/TablePro/blob/main/linux/README.md#tablepro-account) covers device limits and sign-in. The Windows preview signs in to the same accounts: see [TablePro account](/windows/account). The [iPhone and iPad app](/ios) needs no plan.
 
-Signed out, a row, overlay or dialog offers **Sign In** and **Buy a License**. Signed in to an account without the feature, it offers **Buy a License** alone, which opens the pricing page. A plan you already hold is never offered for sale: when it could not be checked, the gate says what **Settings > Account** says and offers **Try Again**, and past the [device limit](#device-limit) it offers **Open Account Settings…**, which opens **Devices**. Everything else in the app works without a plan.
+Signed out, a row, overlay or dialog offers **Sign In** and **Buy a License**. Signed in to an account without the feature, it offers **Buy a License** alone, which opens checkout in your account for the plan that has the feature. A plan you already hold is never offered for sale: when it could not be checked, the gate says what **Settings > Account** says and offers **Try Again**, and past the [device limit](#device-limit) it offers **Open Account Settings…**, which opens **Devices**. Everything else in the app works without a plan.
 
 TablePro Sync comes with Pro, monthly, yearly or bought once, and with a Team seat. A team whose plan has only Team Library does not include it. On a [company server](/features/company-server), the server's license decides; see [Before you roll it out](/self-hosted/sync#before-you-roll-it-out).
 
 ## Buy a plan
 
-Use at work is free too: the AGPL puts no condition on use, so a license is asked for, never required. On the Mac, choose **Help > Support TablePro**. The window says how the project is funded and asks: "If TablePro saves you time, please buy a license." **Buy a License** opens the pricing page and **Sponsor on GitHub** opens [the sponsorship page](https://github.com/sponsors/datlechin), both in your default browser.
+Use at work is free too: the AGPL puts no condition on use, so a license is asked for, never required. On the Mac, choose **Help > Support TablePro**. The window says how the project is funded and asks: "If TablePro saves you time, please buy a license." **Buy a License** opens the pricing page, or checkout in your account while you are signed in, and **Sponsor on GitHub** opens [the sponsorship page](https://github.com/sponsors/datlechin), both in your default browser.
 
 <Frame caption="Help > Support TablePro, with no plan on this Mac">
   <img className="block dark:hidden" src="/images/support-window.png" alt="A window stating the funding model above a Buy a License button and a Sponsor on GitHub button" />
@@ -84,7 +84,7 @@ On Linux, choose **Support TablePro** in the main menu. On Windows, choose **Hel
 
 A lapsed license counts as paid, and so do a license the computer cannot check offline, an account at its [device limit](#device-limit), and a [company server](/features/company-server). Once you have paid, Support TablePro thanks you and offers only **Sponsor on GitHub**, and the link on the welcome window disappears.
 
-A plan bought without signing in goes to the TablePro account of the email address you paid with, and that account is created if there is none. Sign in on the Mac with the same address. **Billing** in your account handles renewals and invoices, and refunds a purchase or a renewal in full within 7 days.
+A plan bought without signing in goes to the TablePro account of the email address you paid with, and that account is created if there is none. Sign in on the Mac with the same address. Signed in on the Mac, every **Buy a License** opens checkout in your account at [account.tablepro.app](https://account.tablepro.app) instead, so the plan goes to the account you are signed in to whatever email pays. **Billing** in your account handles renewals and invoices, and refunds a purchase or a renewal in full within 7 days.
 
 ### The ask for a license
 
@@ -92,7 +92,7 @@ After a week of use without having paid, the app asks once for a license: on the
 
 | App | The ask | Answers |
 |---|---|---|
-| macOS | A sheet on the window the query ran in: "You've used TablePro on N different days" | **Buy a License**, or `Return`, opens the pricing page. **Not Now**, or `Esc`, closes it. Signed out, **Sign In** opens **Sign in to TablePro** |
+| macOS | A sheet on the window the query ran in: "You've used TablePro on N different days" | **Buy a License**, or `Return`, opens the pricing page, or checkout in your account while you are signed in. **Not Now**, or `Esc`, closes it. Signed out, **Sign In** opens **Sign in to TablePro** |
 | Linux | A toast that stays until you close it: "If TablePro saves you time, please buy a license" | **Buy a License** opens the pricing page. Its close button dismisses it |
 | Windows | A tip at the bottom right of the window: "You've used TablePro on N different days" | **Buy a license** opens the pricing page. **Not now** closes it. Signed out, **Already bought one? Sign in** starts signing in |
 
@@ -129,7 +129,7 @@ The rest of the pane is the **Plan** section and rows that each open a page. **D
 
 | Part | Shows |
 |---|---|
-| **Plan** | One row per license: the plan and its cycle, whose it is (Personal, or the team's name), and its status, such as **Renews on**, **Ends on**, **Lifetime** or **Payment problem**. On a plan you pay for, **Billing…** opens its billing in your account. On Free: **You're on Free** with **Buy a License**, which opens the pricing page; back in **Settings**, the plan is checked again. The last row says when the plan was last verified and until when it holds, with **Refresh** |
+| **Plan** | One row per license: the plan and its cycle, whose it is (Personal, or the team's name), and its status, such as **Renews on**, **Ends on**, **Lifetime** or **Payment problem**. On a plan you pay for, **Billing…** opens its billing in your account. On Free: **You're on Free** with **Buy a License**, which opens checkout in your account; back in **Settings**, the plan is checked again. The last row says when the plan was last verified and until when it holds, with **Refresh** |
 | **Features** | Every paid feature, marked **Included** or **Not included** |
 | **Devices** | The devices signed in to your account, with how many beside the row. See [Devices](#devices) |
 | **Teams** | Each team you belong to, your role, **Seat assigned** or **No seat**, and **Manage…**, which opens the team in your account. The row shows how many, or **None** |
