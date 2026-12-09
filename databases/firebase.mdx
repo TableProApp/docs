@@ -58,15 +58,15 @@ Filters and sorts run as one structured query. A filter value takes the type the
 
 | Operators | What Firestore runs |
 |-----------|---------------------|
-| equals, not equals | `EQUAL`, `NOT_EQUAL` |
+| equals, does not equal | `EQUAL`, `NOT_EQUAL` |
 | greater than, greater or equal, less than, less or equal | Range filters |
 | in list, not in list | `IN`, `NOT_IN`, with 1 to 30 values |
 | between | Two bounds, both inclusive |
 | starts with | A range from the prefix to the prefix followed by `U+F8FF` |
 | contains | `ARRAY_CONTAINS`, on an array field only |
-| is NULL, is not NULL | `IS_NULL`, `IS_NOT_NULL` |
+| has no value (NULL), has a value | `IS_NULL`, `IS_NOT_NULL` |
 
-**contains** and **not contains** on a string field, **ends with**, the empty checks and **REGEX** are refused with the reason, since Firestore has no text search. Matching is always case-sensitive. **any** in the filter bar's header joins the rows with OR.
+**contains** and **does not contain** on a string field, **ends with**, the empty checks and **matches pattern (regex)** are refused with the reason, since Firestore has no text search. Matching is always case-sensitive. **any** in the filter bar's header joins the rows with OR.
 
 The filter bar's **Raw Filter** mode takes one `Filter` object from the Firestore REST API, which reaches nested fields: `{"fieldFilter": {"field": {"fieldPath": "address.city"}, "op": "EQUAL", "value": {"stringValue": "Milan"}}}`.
 
@@ -137,7 +137,7 @@ Filter on one column, `$key`, `$value` or a child field, and sort only by that c
 | less than, less or equal | `endBefore`, `endAt` |
 | between | `startAt` and `endAt` |
 | starts with | `startAt` and `endAt` with `U+F8FF` |
-| is NULL | `equalTo=null` |
+| has no value (NULL) | `equalTo=null` |
 
 Other operators are refused with the reason. Ordering by a child field needs `.indexOn` for it in the database rules.
 

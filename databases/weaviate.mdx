@@ -52,15 +52,15 @@ Filter values are typed from the collection schema: an `int` property filters as
 
 | Operators | What Weaviate runs |
 |----------|--------------------|
-| equals, not equals | `Equal`, `NotEqual` |
+| equals, does not equal | `Equal`, `NotEqual` |
 | greater than, greater or equal, less than, less or equal | Numbers and dates only |
-| contains, not contains, starts with, ends with | `Like` with `*` wildcards, text properties only |
+| contains, does not contain, starts with, ends with | `Like` with `*` wildcards, text properties only |
 | in list, not in list | `ContainsAny`, `ContainsNone` over a comma-separated list |
 | between | Two bounds, both inclusive |
-| is NULL, is not NULL | `IsNull`, which needs `indexNullState` on the collection |
+| has no value (NULL), has a value | `IsNull`, which needs `indexNullState` on the collection |
 | is empty, is not empty | `len()`, which needs `indexPropertyLength` on the collection |
 
-**REGEX** has no Weaviate equivalent, and a filter Weaviate cannot run reports why instead of returning the whole collection.
+**matches pattern (regex)** has no Weaviate equivalent, and a filter Weaviate cannot run reports why instead of returning the whole collection.
 
 Grid edits are REST calls keyed by `uuid`.
 

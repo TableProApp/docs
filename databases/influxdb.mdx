@@ -42,11 +42,11 @@ On 3.x the grid runs SQL and sorts by any column. On 2.x it runs InfluxQL, which
 
 | Operators | 3.x SQL | 2.x InfluxQL |
 |----------|---------|--------------|
-| equals, not equals, greater than, less than and the rest | `=`, `!=`, `>`, `<` | Same |
-| contains, not contains, starts with, ends with, REGEX | `~` and `!~` with an escaped pattern | `=~` and `!~` with a `/regex/` |
+| equals, does not equal, greater than, less than and the rest | `=`, `!=`, `>`, `<` | Same |
+| contains, does not contain, starts with, ends with, matches pattern (regex) | `~` and `!~` with an escaped pattern | `=~` and `!~` with a `/regex/` |
 | in list, not in list | `IN`, `NOT IN` | `=` joined by `OR`, `!=` joined by `AND` |
 | between | Two inclusive bounds | Same |
-| is NULL, is not NULL | `IS NULL`, `IS NOT NULL` | `= ''` and `!= ''` on a tag. InfluxQL has no null test for a field |
+| has no value (NULL), has a value | `IS NULL`, `IS NOT NULL` | `= ''` and `!= ''` on a tag. InfluxQL has no null test for a field |
 
 A filter on `time` takes an RFC 3339 timestamp. A tag value is always text, so `host = 1` matches the tag `"1"`.
 
