@@ -5,20 +5,20 @@ description: Create, organize, and switch database connections
 
 Press `Cmd+N` anywhere in the app to start a connection. On the welcome window, **New Connection…** does the same, **Open Sample Database** opens the bundled sample, and **Import Connections…** takes one from a URL, [another client](/features/connection-sharing), an exported file, or a [project folder](/features/project-folder-import). **Window > Welcome to TablePro** (`Cmd+Shift+1`) brings the window back. It resizes, and remembers its size and place.
 
-Saved connections fill the right side of that window. Under each name, a row shows the engine and where it lives: the host, or the folder that holds the file. The toolbar holds the [project](/connections/projects) pop-up, a **Tags** menu that filters the list, a **Sort By** menu, and a search field, focused by `Cmd+F`, that matches name, host, database, username, type, tag and group. Until you save a connection, the list reads **Connect to a Database**, with **Import from Other App…** when a client TablePro imports from is installed.
+Saved connections fill the right side of that window. Under each name, a row shows the engine and where it lives: the host, or the folder that holds the file. The toolbar holds the [project](/connections/projects) pop-up, a **Tags** menu that filters the list, a **Sort By** menu, and a search field, focused by `Cmd+F`, that matches name, host, database, username, type, tag and group. Until you save a connection, the list reads **Connect to a Database**, with **New Connection…** and **Open Sample Database**, plus **Import from Other App…** when a client TablePro imports from is installed.
 
 Sync, key, license and Team Library notices show in one bar over the list, the most serious first, with the button that deals with it. If TablePro cannot read your saved connections, the list says **Can't Read Your Connections** and why, with **Try Again** and **Show in Finder**, and TablePro saves nothing over the file.
 
 <Frame caption="Welcome window">
-  <img className="block dark:hidden" src="/images/welcome-screen.png" alt="Welcome window with the app icon, version, New Connection, Open Sample Database and Import Connections on the left, and Connect to a Database with Import from Other App over an empty connection list" />
-  <img className="hidden dark:block" src="/images/welcome-screen-dark.png" alt="Welcome window with the app icon, version, New Connection, Open Sample Database and Import Connections on the left, and Connect to a Database with Import from Other App over an empty connection list" />
+  <img className="block dark:hidden" src="/images/welcome-screen.png" alt="Welcome window with the app icon, version, New Connection, Open Sample Database and Import Connections on the left, and Connect to a Database with Open Sample Database and New Connection over Get Started on the right" />
+  <img className="hidden dark:block" src="/images/welcome-screen-dark.png" alt="Welcome window with the app icon, version, New Connection, Open Sample Database and Import Connections on the left, and Connect to a Database with Open Sample Database and New Connection over Get Started on the right" />
 </Frame>
 
 ## Create a connection
 
 <Steps>
   <Step title="Pick a database type">
-    The New Connection sheet opens on the window you are in. It lists drivers under Relational, Files, Cloud, Analytics, Key-Value and Document, and Other, and the search field filters as you type. Select one and click **Continue**. A driver that is not installed yet has an **Install** button in its row, and **Continue** reads **Install and Continue**. See [Plugins](/features/plugins).
+    The New Connection sheet opens on the window you are in. It lists drivers under Relational, Files, Cloud, Analytics, Key-Value and Document, and Other, with the ones that work right away first in each, and the search field filters as you type. Select one and click **Continue**. A driver that is not installed yet has an **Install** button in its row, and **Continue** reads **Install and Continue**. See [Plugins](/features/plugins).
   </Step>
   <Step title="Fill in the connection details">
     The form opens in the same sheet, on **General**, which holds the host, port, and credentials, with the cursor in **Host**. The **Network**, **Safety** and **Advanced** tabs hold the transport, SSL, Safe Mode and the rest; see [Connection form](/connections/connection-form). **Back** returns to the list of types.
