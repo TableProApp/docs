@@ -14,7 +14,9 @@ Laid out by pane: the sidebar toggle and Back and Forward over the sidebar, the 
 | Sidebar | Shows and hides the sidebar (`Cmd+0`) |
 | Navigation | Back and Forward, as one pair (`Ctrl+Cmd+[` and `Ctrl+Cmd+]`) |
 | Activity | The database, the schema, the connection's status and the Safe Mode level. See [The activity area](#the-activity-area) |
+| New Tab | Opens a query tab (`Cmd+T`). It stays with any number of tabs, since the [tab strip](/features/tabs) and its **+** show only from the second tab |
 | Filter | Shows and hides a table tab's [filter bar](/features/filtering) (`Cmd+Shift+F`). Its icon fills while a filter applies |
+| Add Row | Adds a row at the end of a table tab's grid (`Cmd+Shift+N`). See [Adding and deleting rows](/features/change-tracking#adding-and-deleting-rows) |
 | View | Switches the tab's result between the views it offers, such as Data, Structure, JSON and Chart (`Cmd+Option+1` through `Cmd+Option+6`) |
 | Save Changes | Commits the tab's staged changes (`Cmd+S`) |
 | Stop | Stops the running query (`Cmd+.`) |
@@ -35,14 +37,17 @@ A control the tab cannot use leaves the toolbar rather than standing there dimme
 |---|---|
 | Any tab but a query tab | Run and Stop |
 | Any tab but a table tab | Filter |
+| Any tab but a table tab that takes new rows | Add Row |
 | Any tab but a table or query tab | View |
 | Any tab but a debug tab | The debugger's controls |
 | Nothing staged | The commit control, except on a new table's tab |
 | Server Dashboard, Query Insights, Table Health, Live Messages, a debug tab, a history tab, a DDL tab you are only reading | The commit control, even with a change staged. None of them stages an edit of its own |
 
+A table tab takes no new rows when it shows a view the server won't insert through, a temporary table, a [masked column](/features/data-masking#editing-and-reveal), or a connection at **Read-Only** [Safe Mode](/features/safe-mode).
+
 That needs macOS 15. On macOS 13 and 14 the same controls stand in every context and dim where they cannot act.
 
-The shape changes on a tab switch, a mode switch and a connection switch, and when the first change is staged or the last one leaves. A running query or a dropped connection dims a control; it never moves one.
+The shape changes on a tab switch, a mode switch and a connection switch, and when the first change is staged or the last one leaves. A running query or a dropped connection dims a control; it never moves one. So does a table still loading or saving, or the Structure, JSON or Chart view, for **Add Row**.
 
 Finish or close the current dialog before opening another in the same window. Commands such as **Restore Previous Values** and **Export Tables** stay dimmed in the menu bar and the toolbar while a dialog is attached.
 
@@ -72,9 +77,7 @@ The toolbar is still yours to arrange. Choose **View > Customize Toolbar…**, o
 | Tile | Runs |
 |---|---|
 | **Refresh** | Reloads what the tab is showing (`Cmd+R`) |
-| **New Tab** | A query tab (`Cmd+T`) |
 | **Open Quickly** | The object and query search (`Cmd+Shift+O`) |
-| **Add Row** | A row at the end of the grid (`Cmd+Shift+N`) |
 | **Restore Previous Values** | The [rewind](/features/change-tracking#restoring-a-save) of the last save |
 | **Preview** | The SQL behind the staged changes (`Cmd+Shift+P`) |
 | **Results** | The query editor's results pane (`Cmd+Option+R`) |
@@ -82,6 +85,8 @@ The toolbar is still yours to arrange. Choose **View > Customize Toolbar…**, o
 | **Import** | The import format list (`Cmd+Shift+I`) |
 
 With the Routine Debugger on, the palette adds **Step Over**, **Step Into** and **Step Out**.
+
+A toolbar you arranged before **New Tab** and **Add Row** joined the defaults gains them in their default places. Drag either out to remove it.
 
 A control you add yourself stays put. It stands in every context and dims when it has nothing to do, rather than leaving the way the default controls do. Your arrangement, and the **Show** setting in the same sheet, survive a relaunch.
 
