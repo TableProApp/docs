@@ -17,11 +17,11 @@ The bar has two modes. Switch between them with the segmented control at its rig
 | **Conditions** | Rows of column, operator and value, joined with AND or OR |
 | **SQL** | One WHERE condition you write. See [SQL mode](#sql-mode) |
 
-The control shows only where the database takes a written condition; elsewhere the bar has **Conditions** alone. Where it shows, an empty bar opens in **SQL** while **Default column** in the [settings](#settings) is Raw SQL, the default; set it to a column to open in **Conditions**. A mode you pick stays while you edit, and a table reopens in the mode its filter ran in.
+The control shows only where the database takes a written condition; elsewhere the bar has **Conditions** alone. An empty bar opens in **Conditions** with one row on the primary key; set **Default column** in the [settings](#settings) to Raw SQL to open it in **SQL** instead. A mode you pick stays while you edit, and a table reopens in the mode its filter ran in.
 
 An edit waits for **Apply** or `Enter`. Until then, turning a page, sorting, refreshing or counting rows reruns the filter that last ran, not the edit. The bar says **Not applied** while checked rows have not run yet, **Changes not applied** once the bar no longer matches what the grid shows, and **Only one condition applied** while a row runs alone. `Escape` puts the bar back the way the filter last ran; with nothing to put back, it closes the bar.
 
-Filters are saved per connection, database, schema, and table, and survive a relaunch, unchecked rows and rows you never applied included. ⋯ > **Turn Off Filter** shows every row and keeps the filter, so its rows are still in the bar when you reopen the table. **Clear** removes every condition, the SQL one included, and shows all rows; the bar stays open. A table with an active filter opens in a new tab rather than replacing the current one. Renaming or dropping a column in the Structure tab updates the filter rows on it.
+Filters are saved per connection, database, schema, and table, and survive a relaunch, unchecked rows and rows you never applied included. ⋯ > **Turn Off Filter** shows every row and keeps the filter, so its rows are still in the bar when you reopen the table. **Clear** removes every condition, the SQL one included, and shows all rows; the bar stays open. A table with an active filter opens in a new tab rather than replacing the current one. When the filter matches no row, the grid says **No Matching Rows** and offers **Clear Filter**, and **Edit Filter** while the bar is closed. Renaming or dropping a column in the Structure tab updates the filter rows on it.
 
 <Info>
 On Redis the bar searches keys by pattern instead: see [Key patterns](#key-patterns). In a [data file](/features/data-files) window the same filter bar runs over the file itself, in **Conditions** only.
@@ -49,7 +49,7 @@ Right-click a cell in a table and open **Filter**. The conditions it offers are 
 | Cell | Conditions |
 |---|---|
 | A value | `status = “paid”`, `status != “paid”`, plus `>` and `<` on a number or date column |
-| NULL | **is NULL**, **is not NULL** |
+| NULL | **has no value (NULL)**, **has a value** |
 | Empty text | **is empty**, **is not empty** |
 
 <Frame caption="A number cell adds greater than and less than">
@@ -65,23 +65,25 @@ There is no **Filter** item on a query result, on Redis, or on a new row or an e
 
 ## Operators
 
-Eighteen of them, and the menu shows the SQL each one produces.
+Eighteen of them, named in words in the menu. The table gives the SQL each one produces, and ⋯ > **Preview Query** shows the whole query the checked rows run.
 
 | Operators | SQL |
 |---|---|
-| equals, not equals | `=`, `!=` |
-| contains, not contains | `LIKE %..%`, `NOT LIKE %..%` |
+| equals, does not equal | `=`, `!=` |
+| contains, does not contain | `LIKE %..%`, `NOT LIKE %..%` |
 | starts with, ends with | `LIKE ..%`, `LIKE %..` |
 | greater than, greater or equal, less than, less or equal | `>`, `>=`, `<`, `<=` |
-| is NULL, is not NULL | `IS NULL`, `IS NOT NULL` |
-| is empty, is not empty | On a text column, NULL or `''`. On any other column, the same as is NULL |
+| has no value (NULL), has a value | `IS NULL`, `IS NOT NULL` |
+| is empty, is not empty | On a text column, NULL or `''`. On any other column, the same as has no value (NULL) |
 | in list, not in list | `IN (..)`, `NOT IN (..)`, from comma-separated values |
 | between | `BETWEEN`, with two value fields |
-| matches regex | `~`, or the engine's own regex function. Where the engine has none, it falls back to contains |
+| matches pattern (regex) | `~`, or the engine's own regex function. Where the engine has none, it falls back to contains |
 
 ## Case sensitivity
 
-Contains, not contains, starts with, and ends with ignore case. Equals, not equals, IN, NOT IN, and regex respect it. Open the operator menu and use **Match Case** to flip either one for that row; an `Aa` badge marks a row that is not on its usual setting. Picking another operator returns the row to that operator's usual setting.
+Contains, does not contain, starts with, and ends with ignore case. Equals, does not equal, in list, not in list, and matches pattern respect it. Open the operator menu and use **Match Case** to flip either one for that row; an `Aa` badge marks a row that is not on its usual setting. Picking another operator returns the row to that operator's usual setting.
+
+A new row on a text column starts on contains, so `germany` finds `Germany`. A row on any other column starts on equals. Pick another column for a row still on the operator it started with, and the operator follows the new column. **Default operator** in the [settings](#settings) sets **equals** for every column instead.
 
 <Info>
 On MySQL, MariaDB, SQL Server, SQLite, libSQL, and Cloudflare D1 the column's collation decides, and no query can override it, so **Match Case** is dimmed. Their default collations already ignore case. Cassandra and Redis have no case-insensitive matching at all, so it is dimmed there too.
@@ -166,8 +168,8 @@ The settings live in **Settings > Data > Filters**, and ⋯ > **Filter Settings�
 
 | Setting | Options |
 |---|---|
-| **Default column** | **Raw SQL**, the default, opens an empty bar in SQL mode, and a new condition row starts on the primary key. **Primary Key** and **First Column** open it in **Conditions** with a row on that column |
-| **Default operator** | Equal or Contains |
+| **Default column** | **Primary Key**, the default, and **First Column** open an empty bar in **Conditions** with a row on that column. **Raw SQL** opens it in SQL mode, and a new condition row starts on the primary key |
+| **Default operator** | **contains**, the default, starts a row on a text column on contains and a row on any other column on equals. **equals** starts every row on equals |
 | **Column order** | The column picker in table order or alphabetically. ⋯ > **List Columns Alphabetically** switches it from the bar. A new row's default column still follows table order |
 | **Always show the filter bar** | Keeps the bar open on a table that has no filter |
 
