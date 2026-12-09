@@ -1,6 +1,6 @@
 ---
 title: Table Operations
-description: Drop, truncate, run maintenance, manage views, and switch databases from the sidebar
+description: Delete tables or all their rows, run maintenance, manage views, and switch databases from the sidebar
 ---
 
 Dropping a table cannot be undone, and **Cascade** in the confirmation dialog widens it to every table that depends on this one. The dialog runs nothing on its own, though: the drop is staged on the table's row and reaches the server when you save.
@@ -11,16 +11,16 @@ Click **+** at the foot of the sidebar and choose **New Table…** or **New View
 
 The sidebar's right-click menu over empty space holds the same items. [Safe mode](/features/safe-mode) dims them in the **+** menu and the menu bar, and removes them from the right-click menu. An item the engine cannot do is left out: Redis and Kafka get no **New Table…**, and an engine without views gets no **New View…**.
 
-## Drop and truncate
+## Delete a table or all its rows
 
 Right-click a table and choose **Delete Table…** to drop it, or **Delete All Rows…** to empty it and keep the structure, which runs `TRUNCATE`. **Database > Object > Delete All Rows…** and `Option+Delete` do the same. Cmd-click to select several tables first and one confirmation covers all of them, with the same options applied to each.
 
 | Option | Effect |
 |--------|--------|
 | Ignore foreign key checks | Skips constraint checks. Dimmed where the engine has no equivalent, and PostgreSQL's dialog points at Cascade instead |
-| Cascade | On a drop, takes every table that depends on this one. On a truncate, takes every table linked by a foreign key. Dimmed where the engine has no CASCADE |
+| Cascade | On a drop, takes every table that depends on this one. On **Delete All Rows**, takes every table linked by a foreign key. Dimmed where the engine has no CASCADE |
 
-Confirming with **Drop** or **Delete All Rows** stages the operation. The row picks up a red minus badge for a pending drop, an orange exclamation badge for a pending truncate. **Preview SQL** (`Cmd+Shift+P`) shows the statements, **Save Changes** (`Cmd+S`) runs them alongside any pending cell edits, and choosing the same menu item again takes the table back out of the queue. Once a drop reaches the server, the table leaves the sidebar and completion, and every tab showing it closes, in every window on the connection.
+Confirming with **Drop** or **Delete All Rows** stages the operation. The row picks up a red minus badge for a pending drop, an orange exclamation badge for a pending **Delete All Rows**. **Preview SQL** (`Cmd+Shift+P`) shows the statements, **Save Changes** (`Cmd+S`) runs them alongside any pending cell edits, and choosing the same menu item again takes the table back out of the queue. Once a drop reaches the server, the table leaves the sidebar and completion, and every tab showing it closes, in every window on the connection.
 
 <Frame caption="Drop table confirmation with options">
   <img className="block dark:hidden" src="/images/drop-table-dialog.png" alt="Drop table products alert with a Cascade option and a dimmed foreign key option" />
@@ -28,14 +28,14 @@ Confirming with **Drop** or **Delete All Rows** stages the operation. The row pi
 </Frame>
 
 <Danger>
-Dropping is irreversible. On MySQL and MariaDB, truncate also resets the auto-increment counter. Back up important data first.
+Dropping is irreversible. On MySQL and MariaDB, **Delete All Rows** also resets the auto-increment counter. Back up important data first.
 </Danger>
 
 ## Rename
 
 Renaming happens in the row itself. Choose **Rename** from a table's right-click menu and the label becomes a field: Return commits, Escape leaves the name alone, and clicking elsewhere commits. The item is absent where the engine cannot rename that kind of object.
 
-The statement runs at once instead of joining the drop and truncate queue, so **Preview SQL** never shows it. Everything bound to the table follows the new name: open tabs keep their rows, filters, sort and column widths, a favourite stays a favourite, and the Recent entry holds its place. A drop or truncate already queued against that table comes back out of the queue.
+The statement runs at once instead of joining the queue of drops and **Delete All Rows**, so **Preview SQL** never shows it. Everything bound to the table follows the new name: open tabs keep their rows, filters, sort and column widths, a favourite stays a favourite, and the Recent entry holds its place. A drop or **Delete All Rows** already queued against that table comes back out of the queue.
 
 <Frame caption="The row's label becomes the rename field">
   <img className="block dark:hidden" src="/images/rename-table.png" alt="A sidebar table row with its label replaced by an editable text field" />

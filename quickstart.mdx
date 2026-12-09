@@ -5,7 +5,7 @@ description: Connect to your first database and run a query on macOS
 
 import PlatformGuides from "/snippets/platform-guides.mdx";
 
-**Help > Getting Started** opens this page. For data to look at before you have a database of your own, choose **Open Sample Database** in the welcome window: a small music store database that needs no server, saved as **Music Store (Sample)**, which drops you at step 4. Reset it any time: right-click the sample connection in the welcome window and choose **Reset Sample Database…**.
+**Help > Getting Started** opens this page. New to databases? Start with [Database basics](/database-basics). For data to look at before you have a database of your own, choose **Open Sample Database** in the welcome window: a small music store database that needs no server, saved as **Music Store (Sample)**, which drops you at step 4. Reset it any time: right-click the sample connection in the welcome window and choose **Reset Sample Database…**.
 
 <Steps>
   <Step title="Install TablePro">
@@ -68,11 +68,11 @@ import PlatformGuides from "/snippets/platform-guides.mdx";
     The window switches to the main layout: databases and tables in the sidebar, the open tab in the middle, the inspector on the right.
     </Check>
 
-    A failed attempt paints the window with the driver's own message and a **Try Again** button instead. [Troubleshooting](/troubleshooting) sorts refused from timed out.
+    A failed attempt paints the window with the driver's own message, **Try Again** and **Show Connections** instead. A wrong username or password leads with **Edit Connection…**, which opens the form again. [Troubleshooting](/troubleshooting#a-connection-fails) sorts refused from timed out.
   </Step>
 
   <Step title="Run a query">
-    Click a table in the sidebar to browse it. For SQL, press `Cmd+T` for a query tab, type, and press `Cmd+Enter` to run the statement under the cursor.
+    Click a table in the sidebar to browse it. For SQL, click **New Tab** in the toolbar or press `Cmd+T` for a query tab, type, and press `Cmd+Enter` to run the statement under the cursor.
 
     <Frame caption="A table tab showing the data grid">
       <img
@@ -116,6 +116,6 @@ While the connection list is empty, the welcome window offers **New Connection�
 
 ## What's next
 
-[Managing connections](/connections), [SSH tunneling](/connections/ssh-tunneling), [keyboard shortcuts](/features/keyboard-shortcuts), and [AI features](/features/ai-assistant). Anything that goes wrong is worth an [issue](https://github.com/TableProApp/TablePro/issues).
+[Database basics](/database-basics), [managing connections](/connections), [SSH tunneling](/connections/ssh-tunneling), [keyboard shortcuts](/features/keyboard-shortcuts), and [AI features](/features/ai-assistant). Anything that goes wrong is worth an [issue](https://github.com/TableProApp/TablePro/issues).
 
 <PlatformGuides />

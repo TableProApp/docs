@@ -52,11 +52,11 @@ Column filters become a `filter_by` expression.
 
 | Operator | Sent as |
 |---|---|
-| equals, not equals | ``field:=`value` ``, ``field:!=`value` ``. Numbers and booleans go unquoted |
+| equals, does not equal | ``field:=`value` ``, ``field:!=`value` ``. Numbers and booleans go unquoted |
 | greater than, greater or equal, less than, less or equal | `field:>value`, `field:>=value`, `field:<value`, `field:<=value`. Numeric fields only |
 | between | `field:[low..high]`, inclusive at both ends |
 | in list, not in list | ``field:=[`a`,`b`]``, ``field:!=[`a`,`b`]`` |
-| contains, not contains | ``field:`word` ``, ``field:!`word` ``, matched a whole word at a time |
+| contains, does not contain | ``field:`word` ``, ``field:!`word` ``, matched a whole word at a time |
 | starts with | ``field:`val`* `` |
 
 Rows join with `&&` or `||` to match **all** and **any** in the filter bar's header.
@@ -65,7 +65,7 @@ The filter bar's **Raw Filter** mode is the exception: its text is sent as `filt
 
 String matching in Typesense always ignores case. The filter bar's case control is dimmed, and reads **Not supported by this database**.
 
-Six operators have no `filter_by` equivalent and are refused with a message rather than silently matching the wrong rows: is NULL, is not NULL, is empty, is not empty, matches regex and ends with. Use contains or a raw filter instead.
+Six operators have no `filter_by` equivalent and are refused with a message rather than silently matching the wrong rows: has no value (NULL), has a value, is empty, is not empty, matches pattern (regex) and ends with. Use contains or a raw filter instead.
 
 A filter value containing a backtick is refused for the same reason. Backticks are the only way Typesense quotes a value and it offers no escape for one inside it, so the rest of such a value would be read as filter syntax.
 
@@ -139,7 +139,7 @@ The connection's SSL mode picks the scheme: **Disabled** talks HTTP, anything el
 - No views, no triggers, no routines, and no foreign keys. Typesense has none of them.
 - The structure editor is read-only. Change a schema with `POST /collections` and the collection alias endpoints in the console.
 - No import. Load documents with `POST /collections/:name/documents/import` in the console.
-- is NULL, is not NULL, is empty, is not empty, matches regex and ends with are refused in the filter bar. Ends with needs a field created with `infix: true`, which the filter bar cannot reach.
+- has no value (NULL), has a value, is empty, is not empty, matches pattern (regex) and ends with are refused in the filter bar. Ends with needs a field created with `infix: true`, which the filter bar cannot reach.
 - A filter value containing a backtick is refused. Match on a value without one, or write the filter in **Raw Filter** mode.
 - The console takes a method and a path, not SQL. `DELETE FROM books` looks like an HTTP verb and a path, so it is refused rather than sent.
 

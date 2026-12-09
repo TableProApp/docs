@@ -40,7 +40,7 @@ Double-click a cell, or press `Return` on it, and type. `Return` queues the edit
 Right-click an editable cell and open **Set Value**. Each item appears only where the column takes it:
 
 - **Empty** on text, `SET` and binary columns.
-- **NULL** on a nullable column.
+- **No Value (NULL)** on a nullable column.
 - **Default** on a column the server fills in. SQLite, libSQL, Turso, Cloudflare D1, ClickHouse, Databend, Snowflake, Trino, Cassandra and ScyllaDB take it on a new row only.
 - The database's own date and time functions on a date or time column, such as `NOW()` on MySQL or `CURRENT_TIMESTAMP` on SQLite.
 - **Generate UUID** (version 4) and **Generate UUIDv7** (ordered by creation time) on a `uuid` or `uniqueidentifier` column, and on a text or binary column whose display format is UUID. A foreign key column and a Cassandra `timeuuid` column get neither.
@@ -50,7 +50,7 @@ Select several cells first to set all of them at once; Generate UUID gives each 
 
 To copy one value into many cells, copy it, select the cells and press `Cmd+V`, or choose **Paste** on a cell's right-click menu. A copied block of several cells pastes from the focused cell rightward and down instead.
 
-On MongoDB, Firestore and the Firebase Realtime Database a document can lack a field altogether, and on Bigtable a row can lack a cell; the grid shows either as **No Field**. **Remove Field** on the same right-click menu deletes the field rather than storing NULL. Bigtable stores no NULL, so **NULL** and **Remove Field** both delete the cell. See [missing fields and null](/databases/mongodb#missing-fields-and-null).
+On MongoDB, Firestore and the Firebase Realtime Database a document can lack a field altogether, and on Bigtable a row can lack a cell; the grid shows either as **No Field**. **Remove Field** on the same right-click menu deletes the field rather than storing NULL. Bigtable stores no NULL, so **No Value (NULL)** and **Remove Field** both delete the cell. See [missing fields and null](/databases/mongodb#missing-fields-and-null).
 
 ## Adding and deleting rows
 
@@ -126,9 +126,9 @@ Such a statement is held to the other end too. Finding fewer rows than it was wr
 
 Where the key alone cannot name one row, the row is looked up right before the statement runs: on ClickHouse, Snowflake and Trino for every edit and delete, and on Dameng for a table without a primary key. Finding no row, or more than the change was made on, stops the save before anything is written and keeps the queue. Snowflake and Dameng then hold the statement to its count as well. A ClickHouse statement is also limited to the data part its row was found in, and the row is checked after it runs. See [ClickHouse](/databases/clickhouse#running-queries).
 
-A bar above the grid's status bar counts what is staged and not yet saved, as in **3 unsaved changes: 2 edited, 1 deleted**, and names any truncate, drop or comment the sidebar staged. **Review** opens the statements, **Discard** drops the queue, and **Save** writes it, as `Cmd+S` does.
+A bar above the grid's status bar counts what is staged and not yet saved, as in **3 unsaved changes: 2 edited, 1 deleted**, and names what the sidebar staged, as in **delete all rows of orders** or **drop sales**. **Review** opens the statements, **Discard** drops the queue, and **Save** writes it, as `Cmd+S` does.
 
-To drop the whole queue, choose **Data > Discard Changes…** and confirm; a staged truncate, drop or comment goes with it. Undoing the edits clears them too.
+To drop the whole queue, choose **Data > Discard Changes…** and confirm; whatever the sidebar staged goes with it. Undoing the edits clears them too.
 
 Refreshing, sorting, filtering, changing page, running the query again or moving the tab to another database with edits pending asks first: **Save** (`Return`) writes the edits and then goes ahead, **Don't Save** (`Cmd+D`) drops them and goes ahead, and **Cancel** (`Escape`) keeps them and stays. The prompt says what goes ahead, as in **Sorting reloads the rows.** When the edits cannot be saved right now, because the connection is read-only or not connected, the prompt says why and offers only **Cancel** and **Don't Save**, with no default button. Switching to another tab asks nothing: its edits stay with it.
 

@@ -182,7 +182,7 @@ Every request goes to the AWS endpoint over HTTPS, signed with Signature Version
 - The Structure tab cannot add, change or drop an attribute. Write the attribute to an item and it appears as a column.
 - A global index that projects only its keys or chosen attributes is never used for browsing, so a filter on its key scans the table. Query that index from the editor with a `Query` request naming its `IndexName`.
 - Import is not available. Write items from the editor with `BatchWriteItem` or PartiQL `INSERT`.
-- Truncate is not offered, because DynamoDB can only empty a table by deleting every item. Drop the table and create it again from its DDL.
+- **Delete All Rows…** is not offered, because DynamoDB can only empty a table by deleting every item. Drop the table and create it again from its DDL.
 - Saving writes each changed row on its own, so there is no transaction across rows. Group writes that must succeed together in an `ExecuteTransaction` or `TransactWriteItems` request.
 - A read through a global secondary index is eventually consistent, so an edit saved a moment ago can be missing from it. Refresh, or filter on the table's own partition key, which reads the table.
 - DAX endpoints are not supported. Leave **Custom Endpoint** empty or point it at a DynamoDB endpoint.

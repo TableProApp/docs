@@ -147,8 +147,8 @@ To read less of a topic, `CONSUME` it from an offset, a time or chosen partition
 
 Deleting a topic is available, from the sidebar or with `DROP TOPIC <name>`. The request goes to
 the cluster controller, which accepts it and removes the log directories afterwards, so the topic
-can still appear in the list for a moment. Truncate is not offered: Kafka removes records by
-retention or by an offset per partition, neither of which empties a topic the way Truncate means.
+can still appear in the list for a moment. **Delete All Rows…** is not offered: Kafka removes
+records by retention or by an offset per partition, neither of which empties a topic at once.
 
 Paging jumps are unavailable. Page two continues from where page one stopped, so a topic being
 written to while you read it will not repeat or skip a message. A tail browse pages backwards

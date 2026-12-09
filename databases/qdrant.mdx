@@ -52,14 +52,14 @@ A payload index does not limit what a field holds, so a value matches every type
 
 | Operators | What Qdrant runs |
 |----------|------------------|
-| equals, not equals | `match.value` for the text, plus a closed `range` when it is a number and a boolean match for `true`, `false`, `1` or `0` |
+| equals, does not equal | `match.value` for the text, plus a closed `range` when it is a number and a boolean match for `true`, `false`, `1` or `0` |
 | greater than, greater or equal, less than, less or equal, between | `range`, on numbers, or on dates for any other text |
 | in list, not in list | Equals for each value, collapsed to `match.any` when every value is plain text |
-| contains, not contains | `match.text`, with or without a full-text index. It matches whole words and ignores case, so `world` finds `Hello World` but `lo Wo` finds nothing. A number, a boolean or a vector matches nothing |
-| is NULL, is not NULL | `is_empty`: the key is missing, `null`, or an empty list |
+| contains, does not contain | `match.text`, with or without a full-text index. It matches whole words and ignores case, so `world` finds `Hello World` but `lo Wo` finds nothing. A number, a boolean or a vector matches nothing |
+| has no value (NULL), has a value | `is_empty`: the key is missing, `null`, or an empty list |
 | is empty, is not empty | `is_empty`, or the empty string on a text field |
 
-Not equals, not in list and not contains also match points the key is missing from. On `id`, equals and in list become `has_id`, and contains finds a whole id only. **Starts with**, **ends with** and **REGEX** have no Qdrant equivalent, and a filter Qdrant cannot run reports why instead of returning the whole collection. The raw filter row takes one Qdrant condition as JSON, such as `{"key": "city", "match": {"value": "Berlin"}}`.
+**Does not equal**, **not in list** and **does not contain** also match points the key is missing from. On `id`, equals and in list become `has_id`, and contains finds a whole id only. **Starts with**, **ends with** and **matches pattern (regex)** have no Qdrant equivalent, and a filter Qdrant cannot run reports why instead of returning the whole collection. The raw filter row takes one Qdrant condition as JSON, such as `{"key": "city", "match": {"value": "Berlin"}}`.
 
 Filtered row counts come from `POST /points/count` with `exact` set.
 

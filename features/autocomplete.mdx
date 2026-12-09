@@ -47,7 +47,7 @@ cou|  -- count()
 COU|  -- COUNT()
 ```
 
-The first letter decides, so `Sel` completes to `SELECT` and `sElE` to `select`. A phrase moves as one: `group b` completes to `group by`. Table, column and schema names follow [Identifier case](#identifier-case) instead. Aliases, saved [favorite keywords](#favorite-keywords) and the values of an enum column are never re-cased.
+The first letter decides, so `Sel` completes to `SELECT` and `sElE` to `select`. A phrase moves as one: `group b` completes to `group by`. Table, column and schema names follow [Identifier case](#identifier-case) instead. Aliases, [saved query keywords](#saved-query-keywords) and the values of an enum column are never re-cased.
 
 **Settings > Editor > Keyword case** holds four values:
 
@@ -214,9 +214,9 @@ Two tabs on one connection can sit on different databases and complete against e
 
 On engines with schemas under a database, the activity area names both, the schema after a chevron.
 
-## Favorite keywords
+## Saved query keywords
 
-A favorite with a keyword, stored in the database or set by `@keyword` frontmatter in a linked file, appears as a top-priority match. Type the keyword, accept it, and the favorite's full SQL replaces it inline. Fields such as `${1:name}` in that SQL are visited with `Tab`, and a `;;` says where the cursor lands afterwards. See [Favorites](/features/favorites#fields).
+A saved query with a keyword, stored in the app or set by `@keyword` frontmatter in a linked file, appears as a top-priority match. Type the keyword, accept it, and the query's full SQL replaces it inline. Fields such as `${1:name}` in that SQL are visited with `Tab`, and a `;;` says where the cursor lands afterwards. See [Saved queries](/features/favorites#fields).
 
 ## MongoDB
 

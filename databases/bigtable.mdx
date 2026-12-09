@@ -55,19 +55,19 @@ Most filters on `_key` read only the keys they name:
 | equals, in list | Exact keys. A list splits on commas, or takes a JSON array such as `["a,b", "c"]` |
 | starts with | The key range of that prefix |
 | greater than, greater or equal, less than, less or equal, between | A key range |
-| not equals, not in list, contains, not contains, ends with, matches regex | A row key regex, over every row |
+| does not equal, not in list, contains, does not contain, ends with, matches pattern (regex) | A row key regex, over every row |
 
 With **Match Case** off, equals, in list and starts with on `_key` run as a row key regex over every row too.
 
-A filter on a `family:qualifier` column keeps or drops whole rows by that cell's newest value. A row without the cell matches only is NULL, so not equals, not contains and not in list leave it out too:
+A filter on a `family:qualifier` column keeps or drops whole rows by that cell's newest value. A row without the cell matches only **has no value (NULL)**, so **does not equal**, **does not contain** and **not in list** leave it out too:
 
 | Operators on a column | What Bigtable runs |
 |----------|--------------------|
-| equals, not equals, contains, not contains, starts with, ends with, in list, not in list | A value regex |
-| matches regex | The pattern as written, in RE2 syntax. It has to match the whole value: `.*ann.*` finds `ann` anywhere, `ann` only the value `ann` |
+| equals, does not equal, contains, does not contain, starts with, ends with, in list, not in list | A value regex |
+| matches pattern (regex) | The pattern as written, in RE2 syntax. It has to match the whole value: `.*ann.*` finds `ann` anywhere, `ann` only the value `ann` |
 | greater than, greater or equal, less than, less or equal, between | A value range, compared byte by byte |
 | is empty, is not empty | An empty value regex |
-| is NULL, is not NULL | Whether the row has the cell |
+| has no value (NULL), has a value | Whether the row has the cell |
 
 Values are compared as bytes, so `9` sorts after `10`. Under **any**, filters that are all equals, in list, starts with or a range on `_key` read only the keys each one names. Mix in any other filter and a range on `_key` is refused, while equals, in list and starts with on `_key` run as a row key regex over every row.
 

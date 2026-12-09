@@ -93,7 +93,7 @@ A filter adds `ALLOW FILTERING`, so the server reads every partition to answer i
 |---|---|
 | **equals**, **greater than**, **greater or equal**, **less than**, **less or equal**, **in list**, **between** | Runs on any column |
 | **contains**, **starts with**, **ends with** | Sends `LIKE`. ScyllaDB takes it on any column; Cassandra only on a column with a SASI or SAI index |
-| **not equals**, **not contains**, **is NULL**, **is not NULL**, **is empty**, **is not empty**, **not in list**, **matches regex** | Refused with a message naming the operator. CQL has no form for them |
+| **does not equal**, **does not contain**, **has no value (NULL)**, **has a value**, **is empty**, **is not empty**, **not in list**, **matches pattern (regex)** | Refused with a message naming the operator. CQL has no form for them |
 
 The filter bar's header reads **all** with no **any**, because CQL has no `OR`, and **Search All Rows** does not appear in the find bar. A condition in the filter bar's **SQL** mode goes into the `WHERE` clause as written.
 
