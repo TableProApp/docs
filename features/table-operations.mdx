@@ -23,8 +23,8 @@ Right-click a table and choose **Delete** to drop it, or **Truncate** to empty i
 Confirming with **Drop** or **Truncate** stages the operation. The row picks up a red minus badge for a pending drop, an orange exclamation badge for a pending truncate. **Preview SQL** (`Cmd+Shift+P`) shows the statements, **Save Changes** (`Cmd+S`) runs them alongside any pending cell edits, and choosing the same menu item again takes the table back out of the queue. Once a drop reaches the server, the table leaves the sidebar and completion, and every tab showing it closes, in every window on the connection.
 
 <Frame caption="Drop table confirmation with options">
-  <img className="block dark:hidden" src="/images/drop-table-dialog.png" alt="Drop table dialog" />
-  <img className="hidden dark:block" src="/images/drop-table-dialog-dark.png" alt="Drop table dialog" />
+  <img className="block dark:hidden" src="/images/drop-table-dialog.png" alt="Drop table products alert with a Cascade option and a dimmed foreign key option" />
+  <img className="hidden dark:block" src="/images/drop-table-dialog-dark.png" alt="Drop table products alert with a Cascade option and a dimmed foreign key option" />
 </Frame>
 
 <Danger>
@@ -178,8 +178,8 @@ A MariaDB table declared `WITH SYSTEM VERSIONING` stays an ordinary table: row e
 `Cmd+K` switches database, covered in [Managing Connections](/connections#switch-connections-and-databases). The switcher takes the engine's own vocabulary: Schema on Oracle and Spanner, Keyspace on Cassandra, Dataset on BigQuery, Instance on Bigtable, Namespace on SurrealDB. SQLite is file-based, so it points at the welcome window to open a different file.
 
 <Frame caption="Database switcher with search">
-  <img className="block dark:hidden" src="/images/database-switcher.png" alt="Database switcher popover" />
-  <img className="hidden dark:block" src="/images/database-switcher-dark.png" alt="Database switcher popover" />
+  <img className="block dark:hidden" src="/images/database-switcher.png" alt="Open Database popover with a search field over music_store, postgres and shop" />
+  <img className="hidden dark:block" src="/images/database-switcher-dark.png" alt="Open Database popover with a search field over music_store, postgres and shop" />
 </Frame>
 
 **New Database…** at the bottom of the switcher creates one. Its fields come from the driver: MySQL and MariaDB ask for a name, character set, and collation; other engines show their own. The button is absent where the engine cannot create databases.

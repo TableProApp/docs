@@ -89,8 +89,8 @@ Set **Method** under **Authentication** to an AWS IAM mode (Access Key, Profile,
 `user:1` and `user:2` sit under a `user` folder, nested as deep as the key goes (`app:cache:session:1`). Change the separator on the **Advanced** tab. When the tree cannot load, the server's error takes its place; right-click **Keys** and choose **Refresh** to try again.
 
 <Frame caption="Keys grouped by namespace with type-aware values">
-  <img className="block dark:hidden" src="/images/redis-key-browser.png" alt="Redis keys grouped by namespace in the sidebar with values in the data grid" />
-  <img className="hidden dark:block" src="/images/redis-key-browser-dark.png" alt="Redis keys grouped by namespace in the sidebar with values in the data grid" />
+  <img className="block dark:hidden" src="/images/redis-key-browser.png" alt="Keys tree with the app and user folders open, beside db0's keys with type, TTL and value" />
+  <img className="hidden dark:block" src="/images/redis-key-browser-dark.png" alt="Keys tree with the app and user folders open, beside db0's keys with type, TTL and value" />
 </Frame>
 
 The grid columns are **Key**, **Type**, **TTL**, **Length**, and **Value**. Value is a preview for everything but a string; Length is what Redis reports, so the two together say how much is missing.

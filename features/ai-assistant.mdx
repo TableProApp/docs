@@ -68,8 +68,8 @@ Whichever segment you pick is remembered for that connection, and only a segment
 With AI features off in **Settings > AI**, the command is dimmed and the picker is gone, so the pane holds the inspector alone. **Navigate > Focus > Focus Assistant** (`Ctrl+Cmd+Option+A`) opens the assistant and puts the insertion point in its composer.
 
 <Frame caption="A schema question answered against the connected database">
-  <img className="block dark:hidden" src="/images/ai-chat-panel.png" alt="Assistant pane holding a chat thread beside a data grid" />
-  <img className="hidden dark:block" src="/images/ai-chat-panel-dark.png" alt="Assistant pane holding a chat thread beside a data grid" />
+  <img className="block dark:hidden" src="/images/ai-chat-panel.png" alt="Assistant pane beside the orders grid, answering how orders relate to their line items after describing the table" />
+  <img className="hidden dark:block" src="/images/ai-chat-panel-dark.png" alt="Assistant pane beside the orders grid, answering how orders relate to their line items after describing the table" />
 </Frame>
 
 Type a question and press Return. Code blocks carry **Copy** and **Insert**, and Insert fills the current query tab when it is empty and opens a new one otherwise. A token count sits under each response, a failed one offers **Retry**, a finished one **Regenerate**, and **Stop Generating** cancels a reply mid-stream.
@@ -118,8 +118,8 @@ Every engine follows one rule: reads, plus the commands that change data. Anythi
 At Read & Write and Full Access each tool call appears as a card in the reply. Read-only tools run immediately. Write tools wait for **Run**, for **Always Allow** (which lets that one tool run on that one connection without asking from then on, and syncs with the connection over iCloud), or for **Reject**, which hands the model an error result and lets it carry on. To take an **Always Allow** back, click **Forget** beside the tool under **Policy** on the connection editor's [**Safety**](/connections/connection-form#external-clients-and-ai) tab, then **Save**.
 
 <Frame caption="Per-card tool approval">
-  <img className="block dark:hidden" src="/images/ai-chat-tool-approval.png" alt="Per-card tool approval" />
-  <img className="hidden dark:block" src="/images/ai-chat-tool-approval-dark.png" alt="Per-card tool approval" />
+  <img className="block dark:hidden" src="/images/ai-chat-tool-approval.png" alt="Assistant card holding an UPDATE on orders that waits for Run, Always Allow or Reject" />
+  <img className="hidden dark:block" src="/images/ai-chat-tool-approval-dark.png" alt="Assistant card holding an UPDATE on orders that waits for Run, Always Allow or Reject" />
 </Frame>
 
 Safe Mode **Off** auto-approves write tools and **Read-Only** auto-denies them, an **Always Allow** one too. Destructive operations are the exception: `confirm_destructive_operation` always needs a click, Off does not auto-approve it, its card has no **Always Allow**, and the model must pass the verbatim phrase `I understand this is irreversible`.
@@ -164,8 +164,8 @@ Put the cursor in a statement, or select the part you want, then pick an action.
 Start with **Review with AI** when you are unsure what to ask: it checks correctness, cost and safety in one pass, and says so when the statement is fine.
 
 <Frame caption="The chip lists the tables whose structure went with the request">
-  <img className="block dark:hidden" src="/images/ai-query-review.png" alt="Query bar with the Review button, and the assistant answering a review of a JOIN" />
-  <img className="hidden dark:block" src="/images/ai-query-review-dark.png" alt="Query bar with the Review button, and the assistant answering a review of a JOIN" />
+  <img className="block dark:hidden" src="/images/ai-query-review.png" alt="Editor holding a join of orders, customers and order_items, with the Assistant pane reviewing it for correctness, cost and safety" />
+  <img className="hidden dark:block" src="/images/ai-query-review-dark.png" alt="Editor holding a join of orders, customers and order_items, with the Assistant pane reviewing it for correctness, cost and safety" />
 </Frame>
 
 The request carries the structure of the tables the statement names, read from the tab's own database and schema: columns and types, keys, indexes with their predicates, foreign keys, and estimated row counts. Up to 12 tables go, in the order the statement names them. The chip above your message lists them; hover it to see any table that could not be read or was not found. If the tab already shows an EXPLAIN plan for the same statement, the plan goes too, unless [masking rules](/features/data-masking#on-a-connection-with-rules) hold it back. Building this reads only the database's catalog: your statement never runs, and no rows are sent. Turn off **Include database schema** in **Settings > AI** to send the statement alone.

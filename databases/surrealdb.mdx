@@ -55,8 +55,8 @@ Right-click a namespace for **Drop Namespace…** (`REMOVE NAMESPACE`) or a data
 ## Records in the grid
 
 <Frame caption="SurrealDB records in the data grid">
-  <img className="block dark:hidden" src="/images/surrealdb-record-grid.png" alt="SurrealDB table records with record links and typed values in the data grid" />
-  <img className="hidden dark:block" src="/images/surrealdb-record-grid-dark.png" alt="SurrealDB table records with record links and typed values in the data grid" />
+  <img className="block dark:hidden" src="/images/surrealdb-record-grid.png" alt="Order records with customer and product record links, dates and decimals in the grid" />
+  <img className="hidden dark:block" src="/images/surrealdb-record-grid-dark.png" alt="Order records with customer and product record links, dates and decimals in the grid" />
 </Frame>
 
 Changing a cell runs an `UPDATE` that sets only the fields you touched, leaving computed `FUTURE` fields and another writer's changes alone. Values go out as typed parameters, so an `int` stays an `int` and a filter value is never parsed as SurrealQL.

@@ -6,8 +6,8 @@ description: Sort, size, hide, highlight, chart, map and copy the rows a table o
 The status bar beneath the grid reports on the result: the row count, the [sum](#selection-summary) of the selected cells, how long the query took, and on a table tab the [page controls](#pages-and-row-counts) at its trailing edge. The commands are in the menu bar: **View > Columns**, **Data > Highlight Rules…**, **Data > Auto Refresh** and **Data > Page**. The [filter bar](/features/filtering) and the [view modes](#view-modes) are in the toolbar.
 
 <Frame caption="Data grid with query results">
-  <img className="block dark:hidden" src="/images/data-grid.png" alt="Data grid" />
-  <img className="hidden dark:block" src="/images/data-grid-dark.png" alt="Data grid" />
+  <img className="block dark:hidden" src="/images/data-grid.png" alt="Track table from Chinook in the data grid, with foreign key arrows and the page control" />
+  <img className="hidden dark:block" src="/images/data-grid-dark.png" alt="Track table from Chinook in the data grid, with foreign key arrows and the page control" />
 </Frame>
 
 ## Sorting
@@ -40,8 +40,8 @@ The cell menu has a third: **Filter** turns the clicked cell's value into a cond
 **Filter by Value…** lists every value in the loaded rows with its count, NULL and empty among them. Select the values to keep and click **Apply**. To keep one value out of hundreds, type part of it in the search field and press `Return`: the search selects every value that contains what you typed and leaves out the rest, so `paid` keeps `unpaid` too. **Select All Results** selects or deselects only the values found, and clearing the search brings back what was selected before it.
 
 <Frame caption="Filter a column by its values">
-  <img className="block dark:hidden" src="/images/value-filter-popover.png" alt="Value filter popover" />
-  <img className="hidden dark:block" src="/images/value-filter-popover-dark.png" alt="Value filter popover" />
+  <img className="block dark:hidden" src="/images/value-filter-popover.png" alt="Filter by Value popover for status with refunded unticked and a count beside each value" />
+  <img className="hidden dark:block" src="/images/value-filter-popover-dark.png" alt="Filter by Value popover for status with refunded unticked and a count beside each value" />
 </Frame>
 
 ### On a table tab
@@ -80,8 +80,8 @@ Right-click a cell and open **Highlight**. A color under **Rows Where status = �
 For anything other than an exact match, choose **Data > Highlight Rules…** in the Data view. A rule is a column, an operator from the [filter bar](/features/filtering), a value, a color, and **Row** or **Cell**. **Add Rule** adds one, and **Highlight Values…** in the header menu opens the sheet with a rule started on that column. The grid recolors as you edit, and **Done** closes the sheet. A rule left without a value is dropped when the sheet closes. A rule is marked in the sheet, and colors nothing, when its column is not in this result or when its regular expression will not compile.
 
 <Frame caption="US invoices in green, Canadian in blue, and customer IDs under 10 in orange">
-  <img className="block dark:hidden" src="/images/highlight-rules.png" alt="Highlight Rules popover listing three rules over an Invoice grid with tinted rows and cells" />
-  <img className="hidden dark:block" src="/images/highlight-rules-dark.png" alt="Highlight Rules popover listing three rules over an Invoice grid with tinted rows and cells" />
+  <img className="block dark:hidden" src="/images/highlight-rules.png" alt="Highlight Rules sheet listing three rules over an Invoice grid with tinted rows and cells" />
+  <img className="hidden dark:block" src="/images/highlight-rules-dark.png" alt="Highlight Rules sheet listing three rules over an Invoice grid with tinted rows and cells" />
 </Frame>
 
 Rules run top to bottom and the first match colors the row, so drag the rule that should win to the top. A new rule picked from the cell menu goes in first. Picking a color for a rule that is already in the list changes its color and leaves it where it is. A cell rule tints its own cell over the row's color. Rules read the stored value rather than the text a **Display As** format shows: a numeric column compares as numbers, a boolean column accepts `true`, `1`, `t` and `yes` alike, and `NULL` never satisfies a comparison: match it with **is NULL** or **is empty**.
@@ -158,8 +158,8 @@ The inspector's **JSON** view follows a key without leaving the row: see [Row as
 Step back with **Navigate > Back** (`Ctrl+Cmd+[`) and **Navigate > Forward** (`Ctrl+Cmd+]`), or with the pair at the leading end of the [toolbar](/features/connection-window#the-toolbar). Back restores the table you came from as you left it: same filters, sort, page, and selected row. Each tab keeps its own history and Back never closes a tab. With unsaved edits in the tab, Back asks to discard them first; with a staged structure edit it stands down, because that work cannot be discarded from here.
 
 <Frame caption="Foreign key lookup">
-  <img className="block dark:hidden" src="/images/fk-lookup-popover.png" alt="Foreign key lookup" />
-  <img className="hidden dark:block" src="/images/fk-lookup-popover-dark.png" alt="Foreign key lookup" />
+  <img className="block dark:hidden" src="/images/fk-lookup-popover.png" alt="Popover with the customers row that customer_id 22 points to, and Open public.customers" />
+  <img className="hidden dark:block" src="/images/fk-lookup-popover-dark.png" alt="Popover with the customers row that customer_id 22 points to, and Open public.customers" />
 </Frame>
 
 ## Inspector
@@ -175,8 +175,8 @@ With no row selected and a table open, the inspector shows that table's size, ro
 Under **Server**, **Version** names the server the connection reached, such as PostgreSQL 17.2, or MariaDB 11.4.5 on a MySQL connection. Hover it for the full string the server sent. A SQLite file or a local DuckDB database shows **Library** instead, with the version TablePro runs. A query tab shows the same section above **No Row Selected**.
 
 <Frame caption="A Track row with its scalar columns on one line each">
-  <img className="block dark:hidden" src="/images/cell-inspector.png" alt="Inspector listing a row's columns beside a data grid" />
-  <img className="hidden dark:block" src="/images/cell-inspector-dark.png" alt="Inspector listing a row's columns beside a data grid" />
+  <img className="block dark:hidden" src="/images/cell-inspector.png" alt="Inspector listing a Track row's fields, each on its own line, beside the grid" />
+  <img className="hidden dark:block" src="/images/cell-inspector-dark.png" alt="Inspector listing a Track row's fields, each on its own line, beside the grid" />
 </Frame>
 
 ## Find in the loaded rows
