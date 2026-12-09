@@ -5,7 +5,7 @@ description: Connect to your first database and run a query on macOS
 
 import PlatformGuides from "/snippets/platform-guides.mdx";
 
-The welcome window offers **Open Sample Database**, a bundled Chinook SQLite file that needs no server and drops you at step 4. Reset it any time: right-click the sample connection in the welcome window and choose **Reset Sample Database…**.
+**Help > Getting Started** opens this page. For data to look at before you have a database of your own, choose **Open Sample Database** in the welcome window: a small music store database that needs no server, saved as **Music Store (Sample)**, which drops you at step 4. Reset it any time: right-click the sample connection in the welcome window and choose **Reset Sample Database…**.
 
 <Steps>
   <Step title="Install TablePro">
@@ -13,7 +13,7 @@ The welcome window offers **Open Sample Database**, a bundled Chinook SQLite fil
   </Step>
 
   <Step title="Create a connection">
-    Click **New Connection…** in the welcome window, pick a type in the New Connection sheet, then click **Continue**. For a type whose driver is not installed yet, the button reads **Install and Continue** and downloads the driver first, with no restart.
+    Click **New Connection…** in the welcome window, pick a type in the New Connection sheet, then click **Continue**. In each section the types that work right away come first. For a type whose driver is not installed yet, the button reads **Install and Continue** and downloads the driver first, with no restart.
 
     <Frame caption="Pick a database type">
       <img
@@ -34,18 +34,18 @@ The welcome window offers **Open Sample Database**, a bundled Chinook SQLite fil
   </Step>
 
   <Step title="Fill in the form, test it, save it">
-    The form opens in the same sheet, on **General** with the cursor in **Host**. Leave it empty for `localhost`; the port starts at the engine's default. Name and Username are optional: an empty name takes the suggestion shown in the field, and an empty username the database's own default. SQLite asks for a `.sqlite` or `.db` file instead of a host, with no credentials.
+    The form opens in the same sheet, on **General** with the cursor in **Host**. A line under **Host**, **Port** and **Database** says what each one is for. Leave **Host** empty for a database on this Mac; the port starts at the engine's default. Name and Username are optional: an empty name takes the suggestion shown in the field, and an empty username the database's own default. SQLite asks for a `.sqlite` or `.db` file instead of a host, with no credentials. Press `Esc` before you change anything to close the sheet; once you have, `Esc` ends the edit and a second one asks whether to save the connection.
 
     <Frame caption="PostgreSQL connection form">
       <img
         className="block dark:hidden"
         src="/images/connection-form-general.png"
-        alt="New Connection sheet on General for a PostgreSQL connection, with General, Network, Safety and Advanced tabs, and Test Connection, Cancel, Back and Connect along the bottom"
+        alt="New Connection sheet on General for a PostgreSQL connection, with a line under Host, Port and Database, and Test Connection, Cancel, Back and Connect along the bottom"
       />
       <img
         className="hidden dark:block"
         src="/images/connection-form-general-dark.png"
-        alt="New Connection sheet on General for a PostgreSQL connection, with General, Network, Safety and Advanced tabs, and Test Connection, Cancel, Back and Connect along the bottom"
+        alt="New Connection sheet on General for a PostgreSQL connection, with a line under Host, Port and Database, and Test Connection, Cancel, Back and Connect along the bottom"
       />
     </Frame>
 
@@ -95,24 +95,24 @@ The welcome window offers **Open Sample Database**, a bundled Chinook SQLite fil
 
 ## The setup guide
 
-It opens at launch while no connection is saved, until you finish, skip or close it once on this Mac. **Help > Welcome Tour** opens it again whatever the list holds. Every step has **Skip**.
+It opens at launch while no connection is saved, until you finish, skip or close it once on this Mac. **Help > Set Up TablePro…** opens it again whatever the list holds. Every step has **Skip**. The step count follows the way you pick: the sample or a new connection goes from **Welcome to TablePro** straight to **Appearance and Keys**, then the optional sign-in and usage data steps.
 
 | Step | What you do there |
 |---|---|
-| **Welcome to TablePro** | Pick **Import from Another App**, a new connection or **Sample Database**. **Other Ways to Import** lists a connections file, a connection URL, an AWS account and a project folder; picking one closes the guide and opens that import |
+| **Welcome to TablePro** | Pick **Sample Database**, a new connection or **Import from Another App**. **Other Ways to Import** lists a connections file, a connection URL, an AWS account and a project folder; picking one closes the guide and opens that import |
 | **Import from Other Apps** | Select the apps to import from. Each one is read and reviewed in turn, before anything is saved. [Switching to TablePro](/switching) covers what comes across |
 | **First Connection** | Choose what opens when you finish: a new connection, the sample database, or what you imported |
 | **Appearance and Keys** | Set the appearance, the editor's **Key bindings**, and **Shortcuts**, which takes the [keys of the app you used before](/features/keyboard-shortcuts#shortcuts-from-another-app). Changes apply at once |
 | **Sign In to TablePro** | Shown only while this Mac is signed out. **Sign In…** opens the sign-in sheet over the guide, and once you sign in the page says so. The page is optional: **Continue** and **Skip** leave the account as it is |
 | **Share Usage Data?** | Shown unless your organization turns usage data off. **Share Usage Data** or **Don't Share**, starting on the setting in force. It is the same switch as **Share usage data** in **Settings > General > Privacy** |
 
-When the guide finds another database app's files, **Import from Another App** is already selected and names the apps it found; click **Continue** to pick what to import. A new connection or the sample goes straight to **Appearance and Keys**.
+When the guide finds another database app's files, **Import from Another App** is already selected and names the apps it found; click **Continue** to pick what to import. Otherwise **Sample Database** is selected. A selection alone opens nothing: **Skip** on this step ends the guide with nothing picked.
 
 The last step's button finishes the guide, and **Skip** on any step ends it. Either opens what you picked: a new connection or the sample database. With neither picked, one imported connection opens, and several are selected in the welcome window. Connections imported from a file are only selected, never opened. Closing the window ends the guide and opens nothing. **Skip** on the sign-in or usage data step changes neither.
 
 ### Get Started
 
-While the connection list is empty, the welcome window lists three things to try under **Get Started**: **New Connection…**, **Appearance…** for the theme, and **Sign In…**, which opens the sign-in sheet over **Settings > Account**. Signing in ticks its row.
+While the connection list is empty, the welcome window offers **New Connection…** and **Open Sample Database**, plus **Import from Other App…** when another app's connections are found. Under them, **Get Started** lists four things to try: **Open Sample**, **New Connection…**, **Appearance…** for the theme, and **Sign In…**, which opens the sign-in sheet over **Settings > Account**. Signing in ticks its row.
 
 ## What's next
 
