@@ -43,7 +43,7 @@ Editing works in a table tab on a table with a primary key. Query results have s
 | Edit a long value, or the whole row | `Alt+Enter` for **Row Details** |
 | Undo or redo a change | `Ctrl+Z`, `Ctrl+Shift+Z` |
 
-Dates get a calendar, and JSON is checked before it is kept. A date, time or timestamp cell also takes the engine's own `NOW()`, `CURRENT_TIMESTAMP` and the like, typed in or picked from the cell's menu.
+Dates get a calendar, and JSON is checked before it is kept. Typing `NULL` stores NULL in a number, date, UUID, network or enum cell; a text cell keeps the word as text, and a JSON cell keeps `null` as JSON's own null. A date, time or timestamp cell also takes the engine's own `NOW()`, `CURRENT_TIMESTAMP` and the like, typed in or picked from the cell's menu.
 
 `Ctrl+V` with tab-separated rows on the clipboard adds them as new rows, filling the columns from the focused one, or by name when the first line holds the headers. More than 1,000 rows asks first, and 100,000 is the most one paste takes.
 
