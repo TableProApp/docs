@@ -26,7 +26,7 @@ The **Tables and Views** navigator in the sidebar lists the tables. Click one an
 
 ## Query
 
-A query is a request written in SQL, the language most databases share. `SELECT` reads rows and changes nothing. `INSERT`, `UPDATE` and `DELETE` change them. Click **New Tab** in the toolbar or press `Cmd+T`, type a query, and press `Cmd+Enter` to run it. The rows it returns fill the grid under the editor.
+A query is a request written in SQL, the language most databases share. `SELECT` reads rows. `INSERT`, `UPDATE` and `DELETE` change them. Click **New Tab** in the toolbar or press `Cmd+T`, type a query, and press `Cmd+Enter` to run it. The rows it returns fill the grid under the editor.
 
 ```sql
 SELECT FirstName, LastName, City
@@ -47,7 +47,7 @@ A cell that reads NULL in italics holds no value at all. That is not the same as
 
 ## Primary key
 
-A primary key is the column whose value no two rows share, so it names exactly one row: **CustomerId** in **Customer**. Saving an edit or a delete finds the row by its key. A table without one is matched on every value the row held, and the save fails when that matches no row. To see which column is the key, switch the toolbar's **View** to **Structure**: the key's **Primary Key** box is selected.
+A primary key is the column, or set of columns, whose value no two rows share, so it names exactly one row: **CustomerId** in **Customer**. Saving an edit or a delete finds the row by its key. A table without one is matched on every value the row held, and the save fails when that matches no row. To see which column is the key, switch the toolbar's **View** to **Structure**: the key's **Primary Key** box is selected.
 
 <Frame caption="CustomerId is the key, and it may never be NULL">
   <img className="block dark:hidden" src="/images/database-basics-structure.png" alt="Structure of the Customer table: thirteen columns with their types, Allow NULL selected on Company and most others, and Primary Key selected on CustomerId only" />
