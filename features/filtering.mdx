@@ -65,19 +65,19 @@ There is no **Filter** item on a query result, on Redis, or on a new row or an e
 
 ## Operators
 
-Eighteen of them, named in words in the menu. The table gives the SQL each one produces, and ⋯ > **Preview Query** shows the whole query the checked rows run.
+Eighteen of them. The menu names each in words with its SQL under the name, as the operator menus of [highlight rules](/features/data-grid#highlighting) and the [Join Builder](/features/join-builder) do. It shows the common form of the SQL, and an engine can spell it its own way, such as `ILIKE` on PostgreSQL when case is ignored. ⋯ > **Preview Query** shows the whole query the checked rows run.
 
 | Operators | SQL |
 |---|---|
 | equals, does not equal | `=`, `!=` |
-| contains, does not contain | `LIKE %..%`, `NOT LIKE %..%` |
-| starts with, ends with | `LIKE ..%`, `LIKE %..` |
+| contains, does not contain | `LIKE %…%`, `NOT LIKE %…%` |
+| starts with, ends with | `LIKE …%`, `LIKE %…` |
 | greater than, greater or equal, less than, less or equal | `>`, `>=`, `<`, `<=` |
 | has no value (NULL), has a value | `IS NULL`, `IS NOT NULL` |
-| is empty, is not empty | On a text column, NULL or `''`. On any other column, the same as has no value (NULL) |
-| in list, not in list | `IN (..)`, `NOT IN (..)`, from comma-separated values |
-| between | `BETWEEN`, with two value fields |
-| matches pattern (regex) | `~`, or the engine's own regex function. Where the engine has none, it falls back to contains |
+| is empty, is not empty | `IS NULL OR = ''`, `IS NOT NULL AND != ''` on a text column. On any other column, the same as has no value (NULL) and has a value |
+| in list, not in list | `IN (…)`, `NOT IN (…)`, from comma-separated values |
+| between | `BETWEEN … AND …`, with two value fields |
+| matches pattern (regex) | `REGEXP` in the menu. The engine's own operator or function runs, such as `~` on PostgreSQL. Where the engine has none, it falls back to contains |
 
 ## Case sensitivity
 
