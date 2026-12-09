@@ -102,11 +102,11 @@ A footer under that list names the server the window's connection reached, such 
 
 The rest show their name alone. Cloudflare Tunnel, Cloud SQL Auth Proxy and Tunnel Command each run a separate binary that holds the connection end to end, a [remote database file](/connections/remote-database-files) is fetched once and then read from disk, and a direct connection's socket belongs to the database driver.
 
-**Open Database…** (`Cmd+K`) moves to another database on the same server. The database name in the toolbar's [activity area](/features/connection-window#the-activity-area) lists them too, with the current one checked and **Other…** for the full switcher.
+**Switch Database…** (`Cmd+K`) moves to another database on the same server. The database name in the toolbar's [activity area](/features/connection-window#the-activity-area) lists them too, with the current one checked and **Other…** for the full switcher.
 
 <Frame caption="Database switcher in toolbar">
-  <img className="block dark:hidden" src="/images/database-switcher-toolbar.png" alt="Menu under the toolbar's database name, shop checked, with Open Database below" />
-  <img className="hidden dark:block" src="/images/database-switcher-toolbar-dark.png" alt="Menu under the toolbar's database name, shop checked, with Open Database below" />
+  <img className="block dark:hidden" src="/images/database-switcher-toolbar.png" alt="Menu under the toolbar's database name, shop checked, with Other… below" />
+  <img className="hidden dark:block" src="/images/database-switcher-toolbar-dark.png" alt="Menu under the toolbar's database name, shop checked, with Other… below" />
 </Frame>
 
 Leaving **Database** empty on MySQL, MariaDB, MongoDB, SQL Server, and ClickHouse browses every database the user can reach. PostgreSQL and Redshift need one to connect at all: use `postgres` (Redshift: `dev`) and switch with `Cmd+K`. System databases such as `mysql`, `information_schema` and `master` sit at the end of the switcher under **System**. To hide the rest, choose **View > Filter Databases** and select the ones you want; the choice is saved per connection and never hides a system database from the switcher. **View > Filter Schemas** does the same for the schemas of the database you are in. See [Filtering schemas](/features/connection-window#filtering-schemas).

@@ -98,9 +98,9 @@ The Structure tab lists a collection's indexes, and [renames or removes a field]
 
 ### Views
 
-Views sit in their own **Views** group in the sidebar and open read-only, with no cell edits, **Add Row** or **Delete**, and no **Rename** or **Truncate** on the context menu. **Show DDL** writes the `db.createView(…)` that makes the view again, pipeline and collation included. **Edit View Definition** opens a `collMod` holding the view's source and pipeline: run it to change the view in place, collation kept. Both write each value in its own BSON type, so the text runs the same in a query tab and in mongosh: `NumberLong("…")` for an Int64, `Double(1.0)` for a whole Double, `ISODate("…")` for a date, `BSONRegExp("…", "…")` for a regular expression. A date before year 1 or after 9999 is written as `new Date(…)`. Export writes a view's documents; table transfer skips views.
+Views sit in their own **Views** group in the sidebar and open read-only, with no cell edits, **Add Row** or **Delete**, and no **Rename** or **Delete All Rows…** on the context menu. **Show DDL** writes the `db.createView(…)` that makes the view again, pipeline and collation included. **Edit View Definition** opens a `collMod` holding the view's source and pipeline: run it to change the view in place, collation kept. Both write each value in its own BSON type, so the text runs the same in a query tab and in mongosh: `NumberLong("…")` for an Int64, `Double(1.0)` for a whole Double, `ISODate("…")` for a date, `BSONRegExp("…", "…")` for a regular expression. A date before year 1 or after 9999 is written as `new Date(…)`. Export writes a view's documents; table transfer skips views.
 
-A time-series collection is listed with the other collections, and its DDL starts with a `// Time series:` line naming its time and meta fields. `system.views`, `system.profile` and the `system.buckets.*` collections behind time series are marked as system collections, with no **Rename** or **Truncate**.
+A time-series collection is listed with the other collections, and its DDL starts with a `// Time series:` line naming its time and meta fields. `system.views`, `system.profile` and the `system.buckets.*` collections behind time series are marked as system collections, with no **Rename** or **Delete All Rows…**.
 
 ### Indexes
 
@@ -135,15 +135,15 @@ Once set, the value renders as `LegacyJavaUUID("…")` and reads that way everyw
 
 Choose **Database > New > New Table…**. Each row of the grid is a field, and its type is one of the BSON types in the list: `objectId`, `string`, `int`, `long`, `double`, `decimal`, `date`, `bool`, `array`, `object` and the rest. **Create Table** turns the rows into a `$jsonSchema` validator and runs `db.createCollection("articles", {"validator": …})`, which the **DDL** tab shows first.
 
-<Frame caption="Nullable fields also accept null; NOT NULL ones go in required">
+<Frame caption="Fields that allow NULL also accept null; NOT NULL ones go in required">
   <img className="block dark:hidden" src="/images/mongodb-create-collection.png" alt="DDL tab of Create Table showing db.createCollection for articles, with a $jsonSchema that requires title and lists tags, date and schemaVersion" />
   <img className="hidden dark:block" src="/images/mongodb-create-collection-dark.png" alt="DDL tab of Create Table showing db.createCollection for articles, with a $jsonSchema that requires title and lists tags, date and schemaVersion" />
 </Frame>
 
 | Row | Becomes |
 |-----|---------|
-| **Nullable** NO | The field is in `required`: a document without it, or with `null`, is refused |
-| **Nullable** YES | The field is optional and may hold `null` |
+| **Allow NULL** NO | The field is in `required`: a document without it, or with `null`, is refused |
+| **Allow NULL** YES | The field is optional and may hold `null` |
 | `_id` | Always the key, typed `objectId`. Leave it out and MongoDB still adds one |
 | No rows, only a name | A collection with no validator |
 

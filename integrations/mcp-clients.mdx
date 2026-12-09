@@ -222,7 +222,7 @@ With a [project](/linux/connect#projects) picked in the app, `list_connections` 
 | `export_data` | `connection_id`, `format`, `tables`, `database?`, `schema?`, `max_rows?` | CSV, JSON or SQL `INSERT` text for each table, with row counts and truncation flags |
 
 `database` defaults to the connection's own database. An override must already be open beside it
-through **Open Database…**. `schema` defaults to the connection's default schema. Pass table and
+through **Database > Switch Database…**. `schema` defaults to the connection's default schema. Pass table and
 column names without SQL quotes. `execute_query` takes no `schema`; qualify names in the SQL.
 
 `read_only` defaults to `false`. Set it to `true` to refuse anything but a read before asking for

@@ -29,6 +29,8 @@ A failure that happens on one engine only is on that engine's page, which ends w
 
 A failed connect paints the connection's window with **Could not connect to `…`**, the driver's own message, **Try Again** and **Show Connections**, and the full error under **Details**, with **Copy**. That holds for a connect started from the welcome window or the connection switcher too: the error lands in the window, not in an alert.
 
+When the server refuses the username or password, the window leads with **Edit Connection…**, which opens the connection's form, and keeps **Try Again** for a password asked for at each connect. **Database > Edit Connection…** opens the same form from any connection window.
+
 - **Refused** means something answered and said no: the server is not listening on that port, or it is bound to `127.0.0.1` only. **Timed out** means nothing answered, which points at a firewall, a security group or a VPN. Tell them apart with `nc -zv host port`.
 - **Still on Connecting**: after 12 seconds on one step the pane says "This is taking longer than usual." **Cancel** gives up at once. **Reopen Last Session** brings that connection back as **Not connected** without dialing it; a connect that fails on its own dials again.
 - **Lost connection to `…`** after a run of **Reconnecting to `…`**: the tunnel, the proxy or the server dropped, and every try failed or you clicked **Cancel**. The pane names the cause; fix it and click **Reconnect**. See [When a connection drops](/connections#when-a-connection-drops).
