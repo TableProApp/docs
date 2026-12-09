@@ -9,7 +9,9 @@ The tab strip sits at the top of the content, under the toolbar, and lists the t
 
 The strip appears once the database has a second tab and goes away when one is left. Choose **View > Always Show Tab Bar** to keep it over a single tab too. The choice applies to every connection window and survives a relaunch.
 
-Each tab shows a symbol for its kind and its title. The selected tab sits on a capsule that slides to the next tab you pick, and **+** at the end opens a new query tab.
+Each tab shows a symbol for its kind and its title. The selected tab sits on a capsule that slides to the next tab you pick, and **+** at the end opens a new query tab. **New Tab** in the [toolbar](/features/connection-window#the-toolbar) does the same with one tab or none.
+
+With no tab open, the window reads **No Tabs Open**, with **New Query Tab** and **Open Table…**, which opens [Open Quickly](/features/open-quickly). Each button names the shortcut bound to it in **Settings > Keyboard**.
 
 Tabs are named after the object they show. When two would draw the same name, both gain their database: two tables called `orders` become `app.orders` and `staging.orders`. A name nothing else uses stays short, and hovering names the database either way.
 
@@ -47,7 +49,7 @@ Both stage cell edits as pending changes. A query tab does it only when its quer
 
 Clicking a table opens it immediately in a preview tab, which the next click reuses. Double-click a table, or select it and press `Return`, to keep its tab: the next table then opens in one of its own, so double-clicking down a list gives you a tab each. Double-clicking a table already open switches to its tab.
 
-A preview tab's title is italic, which marks the tab the next click takes over. Double-click it in the strip, choose **Keep Open** from its contextual menu, or choose **Window > Keep Tab Open**, to keep it. It holds its place in the strip, and the next table opens in a tab of its own. The Window menu command also works while the strip is hidden, so a lone preview tab can be kept too.
+The first time a click replaces a preview tab, a tip over the grid says so. A preview tab's title is italic, which marks the tab the next click takes over. Double-click it in the strip, choose **Keep Open** from its contextual menu, or choose **Window > Keep Tab Open**, to keep it. It holds its place in the strip, and the next table opens in a tab of its own. The Window menu command also works while the strip is hidden, so a lone preview tab can be kept too.
 
 A preview tab turns permanent as soon as you sort it, filter it, or edit data, and a tab in any of those states is never replaced by a click. One still open at quit comes back permanent, and a table opened from Favorites is permanent from the start. Turn the behavior off in **Settings > Sidebar & Tabs > Enable preview tabs**.
 
