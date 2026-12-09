@@ -272,7 +272,7 @@ Select a row in the data grid and press `Cmd+V` to paste tabular data straight i
 
 **File > Import > Import Data…** (`Cmd+Shift+I`) takes `.sql` and `.sql.gz` files, whose statements execute directly against the database, and `.json`, `.jsonl`, `.ndjson`, `.csv`, `.tsv`, and `.xlsx` files, which load into a table you pick or one TablePro creates.
 
-The extension picks the format, so one command covers all of them. A file no format reads is refused in the file panel, which names the extensions this connection takes. Only a SQL dump is read compressed here. To import a `.csv.gz`, open it as a [data file](/features/data-files) and choose **Data > Import into Table…**, which also carries any edits you made first.
+An empty table's **Import Data…** opens the same file panel and picks that table for a file of rows. The extension picks the format, so one command covers all of them. A file no format reads is refused in the file panel, which names the extensions this connection takes. Only a SQL dump is read compressed here. To import a `.csv.gz`, open it as a [data file](/features/data-files) and choose **Data > Import into Table…**, which also carries any edits you made first.
 
 **File > Import > Import Data From** beside it names the format instead and offers every file, which is the route for a CSV saved as `orders.txt` or with no extension at all. The toolbar's **Import** button, added from [Customize Toolbar](/features/connection-window#add-a-control-back), lists the same formats.
 
@@ -284,7 +284,7 @@ The extension picks the format, so one command covers all of them. A file no for
     Encoding, transaction wrapping, and error handling for SQL; parsing and column mapping for CSV and JSON. TablePro remembers the options from your last successful import, and **Reset to Defaults** restores the stock ones.
   </Step>
   <Step title="Review and import">
-    Check the preview and file size, then click **Import**. The progress bar of a SQL file follows how much of the file has been read, compressed bytes for a `.sql.gz`, and the count beside it counts the statements run so far. The connection's [Safe Mode](/features/safe-mode) asks once for the whole file where its level calls for a confirmation or Touch ID.
+    Check the preview and file size, then click **Import**. The progress bar of a SQL file follows how much of the file has been read, compressed bytes for a `.sql.gz`, and the count beside it counts the statements run so far. The connection's [Safe Mode](/features/safe-mode) asks once for the whole file where its level calls for a confirmation or Touch ID. When rows went into one table, **Open Table** in the result opens it in a tab.
   </Step>
 </Steps>
 
@@ -367,7 +367,7 @@ Both lists come from every row in the file. A key that only the last rows carry 
 
 The proposed name drops the extension, turns spaces and punctuation into underscores, and lowercases the result. Letters from any script are kept as they are. On Oracle the name comes through in upper case instead, and is cut to 30 bytes rather than 63. A name an existing table or view already holds gains a numeric suffix, so re-importing `users.csv` next to a `users` table proposes `users_2`. Whatever you type over it is held to the same rules: a name already taken, one longer than the engine allows, or one starting with a prefix the engine keeps for itself is reported in the sheet, with **Import** off until it changes.
 
-The table list, the new table and the rows all belong to the database and schema the connection was on when the sheet opened. Switching database in another window while the sheet is open leaves the import where it was.
+The table list, the new table and the rows all belong to the database and schema the connection was on when the sheet opened, or to those of the empty table whose **Import Data…** opened it. Switching database in another window while the sheet is open leaves the import where it was.
 
 Rows insert through parameterized statements, so a JSON value is never concatenated into SQL. Nested objects and arrays are stored as JSON text. In a new PostgreSQL table their column is `jsonb`, or `json` on 9.2 and 9.3, and `text` on 9.1, which has no JSON type.
 

@@ -5,6 +5,8 @@ description: Sort, size, hide, highlight, chart, map and copy the rows a table o
 
 The status bar beneath the grid reports on the result: the row count, the [sum](#selection-summary) of the selected cells, how long the query took, and on a table tab the [page controls](#pages-and-row-counts) at its trailing edge. The commands are in the menu bar: **View > Columns**, **Data > Highlight Rules…**, **Data > Auto Refresh** and **Data > Page**. The [filter bar](/features/filtering) and the [view modes](#view-modes) are in the toolbar.
 
+A table with no rows says **No Rows** under its column names and offers **Add Row** and **Import Data…**, which picks that table for a file of rows. A [filter](/features/filtering) that matches nothing says **No Matching Rows** instead.
+
 <Frame caption="Data grid with query results">
   <img className="block dark:hidden" src="/images/data-grid.png" alt="Track table from Chinook in the data grid, with foreign key arrows and the page control" />
   <img className="hidden dark:block" src="/images/data-grid-dark.png" alt="Track table from Chinook in the data grid, with foreign key arrows and the page control" />
@@ -14,7 +16,7 @@ The status bar beneath the grid reports on the result: the row count, the [sum](
 
 Click a header to sort by that column, and click it again to reverse the order. `Option`-click another header to add it as a further sort key, or `Option`-click a key already in the sort to reverse that one alone. A plain click always starts over with the column you clicked. Sorting re-runs the query with a new `ORDER BY`, so it orders the whole table rather than the page in front of you. In a query tab that query is the one statement behind the result, never the rest of the script.
 
-The arrow marks the first sort key. With more than one key, point at a header to see where that column falls in the order. **Don't Sort** in the header menu returns to the server's order and stays there.
+The arrow marks the first sort key. With more than one key, point at a header to see where that column falls in the order. **Don't Sort** in the header menu returns to the server's order and stays there. **Data > Sort Ascending**, **Sort Descending** and **Don't Sort** do the same for the column of the selected cell.
 
 A Cassandra, ScyllaDB or Bigtable table has no header sort, and a query result there sorts the rows it holds. See [Cassandra](/databases/cassandra#browsing-and-editing) and [Bigtable](/databases/bigtable#browsing-tables).
 
