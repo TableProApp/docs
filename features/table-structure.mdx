@@ -56,7 +56,7 @@ Every other engine edits a table and a partitioned table only. A view, a materia
 
 ## Columns
 
-Edit a column in its row or in the inspector. **Nullable**, **Primary Key**, **Auto Inc** and **On Update** are checkboxes; selecting **Primary Key** deselects **Nullable** and holds it there until the key comes back off. **Type** opens a picker of the engine's types by category: search to filter, or type a parametric value such as `VARCHAR(255)` and press Return to use it as written. The cell reads the declared type and writes back what was typed. On PostgreSQL and PGlite the picker opens with a **User-Defined** group of enums, composites, domains and ranges from the schemas the sidebar's schema filter keeps and the table's own schema, each listed schema-qualified as `sales.status`. See [User-Defined Types](/features/user-defined-types).
+Edit a column in its row or in the inspector. **Allow NULL**, **Primary Key**, **Auto Inc** and **On Update** are checkboxes; selecting **Primary Key** deselects **Allow NULL** and holds it there until the key comes back off. **Type** opens a picker of the engine's types by category: search to filter, or type a parametric value such as `VARCHAR(255)` and press Return to use it as written. The cell reads the declared type and writes back what was typed. On PostgreSQL and PGlite the picker opens with a **User-Defined** group of enums, composites, domains and ranges from the schemas the sidebar's schema filter keeps and the table's own schema, each listed schema-qualified as `sales.status`. See [User-Defined Types](/features/user-defined-types).
 
 Which fields a column has is the driver's choice. **Comment** is there on most engines and writes the column comment. MySQL and MariaDB add **Charset**, **Collation**, and **On Update**; **On Update** selected on a `TIMESTAMP` or `DATETIME` column adds `ON UPDATE CURRENT_TIMESTAMP` at that column's own precision, so `TIMESTAMP(6)` gets `ON UPDATE CURRENT_TIMESTAMP(6)`.
 
@@ -82,7 +82,7 @@ Typing straight into the cell is the same as **SQL expression**, so `pending` is
 
 On MySQL and MariaDB a nullable column declared without a default has `DEFAULT NULL`, so its cell reads **NULL**, and **No default** on a nullable column saves as **NULL**.
 
-Deselecting **Nullable**, or selecting **Primary Key**, clears a NULL default. A column you change so that it refuses NULL and defaults to NULL is reported before anything is saved.
+Deselecting **Allow NULL**, or selecting **Primary Key**, clears a NULL default. A column you change so that it refuses NULL and defaults to NULL is reported before anything is saved.
 
 Auto-increment has its own **Auto Inc** field.
 
@@ -335,7 +335,7 @@ Visual table creation is supported for MySQL, MariaDB, PostgreSQL, PGlite, SQLit
 
 A collection's fields are inferred from its first 200 documents: top-level field names are unioned across the sample, and each field takes its most common BSON type. Fields the collection's `$jsonSchema` validator declares follow, including ones no sampled document holds. A field is nullable when the validator takes null in it, as [missing fields and null](/databases/mongodb#missing-fields-and-null) describes; `required` decides only whether a document must have the field. `_id` comes first, marked as the primary key. The DDL tab shows indexes as `createIndex()` commands for `mongosh`, plus the validator and capped-collection options where present.
 
-Edit a field's **Name** to rename it in every document, or remove its row to remove it from every document. **Type**, **Nullable**, adding a field and the **Indexes** section stay read-only. [Renaming and removing fields](/databases/mongodb#renaming-and-removing-fields) shows the statements a save runs and what refuses one.
+Edit a field's **Name** to rename it in every document, or remove its row to remove it from every document. **Type**, **Allow NULL**, adding a field and the **Indexes** section stay read-only. [Renaming and removing fields](/databases/mongodb#renaming-and-removing-fields) shows the statements a save runs and what refuses one.
 
 ## Limitations
 

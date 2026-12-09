@@ -5,7 +5,7 @@ description: Pin the databases and tables you keep returning to, save SQL, and l
 
 The query you retype every Monday is worth saving once. Give it the keyword `dau`: type those three letters in the editor and the whole statement expands, cursor already in place.
 
-Saved SQL, a **Team Library** when you hold a seat on a team, and linked folders of `.sql` files live in the **Queries** navigator. Click **Queries** in the bar at the top of the sidebar, or press `Ctrl+Cmd+2`. Starred tables sit in the **Objects** navigator, and favorite databases head the database menu in the toolbar.
+Saved SQL, a **Team Library** when you hold a seat on a team, and linked folders of `.sql` files live in the **Queries** navigator. Click **Queries** in the bar at the top of the sidebar, or press `Ctrl+Cmd+2`. Starred tables sit in the **Tables and Views** navigator, and favorite databases head the database menu in the toolbar.
 
 ## Database favorites
 
@@ -27,13 +27,13 @@ Database favorites belong to the connection, and go when you delete it. A droppe
 
 Hover a table row and click the star at its trailing edge, or right-click and choose **Add to Favorites**. A pinned row keeps its star, filled and yellow.
 
-Pinned tables sit under **Favorites** at the top of the Objects navigator, and stay in their own section too, opening the same way. The filter field at the foot of the sidebar narrows **Favorites** with the rest of the list, and `sales.ord` keeps the favorites in `sales` whose names contain `ord`.
+Pinned tables sit under **Favorites** at the top of the Tables and Views navigator, and stay in their own section too, opening the same way. The **Filter Tables** field at the foot of the sidebar narrows **Favorites** with the rest of the list, and `sales.ord` keeps the favorites in `sales` whose names contain `ord`.
 
 Table favorites are scoped to the connection, database, and schema, and sync through [iCloud](/features/icloud-sync). A favorite from another database is listed once you browse that database. One whose table no longer exists is hidden rather than shown broken.
 
 ## Recent tables
 
-Click the clock beside the filter field, **Show Only Recent Tables**, to narrow the Objects navigator to a **Recent** section. It holds the last 10 tables per connection and database, newest first, and stepping through preview tabs records only the one you stop on. Click the clock again for the full list.
+Click the clock beside the filter field, **Show Only Recent Tables**, to narrow the Tables and Views navigator to a **Recent** section. It holds the last 10 tables per connection and database, newest first, and stepping through preview tabs records only the one you stop on. Click the clock again for the full list.
 
 Click a row to reopen the table. Right-click to remove one entry or clear the list. Recents stay on this Mac.
 
@@ -41,10 +41,10 @@ Click a row to reopen the table. Right-click to remove one entry or clear the li
 
 | From | How |
 |------|-----|
-| The editor | Press `Cmd+D`, choose **Query > Save as Favorite**, or right-click and choose **Save as Favorite** |
-| Selected SQL | Right-click the selection, then **Save as Favorite** |
+| The editor | Press `Cmd+D`, choose **Query > Save Query…**, or right-click and choose **Save Query…** |
+| Selected SQL | Right-click the selection, then **Save Query…** |
 | [Query history](/features/query-history) | Right-click an entry, then **Save Query…** |
-| The Queries navigator | Click **+** at the foot of the sidebar, then **New Favorite…** |
+| The Queries navigator | Click **+** at the foot of the sidebar, then **New Saved Query…** |
 
 The dialog takes a name, the SQL, and an optional keyword, 900 KB at most between them. Keep a bigger script as a `.sql` file in a [linked folder](#linked-sql-folders). Select **Global** for a query that names nothing specific to one database. Leave it off and the favorite belongs to the connection you are in, and goes with it when that connection is deleted.
 
@@ -103,7 +103,7 @@ Double-click a favorite, or press `Return`, to insert it into the editor. The ri
 
 **Share…** makes a web link to the query's SQL that anyone with the link can open; the connection never goes with it. See [Shared Links](/features/shared-links).
 
-Folders come from the same background menu. A folder's own menu has **New Favorite…**, **New Subfolder**, **Rename**, **Global**, and **Delete Folder**; deleting one moves what was inside up to the parent level. A global folder carries a globe, and **Global** changes that folder alone: the queries inside keep the scope they had, so mark them global too if you want them everywhere. Anything kept in a folder a connection cannot see is listed at that connection's top level, whether it is a global query or a global subfolder. Drag a query or a linked file out of the sidebar to drop its SQL into the editor or another app.
+Folders come from the same background menu. A folder's own menu has **New Saved Query…**, **New Subfolder**, **Rename**, **Global**, and **Delete Folder**; deleting one moves what was inside up to the parent level. A global folder carries a globe, and **Global** changes that folder alone: the queries inside keep the scope they had, so mark them global too if you want them everywhere. Anything kept in a folder a connection cannot see is listed at that connection's top level, whether it is a global query or a global subfolder. Drag a query or a linked file out of the sidebar to drop its SQL into the editor or another app.
 
 ## Saved query versions
 

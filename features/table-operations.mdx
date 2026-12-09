@@ -13,14 +13,14 @@ The sidebar's right-click menu over empty space holds the same items. [Safe mode
 
 ## Drop and truncate
 
-Right-click a table and choose **Delete** to drop it, or **Truncate** to empty it and keep the structure. **Database > Object > Truncate Table** and `Option+Delete` do the same. Cmd-click to select several tables first and one confirmation covers all of them, with the same options applied to each.
+Right-click a table and choose **Delete Table…** to drop it, or **Delete All Rows…** to empty it and keep the structure, which runs `TRUNCATE`. **Database > Object > Delete All Rows…** and `Option+Delete` do the same. Cmd-click to select several tables first and one confirmation covers all of them, with the same options applied to each.
 
 | Option | Effect |
 |--------|--------|
 | Ignore foreign key checks | Skips constraint checks. Dimmed where the engine has no equivalent, and PostgreSQL's dialog points at Cascade instead |
 | Cascade | On a drop, takes every table that depends on this one. On a truncate, takes every table linked by a foreign key. Dimmed where the engine has no CASCADE |
 
-Confirming with **Drop** or **Truncate** stages the operation. The row picks up a red minus badge for a pending drop, an orange exclamation badge for a pending truncate. **Preview SQL** (`Cmd+Shift+P`) shows the statements, **Save Changes** (`Cmd+S`) runs them alongside any pending cell edits, and choosing the same menu item again takes the table back out of the queue. Once a drop reaches the server, the table leaves the sidebar and completion, and every tab showing it closes, in every window on the connection.
+Confirming with **Drop** or **Delete All Rows** stages the operation. The row picks up a red minus badge for a pending drop, an orange exclamation badge for a pending truncate. **Preview SQL** (`Cmd+Shift+P`) shows the statements, **Save Changes** (`Cmd+S`) runs them alongside any pending cell edits, and choosing the same menu item again takes the table back out of the queue. Once a drop reaches the server, the table leaves the sidebar and completion, and every tab showing it closes, in every window on the connection.
 
 <Frame caption="Drop table confirmation with options">
   <img className="block dark:hidden" src="/images/drop-table-dialog.png" alt="Drop table products alert with a Cascade option and a dimmed foreign key option" />
@@ -133,7 +133,7 @@ The same seed and settings give the same rows, as long as the referenced tables 
 
 ## Views
 
-Views carry an eye icon in the sidebar; materialized views and foreign tables get their own. All three are read-only kinds, so their menus drop **Truncate** and **Import**, and the drop item reads **Drop View**, **Drop Materialized View**, or **Drop Foreign Table**. Dropping removes the definition only, and the data in the underlying tables stays.
+Views carry an eye icon in the sidebar; materialized views and foreign tables get their own. All three are read-only kinds, so their menus drop **Delete All Rows…** and **Import**, and the drop item reads **Drop View**, **Drop Materialized View**, or **Drop Foreign Table**. Dropping removes the definition only, and the data in the underlying tables stays.
 
 Click **+** at the foot of the sidebar and choose **New View…** to write a new one; right-click an existing view and choose **Edit View Definition** to open the current definition in a query tab. Either way, execute the statement to apply it.
 
@@ -158,7 +158,7 @@ PostgreSQL and MariaDB sequences are listed under **Sequences** in each schema, 
 
 Double-click a sequence to open it. On PostgreSQL the grid shows `last_value`, `log_cnt` and `is_called`, and the DDL tab of **Show Structure** holds the `CREATE SEQUENCE` statement with the data type, start, increment, minimum, maximum and cache, followed by `OWNED BY` and the `setval` that restores its position. On MariaDB the grid shows every setting.
 
-A sequence is a read-only kind: its menu drops **Truncate** and **Import**, the Structure tab offers no edit, and the drop item reads **Drop Sequence**. **Rename** works on both engines.
+A sequence is a read-only kind: its menu drops **Delete All Rows…** and **Import**, the Structure tab offers no edit, and the drop item reads **Drop Sequence**. **Rename** works on both engines.
 
 On PostgreSQL, right-click a sequence for two more commands, also under **Database > Object > Set Next Value…** and **Database > Object > Edit Sequence…**:
 
@@ -171,15 +171,15 @@ MariaDB refuses `UPDATE`, `DELETE` and `TRUNCATE` on a sequence with error 1031,
 
 ## System-versioned tables
 
-A MariaDB table declared `WITH SYSTEM VERSIONING` stays an ordinary table: row editing, **Import**, index edits, comments, rename and drop all work. **Truncate** alone is withheld, because the server refuses it with error 4137. Delete the history with `DELETE HISTORY FROM table_name` instead. On iPhone and iPad the listing reports such a table as a plain one, so **Truncate** is offered there and the server's refusal comes back as an alert.
+A MariaDB table declared `WITH SYSTEM VERSIONING` stays an ordinary table: row editing, **Import**, index edits, comments, rename and drop all work. **Delete All Rows…** alone is withheld, because the server refuses `TRUNCATE` with error 4137. Delete the history with `DELETE HISTORY FROM table_name` instead. On iPhone and iPad the listing reports such a table as a plain one, so **Truncate** is offered there and the server's refusal comes back as an alert.
 
 ## Databases and schemas
 
 `Cmd+K` switches database, covered in [Managing Connections](/connections#switch-connections-and-databases). The switcher takes the engine's own vocabulary: Schema on Oracle and Spanner, Keyspace on Cassandra, Dataset on BigQuery, Instance on Bigtable, Namespace on SurrealDB. SQLite is file-based, so it points at the welcome window to open a different file.
 
 <Frame caption="Database switcher with search">
-  <img className="block dark:hidden" src="/images/database-switcher.png" alt="Open Database popover with a search field over music_store, postgres and shop" />
-  <img className="hidden dark:block" src="/images/database-switcher-dark.png" alt="Open Database popover with a search field over music_store, postgres and shop" />
+  <img className="block dark:hidden" src="/images/database-switcher.png" alt="Database switcher popover with a search field over music_store, postgres and shop" />
+  <img className="hidden dark:block" src="/images/database-switcher-dark.png" alt="Database switcher popover with a search field over music_store, postgres and shop" />
 </Frame>
 
 **New Database…** at the bottom of the switcher creates one. Its fields come from the driver: MySQL and MariaDB ask for a name, character set, and collation; other engines show their own. The button is absent where the engine cannot create databases.

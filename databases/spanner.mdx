@@ -100,7 +100,7 @@ Traffic to Google is always HTTPS. There is no **SSL Mode**. The emulator is pla
 
 - The Structure tab is read-only. Change a table with `ALTER TABLE` in the editor.
 - `DROP TABLE` fails while the table has secondary indexes or interleaved children. Drop those first.
-- **Truncate Table** runs `DELETE … WHERE TRUE` in one transaction, which Spanner rejects past its mutation limit. Delete a large table in batches from the editor.
+- **Delete All Rows…** runs `DELETE … WHERE TRUE` in one transaction, which Spanner rejects past its mutation limit. Delete a large table in batches from the editor.
 - SQL export writes `BYTES` as `X'…'` and booleans as quoted text, which Spanner will not load. Export data as CSV or JSON.
 - Text filters such as contains and starts with fail on `JSON`, `ARRAY` and `STRUCT` columns. Filter those in the editor with JSON or array functions.
 - Data Compare is not available for Spanner.

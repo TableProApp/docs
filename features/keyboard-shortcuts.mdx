@@ -12,7 +12,7 @@ Focus decides what a key does: `Cmd+[` outdents in the SQL editor and pages back
 | `Cmd+[` and `Cmd+]` | Outdent and indent | Previous and next page |
 | `Cmd+F` | Find in the text | Find in the loaded rows |
 | `Cmd+Delete` | Delete to the start of the line | Delete the selected rows |
-| `Option+Delete` | Delete the previous word | Truncate the tables selected in the sidebar |
+| `Option+Delete` | Delete the previous word | Delete all rows of the tables selected in the sidebar |
 
 The grid meanings come back the moment you click into the grid, and `Delete` on its own always deletes the selected rows. `Cmd+W` follows the same rule across the whole window; see [Tabs and windows](#tabs-and-windows).
 
@@ -127,7 +127,7 @@ Every row except the five find rows is built into the editor and cannot be rebou
 | Set Cells to Value… | none by default, rebindable |
 | Generate UUID, Generate UUIDv7 | none by default, rebindable |
 | Delete selected rows | `Delete`, `Forward Delete` or `Cmd+Delete` |
-| Truncate table (tables selected in the sidebar) | `Option+Delete` |
+| Delete All Rows… (tables selected in the sidebar) | `Option+Delete` |
 | Preview FK reference | `Space` |
 | Edit Value | `Option+Enter` |
 | Include or leave out the selected rows (Compare & Sync) | `Space` |
@@ -138,7 +138,7 @@ Every row except the five find rows is built into the editor and cannot be rebou
 
 `Tab`, `Shift+Tab`, `Up` and `Down` save the cell before they move. In the multi-line editor, `Up` and `Down` move between its lines and leave it only from the first or last one, and a click outside it saves. `Return` saves too, unless the value already holds a line break: then it starts a new line, and `Cmd+Enter` saves.
 
-Truncate table opens a dialog with **Cascade** and **Ignore foreign key checks**, then stages a pending truncate that `Cmd+S` runs.
+**Delete All Rows…** opens a dialog with **Cascade** and **Ignore foreign key checks**, then stages a pending `TRUNCATE` that `Cmd+S` runs.
 
 ### Clipboard
 
@@ -256,7 +256,7 @@ See [Filtering](/features/filtering) for the filter bar itself.
 | Copy Relative Path | none by default, rebindable |
 | Show inspector | `Cmd+Option+I` |
 | Show assistant | `Cmd+Option+A` |
-| Objects navigator | `Ctrl+Cmd+1` |
+| Tables and Views navigator | `Ctrl+Cmd+1` |
 | Queries navigator | `Ctrl+Cmd+2` |
 | History navigator | `Ctrl+Cmd+3` |
 | Search navigator | `Ctrl+Cmd+4` |

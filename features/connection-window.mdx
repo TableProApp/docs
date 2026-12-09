@@ -9,6 +9,8 @@ The toolbar carries the commands for the tab you are on. Everything else is in t
 
 Laid out by pane: the sidebar toggle and Back and Forward over the sidebar, the activity area in the centre, the tab's own commands after it, and the trailing pane's toggle at the end.
 
+The controls are symbols. Hover one for a tag that says what a click does now and its shortcut, such as **Show the filter bar** followed by `Cmd+Shift+F`, which reads **Hide the filter bar** while the bar is open. The **View** segments and the sidebar's navigator bar work the same way: **Show the rows as JSON**, **Show tables and views**.
+
 | Control | What it does |
 |---|---|
 | Sidebar | Shows and hides the sidebar (`Cmd+0`) |
@@ -100,14 +102,14 @@ The bar at the top of the sidebar switches between four navigators.
 
 | Navigator | Holds | Shortcut |
 |---|---|---|
-| **Objects** | The database's tables, views and other objects, with starred tables under **Favorites** | `Ctrl+Cmd+1` |
+| **Tables and Views** | The database's tables, views and other objects, with starred tables under **Favorites** | `Ctrl+Cmd+1` |
 | **Queries** | Saved queries, linked folders of `.sql` files and the Team Library. See [Favorites](/features/favorites) | `Ctrl+Cmd+2` |
 | **History** | The [query history](/features/query-history) | `Ctrl+Cmd+3` |
 | **Search** | A value looked for across every table. See [Search database](/features/search-database) | `Ctrl+Cmd+4` |
 
 **View > Navigators** holds the same four, and each reveals a collapsed sidebar on the way.
 
-Objects and Queries share the bar at the foot of the sidebar: **+** for **Add** and the filter field. On Objects it adds the clock for **Show Only Recent Tables**, which narrows the list to the tables you opened lately, and **View Options**. History and Search carry their own field at the top.
+Tables and Views and Queries share the bar at the foot of the sidebar: **+** for **Add** and the filter field, which reads **Filter Tables** or **Filter Queries**. It narrows the list by name, not the rows of a table: filter rows with the toolbar's [Filter](/features/filtering). On Tables and Views it adds the clock for **Show Only Recent Tables**, which narrows the list to the tables you opened lately, and **View Options**. History and Search carry their own field at the top.
 
 **View Options** shows or hides comments, system objects, partitions and row counts in the object list. On a server with a database tree it adds **Show All Databases**, or **Show All Schemas** on an engine that lists schemas with no database above them, which lists every database beside the one you browse, or every schema beside the browsed one. **View > Show All Databases** is the same switch, and **Show all databases** in [General settings](/customization/general-settings#sidebar) sets it for a connection you have not changed it on.
 

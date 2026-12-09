@@ -87,7 +87,7 @@ mysql://user:password@localhost/database?socket=%2Ftmp%2Fmysql.sock
 
 ## Browsing
 
-The sidebar lists one database's tables, or every accessible database with **Show All Databases** in the sidebar's **View Options**. Switch databases with `Cmd+K`. A connection with an empty **Database** field opens on **No Database Selected** in the flat list: click **Open Database…** to pick one. A tab keeps the database it was opened on; MySQL switches database in place, so that tab runs on the same connection rather than a second one. The `USE` goes out only when the session may have left that database, so `ROW_COUNT()` and `SHOW WARNINGS` answer for your own last statement.
+The sidebar lists one database's tables, or every accessible database with **Show All Databases** in the sidebar's **View Options**. Switch databases with `Cmd+K`. A connection with an empty **Database** field opens on **No Database Selected** in the flat list: click **Choose a Database…** to pick one. A tab keeps the database it was opened on; MySQL switches database in place, so that tab runs on the same connection rather than a second one. The `USE` goes out only when the session may have left that database, so `ROW_COUNT()` and `SHOW WARNINGS` answer for your own last statement.
 
 Table and column comments show in the UI: dimmed after a table's name in the sidebar, and in the grid header tooltip. Turn that off under **View Options**, the button beside the sidebar’s filter field.
 
