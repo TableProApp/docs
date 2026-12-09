@@ -107,8 +107,8 @@ The keyword is always written out. PostgreSQL 17 and earlier accept STORED only,
 Two limits apply to a column that already exists. Switching **Generated** on it is refused by every engine: drop the column and add it back to make it generated, which discards its data. On SQLite, a column added to a populated table is VIRTUAL; `ALTER TABLE` refuses `cannot add a STORED column` there, so STORED is reachable only when the table is created.
 
 <Frame caption="Type picker popover">
-  <img className="block dark:hidden" src="/images/structure-type-picker.png" alt="Type picker popover" />
-  <img className="hidden dark:block" src="/images/structure-type-picker-dark.png" alt="Type picker popover" />
+  <img className="block dark:hidden" src="/images/structure-type-picker.png" alt="Type picker under a column's Type cell, with a search field and types grouped as User-Defined, Array, Binary, Boolean and Date" />
+  <img className="hidden dark:block" src="/images/structure-type-picker-dark.png" alt="Type picker under a column's Type cell, with a search field and types grouped as User-Defined, Array, Binary, Boolean and Date" />
 </Frame>
 
 Add a column with **+** under the Columns table. `Cmd+Shift+N` adds a row to the section holding the selection, or to Columns when nothing is selected, and `Cmd+Shift+D` duplicates the selected rows. Select rows and click **−** or press `Delete` to mark them for removal.

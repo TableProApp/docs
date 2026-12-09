@@ -75,8 +75,8 @@ Keyspaces reads at `ONE`, `LOCAL_ONE` and `LOCAL_QUORUM`, and writes only at `LO
 ## Browsing and editing
 
 <Frame caption="Keyspace tables in the sidebar with the data grid">
-  <img className="block dark:hidden" src="/images/cassandra-keyspace-browser.png" alt="Cassandra keyspace and tables in the sidebar with table data in the grid" />
-  <img className="hidden dark:block" src="/images/cassandra-keyspace-browser-dark.png" alt="Cassandra keyspace and tables in the sidebar with table data in the grid" />
+  <img className="block dark:hidden" src="/images/cassandra-keyspace-browser.png" alt="Tables of the shop keyspace in the sidebar and the customers rows in the grid" />
+  <img className="hidden dark:block" src="/images/cassandra-keyspace-browser-dark.png" alt="Tables of the shop keyspace in the sidebar and the customers rows in the grid" />
 </Frame>
 
 The structure view gives each column's name, CQL type, a primary key flag set for partition key and clustering columns alike, and the table's secondary indexes. Structure editing adds and drops columns; every other schema change goes in the CQL editor. In the grid, map, set, list, and tuple render as collections, a user-defined type as `{field: value}`, a `duration` as `1d2h30m`, a float `vector` as a list of numbers, and blob as hex.

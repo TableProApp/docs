@@ -43,8 +43,8 @@ Right-click the cell and choose **Open Value Editor**, or press `Option+Enter` o
 The popover has two modes. **Text** is syntax-highlighted and pretty-printed, and editable when the cell is. **Tree** is a collapsible outline with a search field. It never edits, but its rows and the text in them select and copy. Both keep your key order and exact number values, integers larger than JavaScript can represent included.
 
 <Frame caption="JSON editor popover with Text and Tree modes">
-  <img className="block dark:hidden" src="/images/json-editor-popover.png" alt="JSON editor popover" />
-  <img className="hidden dark:block" src="/images/json-editor-popover-dark.png" alt="JSON editor popover" />
+  <img className="block dark:hidden" src="/images/json-editor-popover.png" alt="A product's specs JSON pretty-printed in the popover's Text mode, with Cancel and Save" />
+  <img className="hidden dark:block" src="/images/json-editor-popover-dark.png" alt="A product's specs JSON pretty-printed in the popover's Text mode, with Cancel and Save" />
 </Frame>
 
 The mode you switch to becomes the default for the next value, which is the same preference as **Default JSON view** in [Settings > Data](/customization/data-settings#values). The pop-out button detaches the viewer into its own resizable window.
@@ -195,8 +195,8 @@ A value that refuses to open in one mode still opens in another.
 | Anything else | Single-line field |
 
 <Frame caption="Row details inspector with per-field editors">
-  <img className="block dark:hidden" src="/images/row-details-inspector.png" alt="Row details inspector" />
-  <img className="hidden dark:block" src="/images/row-details-inspector-dark.png" alt="Row details inspector" />
+  <img className="block dark:hidden" src="/images/row-details-inspector.png" alt="Inspector for a shipments row with a text box, enum and boolean menus, a date field and a JSON editor" />
+  <img className="hidden dark:block" src="/images/row-details-inspector-dark.png" alt="Inspector for a shipments row with a text box, enum and boolean menus, a date field and a JSON editor" />
 </Frame>
 
 Type in a field and the grid cell beside it follows, tinted as a pending change like an inline edit, and saved with the rest of them on `Cmd+S`. The length test reads the stored value, so a long value pasted into a single-line field stays on one line until you save and reselect the row.
@@ -230,8 +230,8 @@ Right-click a row and choose **Show Row as JSON**, or open the inspector and pic
 The pair is offered for a data-grid row and for nothing else. A Structure tab's column definition has no JSON form, and neither does the table information the inspector shows with no row selected, so the switcher is not there.
 
 <Frame caption="A Track row as JSON, with its AlbumId key opened onto the Album row">
-  <img className="block dark:hidden" src="/images/row-as-json.png" alt="Row as JSON" />
-  <img className="hidden dark:block" src="/images/row-as-json-dark.png" alt="Row as JSON" />
+  <img className="block dark:hidden" src="/images/row-as-json.png" alt="Inspector's JSON view of a Track row, with AlbumId opened onto the Album row's fields" />
+  <img className="hidden dark:block" src="/images/row-as-json-dark.png" alt="Inspector's JSON view of a Track row, with AlbumId opened onto the Album row's fields" />
 </Frame>
 
 A foreign key carries a disclosure control. Click it and the referenced row is fetched and printed underneath; a foreign key inside that row expands the same way, five levels down. A key pointing back at a row already open in the tree, and one past the fifth level, carry a warning icon that says which. A NULL foreign key has no control.

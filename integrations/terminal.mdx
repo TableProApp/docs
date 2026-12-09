@@ -183,8 +183,8 @@ A database link asks **Open External Database Connection?** before connecting. C
 For a local connection without a filter, an SSH tunnel, an SSH profile, a SOCKS proxy, a tunnel command, Cloudflare or the Cloud SQL Auth Proxy, **Always Allow** remembers the database type, host, database, user and URL `name`. Local hosts include `localhost`, `::1` and `127.x.x.x`. A local socket grant also includes its path. The port is excluded, so a development server may change ports without asking again. A link that opens a saved connection is remembered for that saved connection only. Remote hosts and links through a tunnel or proxy ask every time.
 
 <Frame caption="Only local database links offer Always Allow">
-  <img className="block dark:hidden" src="/images/link-trust-alert.png" alt="External connection alert showing the target database and approval buttons" />
-  <img className="hidden dark:block" src="/images/link-trust-alert-dark.png" alt="External connection alert showing the target database and approval buttons" />
+  <img className="block dark:hidden" src="/images/link-trust-alert.png" alt="Open External Database Connection alert for a local PostgreSQL link with Connect, Always Allow and Cancel" />
+  <img className="hidden dark:block" src="/images/link-trust-alert-dark.png" alt="Open External Database Connection alert for a local PostgreSQL link with Connect, Always Allow and Cancel" />
 </Frame>
 
 Remove a grant with **Forget**, or every grant with **Forget All**, in **Settings > Connections > Trusted Links**. A trusted link still asks before applying a filter (`query`, `condition` or `raw`) or running a pre-connect script.
