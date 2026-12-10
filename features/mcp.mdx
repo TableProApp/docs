@@ -59,7 +59,7 @@ under **Approval**, for the approvals already given, each with **Forget**; **For
 after a confirmation. A row names the connection and the client it was given to: a token's name,
 **Built-in CLI** for the bundled bridge, or [**Claude Agent**](/features/ai-assistant#claude-agent).
 
-**Default AI policy** is under **Policy**, on the same pane above **MCP Server**.
+**Default AI policy** is under **Policy**, on the same pane above **MCP Server**. A connection set to **Always Allow** skips the prompt for every client, and checking **Don't ask again for this connection** when the Assistant asks to send its data sets that policy too.
 
 A call that spans connections never asks. Searching query history or listing open tabs without
 naming a connection covers only the connections the client reaches without a question: every one at
@@ -94,7 +94,7 @@ Tokens that hold this grant read **Lists connections hidden from AI** in the tok
 
 ## Tokens
 
-Every request needs a token, including one from your own Mac. The server supplies a token to the bundled bridge, so a client set up through **Connect a Client…** needs nothing from you; an HTTP client or a launcher needs a token you generate or pair. Click **Tokens** under **MCP Server** to create, scope, allowlist, expire and revoke them, as described in [Tokens](/developers/tokens). The row counts the active ones. With the server off the page still lists them, and changes wait until you turn it on.
+Every request needs a token, including one from your own Mac. The server supplies a token to the bundled bridge, so a client set up through **Connect a Client…** needs nothing from you; an HTTP client or a launcher needs a token you generate or pair. Click **Tokens** under **MCP Server** to create, scope, allowlist, expire and revoke them, as described in [Tokens](/developers/tokens). The row counts the active ones. With the server off the page still lists them, and changes wait until you turn it on; with none yet, the page offers **Turn On MCP Server**.
 
 ## Activity and connected clients
 
