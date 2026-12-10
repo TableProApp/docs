@@ -115,14 +115,14 @@ Every engine follows one rule: reads, plus the commands that change data. Anythi
 
 ### Tool calling
 
-At Read & Write and Full Access each tool call appears as a card in the reply. Read-only tools run immediately. Write tools wait for **Run**, for **Always Allow** (which lets that one tool run on that one connection without asking from then on, and syncs with the connection over iCloud), or for **Reject**, which hands the model an error result and lets it carry on. To take an **Always Allow** back, click **Forget** beside the tool under **Policy** on the connection editor's [**Safety**](/connections/connection-form#external-clients-and-ai) tab, then **Save**.
+At Read & Write and Full Access each tool call appears as a card in the reply. Read-only tools run immediately. Write tools wait for **Run**, for **Always Allow** (which lets that one tool run on that one connection without asking from then on, and syncs with the connection over iCloud), or for **Reject**, which hands the model an error result and lets it carry on. To take an **Always Allow** back, click **Forget** beside the tool under **Policy** on the connection editor's [**Safety**](/connections/connection-form#external-clients-and-ai) tab, then **Save**. The card shows the whole statement, wrapped. Once answered it reads **Rejected** when you rejected it, **Blocked** with the reason when Safe Mode refused it, and **Failed** with the database's error when it ran and failed.
 
 <Frame caption="Per-card tool approval">
   <img className="block dark:hidden" src="/images/ai-chat-tool-approval.png" alt="Assistant card holding an UPDATE on orders that waits for Run, Always Allow or Reject" />
   <img className="hidden dark:block" src="/images/ai-chat-tool-approval-dark.png" alt="Assistant card holding an UPDATE on orders that waits for Run, Always Allow or Reject" />
 </Frame>
 
-Safe Mode **Off** auto-approves write tools and **Read-Only** auto-denies them, an **Always Allow** one too. Destructive operations are the exception: `confirm_destructive_operation` always needs a click, Off does not auto-approve it, its card has no **Always Allow**, and the model must pass the verbatim phrase `I understand this is irreversible`.
+Safe Mode **Off** auto-approves write tools and **Read-Only** auto-denies them, an **Always Allow** one too. Destructive operations are the exception: `confirm_destructive_operation` always needs a click, Off does not auto-approve it, its card has no **Always Allow**, its **Run** is marked destructive and never answers `Return`, and the model must pass the verbatim phrase `I understand this is irreversible`.
 
 **Stop Generating** does not stop a write the database is already running. The write runs to the end, and the tool result in the reply says it may have been applied: check before you run it again.
 
@@ -148,7 +148,7 @@ The command button in the composer's footer lists the built-ins, then yours unde
 
 ### Model picker
 
-The cpu icon beside the permission menu lists every configured provider and its models by name. The model a provider is set to always appears there, even when its list no longer has it. A pick there overrides the active provider for this chat panel until you change it, across turns.
+The cpu icon beside the permission menu lists every configured provider and its models by name, with a checkmark on the model in use. The model a provider is set to always appears there, even when its list no longer has it. A pick there overrides the active provider for this chat panel until you change it, across turns.
 
 ## Review, explain, optimize, and fix
 
