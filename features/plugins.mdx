@@ -59,7 +59,7 @@ These install from the registry when you need them:
 A registry plugin installs where you need it:
 
 - **Install** beside a database type in the New Connection sheet, or **Install and Continue** with the type selected. The row shows the progress, with a button that cancels it.
-- A `.duckdb` file opened from Finder, which asks for the DuckDB driver.
+- **Install Driver** in a connection window whose driver is missing, including a `.duckdb` file opened from Finder. The window shows the download size first, then the progress with **Cancel**, and connects once the driver loads. TablePro never downloads a driver without this click.
 - **Install Parquet Export…** at the end of the format menu in the Export dialog. Parquet is selected once the download finishes.
 - **Settings > Plugins**, under **Available**: every registry plugin this Mac does not have, with its type and version. **Install** downloads it in place, with **Cancel** while it downloads and **Try Again** if it fails. A plugin that needs a newer TablePro says so and has no button. The list comes from the registry manifest, so it stays hidden until TablePro has fetched it once.
 
@@ -104,7 +104,7 @@ Saved connections survive a removal. A connection whose driver cannot load stays
 
 | Cause | Button |
 |-------|--------|
-| The driver is not installed | **Install Plugin…** downloads it and connects |
+| The driver is not installed | **Install Driver** downloads it, with the progress and **Cancel** in the window, and connects |
 | The plugin failed to load or needs an update | **Open Plugin Settings** selects it in **Settings > Plugins**. Click **Try Again** once it is fixed |
 | The connection names a database type no plugin provides, which a connection imported from another app can | **Edit Connection…** opens the form to choose the type |
 
