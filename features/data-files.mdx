@@ -90,7 +90,9 @@ Double-click a cell, or select it and press `Return`, to edit it. `Cmd+Shift+N` 
 
 `Cmd+C` copies the selected rows as tab-separated text. With a cell selected, `Cmd+V` pastes a tab-separated block into the cells from there rightward and down, and a single value into every selected cell. With no cell selected, it adds the lines as new rows, and a block wider than the table adds the columns it needs.
 
-Right-click a column header, or use the **Columns** menu in the toolbar, to rename, insert, split, merge, retype or delete columns. **Split Column…** splits every value at a separator or a regular expression, and **Merge Columns…** joins a column with the one to its right.
+Right-click a column header, or use the **Columns** menu in the toolbar, to rename, insert, split, merge, retype or delete columns. **Split Column…** splits every value at a separator or a regular expression, and **Merge Columns…** joins a column with the one to its right, with **Space**, **Comma**, **Comma and Space**, **Hyphen**, **None** or your own text between the values. Each opens a small sheet; Split and Merge show the first rows as they will come out before you run them. **Delete Column** asks nothing: **Edit > Undo** brings the column back, and nothing is written until you save.
+
+A file with no rows shows **No Rows** with **Add Row** and **Add Column…**. When some rows have more or fewer fields than the first, a notice over the grid says how many, with **Show These Rows** to list only them and **Show All Rows** to go back; missing fields read as empty, and the status bar keeps the count.
 
 ## Clean up data
 
@@ -103,7 +105,7 @@ These commands are in the **Data** menu and on the column header's context menu.
 | **Trim Whitespace** | Removes spaces, tabs and line breaks at the start and end of each value |
 | **Change Case** | Converts to UPPERCASE, lowercase or Title Case |
 | **Replace in Column…** | Opens the find bar limited to that column |
-| **Remove Duplicate Rows…** | Keeps the first of each group of rows that match on the columns you choose, optionally ignoring case and surrounding whitespace |
+| **Remove Duplicate Rows…** | Keeps the first of each group of rows that match on the columns you choose from a searchable list, optionally ignoring case and surrounding whitespace |
 
 Rows hidden by a filter or search are left alone by every command here.
 

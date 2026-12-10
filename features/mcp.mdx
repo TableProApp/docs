@@ -98,9 +98,9 @@ Every request needs a token, including one from your own Mac. The server supplie
 
 ## Activity and connected clients
 
-**View Activity…** opens the **MCP Activity** window, also on **TablePro > MCP Activity…**. It has two sections:
+**View Activity…** opens the **MCP Activity** window, also on **TablePro > MCP Activity…**. The switch in its toolbar picks one of two views:
 
-- **Activity Log**: every authentication, tool call, resource read and query, with the client and token behind it, the category, the connection, and the outcome. **Client** is the name the client reports for itself; authentication and server rows have none. Filter by **Range**, **Category**, **Client** or **Token**, search, and export the filtered view to CSV. The range starts at the last 7 days. Retained for 90 days. Statements are recorded as a SHA-256 digest, not as text.
+- **Activity Log**: every authentication, tool call, resource read and query, with the client and token behind it, the category, the connection, and the outcome. **Client** is the name the client reports for itself; authentication and server rows have none. Filter by **Range**, **Category**, **Client** or **Token**, search, and export the filtered view to CSV. The range starts at the last 7 days. Entries are kept for 90 days. Statements are recorded as a SHA-256 digest, not as text.
 - **Connected Clients**: clients that have called in the last five minutes, by their app's name and logo where TablePro knows the client, with the token and when they were first and last seen. **Connect a Client…** on its toolbar opens the setup sheet.
 
 An empty log says why:
