@@ -29,7 +29,7 @@ Other engines have no Live tab, Redshift, CockroachDB and PGlite included.
     Separate names with commas. On Redis, the **Patterns** field takes glob patterns such as `news.*`.
   </Step>
   <Step title="Start">
-    Click **Listen**, **Subscribe** or **Follow**. The new tab connects and starts listing messages, newest at the top.
+    Click **Start Listening**, **Subscribe** or **Start Following**. The new tab connects and says **No Messages** until the first one arrives, then lists them newest at the top.
   </Step>
 </Steps>
 
@@ -40,9 +40,12 @@ Other engines have no Live tab, Redshift, CockroachDB and PGlite included.
 - The filter field matches the channel, the payload and the Kafka key.
 - **Copy** copies the selected rows, or every shown row when none is selected, as tab-separated text. Command-C does the same.
 - **Export…** saves the shown rows as a CSV file.
+- Select a message to read its whole payload in the inspector, indented when it is JSON.
 - The tab keeps the newest 10,000 messages. Older ones are dropped as new ones arrive.
 
-To send a test message, type the channel or topic and a payload in the bar at the bottom and click **Send**.
+To send a test message, type the channel or topic and a payload in the bar at the bottom and click **Send**. A send the server refuses shows its error above the bar.
+
+When the subscription ends, the tab says so and offers **Listen Again**, which subscribes to the same names in the same database.
 
 ## Dropped connections
 

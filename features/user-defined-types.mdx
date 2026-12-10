@@ -25,7 +25,7 @@ A table's own row type, the array type created beside every type, the multirange
 
 ## Reading a definition
 
-On an engine that edits types, the statement is under **Definition** in the tab; elsewhere it is the whole tab. It is rebuilt from the catalog rather than read back as typed: comments inside the original statement are gone, names are quoted, and a domain's constraints appear in name order. A domain check added without validating the stored values follows the `CREATE DOMAIN` as its own `ALTER DOMAIN … NOT VALID`, because `CREATE DOMAIN` has no `NOT VALID`. It works like a routine's source: **File > Save As…**, **File > Open in New Query Tab** and **View > Refresh**, with the properties the catalog reports in the inspector: a domain's base type, a range's subtype and the owner.
+On an engine that edits types, the statement is under **Definition** in the tab; elsewhere it is the whole tab. It is rebuilt from the catalog rather than read back as typed: comments inside the original statement are gone, names are quoted, and a domain's constraints appear in name order. A domain check added without validating the stored values follows the `CREATE DOMAIN` as its own `ALTER DOMAIN … NOT VALID`, because `CREATE DOMAIN` has no `NOT VALID`. It works like a routine's source: **File > Save As…**, **File > Open in New Query Tab** and **Data > Refresh**, with the properties the catalog reports in the inspector: a domain's base type, a range's subtype and the owner.
 
 Hover a row in the sidebar for the same facts without opening it: an enum's labels, a composite's fields, a domain's base type.
 
@@ -54,7 +54,7 @@ Right-click **Types** and choose **New Type…**. Pick **Enum Type**, **Composit
 
 An enum label cannot be removed or moved once it exists. To drop or reorder one, create a new type with the labels in the order you want, and convert the columns that use the old type.
 
-The queue under the tab lists the changes in the order they run; the cross beside one takes it out. A rename always runs last. A change that no longer fits, such as a label placed after one whose addition you took out, says why in red, and **Save Changes** refuses until you fix or remove it.
+The queue under the tab lists the changes in the order they run; the cross beside one takes it out. Under it, the bar every staged edit uses counts them, with **Review**, **Discard** and **Save**. A rename always runs last. A change that no longer fits, such as a label placed after one whose addition you took out, says why in red, and **Save Changes** refuses until you fix or remove it.
 
 ### Saving changes
 
