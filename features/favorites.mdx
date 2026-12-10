@@ -46,9 +46,9 @@ Click a row to reopen the table. Right-click to remove one entry or clear the li
 | [Query history](/features/query-history) | Right-click an entry, then **Save Query…** |
 | The Queries navigator | Click **+** at the foot of the sidebar, then **New Saved Query…** |
 
-The dialog takes a name, the SQL, and an optional keyword, 900 KB at most between them. Keep a bigger script as a `.sql` file in a [linked folder](#linked-sql-folders). Select **Global** for a query that names nothing specific to one database. Leave it off and the favorite belongs to the connection you are in, and goes with it when that connection is deleted.
+The **Save Query** sheet takes a name, a folder, an optional keyword and **Global**. Saved from a tab or from history, it shows the statement read-only, as it will be saved, so edit it in its tab first; started from the Queries navigator, and in **Edit Saved Query…**, the statement is editable. Name, SQL and keyword come to 900 KB at most between them. Keep a bigger script as a `.sql` file in a [linked folder](#linked-sql-folders). Select **Global** for a query that names nothing specific to one database. Leave it off and the favorite belongs to the connection you are in, and goes with it when that connection is deleted.
 
-Folders carry the same setting, so the **Folder** list offers only the ones that match: a global query goes in a global folder, a connection's own query goes in either.
+Folders carry the same setting, so the **Folder** menu, with **None** first, offers only the ones that match: a global query goes in a global folder, a connection's own query goes in either.
 
 <Frame caption="New Saved Query">
   <img className="block dark:hidden" src="/images/sql-favorite-create.png" alt="A dialog with Name, Query, Keyword fields and a Global checkbox" />
@@ -109,7 +109,7 @@ Folders come from the same background menu. A folder's own menu has **New Saved 
 
 Each time a saved query's SQL changes, the text it replaced is kept. That includes an edit arriving from another Mac through iCloud, so a sync that overwrites your change leaves it recoverable.
 
-Right-click a saved query and choose **Show History**. A tab opens with the versions down the left, newest first. **Changes** compares the selected version with the current SQL; **Content** shows it read-only, with **Copy**, **Export…**, and **Open in Editor**.
+Right-click a saved query and choose **Show History**. A tab opens with the versions down the left, newest first. **Changes** compares the selected version with the current SQL; **Content** shows it read-only; **File > Save As…** saves it and **File > Open in New Query Tab** opens it in a query tab.
 
 Choose **Restore This Version** to put it back. The SQL it replaces becomes a version too, so a restore is undone the same way.
 
