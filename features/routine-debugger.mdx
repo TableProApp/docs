@@ -34,19 +34,19 @@ Other engines have no debugger, Redshift, CockroachDB and PGlite included.
 
 <Steps>
   <Step title="Choose the routine">
-    Right-click a function or procedure in the sidebar and choose **Debug…**. To debug an Oracle package, or to pick from a list, choose **Debug > Debug Routine…**: it lists what can be debugged in the current schema, with a search field.
+    Right-click a function or procedure in the sidebar and choose **Debug…**. To debug an Oracle package, or to pick from a list, choose **Debug > Debug Routine…**: it lists what can be debugged in the current schema, with a search field. When the schema has nothing the debugger can step through, the list says so; a search that matches nothing offers **Show All Routines**.
   </Step>
   <Step title="Fill in the arguments">
     Each parameter has a row with its name and type. Type a value, or select **NULL**. **Default** is selected for every parameter that has a default; deselect it to pass a value instead. An output parameter takes no value. For a package, pick the procedure or function to start from in **Entry Point**.
   </Step>
-  <Step title="Click Debug">
+  <Step title="Click Start Debugging">
     A debug tab opens, and the routine pauses where it starts: on its first statement on PostgreSQL, on the entry point's header line on Oracle.
   </Step>
 </Steps>
 
 <Frame caption="A PostgreSQL function asks only for its parameters">
-  <img className="block dark:hidden" src="/images/routine-debugger-start.png" alt="Debug start sheet for order_total with a parameter table of Name, Type, Value, NULL and Default columns, the values 3 and 19.99 typed in, and Cancel and Debug buttons" />
-  <img className="hidden dark:block" src="/images/routine-debugger-start-dark.png" alt="Debug start sheet for order_total with a parameter table of Name, Type, Value, NULL and Default columns, the values 3 and 19.99 typed in, and Cancel and Debug buttons" />
+  <img className="block dark:hidden" src="/images/routine-debugger-start.png" alt="Debug start sheet for order_total with a parameter table of Name, Type, Value, NULL and Default columns, the values 3 and 19.99 typed in, and Cancel and Start Debugging buttons" />
+  <img className="hidden dark:block" src="/images/routine-debugger-start-dark.png" alt="Debug start sheet for order_total with a parameter table of Name, Type, Value, NULL and Default columns, the values 3 and 19.99 typed in, and Cancel and Start Debugging buttons" />
 </Frame>
 
 On Oracle the start sheet also carries **Protocol**, **Debugger Host** and **Debugger Ports**; see [Protocol](#protocol). Their values are remembered per connection on this Mac.
