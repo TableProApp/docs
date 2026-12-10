@@ -31,7 +31,7 @@ On Redis the bar searches keys by pattern instead: see [Key patterns](#key-patte
 
 The header reads **Show rows where all of the following are true**. Choose **any** in place of **all** to join the rows with OR; the menu is dimmed until there are two rows. The checkbox at the start of the header selects or deselects every row.
 
-Each row has a drag grip, a checkbox, a column picker, an operator, a value field, a play button, and **−**/**+** buttons. Right-clicking a column header in the grid and choosing **Filter with column** adds a row for that column. A value field suggests column names and keywords as you type; `Enter` runs what you typed, and `Down` then `Enter` takes a suggestion instead.
+Each row has a drag grip, a checkbox, a column picker, an operator, a value field, a play button, and **−**/**+** buttons. Right-clicking a column header in the grid and choosing **Filter with Column** adds a row for that column. A value field suggests column names and keywords as you type; `Enter` runs what you typed, and `Down` then `Enter` takes a suggestion instead.
 
 | Control | What it does |
 |---------|--------------|
@@ -97,7 +97,7 @@ On MySQL, MariaDB, SQL Server, SQLite, libSQL, and Cloudflare D1 the column's co
 (status = 'open' AND priority > 3) OR escalated
 ```
 
-⋯ > **Preview Query** shows the WHERE clause the filter produces, with a copy button.
+⋯ > **Preview Query** shows the WHERE clause the filter produces in the editor's colors, with **Copy**. Select part of it and press `Cmd+C` to copy that part, or `Cmd+F` to search it.
 
 An applied filter reaches an export only through the grid. **File > Export > Export Results…** writes the rows the grid holds; **Export Tables…** beside it reads the table itself and ignores the filter bar. See [Import & Export](/features/import-export).
 
