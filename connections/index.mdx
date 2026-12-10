@@ -113,9 +113,9 @@ Leaving **Database** empty on MySQL, MariaDB, MongoDB, SQL Server, and ClickHous
 
 ## When a connection drops
 
-A tunnel or proxy that dies under a connection, or a server that stops answering the [health check](/connections/connection-form#connection-health), leaves the tabs and their rows on screen. A bar above them reads **Reconnecting to \<name\> (1 of 10)** with the cause underneath, such as **SSH tunnel disconnected.**, and the count goes up with each try.
+A tunnel or proxy that dies under a connection, or a server that stops answering the [health check](/connections/connection-form#connection-health), leaves the tabs and their rows on screen. A notice at the top of the content column reads **Reconnecting to \<name\> (1 of 10)** with the cause underneath, such as **SSH tunnel disconnected.**, and the count goes up with each try.
 
-The first try comes 2 seconds after the drop, then 4 and 8, doubling to 2 minutes between tries: 10 tries in about 10 minutes. **Cancel** on the bar stops the tries at once. When the tries run out, or you cancel, the pane reads **Lost connection to \<name\>** with the reason and a **Reconnect** button, and the tabs come back once it connects. After **Disconnect** it reads **Disconnected from \<name\>** instead.
+The first try comes 2 seconds after the drop, then 4 and 8, doubling to 2 minutes between tries: 10 tries in about 10 minutes. **Cancel** on the notice stops the tries at once. When the tries run out, or you cancel, the pane reads **Lost connection to \<name\>** with the reason and a **Reconnect** button, and the tabs come back once it connects. After **Disconnect** it reads **Disconnected from \<name\>** instead.
 
 Waking the Mac from sleep checks the tunnel of every open connection, and each one that died reconnects alongside the others rather than in turn.
 

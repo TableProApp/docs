@@ -125,7 +125,7 @@ On PostgreSQL, MySQL, MariaDB and SQLite, a text, JSON, XML or binary value larg
 
 The value is read by its primary key when you open the cell, copy it, show its row in the inspector with one row selected, duplicate the row, list the column's values with **Filter by Value…**, or export the rows with **Export Results…**. **File > Export** reads every value as before. Set NULL, paste and **Fill Column** read the value first, so undo puts it back. A table without a primary key, a sorted column and a column under a value filter load every value with the page.
 
-When a read fails, the inspector shows **Could Not Load Value** over the row, with the error's own fixes, **Try Again**, and **Show Details** when the error carries details. A read started anywhere else shows the same title in an alert.
+When a read fails, the inspector shows **Couldn't Load the Value** over the row, with the error's own fixes, **Try Again**, and **Show Details** when the error carries details. A read started anywhere else shows the same title in an alert.
 
 Find and the selection summary skip a value until it loads, and the JSON view shows it as *Not loaded* with its size. Deleting a row whose value never loaded saves normally, but [Data Rewind](/features/change-tracking#restoring-a-save) cannot put that row back.
 
