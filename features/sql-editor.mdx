@@ -222,9 +222,9 @@ Each query tab keeps its own undo history, so switching to another tab and back 
 
 ## Find and replace
 
-Press `Cmd+F` to open the find panel, `Cmd+G` and `Cmd+Shift+G` to walk the matches. Switch the panel to Replace mode to replace the current match or all of them. Match modes are contains, matches word, starts with, ends with, and regular expression, each with match case and wrap around toggles.
+Press `Cmd+F` to open the macOS find bar over the editor, `Cmd+G` and `Cmd+Shift+G` to walk the matches. The field counts the matches. Its menu sets **Ignore Case**, **Wrap Around**, and **Contains**, **Starts With** or **Full Word**, lists your recent searches, and **Insert Pattern** adds a pattern such as any digits, any word characters or a word boundary. The editor takes no typed regular expression.
 
-Replace moves on to the next match. All replaces every match in one step, and one `Cmd+Z` undoes it. With a regular expression, `$1` in the replacement inserts the first capture group. A read-only editor offers find only.
+Press `Cmd+Option+F`, or select **Replace** in the bar, for the replacement field. **Replace** replaces the current match, and **All** replaces every match in one step that one `Cmd+Z` undoes. A read-only editor offers find only.
 
 The editor also carries multiple cursors, for editing several places at once.
 
