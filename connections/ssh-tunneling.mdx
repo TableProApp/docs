@@ -59,9 +59,9 @@ The **Two-Factor Authentication** section can answer TOTP codes instead. **None*
 
 ## Host keys
 
-A first connection shows the server's key type and SHA-256 fingerprint, in `ssh-keygen -l` format, and waits for **Trust**. Trusted keys go to `~/Library/Application Support/TablePro/known_hosts`.
+A first connection asks **Do you want to connect to “host”?** and shows the server's key type and SHA-256 fingerprint, in `ssh-keygen -l` format, in a box you can select and copy. **Connect** trusts the key. It does not answer the Return key, and Escape picks **Cancel**. Trusted keys go to `~/Library/Application Support/TablePro/known_hosts`.
 
-If a trusted server's key later changes, an **SSH Host Key Changed** alert lists the previous and current fingerprints. **Connect Anyway** does not answer the Return key. Escape picks **Disconnect**, which is what to take unless you know the server was reinstalled. With jump hosts, every hop's key is verified the same way.
+If a trusted server's key later changes, a **The Identity of “host” Has Changed** alert lists the saved and current fingerprints. **Connect Anyway** is red and does not answer the Return key. Escape picks **Cancel**, which is what to take unless you know the server was set up again. With jump hosts, every hop's key is verified the same way.
 
 The tunnel offers the post-quantum key exchange `mlkem768x25519-sha256` first, so a server that allows only post-quantum key exchange connects too. A server that allows only `sntrup761x25519-sha512` does not.
 
