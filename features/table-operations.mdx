@@ -77,7 +77,7 @@ This works on MySQL, MariaDB, PostgreSQL, Redshift, SQLite, SQL Server, Oracle, 
 
 ## Maintenance
 
-Right-click a table, choose **Maintenance**, and pick an operation. The sheet shows the operation's options and the statement the driver will run, rebuilt as each option changes, so what is previewed is what executes.
+Right-click a table, choose **Maintenance**, and pick an operation. The sheet shows the operation's options and the statement the driver will run, rebuilt as each option changes, so what is previewed is what runs. The button names the operation, such as **Run VACUUM**. The operation runs in the sheet: it shows its progress, then whether it completed, how long it took and anything the server reported, and **Done** closes it.
 
 Each operation lists the object kinds it applies to, so a view offers only the operations its server accepts. On PostgreSQL that means VACUUM and REINDEX are absent on a view, which the server skips or refuses, and CLUSTER is absent on a partitioned table, which can never be clustered. An operation that acts on the whole database, such as SQLite's VACUUM and its integrity check, names the database rather than a table.
 
@@ -137,11 +137,11 @@ Views carry an eye icon in the sidebar; materialized views and foreign tables ge
 
 Click **+** at the foot of the sidebar and choose **New View…** to write a new one; right-click an existing view and choose **Edit View Definition** to open the current definition in a query tab. Either way, execute the statement to apply it.
 
-**Show DDL** opens the definition in a read-only tab, with **Copy**, **Export** and **Open in Editor** on it; **Copy DDL** puts the same statement straight on the clipboard. Both stay available on a read-only connection, where **Edit View Definition** is hidden.
+**Show DDL** opens the definition in a read-only tab, which **File > Save As…** saves and **File > Open in New Query Tab** copies into a query tab; **Copy DDL** puts the same statement straight on the clipboard. Both stay available on a read-only connection, where **Edit View Definition** is hidden.
 
 A materialized view holds stored rows, so refreshing it is a server operation. Right-click one and choose **Refresh Materialized View…**, or use **Database > Object > Refresh Materialized View…**. The confirmation names the view and warns that other sessions cannot read it while the refresh runs. **Refresh concurrently** leaves readers alone; it is available on PostgreSQL for a view that has been populated and carries a unique index on plain columns with no `WHERE` clause, and the alert says which of the two is missing when it is dimmed. Tabs showing the view reload when the refresh finishes. A plain view stores nothing, so `Cmd+R` re-runs its query instead.
 
-Comments are edited per object. Right-click a table or view and choose **Edit Comment…**, or open its Structure view with nothing selected and type in the inspector's [**Comment**](/features/table-structure#table-comment) field; an empty field removes the comment. **Done** in the Edit Comment sheet stages the comment, and `Cmd+S` writes it. Column comments live in the [Columns section](/features/table-structure#columns).
+Comments are edited in the inspector. Right-click a table or view and choose **Edit Comment…**: a table opens its Structure view with the inspector's [**Comment**](/features/table-structure#table-comment) field ready to type in, and a view opens its definition with the **Comment** field in the inspector. An empty field removes the comment. The comment waits with the window's other changes, and `Cmd+S` writes it. Column comments live in the [Columns section](/features/table-structure#columns).
 
 | Engine | Comments on |
 |--------|-------------|
@@ -162,8 +162,8 @@ A sequence is a read-only kind: its menu drops **Delete All Rows…** and **Impo
 
 On PostgreSQL, right-click a sequence for two more commands, also under **Database > Object > Set Next Value…** and **Database > Object > Edit Sequence…**:
 
-- **Set Next Value…** sets what the next `nextval` returns. For a sequence a column owns, **After the values already in** moves it one step past that column's highest value, or its lowest for a descending sequence, which repairs a sequence that fell behind its table after a bulk load or a restore. It never moves a sequence back, and it holds inserts into the table until it is done. To move a sequence back, type the value.
-- **Edit Sequence…** shows the data type, start, next value and owner, and changes the increment, minimum, maximum, cache and cycling through `ALTER SEQUENCE`.
+- **Set Next Value…** sets what the next `nextval` returns. For a sequence a column owns, **After the Highest Value** moves it one step past that column's highest value, or its lowest for a descending sequence, which repairs a sequence that fell behind its table after a bulk load or a restore. It never moves a sequence back, and it holds inserts into the table until it is done. To move a sequence back, choose **A Specific Value** and type it.
+- **Edit Sequence…** shows the data type, start, next value and owner, and changes the increment, minimum, maximum, cache and cycling through `ALTER SEQUENCE`. **Save Sequence** runs it at once.
 
 Both sheets show the SQL before it runs and go through [Safe Mode](/features/safe-mode). **New Sequence…** under the **+** button at the foot of the sidebar, or **Database > New > New Sequence…**, opens a `CREATE SEQUENCE` template in a query tab.
 
