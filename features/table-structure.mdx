@@ -24,7 +24,7 @@ Each of the four shows its definitions in a table that fills the pane, with a co
 - Click a column header to sort by the one column.
 - A kind the server fails to read shows the error and **Try Again**, and the others load as usual. **Triggers** and **DDL** do the same.
 
-Each table shows the fields read at a glance. Columns hides **On Update**, **Auto Inc**, **Charset**, **Collation**, **Generated** and **Expression** until you show them, and Foreign Keys hides **Ref Schema**. Right-click a column header and choose **Show All Columns** to bring them in, or **Hide Column** to take one out. The choice holds for every table, and the inspector always shows every field.
+Each table shows the fields read at a glance. Columns hides **On Update**, **Auto Increment**, **Charset**, **Collation**, **Generated** and **Expression** until you show them, and Foreign Keys hides **Ref Schema**. Right-click a column header and choose **Show All Columns** to bring them in, or **Hide Column** to take one out. The choice holds for every table, and the inspector always shows every field.
 
 ## The inspector
 
@@ -56,7 +56,7 @@ Every other engine edits a table and a partitioned table only. A view, a materia
 
 ## Columns
 
-Edit a column in its row or in the inspector. **Allow NULL**, **Primary Key**, **Auto Inc** and **On Update** are checkboxes; selecting **Primary Key** deselects **Allow NULL** and holds it there until the key comes back off. **Type** opens a picker of the engine's types by category: search to filter, or type a parametric value such as `VARCHAR(255)` and press Return to use it as written. The cell reads the declared type and writes back what was typed. On PostgreSQL and PGlite the picker opens with a **User-Defined** group of enums, composites, domains and ranges from the schemas the sidebar's schema filter keeps and the table's own schema, each listed schema-qualified as `sales.status`. See [User-Defined Types](/features/user-defined-types).
+Edit a column in its row or in the inspector. **Allow NULL**, **Primary Key**, **Auto Increment** and **On Update** are checkboxes; selecting **Primary Key** deselects **Allow NULL** and holds it there until the key comes back off. **Type** in the grid opens a list of the engine's types by category, with the column's type checked: search to filter, move through the list with the arrow keys, or type a parametric value such as `VARCHAR(255)` and press Return to use it as written. In the inspector, **Type** is a text field that suggests the same types as you type. The inspector shows **Expression** only once **Generated** is set. The cell reads the declared type and writes back what was typed. On PostgreSQL and PGlite the picker opens with a **User-Defined** group of enums, composites, domains and ranges from the schemas the sidebar's schema filter keeps and the table's own schema, each listed schema-qualified as `sales.status`. See [User-Defined Types](/features/user-defined-types).
 
 Which fields a column has is the driver's choice. **Comment** is there on most engines and writes the column comment. MySQL and MariaDB add **Charset**, **Collation**, and **On Update**; **On Update** selected on a `TIMESTAMP` or `DATETIME` column adds `ON UPDATE CURRENT_TIMESTAMP` at that column's own precision, so `TIMESTAMP(6)` gets `ON UPDATE CURRENT_TIMESTAMP(6)`.
 
@@ -84,7 +84,7 @@ On MySQL and MariaDB a nullable column declared without a default has `DEFAULT N
 
 Deselecting **Allow NULL**, or selecting **Primary Key**, clears a NULL default. A column you change so that it refuses NULL and defaults to NULL is reported before anything is saved.
 
-Auto-increment has its own **Auto Inc** field.
+Auto-increment has its own **Auto Increment** field.
 
 <Frame caption="Every Default cell carries the chevron that opens the list">
   <img className="block dark:hidden" src="/images/structure-default-picker.png" alt="Columns of a SQLite table, with a chevron on the right of every Default cell" />
@@ -295,7 +295,9 @@ A save is often several statements, run in order. Engines with transactional DDL
 
 ## Triggers tab
 
-Lists **Name**, **Timing** (BEFORE, AFTER, INSTEAD OF), **Event** (INSERT, UPDATE, DELETE), and **Enabled** where the engine reports it. Select one to read its `CREATE TRIGGER` statement from the catalog; **File > Save As…** saves it and **File > Open in New Query Tab** opens the statement in a query tab. **New Trigger**, **Edit**, and **Delete** sit in the action bar; the editor opens the trigger's real DDL, including the trigger function on PostgreSQL. Trigger changes run on their own connection, like a structure save. A materialized view or a system table cannot carry a trigger, so the tab has no action bar there.
+Lists **Name**, **Timing** (BEFORE, AFTER, INSTEAD OF), **Event** (INSERT, UPDATE, DELETE), and **Enabled** as a checkbox where the engine reports it. Select one to read its `CREATE TRIGGER` statement from the catalog; **File > Save As…** saves it and **File > Open in New Query Tab** opens the statement in a query tab. Click **+** under the list to write a new trigger, double-click a trigger or press `Return` to edit it, and click **−** to drop the selected one. The editor opens the trigger's real DDL, including the trigger function on PostgreSQL, and **Add Trigger** or **Done** stages the change.
+
+Trigger changes wait for **Save Changes** with the table's other changes, in the same bar: a new trigger is listed in green, an edited one in yellow, a dropped one struck through. **Review** shows their statements, and `Cmd+Z` and **Discard** take them back. Save runs the table's own changes first, then each trigger in the order you staged it, on its own connection like a structure save; a trigger the server refuses stays staged with the ones after it. A materialized view or a system table cannot carry a trigger, so the tab has no **+** or **−** there.
 
 <Info>
 Triggers are available for MySQL, MariaDB, PostgreSQL, SQLite, SQL Server, Oracle, libSQL, and Cloudflare D1; the tab is hidden elsewhere. Oracle does not return the trigger body, so the viewer and the editor start from the trigger header alone.
