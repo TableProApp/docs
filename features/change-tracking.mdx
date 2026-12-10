@@ -22,19 +22,21 @@ Double-click a cell, or press `Return` on it, and type. `Return` queues the edit
 
 | Column type | Editor |
 |---|---|
-| Date, time, datetime, timestamp | Calendar and time picker, or edit as text |
+| Date, time, datetime, timestamp | Date and time field with seconds, in the value's own time zone, or edit as text |
 | Foreign key | Searchable list of referenced values |
 | Boolean, `BIT`, `TINYINT(1)` | Checkbox, with a third state for nullable columns |
 | `ENUM` | Searchable value list |
 | `SET` (MySQL/MariaDB) | Multi-select checkboxes |
-| Array of a simple type (PostgreSQL) | Ordered list, one row per element |
+| Array of a simple type (PostgreSQL) | List to reorder by dragging, with **+** and **−**, NULL per element on its right-click menu, and **Text** for the literal |
 | `jsonb[]`, `json[]` (PostgreSQL) | Ordered list, the selected element in the [JSON viewer](/features/json-viewer) |
 | `vector`, `halfvec`, `sparsevec` (pgvector) | Element list with **Copy as JSON**, and **Edit as Text** for the literal |
 | `JSON`, `JSONB`, `BLOB`, binary | [Cell viewers](/features/json-viewer) |
 
+Each editor opens in a popover headed by the column, its type as the database names it and, for a date that carries an offset, the time zone it is edited in, such as **timestamptz, UTC+07:00**. **Done** (`Return`) queues the edit and **Cancel** (`Escape`) drops it. A popover whose value has a window, such as JSON, an image or long text, carries **Open in Window**, and dragging the popover off its cell opens the same window with the edit.
+
 <Frame caption="Type-specific cell editor">
-  <img className="block dark:hidden" src="/images/date-picker-editor.png" alt="Calendar popover over a shipped_on cell with Cancel and OK" />
-  <img className="hidden dark:block" src="/images/date-picker-editor-dark.png" alt="Calendar popover over a shipped_on cell with Cancel and OK" />
+  <img className="block dark:hidden" src="/images/date-picker-editor.png" alt="Popover over a happened_at cell headed timestamptz, UTC+07:00, with a date and time field and Cancel and Done" />
+  <img className="hidden dark:block" src="/images/date-picker-editor-dark.png" alt="Popover over a happened_at cell headed timestamptz, UTC+07:00, with a date and time field and Cancel and Done" />
 </Frame>
 
 Right-click an editable cell and open **Set Value**. Each item appears only where the column takes it:
@@ -44,7 +46,7 @@ Right-click an editable cell and open **Set Value**. Each item appears only wher
 - **Default** on a column the server fills in. SQLite, libSQL, Turso, Cloudflare D1, ClickHouse, Databend, Snowflake, Trino, Cassandra and ScyllaDB take it on a new row only.
 - The database's own date and time functions on a date or time column, such as `NOW()` on MySQL or `CURRENT_TIMESTAMP` on SQLite.
 - **Generate UUID** (version 4) and **Generate UUIDv7** (ordered by creation time) on a `uuid` or `uniqueidentifier` column, and on a text or binary column whose display format is UUID. A foreign key column and a Cassandra `timeuuid` column get neither.
-- **Set Cells to Value…** on any cell you could type into. Type the value once and click **Set**. It is read the way a typed value is, so an empty value stores NULL in a date or number column, and a function such as `NOW()` in a date or time column runs on the server.
+- **Set Cells to Value…** on any cell you could type into. The **Set Value** sheet says which cells it changes, as in **3 cells in “amount”**, and **Set to** picks a value, **No Value (NULL)**, **Default** or a UUID where the cells take them. A value is typed in the column's own editor when every cell is in one column: a date field for a date, a menu for an enum or a boolean, text otherwise. It is read the way a typed value is, so an empty value stores NULL in a date or number column, and a function such as `NOW()` in a date or time column runs on the server.
 
 Select several cells first to set all of them at once; Generate UUID gives each cell its own value. Whatever the count, one `Cmd+Z` undoes the whole command. With whole rows selected, the clicked column changes on every selected row. Cells that cannot take the value keep what they hold: **Set Cells to Value…** skips a column the server owns, a binary column and a deleted row, and says how many cells it sets before you confirm. **Data > Set Value** holds the same items for the focused cell or the selection, and [Settings > Keyboard](/features/keyboard-shortcuts#customizing-shortcuts) assigns them shortcuts.
 
@@ -58,7 +60,7 @@ On MongoDB, Firestore and the Firebase Realtime Database a document can lack a f
 - **Duplicate Row** (`Cmd+Shift+D`) on the right-click menu copies every selected row, as one undo step, and resets each copy's primary key and identity columns to `DEFAULT`, so the database assigns new ones. A UUID primary key the server does not fill gets a new UUID instead.
 - **Delete**: select rows by their row numbers (`Shift`-click for a range, `Cmd`-click for separate rows), or cells in them, and press `Delete` or `Forward Delete`, or choose **Data > Delete Rows**. They stay visible with a strikethrough, and saving asks "Delete 5 rows from customers?" before they go.
 - **Paste** (`Cmd+V`, or **Paste** on the right-click menu) inserts copied rows as new rows. A primary key the server fills, such as an identity, `AUTO_INCREMENT`, a default that calls a function like `nextval()` or `gen_random_uuid()`, or SQLite's `INTEGER PRIMARY KEY`, is reset to `DEFAULT`, a UUID primary key the server does not fill gets a new UUID per row, and any other pasted key is kept. Quoted CSV fields keep their spaces.
-- **Fill Column** on the header right-click menu writes one value, NULL, or a new UUID or UUIDv7 per row into every loaded row. It is absent on primary key columns and on columns the server owns.
+- **Fill Column…** on the header right-click menu opens the same **Set Value** sheet for every loaded row of the column, with one value, NULL, or a new UUID or UUIDv7 per row. It is absent on primary key columns and on columns the server owns.
 
 A new row starts at `DEFAULT` in every column the server fills in. That covers a column with a default expression, and an identity or `AUTO_INCREMENT` column, which carries no default of its own. The INSERT leaves those columns out, so the server assigns them.
 

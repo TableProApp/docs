@@ -43,15 +43,15 @@ Right-click the cell and choose **Open Value Editor**, or press `Option+Enter` o
 The popover has two modes. **Text** is syntax-highlighted and pretty-printed, and editable when the cell is. **Tree** is a collapsible outline with a search field. It never edits, but its rows and the text in them select and copy. Both keep your key order and exact number values, integers larger than JavaScript can represent included.
 
 <Frame caption="JSON editor popover with Text and Tree modes">
-  <img className="block dark:hidden" src="/images/json-editor-popover.png" alt="A product's specs JSON pretty-printed in the popover's Text mode, with Cancel and Save" />
-  <img className="hidden dark:block" src="/images/json-editor-popover-dark.png" alt="A product's specs JSON pretty-printed in the popover's Text mode, with Cancel and Save" />
+  <img className="block dark:hidden" src="/images/json-editor-popover.png" alt="A doc column's JSON pretty-printed in the popover's Text mode, headed doc and jsonb, with Open in Window, Cancel and Done" />
+  <img className="hidden dark:block" src="/images/json-editor-popover-dark.png" alt="A doc column's JSON pretty-printed in the popover's Text mode, headed doc and jsonb, with Open in Window, Cancel and Done" />
 </Frame>
 
-The mode you switch to becomes the default for the next value, which is the same preference as **Default JSON view** in [Settings > Data](/customization/data-settings#values). The pop-out button detaches the viewer into its own resizable window.
+The mode you switch to becomes the default for the next value, which is the same preference as **Default JSON view** in [Settings > Data](/customization/data-settings#values). **Open in Window** at the foot of the popover, or dragging the popover off its cell, opens the value in its own resizable window.
 
 ### Value windows
 
-**Open in Window**, the pop-out button, moves the value into a resizable window of its own, along with any edit the popover held. While the window holds an edit the grid does not have yet, its title bar reads **Edited**.
+**Open in Window**, or dragging the popover away from its cell, moves the value into a resizable window of its own, along with any edit the popover held. The window is titled by the column, with the table and row it came from under the title, such as **orders, row 3**, and **Text** and **Tree** sit in its toolbar. While the window holds an edit the grid does not have yet, its close button shows a dot, as a document window's does.
 
 | To | Do |
 |---|---|
@@ -59,11 +59,11 @@ The mode you switch to becomes the default for the next value, which is the same
 | Stage the edit and close | Close the window |
 | Drop the edit and close | `Escape` |
 
-A staged edit joins the [pending changes](/features/change-tracking) like any cell edit, and `Cmd+S` in the connection window saves it to the server. Text that is not valid JSON asks first: **Keep Anyway**, **Discard Changes** or **Cancel**.
+A staged edit joins the [pending changes](/features/change-tracking) like any cell edit, and `Cmd+S` in the connection window saves it to the server. Text that is not valid JSON asks first: **Keep as Text** (`Return`), **Cancel**, and, when you are closing the window, **Discard Changes**.
 
 The window follows its row through a refresh or a sort, by primary key, or on a table without one by the values the row held. Once the page no longer holds the row, the window reads **This row is no longer on the page**. The text stays readable, and **Copy Value** puts it on the clipboard; closing with an edit asks before dropping it.
 
-Opening a value and seeing it pretty-printed is not an edit: the row is marked changed only once you alter the content. **Save** commits a compact value, key order and numbers preserved, through the [change tracking](/features/change-tracking) queue. Text that is not valid JSON prompts first.
+Opening a value and seeing it pretty-printed is not an edit: the row is marked changed only once you alter the content. **Done** commits a compact value, key order and numbers preserved, through the [change tracking](/features/change-tracking) queue. Text that is not valid JSON asks the same question, without **Discard Changes**.
 
 A NULL or empty cell reads **Empty Value** in **Tree** mode. On an editable cell, switch to **Text** to enter JSON.
 
@@ -75,7 +75,7 @@ For part of a value, select its row, drag across the text or double-click a word
 
 **Copy Key** and **Copy Key Path** sit on the same menu. A path reads `$.user.emails[0]`. A key that is not a plain identifier is quoted, as in `$."content-type"`, the form SQLite, PostgreSQL, MariaDB and DuckDB read in a JSON path.
 
-`Escape` ends a text selection first, then clears the row selection. Pressed once more, it closes the popover and drops an edit you have not saved, as **Cancel** does. A click outside the popover keeps the edit, as **Save** does. JSON that does not parse keeps the popover open and says so in its footer until you fix it or cancel; closed by a save or a reload instead, it moves into a [value window](#value-windows) with the edit.
+`Escape` ends a text selection first, then clears the row selection. Pressed once more, it closes the popover and drops an edit you have not saved, as **Cancel** does. A click outside the popover keeps the edit, as **Done** does. JSON that does not parse keeps the popover open and says so in its footer until you fix it or cancel; closed by a save or a reload instead, it moves into a [value window](#value-windows) with the edit.
 
 ### Links and color swatches
 
@@ -140,13 +140,13 @@ A value that does not decode stays hex in the grid, and the viewer says where it
 
 ## Blob and hex
 
-A blob cell renders in the grid as compact hex (`0x48656C…`), unless its column reads as text. Click the chevron or double-click for the popover: a classic hex dump with offset, byte columns, and ASCII, plus an editable hex field under it on an editable table. That field takes spaced or continuous hex, with or without a `0x` prefix, and invalid hex disables **Save** and keeps the popover open on a click outside it.
+A blob cell renders in the grid as compact hex (`0x48656C…`), unless its column reads as text. Click the chevron or double-click for the popover, headed by the value's size in bytes. On an editable table it shows the bytes as hex to edit in place; that field takes spaced or continuous hex, with or without a `0x` prefix, and invalid hex disables **Done**, says why in the footer and keeps the popover open on a click outside it. Where the cell cannot take a change, or the value is too large to show whole, the popover shows a classic hex dump with offset, byte columns, and ASCII.
 
 Bytes that read as an image open on the picture instead, with **Hex** the second segment. The [image viewer](#image-viewer) covers that.
 
 ## Image viewer
 
-A cell whose content is an image opens on the drawing, with its stored form one segment away: **Hex** for a binary column, **Source** for SVG markup in a text column. The source stays editable wherever the cell is, and **Save** commits it through the same [change tracking](/features/change-tracking) queue as any other edit.
+A cell whose content is an image opens on the drawing, with its stored form one segment away: **Hex** for a binary column, **Source** for SVG markup in a text column. The source stays editable wherever the cell is, and **Done** commits it through the same [change tracking](/features/change-tracking) queue as any other edit.
 
 Detection reads the value, not the column, since the same PNG turns up in `BLOB`, `BYTEA` and `VARBINARY`, and SVG arrives as often in a text column as a binary one. PNG, JPEG, JPEG 2000, GIF, TIFF, BMP, ICO, WebP, HEIC, HEIF and AVIF are identified from their header; SVG from its root element, behind any byte order mark, XML declaration, comment or doctype. A PDF, a Photoshop file and a camera raw file are left as hex, since a database client that opened them as "the image in this cell" would be guessing. **Display As > Raw Value** on the column turns detection off.
 
@@ -155,7 +155,7 @@ Detection reads the value, not the column, since the same PNG turns up in `BLOB`
   <img className="hidden dark:block" src="/images/cell-image-viewer-dark.png" alt="A cell popover and the row inspector each drawing an SVG logo on a transparency checkerboard, both showing Image and Source segments" />
 </Frame>
 
-Transparency draws on a checkerboard. The footer names the format and, for a raster image, the stored pixel size, which is what the file holds rather than what fits the pane. **Copy Image** puts the drawing on the clipboard as an image; **Copy** on the cell itself still copies the stored value. The pop-out button opens a resizable window, read-only there.
+Transparency draws on a checkerboard. The footer names the format and, for a raster image, the stored pixel size, which is what the file holds rather than what fits the pane. **Copy Image** puts the drawing on the clipboard as an image; **Copy** on the cell itself still copies the stored value. **Open in Window** opens a resizable, read-only window with **Zoom In**, **Zoom Out**, **Actual Size**, **Zoom to Fit**, **Copy Image** and **Quick Look** in its toolbar.
 
 SVG rasterizes in a separate process that reads the markup and nothing else. It reaches no network and no file: an `<image href="https://…">`, an `@import`, an external entity and a `<script>` all draw as nothing. A document that cannot be drawn within three seconds is abandoned and the pane says so.
 
@@ -205,7 +205,7 @@ The hex editor shows the first 10 KB of a blob. Past that it reads **Truncated, 
 
 The text box, the JSON editor, the PHP viewer and the map each carry a drag handle under them. Dragging it sizes that field only. The size belongs to the column's name, so it holds on every row, in every result showing that column, and across a relaunch. A field you never dragged starts at its default height.
 
-**Open in Window** detaches a JSON, PHP, decoded binary or text value into its own resizable window; on an editable row, edits there stage the way a [value window](#value-windows) does and join the same pending changes as the field. An image and a map detach read-only. The text window's status bar counts the value's characters, as the Unicode code points `CHAR_LENGTH` counts, and its bytes in UTF-8, and warns when the value holds a bidirectional control that can reorder how the text reads. The expand button on a JSON, PHP, decoded binary, long text or geometry field grows it to fill the inspector's height with the other fields still listed around it, and the field stays expanded as you select other rows, until the result's columns change; click it again to shrink it back. Binary and image fields draw at a fixed height and carry no expand button, and neither does a geometry field stored as bytes, whose map still takes the drag handle.
+**Open in Window** on a field's menu opens a JSON, PHP, decoded binary or text value in its own resizable window, titled by the column with the table and row under the title; on an editable row, edits there stage the way a [value window](#value-windows) does and join the same pending changes as the field. An image and a map detach read-only. The text window's status bar counts the value's characters, as the Unicode code points `CHAR_LENGTH` counts, and its bytes in UTF-8, and warns when the value holds a bidirectional control that can reorder how the text reads. **Expand** on the menu of a JSON, PHP, decoded binary, long text or geometry field makes it taller with the other fields still listed around it, and the field stays expanded as you select other rows, until the result's columns change; **Collapse** shrinks it back. Image fields draw at a fixed height, and so does a geometry field stored as bytes.
 
 Every field carries a menu at its trailing edge, and right-clicking the field opens the same one. **Set NULL**, **Set DEFAULT**, **Set EMPTY**, **Generate UUID**, **Generate UUIDv7** and **SQL Functions** need an editable field and appear only where the column takes them, as in [Set Value](/features/change-tracking#editing-a-cell); `Ctrl+Option+N` and `Ctrl+Option+D` set NULL and DEFAULT from the keyboard. **Copy Value** is always there, and a read-only field keeps its text selectable. On a foreign key the menu adds **Go to** with the referenced table and value, which is also a link under the field: see [Inspector](/features/data-grid#inspector).
 
@@ -217,7 +217,7 @@ Select a row with a spatial column and its field opens on a map of that one valu
 
 **Text**, the other segment, holds the stored value in the editor it would otherwise have: the text box for WKT, the JSON editor for GeoJSON, the hex editor for WKB bytes. Edit it there and **Map** draws the edited value before any save. Typing never switches the segment. The segment picked last is the one the next geometry field opens on, remembered on this Mac.
 
-Drag the map to pan it; pinch, double-click or Cmd + scroll to zoom. A plain scroll moves the inspector. **Fit to Geometry** frames the value again, and **Open in Window** on the **Map** segment opens the map alone in a resizable window.
+Drag the map to pan it; pinch, double-click or Cmd + scroll to zoom. A plain scroll moves the inspector. **Fit to Geometry** frames the value again, and **Open in Window** on the field's menu, while it shows **Map**, opens the map alone in a resizable window with **Fit to Geometry** in its toolbar.
 
 The caption under the map names the geometry type and its SRID, adds the latitude and longitude of a single point, and counts any parts left out because the map could not place them.
 
