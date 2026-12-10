@@ -91,7 +91,7 @@ Under **Appearance**, at the end of **General**, **Icon** replaces the database 
 
 **Color** marks the connection in the connection list and its window. **Tags** and **Group** decide where it sits in the welcome window's tree.
 
-Type a tag's name in **Tags** and press `Return` to add it: known tags complete as you type, and a new name becomes a new gray tag. Select a tag and press `Delete` to remove it. The tag menu beside the field shows each tag's color, and holds **Create New Tag…** for a tag with a color of your choice and **Manage Tags** to delete one.
+Type a tag's name in **Tags** and press `Return` to add it: known tags complete as you type, and a new name becomes a new gray tag. Select a tag and press `Delete` to remove it. The tag menu beside the field checks the tags this connection has and shows each tag's color; **New Tag…** puts the cursor in the field. Click a tag's arrow for **Remove Tag**, **Color**, **Rename Tag…** and **Delete Tag…**, which removes it from every connection.
 
 ## Network
 
@@ -204,7 +204,7 @@ Below the startup sections, the **Advanced** tab holds these.
 | Field | Description |
 |-------|-------------|
 | Driver fields | Options only that driver has, such as MongoDB's **Replica Set**, in a section named after the database type |
-| **Attached Databases** | SQLite, DuckDB, and libSQL in Local File mode. More database files, attached on every connect. Each file is one row, and its circled-ellipsis menu holds **Change File…**, **Move Up**, **Move Down** and **Remove**. See [Attached databases](/databases/sqlite#attached-databases) |
+| **Attached Databases** | SQLite, DuckDB, and libSQL in Local File mode. More database files, attached on every connect. Each file is one row of a list: drag to reorder, double-click to rename, **+** and **−** to add and remove, and Control-click for **Change File…** and **Show in Finder**. See [Attached databases](/databases/sqlite#attached-databases) |
 | **Extensions** | SQLite, and libSQL in Local File mode. Libraries loaded into the database file on every connect, one row each with the same menu. See [Extensions](/databases/sqlite#extensions) |
 | **Connect Timeout** | Maximum seconds for the network transport and remote database to finish connecting. Empty uses 30 seconds; valid values are 1 to 600 |
 | **Query Timeout** | Override of **Settings > Connections** for this connection. Empty inherits the global value, which the empty field shows, such as **Global (60)**, or **No limit**; `0` means no limit. Only drivers that support query timeouts enforce it |

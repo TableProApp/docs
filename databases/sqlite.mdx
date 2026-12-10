@@ -51,7 +51,7 @@ Change the schema outside TablePro, such as a migration that adds a table, and t
 
 ## Attached databases
 
-A schema split across files, such as `app.db`, `auth.db` and `audit.db`, fits in one connection. Open the connection's **Advanced** tab, click **Attach Database…** under **Attached Databases**, and choose the other files. Each one is named after its file without the extension, so `auth.db` attaches as `auth`. Type over the name at the start of its row to change it; `main` and `temp` are taken. Each row's circled-ellipsis menu holds **Change File…**, **Move Up**, **Move Down** and **Remove**.
+A schema split across files, such as `app.db`, `auth.db` and `audit.db`, fits in one connection. Open the connection's **Advanced** tab, click **Attach Database…** under **Attached Databases**, and choose the other files. Each one is named after its file without the extension, so `auth.db` attaches as `auth`. Double-click a row, or Control-click it and choose **Rename**, to change its name; `main` and `temp` are taken. Drag rows to reorder them, select one and press **−** or `Delete` to remove it, and Control-click a row for **Change File…** and **Show in Finder**.
 
 ```sql
 SELECT u.email, e.action
@@ -84,7 +84,7 @@ A database built with sqlite-vec, SpatiaLite or another loadable extension canno
   <img className="hidden dark:block" src="/images/sqlite-extensions-dark.png" alt="Advanced pane of a SQLite connection. Under Extensions, mod_spatialite.dylib sits above vec0.dylib, each reading Default entry point, vec0.dylib warns No file at this path, and Add Extension… follows the list" />
 </Frame>
 
-The list loads in order every time the connection opens, Test Connection and reconnects included. When one extension needs another loaded first, reorder them with **Move Up** and **Move Down** in a row's circled-ellipsis menu, which also holds **Remove**. The first file that fails stops the connect, and the connection window names the file and the reason.
+The list loads in order every time the connection opens, Test Connection and reconnects included. When one extension needs another loaded first, drag it above the other in the list. Select a row and press **−** or `Delete` to remove it, or Control-click it for **Change File…** and **Show in Finder**. The first file that fails stops the connect, and the connection window names the file and the reason.
 
 Leave a row's **Entry Point** empty for most libraries, where it reads Default entry point: SQLite derives it from the file name, `sqlite3_vec_init` for `vec0.dylib`. Fill it in for a renamed file, or to call a second function the same library exports, such as sqlite-vec's `sqlite3_vec_numpy_init`.
 

@@ -9,7 +9,7 @@ Passwords stay in your Keychain, so every route here hands over a connection def
 
 | Route | Use it when | Passwords | Needs |
 |---|---|---|---|
-| `.tablepro` file | One-off, any number of connections | Only with **Include Credentials** | Nothing |
+| `.tablepro` file | One-off, any number of connections | Only with **Encrypt with Password** | Nothing |
 | `tablepro://` link | One connection, pasted into a chat | Never | Nothing |
 | [Linked Folder](#linked-folders) | A shared set has to stay current | Never | Pro |
 | [Team Catalog](#team-catalog) | Your team already shares a repo or a drive | Never | Team |
@@ -27,15 +27,15 @@ The file carries host and port, SSH and SSL configuration, color, icon, tags, th
   <img className="hidden dark:block" src="/images/connection-export-menu-dark.png" alt="Export connections" />
 </Frame>
 
-The export sheet adds these options:
+Export opens the save panel with these options under the file name:
 
 | Option | Default | Adds to the file |
 |---|---|---|
 | **Include Saved Queries** | On | The [saved queries](/features/favorites#saving-a-query) that belong to the exported connections, with their folders and keywords |
-| **Also include global saved queries** | Off | The saved queries every connection shows. Dimmed while **Include Saved Queries** is off |
-| **Include Credentials** | Off | Passwords and other secrets, under a passphrase. See [Encrypted export](#encrypted-export) |
+| **Also Include Global Saved Queries** | Off | The saved queries every connection shows. Dimmed while **Include Saved Queries** is off |
+| **Encrypt with Password** | Off | Passwords and other secrets, under a password you choose after **Export**. See [Encrypted export](#encrypted-export) |
 
-The saved query options appear only when there are saved queries to export, and they need no plan. Saved queries are written as readable text unless **Include Credentials** encrypts the file. Version history, [linked SQL folders](/features/favorites#linked-sql-folders) and Team Library queries are never exported.
+The saved query options appear only when there are saved queries to export, and they need no plan. Saved queries are written as readable text unless **Encrypt with Password** encrypts the file. Version history, [linked SQL folders](/features/favorites#linked-sql-folders) and Team Library queries are never exported.
 
 <Warning>
 **Copy Connection String** writes a database URL that carries the password in plain text, plus the SSH password when the connection tunnels. TablePro marks the clipboard item concealed, which keeps it out of the history of clipboard managers that follow that convention and out of nothing else. **Copy TablePro Link** carries no secrets.
@@ -45,7 +45,7 @@ The saved query options appear only when there are saved queries to export, and 
 
 <Info>Needs a [Pro plan](/features/licensing).</Info>
 
-Turn on **Include Credentials** in the export sheet and enter a passphrase of 8 characters or more. Credentials go out under AES-256-GCM, keyed from the passphrase with PBKDF2 at 600,000 iterations. Importing asks for the passphrase.
+Turn on **Encrypt with Password** in the save panel and click **Export**, then enter a password of 8 characters or more twice. Credentials go out under AES-256-GCM, keyed from the passphrase with PBKDF2 at 600,000 iterations. Importing asks for the passphrase.
 
 <Frame caption="Encrypted export">
   <img className="block dark:hidden" src="/images/connection-export-encrypted.png" alt="Encrypted export" />
