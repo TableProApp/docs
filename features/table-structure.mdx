@@ -1,6 +1,6 @@
 ---
 title: Table Structure
-description: Browse and edit columns, indexes, foreign keys, triggers, and DDL with a visual structure editor
+description: Browse and edit columns, indexes, foreign keys, triggers, privileges, and DDL with a visual structure editor
 ---
 
 import StagedUntilSave from "/snippets/staged-until-save.mdx";
@@ -14,7 +14,7 @@ This is a DDL editor with a grid in front of it. Rename a column, add an index, 
 
 Open a table and switch the result view to **Structure**, or right-click it in the sidebar and choose **Show Structure**.
 
-The switcher at the top reads **Columns**, **Indexes**, **Foreign Keys**, **Checks**, **Triggers**, **DDL**, and **Parts** (ClickHouse only). An item the engine has no concept of is hidden: ClickHouse has no Foreign Keys, Redis no Checks, Redshift no Triggers.
+The switcher at the top reads **Columns**, **Indexes**, **Foreign Keys**, **Checks**, **Triggers**, **Privileges** (PostgreSQL), **DDL**, and **Parts** (ClickHouse only). An item the engine has no concept of is hidden: ClickHouse has no Foreign Keys, Redis no Checks, Redshift no Triggers.
 
 ## Columns, indexes, foreign keys and check constraints
 
@@ -22,6 +22,7 @@ Each of the four shows its definitions in a table that fills the pane, with a co
 
 - The **Filter** field matches names, and a column's comment too, so `email` finds `eml_adr` when its comment reads Email address. Its text stays as you switch between the four.
 - Click a column header to sort by the one column.
+- A row keeps its number while the list is filtered or sorted: a column's number is its place in the table, so a filtered `billing_address` still reads 8. A filtered trigger list and a result filtered by value keep their numbers the same way.
 - A kind the server fails to read shows the error and **Try Again**, and the others load as usual. **Triggers** and **DDL** do the same.
 
 Each table shows the fields read at a glance. Columns hides **On Update**, **Auto Increment**, **Charset**, **Collation**, **Generated** and **Expression** until you show them, and Foreign Keys hides **Ref Schema**. Right-click a column header and choose **Show All Columns** to bring them in, or **Hide Column** to take one out. The choice holds for every table, and the inspector always shows every field.
@@ -303,9 +304,17 @@ Trigger changes wait for **Save Changes** with the table's other changes, in the
 Triggers are available for MySQL, MariaDB, PostgreSQL, SQLite, SQL Server, Oracle, libSQL, and Cloudflare D1; the tab is hidden elsewhere. Oracle does not return the trigger body, so the viewer and the editor start from the trigger header alone.
 </Info>
 
+## Privileges tab
+
+On PostgreSQL, lists who holds what on the table: **Grantee**, **Privileges**, **With Grant Option** and **Granted By**, one row per grant in the order the server keeps them, with a **Column** for a grant on one column. The owner's own privileges are a row too, and the inspector shows the **Owner** under **Metadata**.
+
+The tab is read-only. Right-click a role and choose **Show in Users & Roles**, double-click it, or choose **Database > Server > Show in Users & Roles** to open [Users & Roles](/features/users-roles) with that role and this table selected, where its grants are edited. `PUBLIC` and the built-in `pg_` roles have no entry there.
+
 ## DDL tab
 
-Read-only `CREATE TABLE` with syntax highlighting, line numbers and folding, and no toolbar of its own. **View > Zoom In** and **Zoom Out** after clicking the text change its size, **Edit > Copy** copies a selection, **File > Save As…** saves it as a `.sql` file, and **File > Open in New Query Tab** opens it in a query tab. On PostgreSQL the `CREATE SEQUENCE` and `CREATE TYPE … AS ENUM` statements the table depends on are prepended, so the script runs on an empty database, and the table's `COMMENT ON` statements follow it.
+Read-only `CREATE TABLE` with syntax highlighting, line numbers and folding, and no toolbar of its own. **View > Zoom In** and **Zoom Out** after clicking the text change its size, **Edit > Copy** copies a selection, **File > Save As…** saves it as a `.sql` file, and **File > Open in New Query Tab** opens it in a query tab. On PostgreSQL the `CREATE SEQUENCE` and `CREATE TYPE … AS ENUM` statements the table depends on are prepended under their own schema, so the script runs on an empty database. The rest follows `pg_dump`: named constraints, `ALTER TABLE … OWNER TO`, the table's comments and indexes, a `NOT VALID` check, row-level security and its policies, rules, the replica identity and column storage settings, the foreign keys, and the `GRANT` and `REVOKE` statements last.
+
+**View > Include Owner and Privileges** turns the owner and the grants on or off, for a copy to run on a server with other roles. It applies to **Show DDL** and **Copy DDL** too; a SQL export keeps its own options.
 
 Open the tab on a view and it carries that view's own `CREATE VIEW` or `CREATE MATERIALIZED VIEW` instead, the same statement **Show DDL** opens. A materialized view's indexes follow it.
 
