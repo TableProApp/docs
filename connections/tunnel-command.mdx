@@ -49,7 +49,7 @@ With **Instance ID**, **Target** takes an instance ID (`i-…`), a managed node 
 
 ### Where the tool comes from
 
-Both presets look the tool up on `PATH`, with `/usr/local/bin`, `/opt/homebrew/bin` and `~/.local/bin` added, because an app started from the Dock inherits a minimal `PATH` rather than your shell's. **Executable Path** overrides that with a full path.
+Both presets look the tool up on your login shell's `PATH`, then in Homebrew's folders and `~/.local/bin`, so they find what Terminal finds even when TablePro was opened from the Dock. **Executable Path** overrides that with a full path.
 
 An SSM session also needs the [Session Manager plugin](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html), which the AWS CLI finds the same way.
 
