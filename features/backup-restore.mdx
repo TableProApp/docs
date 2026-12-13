@@ -7,9 +7,9 @@ Most engines here need a command line tool that does not ship inside TablePro. I
 
 | Engine | Tools | Install | Dump file |
 |---|---|---|---|
-| PostgreSQL, Redshift | `pg_dump`, `pg_restore` | `brew install libpq && brew link --force libpq` | `.dump`, custom archive |
+| PostgreSQL, Redshift | `pg_dump`, `pg_restore` | `brew install libpq` | `.dump`, custom archive |
 | MySQL, MariaDB | `mysqldump`, `mysql` | `brew install mysql-client` | `.sql` |
-| MongoDB | `mongodump`, `mongorestore` | `brew install mongodb-database-tools` | `.archive`, gzipped |
+| MongoDB | `mongodump`, `mongorestore` | `brew install mongodb/brew/mongodb-database-tools` | `.archive`, gzipped |
 | SQLite, libSQL | `sqlite3` | `brew install sqlite` | `.sql` |
 | SQL Server | `sqlpackage` | [Download from Microsoft](https://learn.microsoft.com/sql/tools/sqlpackage/sqlpackage-download) | `.bacpac` |
 | DuckDB | none, the engine writes it | nothing to install | `.duckdb`, or a folder of Parquet |

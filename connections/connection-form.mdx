@@ -166,7 +166,7 @@ A statement that fails is logged and skipped, and the connection still opens.
 
 ### Connection scripts
 
-Put whatever has to happen before the database answers in **Pre-Connect Script**: a VPN profile coming up, `aws sso login`, a credential refresh. The script runs in `bash`, and a non-zero exit stops the connect with the script's standard error in the message. Homebrew's `/opt/homebrew/bin` and `/usr/local/bin` are on `PATH` even when TablePro was opened from the Dock.
+Put whatever has to happen before the database answers in **Pre-Connect Script**: a VPN profile coming up, `aws sso login`, a credential refresh. The script runs in `bash`, and a non-zero exit stops the connect with the script's standard error in the message. It gets your login shell's `PATH`, so it finds what Terminal finds, even when TablePro was opened from the Dock.
 
 Both scripts get the connection in their environment, so one script can serve every connection that needs it:
 
