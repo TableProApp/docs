@@ -52,7 +52,7 @@ The tab is named after the client until the client sets a title. The colors come
 |---|---|---|
 | **Encryption** at **Prefer** | `mariadb` | Use MySQL's `mysql`, or **Verify full** with the server's CA in **CA certificate** |
 | **Encryption** at **Verify full** | `redis-cli` | Use the SQL editor. **Require** opens the client, but checks no certificate |
-| A **TLS server name** other than **Host**, with encryption on | `mysql` and `mariadb`, except `localhost` on a socket; `psql` unless **Host** is an IP address | Put the certificate's name in **Host** |
+| A **TLS server name** other than **Host**, with encryption on | `mysql` and `mariadb`, except `localhost` on a socket; `psql` unless **Host** is an IP address | Use the SQL editor. For `psql`, the server's IP address in **Host** keeps the name |
 | A comma in **Host** | `psql` | The host or socket folder without a comma |
 
 **Prefer**, the default for MySQL and MariaDB connections, opens in `mysql`. A `mysql` that is MariaDB's client under another name is refused when it opens, and the tab names the mode. MariaDB's client checks the certificate even at **Require**, so a server with a private CA fails there.
