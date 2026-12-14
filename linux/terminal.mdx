@@ -12,7 +12,7 @@ import TerminalClients from "/snippets/terminal-clients.mdx";
 import TerminalPaste from "/snippets/terminal-paste.mdx";
 import TerminalClientPassword from "/snippets/terminal-client-password.mdx";
 
-The terminal needs a Linux beta newer than 0.1.0-beta.5, and the Flatpak build: the .deb and .rpm packages, from the PPA, COPR and GitHub Releases, are built without it for now, and their Preferences have no Terminal group. [Install the Flatpak](/linux/install#other-distributions) to use it.
+The terminal needs a Linux beta newer than 0.1.0-beta.5. Of the published packages, only the Flatpak has it for now: the .deb and .rpm, from the PPA, COPR and GitHub Releases, are built without it, and their Preferences have no Terminal group. [Install the Flatpak](/linux/install#other-distributions) to use it, or build from source.
 
 <Info>
 The macOS app has the terminal too: see [Terminal](/features/terminal). The Windows app gets it later.
@@ -24,7 +24,7 @@ Turn on **Preferences > General > Terminal Tabs**. It is off by default. That ad
 
 ## Open a shell
 
-Choose **New Terminal Tab** in the session menu, or press `` Ctrl+` ``. Your login shell starts in your home folder and reads its startup files. The tab takes the title the shell sets, and a bell in a tab you are not looking at marks that tab.
+With a connection open in the window, choose **New Terminal Tab** in the session menu, or press `` Ctrl+` ``. Your login shell starts in your home folder and reads its startup files. The tab takes the title the shell sets, and a bell in a tab you are not looking at marks that tab.
 
 <Frame caption="The session's sidebar stays beside the shell">
   <img className="block dark:hidden" src="/images/linux-terminal.png" alt="A terminal tab beside a SQLite session's sidebar: sqlite3 -box lists three rows of an orders table, then echo prints Vietnamese and Japanese text" />
@@ -110,7 +110,7 @@ The shell and the clients run on the host, outside the sandbox, with your host a
 
 ## Limits
 
-- Links a program marks as OSC 8 hyperlinks do not open. Select the address and copy it.
+- Links a program marks as OSC 8 hyperlinks do not open. Where the program prints the address itself, select and copy it.
 - Right-to-left text is drawn in the order it is stored.
 
 ## Accessibility
