@@ -7,7 +7,6 @@ tag: "Beta"
 import LinuxTerminalKeys from "/snippets/linux-terminal-keys.mdx";
 import TerminalClear from "/snippets/terminal-clear.mdx";
 import TerminalClients from "/snippets/terminal-clients.mdx";
-import TerminalMariadbTls from "/snippets/terminal-mariadb-tls.mdx";
 import TerminalPaste from "/snippets/terminal-paste.mdx";
 import TerminalClientPassword from "/snippets/terminal-client-password.mdx";
 
@@ -51,11 +50,9 @@ The tab is named after the client until the client sets a title. The colors come
 | A **TLS server name** other than **Host**, with encryption on | `mysql` and `mariadb`, except `localhost` on a socket; `psql` unless **Host** is an IP address | Use the SQL editor. For `psql`, the server's IP address in **Host** keeps the name |
 | A comma in **Host** | `psql` | The host or socket folder without a comma |
 
-**Prefer**, the default for MySQL and MariaDB connections, opens in `mysql`. A `mysql` that is MariaDB's client under another name is refused when it opens, and the tab names the mode.
+**Prefer**, the default for MySQL and MariaDB connections, opens in `mysql`. A `mysql` that is MariaDB's client under another name is refused when it opens, and the tab names the mode: change the setting as the table's first row says.
 
-<TerminalMariadbTls />
-
-At **Confirm Writes**, opening a client counts as one write: a question such as **Open psql?** asks once. Nothing the client runs is checked against Safe Mode afterwards, whatever level the connection moves to later: close its tab to stop it.
+At **Confirm Writes**, opening a client counts as one write: a question such as **Open psql?** asks once, and nothing the client runs afterwards is checked against Safe Mode. Moving the connection to or from **Read-Only** reconnects it and closes its terminal tabs, so let a client's work finish first.
 
 ### The password
 
