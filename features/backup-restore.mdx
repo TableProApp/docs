@@ -18,7 +18,9 @@ MariaDB 11.0 renamed its clients, so `mariadb-dump` and `mariadb` are accepted i
 
 The lookup takes the first executable in an absolute `PATH` folder, then checks standard tool folders such as `/usr/local/bin` and `/opt/homebrew/bin`. It also checks `/usr/local/mysql/bin` and Postgres.app's latest version. Empty and relative `PATH` entries are skipped. That path decides which client version does the work.
 
-On PostgreSQL that match is checked against the server first, for both directions. `pg_dump` and `pg_restore` refuse a server newer than themselves, 15 and later refuse servers older than 9.2, and TablePro names the database with `-d`, which arrived in 9.3. When the first match cannot reach the server, the newest one that can is taken from the Homebrew `postgresql@…` and `libpq` installs, every Postgres.app version, and `/Library/PostgreSQL`. When none can, the run stops before it starts and names the version to install: PostgreSQL 9.1 needs `pg_dump` 9.3 to 14, so `brew install postgresql@14`. A binary that does not answer `--version` is used anyway.
+On PostgreSQL a backup's match is checked against the server first. `pg_dump` refuses a server newer than itself, 15 and later refuse servers older than 9.2, and TablePro names the database with `-d`, which arrived in 9.3. When the first match cannot reach the server, the newest one that can is taken from the Homebrew `postgresql@…` and `libpq` installs, every Postgres.app version, and `/Library/PostgreSQL`. When none can, the run stops before it starts and names the version to install: PostgreSQL 9.1 needs `pg_dump` 9.3 to 14, so `brew install postgresql@14`.
+
+A restore takes the `pg_restore` of the server's own major release instead, the newest minor first: a newer release sets session settings the server may not know, such as `transaction_timeout` from 17. When none is installed or it cannot read the dump, the closest newer one that does is taken, never one older than a server from PostgreSQL 10, since it may not leave out every kind of replication object that server has. On Redshift, or when the server's version is unknown, the newest one from 10 on that reads the dump is taken. `pg_restore` reads no dump written by a newer `pg_dump` than itself: a dump from `pg_dump` 17 or 18 needs `pg_restore` 17 or later, one from 16 needs 16, and one from 12 to 15 needs 12. A binary that does not answer `--version` is used anyway.
 
 DuckDB is the exception: its dump is a statement the engine already in front of TablePro runs, over the connection that is already open.
 
@@ -82,7 +84,7 @@ Each database runs on its own. A failure stops that one and the run carries on, 
   <Step title="Pick the target database">
     Engines with more than one database pick it in **Restore Into**. SQLite and DuckDB reach exactly one, so the sheet names it.
 
-    `pg_restore` runs with `--no-owner --no-acl`, so the connection user ends up owning the restored objects. `mongorestore` is scoped with `--nsInclude` to the database picked.
+    `pg_restore` runs with `--no-owner --no-acl --no-tablespaces`, so the connection user ends up owning the restored objects, in the database's default tablespace. It also runs with `--no-publications --no-subscriptions`, unless `pg_restore` is older than 10: the dump's logical replication setup is left out, and a publication the database already has, such as Debezium's `dbz_publication`, stays as it is. `mongorestore` is scoped with `--nsInclude` to the database picked.
   </Step>
   <Step title="Confirm">
     Read what the restore does to the objects already in the database, then click **Restore**. Each engine does something different: [Objects already in the database](#objects-already-in-the-database).
