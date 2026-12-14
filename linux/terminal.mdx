@@ -6,6 +6,8 @@ tag: "Beta"
 
 import LinuxTerminalKeys from "/snippets/linux-terminal-keys.mdx";
 import TerminalClear from "/snippets/terminal-clear.mdx";
+import TerminalClientTls from "/snippets/terminal-client-tls.mdx";
+import TerminalHangup from "/snippets/terminal-hangup.mdx";
 import TerminalClients from "/snippets/terminal-clients.mdx";
 import TerminalPaste from "/snippets/terminal-paste.mdx";
 import TerminalClientPassword from "/snippets/terminal-client-password.mdx";
@@ -50,7 +52,7 @@ The tab is named after the client until the client sets a title. The colors come
 | A **TLS server name** other than **Host**, with encryption on | `mysql` and `mariadb`, except `localhost` on a socket; `psql` unless **Host** is an IP address | Use the SQL editor. For `psql`, the server's IP address in **Host** keeps the name |
 | A comma in **Host** | `psql` | The host or socket folder without a comma |
 
-**Prefer**, the default for MySQL and MariaDB connections, opens in `mysql`. A `mysql` that is MariaDB's client under another name is refused when it opens, and the tab names the mode: change the setting as the table's first row says.
+**Prefer**, the default for MySQL and MariaDB connections over the network, opens in `mysql`. A `mysql` that is MariaDB's client under another name is refused when it opens, and the tab names the mode: change the setting as the table's first row says.
 
 At **Confirm Writes**, opening a client counts as one write: a question such as **Open psql?** asks once, and nothing the client runs afterwards is checked against Safe Mode. Moving the connection to or from **Read-Only** reconnects it and closes its terminal tabs, so let a client's work finish first.
 
@@ -65,6 +67,8 @@ The client gets the password the keyring holds for the connection, read without 
 At **Verify full**, the client checks the server's certificate against the system's trusted roots plus the connection's **CA certificate**, the same roots the connection checks against. `SSL_CERT_FILE` and `SSL_CERT_DIR` count for both. In the Flatpak those roots are the runtime's, so a CA installed only on the host needs its file in **CA certificate**.
 
 The MySQL and MariaDB driver also trusts the public roots built into the app, which the client does not get. A server whose root is missing from the system's store connects in the editor and fails in the client: choose its CA file in **CA certificate**.
+
+<TerminalClientTls />
 
 ## Keys
 
@@ -91,7 +95,9 @@ The MySQL and MariaDB driver also trusts the public roots built into the app, wh
 
 The last screen stays readable under a banner, such as **The program exited with code 1**, with **Reopen**. It starts the shell again, or opens the connection's client again with the same checks and a fresh client lookup. When a session goes offline or fails, its clients end and the banner says **The connection was lost**; a reconnect in progress leaves them running.
 
-Closing a terminal tab ends its program without asking, as closing any terminal window does, and a client's open transaction rolls back. Turning the module off and quitting do the same to every tab, so let a long job finish first. A job detached from the terminal, such as one started with `nohup` or `setsid`, can outlive its tab. A terminal tab is never saved, and **Reopen Closed Tab** skips it.
+<TerminalHangup />
+
+Closing a tab does not ask first, and a client's open transaction rolls back. A terminal tab is never saved, and **Reopen Closed Tab** skips it.
 
 ## Flatpak
 

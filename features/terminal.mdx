@@ -4,6 +4,8 @@ description: Open your login shell in a tab, or a connection in its own command-
 ---
 
 import TerminalClear from "/snippets/terminal-clear.mdx";
+import TerminalClientTls from "/snippets/terminal-client-tls.mdx";
+import TerminalHangup from "/snippets/terminal-hangup.mdx";
 import TerminalClients from "/snippets/terminal-clients.mdx";
 import TerminalPaste from "/snippets/terminal-paste.mdx";
 import TerminalClientPassword from "/snippets/terminal-client-password.mdx";
@@ -72,6 +74,8 @@ In **Verify CA** and **Verify Identity** the client checks the server's certific
 
 The Mac's roots reach the client as a copy made at most a minute before, so a trust change in Keychain Access can take a minute to apply. The copy carries no setting limited to some hosts: a root trusted for some hosts only is left out, and one distrusted for some hosts is distrusted for all. The revocation checks macOS runs do not apply to the client. To require one issuer, choose its CA file in the connection's SSL/TLS settings; when nothing applies, the open is refused with the mode named.
 
+<TerminalClientTls />
+
 ## Keys
 
 - A chord an enabled menu command uses stays the app's, such as Copy, Paste, Find, Close Tab and Clear to Start. Any other Control or Command chord goes to the program, `Ctrl+C` and `Ctrl+R` included.
@@ -101,7 +105,9 @@ Command-click a link to open it. A link is text the program marks as one, an OSC
 
 The tab says which program ended, with its exit code and the last line it printed. **Reopen** starts it again in the same tab, with the same checks. When the connection closes, its clients end with it.
 
-Closing a tab, turning the module off and quitting end the programs in them, as closing any terminal window does, so let a long job finish first. A job detached from the terminal, such as one started with `nohup` or `setsid`, can outlive its tab. A terminal tab is never saved, and nothing comes back at the next launch.
+<TerminalHangup />
+
+A terminal tab is never saved, and nothing comes back at the next launch.
 
 ## Accessibility
 
