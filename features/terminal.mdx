@@ -19,17 +19,17 @@ Choose **File > New Terminal Tab** (`Ctrl+Cmd+T`). Your login shell starts in yo
 
 ## Open a connection in its client
 
-On a connected connection, choose the **Open in** command in the **Database** menu. It names the client the connection opens in:
+On a connected connection, choose the **Open in** command in the **Database** menu, such as **Open in psql**. It names the first client in this order that keeps the connection's settings:
 
-| Engine | Command | Looked for, in order |
-|---|---|---|
-| PostgreSQL | **Open in psql** | `psql` |
-| MySQL | **Open in mysql** | `mysql`, then `mariadb` |
-| MariaDB | **Open in mariadb** | `mariadb`, then `mysql` |
-| SQLite | **Open in sqlite3** | `sqlite3` |
-| Redis | **Open in redis-cli** | `redis-cli` |
+| Engine | Clients, in order |
+|---|---|
+| PostgreSQL | `psql` |
+| MySQL | `mysql`, then `mariadb` |
+| MariaDB | `mariadb`, then `mysql` |
+| SQLite | `sqlite3` |
+| Redis | `redis-cli` |
 
-A MySQL connection to a server that reports itself as MariaDB looks for `mariadb` first. The command reads **Open in Command-Line Client**, dimmed, while the connection is not connected, for Redis Sentinel and Cluster, and when no client can keep the connection's settings, such as its TLS mode.
+A MySQL connection to a server that reports itself as MariaDB takes the MariaDB order. At **Preferred**, the default for both, `mariadb` is skipped, so the command reads **Open in mysql**. The command reads **Open in Command-Line Client**, dimmed, while the connection is not connected, for Redis Sentinel and Cluster, and when no client can keep the connection's settings, such as its TLS mode.
 
 <Frame caption="sqlite3 lists a database's tables and shows a query's rows">
   <img className="block dark:hidden" src="/images/terminal-sqlite3.png" alt="A terminal tab running sqlite3: the version banner, .tables listing album, artist and track, and a SELECT on artist drawn as a box table with three rows" />
@@ -51,7 +51,7 @@ These are checked before anything is read from the Keychain:
 | `mariadb` | **Preferred** |
 | `redis-cli` | **Preferred**, **Verify Identity** |
 
-`psql` and `mysql` keep every mode, so a MySQL or MariaDB connection at **Preferred** opens in MySQL's `mysql`. A `mysql` that is MariaDB's client under another name is refused there: install MySQL's client, or change the connection's **SSL Mode**.
+`psql` and `mysql` keep every mode. A `mysql` that is MariaDB's client under another name is refused at **Preferred**: install MySQL's client, or set **SSL Mode** to **Required (skip verify)** or a verifying mode.
 
 ### Safe Mode asks once
 
@@ -65,11 +65,13 @@ A password source, a Vault role and an IAM token are not run for the client. Wit
 
 ### TLS and trusted roots
 
-In **Verify CA** and **Verify Identity** the client checks the server's certificate against the first of these that exists:
+In **Verify CA** and **Verify Identity** the client checks the server's certificate against the first of these that applies:
 
-1. The connection's **CA Certificate**.
-2. For `psql`, the root file libpq reads by default: the file `PGSSLROOTCERT` names by an absolute path, else `~/.postgresql/root.crt`. `PGSSLROOTCERT=system` skips to the Mac's roots.
-3. The roots this Mac trusts, with the trust settings Keychain Access shows, written to a folder only your account can open and removed when the client exits.
+1. The CA certificate file in the connection's [SSL/TLS settings](/connections/ssl).
+2. For `psql`, the root file libpq reads by default. A `PGSSLROOTCERT` in TablePro's environment decides it: an absolute path to an existing file is used, `system` means the Mac's roots, and any other value leaves `psql` no roots, so the open is refused. Without the variable, `~/.postgresql/root.crt` is used when it exists.
+3. The roots this Mac trusts, with the trust settings Keychain Access shows. `psql` gets them only in **Verify Identity** over TCP. They are written to a folder only your account can open and removed when the client exits.
+
+When none applies, the open is refused with the mode named: choose the server's CA file in the connection's SSL/TLS settings.
 
 ## Keys
 

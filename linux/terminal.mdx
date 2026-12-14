@@ -4,6 +4,8 @@ description: Run your shell, or open a connection in its own command-line client
 tag: "Beta"
 ---
 
+import LinuxTerminalKeys from "/snippets/linux-terminal-keys.mdx";
+
 The terminal ships in the Flatpak build only for now. The .deb and .rpm packages, from the PPA, COPR and GitHub Releases, are built without it, and their Preferences have no Terminal group. [Install the Flatpak](/linux/install#other-distributions) to use it.
 
 <Info>
@@ -41,16 +43,16 @@ The tab is named after the client until the client sets a title. The colors come
 
 ### What stops it
 
-**Open in Command-Line Client** is dimmed when the session in front has no client to offer. That is the case at **Read-Only** [Safe Mode](/linux/connect#options), since a client can run any statement, and through an SSH tunnel, since the client dials the server itself: use the SQL editor there. It is also the case when every client refuses a setting:
+**Open in Command-Line Client** is dimmed when the session in front has no client to offer: at **Read-Only** [Safe Mode](/linux/connect#options), since a client can run any statement; through an SSH tunnel, since the client dials the server itself; and when every client refuses one of the connection's settings. Use the SQL editor on those connections.
 
-| Setting | Clients that refuse it | What to change |
+| Setting | Refused by | What to change |
 |---|---|---|
 | **Encryption** at **Prefer** | `mariadb` | **Require** or **Verify full**, or use MySQL's `mysql` |
-| **Encryption** at **Verify full** | `redis-cli` | **Require** |
-| A **TLS server name** | `mysql` and `mariadb`, and `psql` unless **Host** is an IP address | Put the certificate's name in **Host** |
+| **Encryption** at **Verify full** | `redis-cli` | Use the SQL editor. **Require** opens the client, but checks no certificate |
+| A **TLS server name** other than **Host**, with encryption on | `mysql` and `mariadb`, except `localhost` on a socket; `psql` unless **Host** is an IP address | Put the certificate's name in **Host** |
 | A comma in **Host** | `psql` | The host or socket folder without a comma |
 
-**Prefer** is the default for MySQL and MariaDB connections, so those open in `mysql`. A `mysql` that is MariaDB's client under another name is refused when it opens, and the tab names the mode.
+**Prefer**, the default for MySQL and MariaDB connections, opens in `mysql`. A `mysql` that is MariaDB's client under another name is refused when it opens, and the tab names the mode.
 
 At **Confirm Writes**, opening a client counts as one write: a question such as **Open psql?** asks once, and nothing the client runs afterwards is confirmed. A level changed to **Read-Only** while the client starts stops it.
 
@@ -66,14 +68,7 @@ The MySQL and MariaDB driver also trusts the public roots built into the app, wh
 
 ## Keys
 
-| Action | Shortcut |
-|---|---|
-| Copy | `Ctrl+Shift+C` |
-| Paste | `Ctrl+Shift+V` or `Shift+Insert` |
-| Paste the selection | Middle click |
-| Select all | `Ctrl+Shift+A` |
-| Find | `Ctrl+Shift+F` |
-| Show the terminal's menu | `Menu` or `Shift+F10` |
+<LinuxTerminalKeys />
 
 `Ctrl` with a letter goes to the program while the terminal has focus, `Ctrl+T`, `Ctrl+W` and `Ctrl+E` included; the menus still run those commands. `Ctrl+Q` still quits, and the tab keys, such as `Ctrl+Page Down` and `Alt+1`, still switch tabs. Input methods compose at the cursor.
 
@@ -91,7 +86,7 @@ The MySQL and MariaDB driver also trusts the public roots built into the app, wh
 
 ## When the program ends
 
-The last screen stays readable under a banner, such as **The program exited with code 1**, with **Reopen**, which runs the same program again with the same checks. When a session goes offline or fails, its clients end and the banner says **The connection was lost**; a reconnect in progress leaves them running.
+The last screen stays readable under a banner, such as **The program exited with code 1**, with **Reopen**. It starts the shell again, or opens the connection's client again with the same checks and a fresh client lookup. When a session goes offline or fails, its clients end and the banner says **The connection was lost**; a reconnect in progress leaves them running.
 
 Closing a terminal tab ends its program without asking, and a client's open transaction rolls back. A terminal tab is never saved, and **Reopen Closed Tab** skips it.
 
@@ -100,7 +95,7 @@ Closing a terminal tab ends its program without asking, and a client's open tran
 The shell and the clients run on the host, outside the sandbox, with your host account's login environment, so they see the tools installed on the host. The terminal itself stays in the sandbox.
 
 - The Flatpak's permissions include `--talk-name=org.freedesktop.Flatpak` for this. With it, the app can run any command on the host as you, so the sandbox no longer limits that.
-- To take the access away, run `flatpak override --user --no-talk-name=org.freedesktop.Flatpak app.tablepro.TablePro`. A terminal tab then shows **No Access to the Host** and starts nothing. To give it back, run the same command with `--talk-name`, then quit and start the app again.
+- To take the access away, run `flatpak override --user --no-talk-name=org.freedesktop.Flatpak app.tablepro.TablePro`, then quit and start the app again: a running app keeps the access it started with. A terminal tab then shows **No Access to the Host** and starts nothing. To give it back, run the same command with `--talk-name`, then quit and start the app again.
 - A file the client opens, such as a SQLite database or a TLS file, has to be where the host sees it at the same path: your home folder, `/media`, `/run/media`, `/mnt`, or a file picked in a file chooser. Sockets work from `/run/postgresql` and `/run/mysqld`.
 - `tty` prints `not a tty`, so a startup file that sets `GPG_TTY=$(tty)` breaks a text pinentry. Use a graphical pinentry.
 
