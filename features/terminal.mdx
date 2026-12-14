@@ -72,7 +72,7 @@ In **Verify CA** and **Verify Identity** the client checks the server's certific
 2. For `psql`, the root file libpq reads by default. A non-empty `PGSSLROOTCERT` in TablePro's environment decides it: an absolute path to an existing file is used, `system` means the Mac's roots, and any other value leaves `psql` no roots, so the open is refused. Unset or empty, `~/.postgresql/root.crt` is used when it exists.
 3. The roots this Mac trusts, your own and your organization's trust settings included, written to a folder only your account can open and removed when the client exits. `psql` gets them only in **Verify Identity** over TCP.
 
-The Mac's roots reach the client as a copy made at most a minute before, so a trust change in Keychain Access can take a minute to apply. The copy carries no setting limited to some hosts: a root trusted for some hosts only is left out, and one distrusted for some hosts is distrusted for all. The revocation checks macOS runs do not apply to the client. To require one issuer, choose its CA file in the connection's SSL/TLS settings; when nothing applies, the open is refused with the mode named.
+The Mac's roots reach the client as a copy made at most a minute before it opens. A trust change in Keychain Access reaches a client opened a minute later; one already open keeps its copy, so open it again. The copy carries no setting limited to some hosts: a root trusted for some hosts only is left out, and one distrusted for some hosts is distrusted for all. The revocation checks macOS runs do not apply to the client. To require one issuer, choose its CA file in the connection's SSL/TLS settings; when nothing applies, the open is refused with the mode named.
 
 <TerminalClientTls />
 
