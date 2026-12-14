@@ -6,6 +6,8 @@ tag: "Beta"
 
 import LinuxTerminalKeys from "/snippets/linux-terminal-keys.mdx";
 import TerminalClear from "/snippets/terminal-clear.mdx";
+import TerminalClients from "/snippets/terminal-clients.mdx";
+import TerminalMariadbTls from "/snippets/terminal-mariadb-tls.mdx";
 import TerminalPaste from "/snippets/terminal-paste.mdx";
 import TerminalClientPassword from "/snippets/terminal-client-password.mdx";
 
@@ -32,13 +34,7 @@ Choose **New Terminal Tab** in the session menu, or press `` Ctrl+` ``. Your log
 
 Choose **Open in Command-Line Client** in the session menu. The client opens on the session in front, signed in as its connection, on the session's database:
 
-| Engine | Looked for, in order |
-|---|---|
-| PostgreSQL | `psql` |
-| MySQL | `mysql`, then `mariadb` |
-| MariaDB | `mariadb`, then `mysql` |
-| SQLite | `sqlite3` |
-| Redis | `redis-cli` |
+<TerminalClients />
 
 The server's own name decides between MySQL and MariaDB. The client is looked up on your login shell's `PATH`, then in the system's folders and `~/.local/bin`; in the Flatpak, on the host's `PATH`. When none is found, install one, or add its folder to `PATH` in your shell's startup file.
 
@@ -56,6 +52,8 @@ The tab is named after the client until the client sets a title. The colors come
 | A comma in **Host** | `psql` | The host or socket folder without a comma |
 
 **Prefer**, the default for MySQL and MariaDB connections, opens in `mysql`. A `mysql` that is MariaDB's client under another name is refused when it opens, and the tab names the mode.
+
+<TerminalMariadbTls />
 
 At **Confirm Writes**, opening a client counts as one write: a question such as **Open psql?** asks once. Nothing the client runs is checked against Safe Mode afterwards, whatever level the connection moves to later: close its tab to stop it.
 
@@ -80,7 +78,7 @@ The MySQL and MariaDB driver also trusts the public roots built into the app, wh
 ## Select, copy and paste
 
 - Drag to select, double-click for a word, triple-click for a line. A single click clears the selection. Hold `Alt` while dragging for a rectangle, and `Shift` to select in a program that uses the mouse.
-- What you select is the primary selection, which a middle click pastes anywhere.
+- What you select is the primary selection, which a middle click pastes anywhere. In a program that uses the mouse, hold `Shift` while you middle-click.
 
 <TerminalPaste />
 

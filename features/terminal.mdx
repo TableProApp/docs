@@ -4,6 +4,8 @@ description: Open your login shell in a tab, or a connection in its own command-
 ---
 
 import TerminalClear from "/snippets/terminal-clear.mdx";
+import TerminalClients from "/snippets/terminal-clients.mdx";
+import TerminalMariadbTls from "/snippets/terminal-mariadb-tls.mdx";
 import TerminalPaste from "/snippets/terminal-paste.mdx";
 import TerminalClientPassword from "/snippets/terminal-client-password.mdx";
 
@@ -25,13 +27,7 @@ Choose **File > New Terminal Tab** (`Ctrl+Cmd+T`). Your login shell starts in yo
 
 On a connected connection, choose the **Open in** command in the **Database** menu, such as **Open in psql**. It names the first client in this order that keeps the connection's settings:
 
-| Engine | Clients, in order |
-|---|---|
-| PostgreSQL | `psql` |
-| MySQL | `mysql`, then `mariadb` |
-| MariaDB | `mariadb`, then `mysql` |
-| SQLite | `sqlite3` |
-| Redis | `redis-cli` |
+<TerminalClients />
 
 A MySQL connection to a server that reports itself as MariaDB takes the MariaDB order. At **Preferred**, the default for both, `mariadb` is skipped, so the command reads **Open in mysql**. The command reads **Open in Command-Line Client**, dimmed, while the connection is not connected, for Redis Sentinel and Cluster, and when no client can keep the connection's settings, such as its TLS mode.
 
@@ -50,6 +46,8 @@ A client that cannot keep the connection's TLS mode is skipped, and the command 
 |---|---|
 | `mariadb` | **Preferred** |
 | `redis-cli` | **Preferred**, **Verify Identity** |
+
+<TerminalMariadbTls />
 
 With the command enabled, these stop the open with an alert, before anything is read from the Keychain:
 
