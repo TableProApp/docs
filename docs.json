@@ -478,6 +478,7 @@
               "linux/connect",
               "linux/sql-editor",
               "linux/data-grid",
+              "linux/terminal",
               "linux/company-server",
               "linux/command-line",
               "linux/keyboard-shortcuts",

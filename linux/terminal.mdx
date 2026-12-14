@@ -1,0 +1,118 @@
+---
+title: Terminal
+description: Run your shell, or open a connection in its own command-line client, in a tab of TablePro for Linux
+tag: "Beta"
+---
+
+import LinuxTerminalKeys from "/snippets/linux-terminal-keys.mdx";
+import TerminalClear from "/snippets/terminal-clear.mdx";
+import TerminalClientTls from "/snippets/terminal-client-tls.mdx";
+import TerminalHangup from "/snippets/terminal-hangup.mdx";
+import TerminalClients from "/snippets/terminal-clients.mdx";
+import TerminalPaste from "/snippets/terminal-paste.mdx";
+import TerminalClientPassword from "/snippets/terminal-client-password.mdx";
+
+The terminal needs a Linux beta newer than 0.1.0-beta.5. Of the published packages, only the Flatpak has it for now: the .deb and .rpm, from the PPA, COPR and GitHub Releases, are built without it, and their Preferences have no Terminal group. [Install the Flatpak](/linux/install#other-distributions) once such a beta is out, or build from source until then.
+
+<Info>
+The macOS app has the terminal too: see [Terminal](/features/terminal). The Windows app gets it later.
+</Info>
+
+## Turn it on
+
+Turn on **Preferences > General > Terminal Tabs**. It is off by default. That adds **New Terminal Tab** and **Open in Command-Line Client** to the session menu, the three-dot button at the end of the header bar, and turns on `` Ctrl+` ``. Turning it off closes every terminal tab.
+
+## Open a shell
+
+With a connection open in the window, choose **New Terminal Tab** in the session menu, or press `` Ctrl+` ``. Your login shell starts in your home folder and reads its startup files. The tab takes the title the shell sets, and a bell in a tab you are not looking at marks that tab.
+
+<Frame caption="The session's sidebar stays beside the shell">
+  <img className="block dark:hidden" src="/images/linux-terminal.png" alt="A terminal tab beside a SQLite session's sidebar: sqlite3 -box lists three rows of an orders table, then echo prints Vietnamese and Japanese text" />
+  <img className="hidden dark:block" src="/images/linux-terminal-dark.png" alt="A terminal tab beside a SQLite session's sidebar: sqlite3 -box lists three rows of an orders table, then echo prints Vietnamese and Japanese text" />
+</Frame>
+
+## Open a connection in its client
+
+Choose **Open in Command-Line Client** in the session menu. The client opens on the session in front, signed in as its connection, on the session's database:
+
+<TerminalClients />
+
+The server's own name decides between MySQL and MariaDB. The client is looked up on your login shell's `PATH`, then in the system's folders and `~/.local/bin`; in the Flatpak, on the host's `PATH`. When none is found, install one, or add its folder to `PATH` in your shell's startup file.
+
+The tab is named after the client until the client sets a title. The colors come from the editor's style scheme and the text from the editor font.
+
+### What stops it
+
+**Open in Command-Line Client** is dimmed when the session in front has no client to offer: at **Read-Only** [Safe Mode](/linux/connect#options), since a client can run any statement; through an SSH tunnel, since the client dials the server itself; and when every client refuses one of the connection's settings. Use the SQL editor on those connections.
+
+| Setting | Refused by | What to change |
+|---|---|---|
+| **Encryption** at **Prefer** | `mariadb` | Use MySQL's `mysql`, or **Verify full** with the server's CA in **CA certificate** |
+| **Encryption** at **Verify full** | `redis-cli` | Use the SQL editor. **Require** opens the client, but checks no certificate |
+| A **TLS server name** other than **Host**, with encryption on | `mysql` and `mariadb`, except `localhost` on a socket; `psql` unless **Host** is an IP address | Use the SQL editor. For `psql`, the server's IP address in **Host** keeps the name |
+| A comma in **Host** | `psql` | The host or socket folder without a comma |
+
+**Prefer**, the default for MySQL and MariaDB connections over the network, opens in `mysql`. A `mysql` that is MariaDB's client under another name is refused when it opens, and the tab names the mode: change the setting as the table's first row says.
+
+At **Confirm Writes**, opening a client counts as one write: a question such as **Open psql?** asks once, and nothing the client runs afterwards is checked against Safe Mode. Moving the connection to or from **Read-Only** reconnects it and closes its terminal tabs, so let a client's work finish first.
+
+### The password
+
+The client gets the password the keyring holds for the connection, read without a prompt, or the one you typed when the session connected.
+
+<TerminalClientPassword />
+
+### Trusted roots
+
+At **Verify full**, the client checks the server's certificate against the system's trusted roots plus the connection's **CA certificate**, the same roots the connection checks against. `SSL_CERT_FILE` and `SSL_CERT_DIR` count for both. In the Flatpak those roots are the runtime's, so a CA installed only on the host needs its file in **CA certificate**.
+
+The MySQL and MariaDB driver also trusts the public roots built into the app, which the client does not get. A server whose root is missing from the system's store connects in the editor and fails in the client: choose its CA file in **CA certificate**.
+
+<TerminalClientTls />
+
+## Keys
+
+<LinuxTerminalKeys />
+
+`Ctrl` with a letter goes to the program while the terminal has focus, `Ctrl+T`, `Ctrl+W` and `Ctrl+E` included; use the tab bar to open, close and pick tabs then. `Ctrl+Q` still quits, and the tab keys, such as `Ctrl+Page Down` and `Alt+1`, still switch tabs. Input methods compose at the cursor.
+
+## Select, copy and paste
+
+- Drag to select, double-click for a word, triple-click for a line. A single click clears the selection. Hold `Alt` while dragging for a rectangle, and `Shift` to select in a program that uses the mouse.
+- What you select is the primary selection, which a middle click pastes anywhere. In a program that uses the mouse, hold `Shift` while you middle-click.
+
+<TerminalPaste />
+
+## Find and clear
+
+`Ctrl+Shift+F`, or **Find…** in the terminal's menu, opens **Find in Terminal** over the scrollback. `Enter` steps to the next older match, and the arrows step either way.
+
+**Clear** in the terminal's menu clears the terminal.
+
+<TerminalClear />
+
+## When the program ends
+
+The last screen stays readable under a banner, such as **The program exited with code 1**, with **Reopen**. It starts the shell again, or opens the connection's client again with the same checks and a fresh client lookup. When a session goes offline or fails, its clients end and the banner says **The connection was lost**; a reconnect in progress leaves them running.
+
+<TerminalHangup />
+
+Closing a tab does not ask first, and a client's open transaction rolls back. A terminal tab is never saved, and **Reopen Closed Tab** skips it.
+
+## Flatpak
+
+The shell and the clients run on the host, outside the sandbox, with your host account's login environment, so they see the tools installed on the host. The terminal itself stays in the sandbox.
+
+- The Flatpak's permissions include `--talk-name=org.freedesktop.Flatpak` for this. With it, the app can run any command on the host as you, so the sandbox no longer limits that.
+- To take the access away, run `flatpak override --user --no-talk-name=org.freedesktop.Flatpak app.tablepro.TablePro`, then quit and start the app again: a running app keeps the access it started with. A terminal tab then shows **No Access to the Host** and starts nothing. To give it back, run the same command with `--talk-name`, then quit and start the app again.
+- A file the client opens, such as a SQLite database or a TLS file, has to be where the host sees it at the same path: your home folder, `/media`, `/run/media`, `/mnt`, or a file picked in a file chooser. Sockets work from `/run/postgresql` and `/run/mysqld`.
+- `tty` prints `not a tty`, so a startup file that sets `GPG_TTY=$(tty)` breaks a text pinentry. Use a graphical pinentry.
+
+## Limits
+
+- Links a program marks as OSC 8 hyperlinks do not open. Where the program prints the address itself, select and copy it.
+- Right-to-left text is drawn in the order it is stored.
+
+## Accessibility
+
+Orca reads the visible screen as the terminal's text, with the caret at the cursor, and reads new output as it arrives.

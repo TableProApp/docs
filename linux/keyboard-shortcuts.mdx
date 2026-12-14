@@ -4,6 +4,8 @@ description: Every key the Linux app binds, by where the focus is
 tag: "Beta"
 ---
 
+import LinuxTerminalKeys from "/snippets/linux-terminal-keys.mdx";
+
 `Ctrl+?` lists the keys in force inside the app, as does **Keyboard Shortcuts** in the main menu. The tables here are TablePro's own keys. A [preset](#shortcuts-from-another-app) swaps in another app's, and no key can be rebound on its own yet.
 
 Focus decides what some keys do. `Ctrl+F` searches the connection list, filters a table tab, finds in query results or finds in the editor, by where the focus is. `Escape` closes a dialog, stops a running query, or drops a selection or extra cursors.
@@ -133,6 +135,12 @@ While a cell is being edited:
 | Read the tables again | `F5` or `Ctrl+R` |
 | Open the selected table | `Enter` |
 | Move the selected table | `Alt+Left`, `Alt+Right`, `Alt+Up`, `Alt+Down` |
+
+## Terminal
+
+These work in the Flatpak build while **Preferences > General > Terminal Tabs** is on. **Keyboard Shortcuts** lists `` Ctrl+` `` in every build, and it does nothing where the terminal is off or missing. In a terminal tab, `Ctrl` with a letter goes to the program, except `Ctrl+Q`: see [Terminal](/linux/terminal#keys).
+
+<LinuxTerminalKeys />
 
 ## Shortcuts from another app
 
