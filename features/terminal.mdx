@@ -18,7 +18,7 @@ TablePro for Linux has the terminal too, in its Flatpak build: see [Terminal on 
 
 ## Turn it on
 
-Terminal is a module, off by default. Turn on **Terminal** under **Modules** in **Settings > Plugins**. That adds **File > New Terminal Tab**, **Edit > Clear to Start**, the **Open in** command in the **Database** menu, and **Use Option as Meta key** in **Settings > Keyboard**. Turning it off closes every terminal tab.
+Terminal is a module, off by default. Turn on **Terminal** under **Modules** in **Settings > Plugins**. That adds **File > New Terminal Tab**, **Edit > Clear to Start**, the **Open in** command in the **Database** menu and in the connection rail's Control-click menu, and **Use Option as Meta key** in **Settings > Keyboard**. Turning it off closes every terminal tab.
 
 ## Open a shell
 
@@ -38,6 +38,8 @@ A MySQL connection to a server that reports itself as MariaDB takes the MariaDB 
 </Frame>
 
 The client is found the way the backup tools are: on your login shell's `PATH`, then in the folders Homebrew and the installers use. When none is there, the alert names the clients to install. It opens on the database the window shows.
+
+Control-click a connection or one of its databases in the connection rail for the same command, for that connection whichever one the window shows. A row that names one database opens the client on it. A connection row over several databases, or a schema, opens it on the database the connection browses.
 
 ### What stops it
 
@@ -85,6 +87,7 @@ The Mac's roots reach the client as a copy made at most a minute before it opens
 ## Select, copy and paste
 
 - Drag to select, double-click for a word, triple-click for a line. Hold Option while dragging for a rectangle. Hold Shift to select in a program that uses the mouse.
+- Drag past the top or bottom edge to scroll while you select, faster the further out you hold the pointer. The selection keeps its start while the view scrolls or new output arrives.
 - Copy, Paste and Select All are in the **Edit** menu and the tab's Control-click menu.
 
 <TerminalPaste />
@@ -95,7 +98,7 @@ Command-click a link to open it. A link is text the program marks as one, an OSC
 
 ## Find and clear
 
-**Edit > Find** (`Cmd+F`) opens the find bar over the scrollback. `Enter` steps to the previous match, `Shift+Enter` to the next.
+**Edit > Find** (`Cmd+F`) opens the find bar over the scrollback. `Enter` steps to the previous match, `Shift+Enter` to the next. The count follows new output, counting the current match from the top.
 
 **Edit > Clear to Start** (`Option+Cmd+K`) clears the terminal.
 
