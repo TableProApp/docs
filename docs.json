@@ -344,6 +344,7 @@
               "features/routines-triggers",
               "features/routine-debugger",
               "features/live-messages",
+              "features/terminal",
               "features/user-defined-types",
               "features/table-operations",
               "features/er-diagram",
