@@ -44,18 +44,18 @@ The client is found the way the backup tools are: on your login shell's `PATH`, 
 
 ### What stops it
 
-These are checked before anything is read from the Keychain:
-
-- An SSH tunnel, a SOCKS proxy, Cloud SQL Auth Proxy, Cloudflare Access, a tunnel command or a [database file on a remote server](/connections/remote-database-files) is opened by TablePro alone, so a client would reach another server or none. Use the query editor on those connections.
-- [Safe Mode](/features/safe-mode) at **Read-Only** blocks the open, since a client can run any statement. The alert offers **Change Safe Mode…**.
-- A TLS mode the client cannot keep stops it, and the alert names the mode.
+A client that cannot keep the connection's TLS mode is skipped, and the command is dimmed when none is left. `psql` and `mysql` keep every mode:
 
 | Client | TLS modes it cannot keep |
 |---|---|
 | `mariadb` | **Preferred** |
 | `redis-cli` | **Preferred**, **Verify Identity** |
 
-`psql` and `mysql` keep every mode. A `mysql` that is MariaDB's client under another name is refused at **Preferred**: install MySQL's client, or use **Verify Identity** with the server's CA file. MariaDB's client checks the certificate even at **Required (skip verify)**, so a server with a private CA fails there.
+With the command enabled, these stop the open with an alert, before anything is read from the Keychain:
+
+- An SSH tunnel, a SOCKS proxy, Cloud SQL Auth Proxy, Cloudflare Access, a tunnel command or a [database file on a remote server](/connections/remote-database-files) is opened by TablePro alone, so a client would reach another server or none. Use the query editor on those connections.
+- [Safe Mode](/features/safe-mode) at **Read-Only** blocks the open, since a client can run any statement. The alert offers **Change Safe Mode…**.
+- A `mysql` that turns out to be MariaDB's client is refused at **Preferred**, and the alert names the mode. Install MySQL's client, or use **Verify Identity** with the server's CA file.
 
 ### Safe Mode asks once
 
@@ -106,7 +106,7 @@ Command-click a link to open it. A link is text the program marks as one, an OSC
 
 The tab says which program ended, with its exit code and the last line it printed. **Reopen** starts it again in the same tab, with the same checks. When the connection closes, its clients end with it.
 
-Closing a tab, turning the module off and quitting hang up the programs, as closing any terminal window does. A job started with `nohup`, or one that ignores the hangup, keeps running, so stop a long job yourself first. A terminal tab is never saved, and nothing comes back at the next launch.
+Closing a tab, turning the module off and quitting end the programs in them, as closing any terminal window does, so let a long job finish first. A job detached from the terminal, such as one started with `nohup` or `setsid`, can outlive its tab. A terminal tab is never saved, and nothing comes back at the next launch.
 
 ## Accessibility
 

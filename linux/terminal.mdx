@@ -55,7 +55,7 @@ The tab is named after the client until the client sets a title. The colors come
 | A **TLS server name** other than **Host**, with encryption on | `mysql` and `mariadb`, except `localhost` on a socket; `psql` unless **Host** is an IP address | Use the SQL editor. For `psql`, the server's IP address in **Host** keeps the name |
 | A comma in **Host** | `psql` | The host or socket folder without a comma |
 
-**Prefer**, the default for MySQL and MariaDB connections, opens in `mysql`. A `mysql` that is MariaDB's client under another name is refused when it opens, and the tab names the mode. MariaDB's client checks the certificate even at **Require**, so a server with a private CA fails there.
+**Prefer**, the default for MySQL and MariaDB connections, opens in `mysql`. A `mysql` that is MariaDB's client under another name is refused when it opens, and the tab names the mode.
 
 At **Confirm Writes**, opening a client counts as one write: a question such as **Open psql?** asks once. Nothing the client runs is checked against Safe Mode afterwards, whatever level the connection moves to later: close its tab to stop it.
 
@@ -96,7 +96,7 @@ The MySQL and MariaDB driver also trusts the public roots built into the app, wh
 
 The last screen stays readable under a banner, such as **The program exited with code 1**, with **Reopen**. It starts the shell again, or opens the connection's client again with the same checks and a fresh client lookup. When a session goes offline or fails, its clients end and the banner says **The connection was lost**; a reconnect in progress leaves them running.
 
-Closing a terminal tab hangs up its program without asking, as closing any terminal window does, and a client's open transaction rolls back. Turning the module off and quitting do the same to every tab. A job started with `nohup`, or one that ignores the hangup, keeps running, so stop a long job yourself first. A terminal tab is never saved, and **Reopen Closed Tab** skips it.
+Closing a terminal tab ends its program without asking, as closing any terminal window does, and a client's open transaction rolls back. Turning the module off and quitting do the same to every tab, so let a long job finish first. A job detached from the terminal, such as one started with `nohup` or `setsid`, can outlive its tab. A terminal tab is never saved, and **Reopen Closed Tab** skips it.
 
 ## Flatpak
 
