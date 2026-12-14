@@ -5,6 +5,9 @@ tag: "Beta"
 ---
 
 import LinuxTerminalKeys from "/snippets/linux-terminal-keys.mdx";
+import TerminalClear from "/snippets/terminal-clear.mdx";
+import TerminalPaste from "/snippets/terminal-paste.mdx";
+import TerminalClientPassword from "/snippets/terminal-client-password.mdx";
 
 The terminal ships in the Flatpak build only for now. The .deb and .rpm packages, from the PPA, COPR and GitHub Releases, are built without it, and their Preferences have no Terminal group. [Install the Flatpak](/linux/install#other-distributions) to use it.
 
@@ -14,7 +17,7 @@ The macOS app has the terminal too: see [Terminal](/features/terminal). The Wind
 
 ## Turn it on
 
-Turn on **Preferences > General > Terminal Tabs**. It is off by default. That adds **New Terminal Tab** and **Open in Command-Line Client** to the session menu, the three-dot button at the end of the header bar, and turns on `` Ctrl+` ``. Turning it off ends every program the terminal started and closes their tabs.
+Turn on **Preferences > General > Terminal Tabs**. It is off by default. That adds **New Terminal Tab** and **Open in Command-Line Client** to the session menu, the three-dot button at the end of the header bar, and turns on `` Ctrl+` ``. Turning it off closes every terminal tab.
 
 ## Open a shell
 
@@ -47,18 +50,20 @@ The tab is named after the client until the client sets a title. The colors come
 
 | Setting | Refused by | What to change |
 |---|---|---|
-| **Encryption** at **Prefer** | `mariadb` | **Require** or **Verify full**, or use MySQL's `mysql` |
+| **Encryption** at **Prefer** | `mariadb` | Use MySQL's `mysql`, or **Verify full** with the server's CA in **CA certificate** |
 | **Encryption** at **Verify full** | `redis-cli` | Use the SQL editor. **Require** opens the client, but checks no certificate |
 | A **TLS server name** other than **Host**, with encryption on | `mysql` and `mariadb`, except `localhost` on a socket; `psql` unless **Host** is an IP address | Put the certificate's name in **Host** |
 | A comma in **Host** | `psql` | The host or socket folder without a comma |
 
-**Prefer**, the default for MySQL and MariaDB connections, opens in `mysql`. A `mysql` that is MariaDB's client under another name is refused when it opens, and the tab names the mode.
+**Prefer**, the default for MySQL and MariaDB connections, opens in `mysql`. A `mysql` that is MariaDB's client under another name is refused when it opens, and the tab names the mode. MariaDB's client checks the certificate even at **Require**, so a server with a private CA fails there.
 
-At **Confirm Writes**, opening a client counts as one write: a question such as **Open psql?** asks once, and nothing the client runs afterwards is confirmed. A level changed to **Read-Only** while the client starts stops it.
+At **Confirm Writes**, opening a client counts as one write: a question such as **Open psql?** asks once. Nothing the client runs is checked against Safe Mode afterwards, whatever level the connection moves to later: close its tab to stop it.
 
 ### The password
 
-The client gets the password the keyring holds for the connection, read without a prompt, or the one you typed when the session connected. It reaches the client through a file only your account can read, or for `redis-cli` its environment, never its command line. The files go when the client exits. Without a password, `psql` asks for one, and the other clients sign in with none.
+The client gets the password the keyring holds for the connection, read without a prompt, or the one you typed when the session connected.
+
+<TerminalClientPassword />
 
 ### Trusted roots
 
@@ -76,19 +81,22 @@ The MySQL and MariaDB driver also trusts the public roots built into the app, wh
 
 - Drag to select, double-click for a word, triple-click for a line. A single click clears the selection. Hold `Alt` while dragging for a rectangle, and `Shift` to select in a program that uses the mouse.
 - What you select is the primary selection, which a middle click pastes anywhere.
-- Text with a line break or a control character asks **Paste Text That Runs Commands?** first, unless the program turned on bracketed paste. At a prompt without it, the line would run as it arrives.
-- One paste takes at most 4 MB.
+
+<TerminalPaste />
 
 ## Find and clear
 
-- `Ctrl+Shift+F`, or **Find…** in the terminal's menu, opens **Find in Terminal** over the scrollback. `Enter` steps to the next older match, and the arrows step either way.
-- **Clear** in the terminal's menu erases the scrollback and every line but the cursor's, which moves to the top. The program is sent nothing. In a full-screen program, such as `vim` or `htop`, it does nothing.
+`Ctrl+Shift+F`, or **Find…** in the terminal's menu, opens **Find in Terminal** over the scrollback. `Enter` steps to the next older match, and the arrows step either way.
+
+**Clear** in the terminal's menu clears the terminal.
+
+<TerminalClear />
 
 ## When the program ends
 
 The last screen stays readable under a banner, such as **The program exited with code 1**, with **Reopen**. It starts the shell again, or opens the connection's client again with the same checks and a fresh client lookup. When a session goes offline or fails, its clients end and the banner says **The connection was lost**; a reconnect in progress leaves them running.
 
-Closing a terminal tab ends its program without asking, and a client's open transaction rolls back. A terminal tab is never saved, and **Reopen Closed Tab** skips it.
+Closing a terminal tab hangs up its program without asking, as closing any terminal window does, and a client's open transaction rolls back. Turning the module off and quitting do the same to every tab. A job started with `nohup`, or one that ignores the hangup, keeps running, so stop a long job yourself first. A terminal tab is never saved, and **Reopen Closed Tab** skips it.
 
 ## Flatpak
 
