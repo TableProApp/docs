@@ -57,6 +57,7 @@ With the command enabled, these stop the open with an alert, before anything is 
 
 - A [database file on a remote server](/connections/remote-database-files) is opened by TablePro alone, so a client would reach none. Use the query editor on those connections.
 - A connection through a tunnel or proxy that is reconnecting opens no client until it is back.
+- PostgreSQL with **Kerberos (GSSAPI)** sign-in and **GSS Encryption** at **Required** has no client, since `psql` would use TLS in its place.
 - [Safe Mode](/features/safe-mode) at **Read-Only** blocks the open, since a client can run any statement. The alert offers **Change Safe Mode…**.
 - A `mysql` that turns out to be MariaDB's client is refused at **Preferred**, and the alert names the mode. Install MySQL's client, or use **Verify Identity** with the server's CA file.
 
