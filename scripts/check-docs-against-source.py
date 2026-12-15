@@ -148,7 +148,10 @@ class Registry:
                 self.chords[case] = chord(key, spelled)
 
     def leaves(self, builder: Path) -> set[str]:
-        named = re.findall(r"MenuItemFactory\.item\(\s*\.(\w+)\s*,", builder.read_text())
+        source = builder.read_text()
+        named = re.findall(r"MenuItemFactory\.item\(\s*\.(\w+)\s*,", source)
+        # A module's items are listed as (.command, #selector(...)) pairs and built in a loop.
+        named += re.findall(r"\(\s*\.(\w+)\s*,\s*#selector\(", source)
         return localized_strings(builder) | {self.menu_titles[case] for case in named if case in self.menu_titles}
 
 

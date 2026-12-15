@@ -9,6 +9,7 @@ import TerminalHangup from "/snippets/terminal-hangup.mdx";
 import TerminalClients from "/snippets/terminal-clients.mdx";
 import TerminalPaste from "/snippets/terminal-paste.mdx";
 import TerminalClientPassword from "/snippets/terminal-client-password.mdx";
+import TerminalClientConfig from "/snippets/terminal-client-config.mdx";
 
 A client opened here signs in as the connection, with its host, user, database, password and TLS mode. It dials the server itself, or the local port TablePro holds for the connection's SSH tunnel or proxy.
 
@@ -18,11 +19,13 @@ TablePro for Linux has the terminal too, in its Flatpak build: see [Terminal on 
 
 ## Turn it on
 
-Terminal is a module, off by default. Turn on **Terminal** under **Modules** in **Settings > Plugins**. That adds **File > New Terminal Tab**, **Edit > Clear to Start**, the **Open in** command in the **Database** menu and in the connection rail's Control-click menu, and **Use Option as Meta key** in **Settings > Keyboard**. Turning it off closes every terminal tab.
+Terminal is a module, off by default. Turn on **Terminal** under **Modules** in **Settings > Plugins**. That adds **File > New Terminal Tab**, **Edit > Clear to Start**, **Edit > Select Last Command Output**, the two prompt jumps in the **Navigate** menu, the **Open in** command in the **Database** menu and in the connection rail's Control-click menu, and **Use Option as Meta key** in **Settings > Keyboard**. Turning it off closes every terminal tab.
 
 ## Open a shell
 
 In a connection window, choose **File > New Terminal Tab** (`Ctrl+Cmd+T`). Your login shell starts in your home folder and reads its profile files, as it does in any terminal window. The tab takes the title the shell sets.
+
+From a terminal tab, the same command starts the new shell in that tab's folder, if its shell [reports one](#what-the-shell-has-to-send). It starts at home when the folder is on another machine, as in an `ssh` session, is gone, or takes over a second to answer. **Reopen** always starts at home.
 
 ## Open a connection in its client
 
@@ -30,18 +33,25 @@ On a connected connection, choose the **Open in** command in the **Database** me
 
 <TerminalClients />
 
-A MySQL connection to a server that reports itself as MariaDB takes the MariaDB order. At **Preferred**, the default for both, `mariadb` is skipped, so the command reads **Open in mysql**. The command reads **Open in Command-Line Client**, dimmed, while the connection is not connected, for Redis Sentinel and Cluster, and when no client can keep the connection's settings, such as its TLS mode.
+A MySQL connection to a server that reports itself as MariaDB takes the MariaDB order. At **Preferred**, the default for both, `mariadb` is skipped, so the command reads **Open in mysql**. The command reads **Open in Command-Line Client**, dimmed, while the connection is not connected and when [no client can keep its settings](#what-stops-it).
 
 <Frame caption="sqlite3 lists a database's tables and shows a query's rows">
   <img className="block dark:hidden" src="/images/terminal-sqlite3.png" alt="A terminal tab running sqlite3: the version banner, .tables listing album, artist and track, and a SELECT on artist drawn as a box table with three rows" />
   <img className="hidden dark:block" src="/images/terminal-sqlite3-dark.png" alt="A terminal tab running sqlite3: the version banner, .tables listing album, artist and track, and a SELECT on artist drawn as a box table with three rows" />
 </Frame>
 
-The client is found the way the backup tools are: on your login shell's `PATH`, then in the folders Homebrew and the installers use. When none is there, the alert names the clients to install. It opens on the database the window shows.
+The client is found the way the backup tools are: on your login shell's `PATH`, then in the folders Homebrew and the installers use. When none is there, the alert names the clients to install. It opens on the database the window shows, and `sqlplus` on the connection's service or SID. `mongosh` keeps the connection's **Auth Database**, **Read Preference** and **Write Concern**, and `sqlplus` its **Role** and **Network Encryption**.
 
 Control-click a connection or one of its databases in the connection rail for the same command, for that connection whichever one the window shows. A row that names one database opens the client on it. A connection row over several databases, or a schema, opens it on the database the connection browses.
 
 ### What stops it
+
+No client opens, and the command is dimmed, for:
+
+- Redis Sentinel and Cluster.
+- MongoDB with **Auth Mechanism** at **X.509** or **AWS IAM**.
+- SQL Server with **Method** at **Windows Authentication (Kerberos)** or **Microsoft Entra ID**.
+- ClickHouse through a tunnel or proxy, which carries the HTTP port alone.
 
 A client that cannot keep the connection's TLS mode is skipped, and the command is dimmed when none is left. `psql` keeps every mode:
 
@@ -50,8 +60,12 @@ A client that cannot keep the connection's TLS mode is skipped, and the command 
 | `mysql` | **Verify Identity** through a tunnel or proxy |
 | `mariadb` | **Preferred**, and **Verify Identity** through a tunnel or proxy or to `127.0.0.1`, `::1` or a socket |
 | `redis-cli` | **Preferred**, **Verify Identity** |
+| `mongosh` | **Verify Identity** through a tunnel or proxy |
+| `clickhouse-client` | **Preferred** |
+| `sqlcmd` | **Verify CA** |
+| `sqlplus` | Every mode but **Disabled** |
 
-In those places `mysql` checks the certificate against the local address it dials, and `mariadb` checks no name at all, where the editor checks the server's own name.
+In those places `mysql` and `mongosh` check the certificate against the local address they dial, and `mariadb` checks no name at all, where the editor checks the server's own name.
 
 With the command enabled, these stop the open with an alert, before anything is read from the Keychain:
 
@@ -59,10 +73,13 @@ With the command enabled, these stop the open with an alert, before anything is 
 - A connection through a tunnel or proxy that is reconnecting opens no client until it is back.
 - [Safe Mode](/features/safe-mode) at **Read-Only** blocks the open, since a client can run any statement. The alert offers **Change Safe Mode…**.
 - A `mysql` that turns out to be MariaDB's client is refused at **Preferred**, and the alert names the mode. Install MySQL's client, or use **Verify Identity** with the server's CA file.
+- A `sqlcmd` that cannot check another server name is refused at **Verify Identity** through a tunnel or proxy. The `sqlcmd` built on Go can from version 1.9 on; the ODBC one cannot.
+
+A MongoDB client key with a passphrase stops `mongosh` with an alert too, since it is not given the passphrase. Choose a key without one as **Key** under **Client Certificates**, or use the query editor.
 
 ### Through a tunnel or proxy
 
-On a connection through an SSH tunnel, a SOCKS proxy, Cloud SQL Auth Proxy, Cloudflare Access or a tunnel command, the client dials the port on `127.0.0.1` that TablePro holds for the connection, as the editor does. `psql` and `redis-cli` still send and check the server's own name.
+On a connection through an SSH tunnel, a SOCKS proxy, Cloud SQL Auth Proxy, Cloudflare Access or a tunnel command, the client dials the port on `127.0.0.1` that TablePro holds for the connection, as the editor does. `psql` and `redis-cli` still send and check the server's own name, and the Go `sqlcmd` checks it.
 
 The client lives as long as that port. When the tunnel drops, or TablePro rebuilds it on a reconnect or a database switch that reconnects, the client ends and its tab says the tunnel or proxy closed. **Reopen** dials the port the connection holds then.
 
@@ -78,6 +95,8 @@ The client gets the password the Keychain holds for the connection, or the one y
 
 <TerminalClientPassword />
 
+<TerminalClientConfig />
+
 ### TLS and trusted roots
 
 In **Verify CA** and **Verify Identity** the client checks the server's certificate against the first of these that applies:
@@ -86,7 +105,7 @@ In **Verify CA** and **Verify Identity** the client checks the server's certific
 2. For `psql`, the root file libpq reads by default. A non-empty `PGSSLROOTCERT` in TablePro's environment decides it: an absolute path to an existing file is used, `system` means the Mac's roots, and any other value leaves `psql` no roots, so the open is refused. Unset or empty, `~/.postgresql/root.crt` is used when it exists.
 3. The roots this Mac trusts, your own and your organization's trust settings included, written to a folder only your account can open and removed when the client exits. `psql` gets them only in **Verify Identity** over TCP.
 
-The Mac's roots reach the client as a copy made at most a minute before it opens. A trust change in Keychain Access reaches a client opened a minute later; one already open keeps its copy, so open it again. The copy carries no setting limited to some hosts: a root trusted for some hosts only is left out, and one distrusted for some hosts is distrusted for all. The revocation checks macOS runs do not apply to the client. To require one issuer, choose its CA file in the connection's SSL/TLS settings; when nothing applies, the open is refused with the mode named.
+The Mac's roots reach the client as a copy made at most a minute before it opens. A trust change in Keychain Access reaches a client opened a minute later; one already open keeps its copy, so open it again. The copy carries no setting limited to some hosts: a root trusted for some hosts only is left out, and one distrusted for some hosts is distrusted for all. The revocation checks macOS runs do not apply to the client. The Go `sqlcmd` asks this Mac's trust store itself, not the copy. To require one issuer, choose its CA file in the connection's SSL/TLS settings; when nothing applies, the open is refused with the mode named.
 
 <TerminalClientTls />
 
@@ -103,6 +122,39 @@ The Mac's roots reach the client as a copy made at most a minute before it opens
 - Copy, Paste and Select All are in the **Edit** menu and the tab's Control-click menu.
 
 <TerminalPaste />
+
+A program in the tab can put text on the clipboard (OSC 52), one on a server you reached with `ssh` included. It works only while that tab has the keyboard, for plain text of at most 4 MB. No program can read the clipboard.
+
+## Prompts and command output
+
+- **Navigate > Jump to Previous Prompt** (`Option+Shift+Cmd+Up`) scrolls up to the nearest prompt out of view, passing over those on screen.
+- **Navigate > Jump to Next Prompt** (`Option+Shift+Cmd+Down`) scrolls back down a prompt at a time.
+- **Edit > Select Last Command Output** selects what the last command printed, or what a running one has printed so far. It is in the tab's Control-click menu too, and has no shortcut until you record one in [**Settings > Keyboard**](/features/keyboard-shortcuts#customizing-shortcuts).
+
+<Frame caption="Select Last Command Output leaves the prompt and the command out">
+  <img className="block dark:hidden" src="/images/terminal-command-output.png" alt="A terminal tab where the four lines printed by a migration script are selected, between its command and the next prompt" />
+  <img className="hidden dark:block" src="/images/terminal-command-output-dark.png" alt="A terminal tab where the four lines printed by a migration script are selected, between its command and the next prompt" />
+</Frame>
+
+The menu commands are dimmed until the shell marks a prompt, and in a full-screen program such as `vim`.
+
+### What the shell has to send
+
+Nothing is added to your shell's startup files. The shell or its prompt has to send these sequences itself:
+
+| For | Sequence |
+|---|---|
+| The prompt jumps | OSC 133 `A` at each prompt |
+| **Select Last Command Output** | OSC 133 `A`, and OSC 133 `C` where a command's output starts |
+| A new tab in the same folder | OSC 7 with the folder as a `file://` URL that names this Mac |
+
+fish 4 sends them. zsh and bash need a prompt framework or an integration script that does.
+
+## Notifications
+
+A program can raise a notification (OSC 9 or OSC 777). It shows only while the tab's window is not in front: with the window in front, none shows, whichever tab is selected. The tab's title heads it, and clicking it brings the tab forward. A tab keeps its newest one only, and returning to the tab removes it.
+
+A terminal shows at most 3 notifications in 10 seconds and drops the rest. The first one asks for macOS's permission, and **Show notifications** in [**Settings > Notifications**](/customization/notifications) turns them off.
 
 ## Links
 

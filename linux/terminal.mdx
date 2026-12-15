@@ -11,6 +11,7 @@ import TerminalHangup from "/snippets/terminal-hangup.mdx";
 import TerminalClients from "/snippets/terminal-clients.mdx";
 import TerminalPaste from "/snippets/terminal-paste.mdx";
 import TerminalClientPassword from "/snippets/terminal-client-password.mdx";
+import TerminalClientConfig from "/snippets/terminal-client-config.mdx";
 
 The terminal needs a Linux beta newer than 0.1.0-beta.5. Of the published packages, only the Flatpak has it for now: the .deb and .rpm, from the PPA, COPR and GitHub Releases, are built without it, and their Preferences have no Terminal group. [Install the Flatpak](/linux/install#other-distributions) once such a beta is out, or build from source until then.
 
@@ -49,10 +50,11 @@ The tab is named after the client until the client sets a title. The colors come
 |---|---|---|
 | **Encryption** at **Prefer** | `mariadb` | Use MySQL's `mysql`, or **Verify full** with the server's CA in **CA certificate** |
 | **Encryption** at **Verify full** | `redis-cli`; `mariadb` with **Host** `127.0.0.1`, `::1` or a socket, where it checks no name | Use the SQL editor. **Require** opens the client, but checks no certificate |
-| A **TLS server name** other than **Host**, with encryption on | `mysql` and `mariadb`, except `localhost` on a socket; `psql` unless **Host** is an IP address | Use the SQL editor. For `psql`, the server's IP address in **Host** keeps the name |
+| **Encryption** at **Strict** | The ODBC `sqlcmd` before 18, the Go one before 1.9 | Install a newer `sqlcmd` |
+| A **TLS server name** other than **Host**, with encryption on | `mysql` and `mariadb`, except `localhost` on a socket; `psql` unless **Host** is an IP address; `sqlcmd` at **Verify full** and **Strict**, except the Go one from 1.9 on | Use the SQL editor. For `psql`, the server's IP address in **Host** keeps the name |
 | A comma in **Host** | `psql` | The host or socket folder without a comma |
 
-**Prefer**, the default for MySQL and MariaDB connections over the network, opens in `mysql`. A `mysql` that is MariaDB's client under another name is refused when it opens, and the tab names the mode: change the setting as the table's first row says.
+**Prefer**, the default for MySQL and MariaDB connections over the network, opens in `mysql`. A `mysql` that is MariaDB's client under another name is refused when it opens, and the tab names the mode: change the setting as the table's first row says. A `sqlcmd` the table rules out is also refused only when it opens, since its version decides.
 
 At **Confirm Writes**, opening a client counts as one write: a question such as **Open psql?** asks once, and nothing the client runs afterwards is checked against Safe Mode. Moving the connection to or from **Read-Only** reconnects it and closes its terminal tabs, so let a client's work finish first.
 
@@ -61,6 +63,8 @@ At **Confirm Writes**, opening a client counts as one write: a question such as 
 The client gets the password the keyring holds for the connection, read without a prompt, or the one you typed when the session connected.
 
 <TerminalClientPassword />
+
+<TerminalClientConfig />
 
 ### Trusted roots
 
