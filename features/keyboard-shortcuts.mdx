@@ -364,14 +364,17 @@ Continue and the three steps are rebindable too. Debug Routine…, Stop Debuggin
 
 ## Terminal
 
-**New Terminal Tab** and **Clear to Start**, and their rows in **Settings > Keyboard**, exist only while **Terminal** is selected in **Settings > Plugins**. In a terminal tab, any other Control or Command chord goes to the program. See [Terminal](/features/terminal).
+These commands, and their rows in **Settings > Keyboard**, exist only while **Terminal** is selected in **Settings > Plugins**. In a terminal tab, any other Control or Command chord goes to the program. See [Terminal](/features/terminal).
 
 | Action | Shortcut |
 |--------|----------|
 | New Terminal Tab | `Ctrl+Cmd+T` |
 | Clear to Start | `Option+Cmd+K` |
+| Jump to Previous Prompt | `Option+Shift+Cmd+Up` |
+| Jump to Next Prompt | `Option+Shift+Cmd+Down` |
+| Select Last Command Output | none by default, rebindable |
 
-Both are rebindable. **Use Option as Meta key**, beside the list, makes Option send Escape and the key in a terminal tab.
+All are rebindable. The last three need a shell that [marks its prompts](/features/terminal#what-the-shell-has-to-send). **Use Option as Meta key**, beside the list, makes Option send Escape and the key in a terminal tab.
 
 ## Vim and Emacs key bindings
 

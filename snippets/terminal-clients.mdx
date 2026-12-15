@@ -5,3 +5,9 @@
 | MariaDB | `mariadb`, then `mysql` |
 | SQLite | `sqlite3` |
 | Redis | `redis-cli` |
+| MongoDB | `mongosh` |
+| ClickHouse | `clickhouse-client`, then `clickhouse` |
+| SQL Server | `sqlcmd` |
+| Oracle, on macOS only | `sqlplus` |
+
+`clickhouse-client` speaks ClickHouse's native protocol, not the HTTP one the connection uses, so the server has to accept the native port too. For HTTP port 8123 it dials 9000, for 8443 and 443 it dials 9440, and on any other port no client opens.
