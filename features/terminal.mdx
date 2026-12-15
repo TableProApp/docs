@@ -10,7 +10,7 @@ import TerminalClients from "/snippets/terminal-clients.mdx";
 import TerminalPaste from "/snippets/terminal-paste.mdx";
 import TerminalClientPassword from "/snippets/terminal-client-password.mdx";
 
-A client opened here signs in as the connection, with its host, user, database, password and TLS mode. It dials the server itself, so it opens only on a connection TablePro reaches directly.
+A client opened here signs in as the connection, with its host, user, database, password and TLS mode. It dials the server itself, or the local port TablePro holds for the connection's SSH tunnel or proxy.
 
 <Info>
 TablePro for Linux has the terminal too, in its Flatpak build: see [Terminal on Linux](/linux/terminal). The Windows app gets it later.
@@ -41,18 +41,30 @@ The client is found the way the backup tools are: on your login shell's `PATH`, 
 
 ### What stops it
 
-A client that cannot keep the connection's TLS mode is skipped, and the command is dimmed when none is left. `psql` and `mysql` keep every mode:
+A client that cannot keep the connection's TLS mode is skipped, and the command is dimmed when none is left. `psql` keeps every mode:
 
 | Client | TLS modes it cannot keep |
 |---|---|
-| `mariadb` | **Preferred** |
+| `mysql` | **Verify Identity** through a tunnel or proxy |
+| `mariadb` | **Preferred**, and **Verify Identity** through a tunnel or proxy or to `127.0.0.1`, `::1` or a socket |
 | `redis-cli` | **Preferred**, **Verify Identity** |
+
+In those places `mysql` checks the certificate against the local address it dials, and `mariadb` checks no name at all, where the editor checks the server's own name.
 
 With the command enabled, these stop the open with an alert, before anything is read from the Keychain:
 
-- An SSH tunnel, a SOCKS proxy, Cloud SQL Auth Proxy, Cloudflare Access, a tunnel command or a [database file on a remote server](/connections/remote-database-files) is opened by TablePro alone, so a client would reach another server or none. Use the query editor on those connections.
+- A [database file on a remote server](/connections/remote-database-files) is opened by TablePro alone, so a client would reach none. Use the query editor on those connections.
+- A connection through a tunnel or proxy that is reconnecting opens no client until it is back.
 - [Safe Mode](/features/safe-mode) at **Read-Only** blocks the open, since a client can run any statement. The alert offers **Change Safe Mode…**.
 - A `mysql` that turns out to be MariaDB's client is refused at **Preferred**, and the alert names the mode. Install MySQL's client, or use **Verify Identity** with the server's CA file.
+
+### Through a tunnel or proxy
+
+On a connection through an SSH tunnel, a SOCKS proxy, Cloud SQL Auth Proxy, Cloudflare Access or a tunnel command, the client dials the port on `127.0.0.1` that TablePro holds for the connection, as the editor does. `psql` and `redis-cli` still send and check the server's own name.
+
+The client lives as long as that port. When the tunnel drops, or TablePro rebuilds it on a reconnect or a database switch that reconnects, the client ends and its tab says the tunnel or proxy closed. **Reopen** dials the port the connection holds then.
+
+While the connection is open, any program on this Mac can connect to that port, as it can for the editor, and still has to sign in. A server that lets the tunnel's far end in with no password, such as Redis with no password, is open to them.
 
 ### Safe Mode asks once
 
@@ -103,7 +115,7 @@ Command-click a link to open it. A link is text the program marks as one, an OSC
 
 ## When the program ends
 
-The tab says which program ended, with its exit code and the last line it printed. **Reopen** starts it again in the same tab, with the same checks. When the connection closes, its clients end with it.
+The tab says which program ended, with its exit code and the last line it printed. **Reopen** starts it again in the same tab, with the same checks. When the connection closes, its clients end with it, and a client through a tunnel or proxy also ends with the tunnel.
 
 <TerminalHangup />
 
