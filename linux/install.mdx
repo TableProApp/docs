@@ -1,51 +1,15 @@
 ---
 title: Install on Linux
-description: Install the Linux beta from the PPA, COPR, or Flatpak repository, or download a release package
-tag: "Beta"
+description: Install TablePro for Linux from the PPA, COPR, or Flatpak repository, or download a release package
 ---
 
-Use the beta repository for your distribution to receive updates. The Linux beta runs on amd64 and arm64; [Connect](/linux/connect) lists its database engines. There is no stable Linux release yet.
+Use the repository for your distribution to receive updates. TablePro for Linux runs on amd64 and arm64; [Connect](/linux/connect) lists its database engines.
 
 The .deb and .rpm packages need GNOME 50 libraries. Use the PPA on Ubuntu 26.04 or 26.10, COPR on Fedora 44 or 45, and Flatpak on other distributions, including older Ubuntu releases. Of these, the [terminal](/linux/terminal) is in the Flatpak only for now.
 
-## Install the beta
+## Ubuntu and Fedora
 
-### Ubuntu and Fedora
-
-Add the beta repository, then install `tablepro`:
-
-<CodeGroup>
-
-```bash Ubuntu 26.04 and 26.10
-sudo add-apt-repository ppa:tablepro/tablepro-beta
-sudo apt install tablepro
-```
-
-```bash Fedora 44 and 45
-sudo dnf copr enable @tablepro/tablepro-beta
-sudo dnf install tablepro
-```
-
-</CodeGroup>
-
-apt and dnf install updates, as do Software Updater and GNOME Software.
-
-### Other distributions
-
-Install from the beta Flatpak repository:
-
-```bash
-flatpak install --from https://flatpak.tablepro.app/beta-repo/app.tablepro.TablePro.flatpakref
-flatpak run --branch=beta app.tablepro.TablePro
-```
-
-Opening the [Flatpak install link](https://flatpak.tablepro.app/beta-repo/app.tablepro.TablePro.flatpakref) in a browser starts GNOME Software or KDE Discover. The package uses the GNOME 51 runtime from Flathub. The app itself comes from TablePro's repository, not Flathub.
-
-Run `flatpak update` or use your software center to install updates. If this is your first Flatpak app and the menu does not open it, follow [First Flatpak app](/linux/troubleshooting#first-flatpak-app).
-
-## Install a stable release
-
-Once 0.1.0 is released, add the stable repository:
+Add the repository, then install `tablepro`:
 
 <CodeGroup>
 
@@ -57,6 +21,46 @@ sudo apt install tablepro
 ```bash Fedora 44 and 45
 sudo dnf copr enable @tablepro/tablepro
 sudo dnf install tablepro
+```
+
+</CodeGroup>
+
+apt and dnf install updates, as do Software Updater and GNOME Software.
+
+If you installed a beta from the beta repository alone, run the same commands: the release replaces the beta.
+
+## Flatpak
+
+On any distribution, install from TablePro's Flatpak repository:
+
+```bash
+flatpak install --from https://flatpak.tablepro.app/repo/app.tablepro.TablePro.flatpakref
+flatpak run app.tablepro.TablePro
+```
+
+Opening the [Flatpak install link](https://flatpak.tablepro.app/repo/app.tablepro.TablePro.flatpakref) in a browser starts GNOME Software or KDE Discover. The package uses the GNOME 51 runtime from Flathub. The app itself comes from TablePro's repository, not Flathub.
+
+Run `flatpak update` or use your software center to install updates. If this is your first Flatpak app and the menu does not open it, follow [First Flatpak app](/linux/troubleshooting#first-flatpak-app).
+
+## Betas
+
+Some versions ship as betas before their release. To get them, add the beta repository beside the stable one:
+
+<CodeGroup>
+
+```bash Ubuntu
+sudo add-apt-repository ppa:tablepro/tablepro-beta
+sudo apt install tablepro
+```
+
+```bash Fedora
+sudo dnf copr enable @tablepro/tablepro-beta
+sudo dnf install tablepro
+```
+
+```bash Flatpak
+flatpak install --from https://flatpak.tablepro.app/beta-repo/app.tablepro.TablePro.flatpakref
+flatpak run --branch=beta app.tablepro.TablePro
 ```
 
 </CodeGroup>
@@ -74,8 +78,6 @@ sudo dnf copr disable @tablepro/tablepro-beta
 ```
 
 </CodeGroup>
-
-Once a stable Flatpak is published, follow the [Flatpak repository instructions](https://github.com/TableProApp/TablePro/blob/main/linux/README.md#flatpak-repository) to install it.
 
 Flatpak installs the beta and stable branches side by side. They share settings and connections, but Flatpak never switches branches by version. Choose which installed branch the app menu starts:
 
@@ -102,9 +104,9 @@ Check the download against the release's `SHA256SUMS`, then install the file for
 
 ```bash
 sha256sum --check --ignore-missing SHA256SUMS
-sudo apt install ./tablepro-0.1.0-beta.3-ubuntu-26.04-amd64.deb
-sudo dnf install ./tablepro-0.1.0-beta.3-fedora-44-x86_64.rpm
-flatpak install ./tablepro-0.1.0-beta.3-x86_64.flatpak
+sudo apt install ./tablepro-0.1.0-ubuntu-26.04-amd64.deb
+sudo dnf install ./tablepro-0.1.0-fedora-44-x86_64.rpm
+flatpak install ./tablepro-0.1.0-x86_64.flatpak
 ```
 
 Flatpak keeps its files under `~/.var/app/app.tablepro.TablePro/`; [Troubleshooting](/linux/troubleshooting#where-the-files-are) lists them. To build from source, follow the app repository's [Quickstart](https://github.com/TableProApp/TablePro/blob/main/linux/README.md#quickstart).
