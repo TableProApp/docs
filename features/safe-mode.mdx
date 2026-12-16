@@ -50,7 +50,7 @@ The reason for the floor shows under the level list and in the padlock's tooltip
 
 ## What the level gates
 
-Safe Mode sits in front of query execution, saving cell edits, structure and table changes, sidebar operations, imports, and maintenance jobs, including the ones the [AI assistant](/features/ai-assistant) and the MCP tools ask for. It also sits in front of opening a connection in its command-line client from a [Terminal](/features/terminal#open-a-connection-in-its-client) tab, which counts as one write: blocked at **Read-Only**, confirmed once by the Ask levels.
+Safe Mode sits in front of query execution, saving cell edits, structure and table changes, sidebar operations, imports, and maintenance jobs, including the ones the [AI assistant](/features/ai-assistant) and the MCP tools ask for. It also sits in front of opening a connection in its command-line client from a [Terminal](/features/terminal#open-a-connection-in-its-client) tab, running a file in it and opening a shell on its SSH server, each of which counts as one write: blocked at **Read-Only**, confirmed once by the Ask levels.
 
 It does not sit in front of reading metadata. Loading the sidebar, opening a table's structure, and exporting data are never confirmed, which is why a backup stays available on a Read-Only connection.
 

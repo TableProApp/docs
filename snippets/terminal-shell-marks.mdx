@@ -1,0 +1,9 @@
+Nothing is added to your shell's startup files. The shell or its prompt has to send these sequences itself:
+
+| For | Sequence |
+|---|---|
+| The prompt jumps | OSC 133 `A` at each prompt |
+| **Select Last Command Output** | OSC 133 `A`, and OSC 133 `C` where a command's output starts |
+| A new tab in the same folder | OSC 7 with the folder as a `file://` URL that names this computer |
+
+fish 4 sends them. zsh and bash need a prompt framework or an integration script that does.

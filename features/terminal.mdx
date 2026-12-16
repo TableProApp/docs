@@ -1,6 +1,6 @@
 ---
 title: Terminal
-description: Open your login shell in a tab, or a connection in its own command-line client, without leaving the connection window
+description: Open your login shell, a connection's own command-line client or a shell on its SSH server in a tab of the connection window
 ---
 
 import TerminalClear from "/snippets/terminal-clear.mdx";
@@ -10,6 +10,8 @@ import TerminalClients from "/snippets/terminal-clients.mdx";
 import TerminalPaste from "/snippets/terminal-paste.mdx";
 import TerminalClientPassword from "/snippets/terminal-client-password.mdx";
 import TerminalClientConfig from "/snippets/terminal-client-config.mdx";
+import TerminalRunFile from "/snippets/terminal-run-file.mdx";
+import TerminalShellMarks from "/snippets/terminal-shell-marks.mdx";
 
 A client opened here signs in as the connection, with its host, user, database, password and TLS mode. It dials the server itself, or the local port TablePro holds for the connection's SSH tunnel or proxy.
 
@@ -19,13 +21,13 @@ TablePro for Linux has the terminal too, in its Flatpak build: see [Terminal on 
 
 ## Turn it on
 
-Terminal is a module, off by default. Turn on **Terminal** under **Modules** in **Settings > Plugins**. That adds **File > New Terminal Tab**, **Edit > Clear to Start**, **Edit > Select Last Command Output**, the two prompt jumps in the **Navigate** menu, the **Open in** command in the **Database** menu and in the connection rail's Control-click menu, and **Use Option as Meta key** in **Settings > Keyboard**. Turning it off closes every terminal tab.
+Terminal is a module, off by default. Turn on **Terminal** under **Modules** in **Settings > Plugins**. That adds **File > New Terminal Tab**, **Edit > Clear to Start**, **Edit > Select Last Command Output**, the two prompt jumps in the **Navigate** menu, the **Open in** command and **Open SSH Shell** in the **Database** menu and in the connection rail's Control-click menu, the **Run File in** command in the **Query** menu, and **Use Option as Meta key** in **Settings > Keyboard**. Turning it off closes every terminal tab.
 
 ## Open a shell
 
 In a connection window, choose **File > New Terminal Tab** (`Ctrl+Cmd+T`). Your login shell starts in your home folder and reads its profile files, as it does in any terminal window. The tab takes the title the shell sets.
 
-From a terminal tab, the same command starts the new shell in that tab's folder, if its shell [reports one](#what-the-shell-has-to-send). It starts at home when the folder is on another machine, as in an `ssh` session, is gone, or takes over a second to answer. **Reopen** always starts at home.
+From a terminal tab, the same command starts the new shell in that tab's folder, if its shell [reports one](#what-the-shell-has-to-send). It starts at home when the folder is on another machine, as in an SSH shell, is gone, or takes over a second to answer. **Reopen** always starts at home.
 
 ## Open a connection in its client
 
@@ -52,6 +54,7 @@ No client opens, and the command is dimmed, for:
 - MongoDB with **Auth Mechanism** at **X.509** or **AWS IAM**.
 - SQL Server with **Method** at **Windows Authentication (Kerberos)** or **Microsoft Entra ID**.
 - ClickHouse through a tunnel or proxy, which carries the HTTP port alone.
+- MongoDB through a tunnel or proxy with a replica set, several hosts or a seed list, since the port reaches one server.
 
 A client that cannot keep the connection's TLS mode is skipped, and the command is dimmed when none is left. `psql` keeps every mode:
 
@@ -109,6 +112,35 @@ The Mac's roots reach the client as a copy made at most a minute before it opens
 
 <TerminalClientTls />
 
+## Run a query tab's file in the client
+
+Choose the **Run File in** command in the **Query** menu, such as **Run File in psql**, to run a query tab through the client instead of the editor: for `\copy`, `.mode`, `SET SERVEROUTPUT` and whatever else only the client understands. It runs the tab's whole text, unsaved edits included and never the selection, in the tab's own database. `psql` and `sqlplus` also move to the tab's schema.
+
+The command takes the same client as **Open in**, and is dimmed when that one is or when the tab is empty. `redis-cli` runs no file, so a Redis connection has no such command.
+
+<TerminalRunFile />
+
+`sqlplus` goes on after an error, and commits an open transaction when it exits.
+
+In `psql`, the search path is the tab's schema alone. Qualify a name from any other schema, such as an extension's functions in `public`.
+
+[Safe Mode](/features/safe-mode) asks once for the whole file, and not about its statements. At **Read-Only** nothing runs. A level changed while the file starts stops the client: what had already run stays, and the file is not run again by itself.
+
+The output stays on screen when the client exits, with the exit code under it. **Run Again** runs the same text again, with the same checks.
+
+## Open a shell on the SSH server
+
+On a connection through an [SSH tunnel](/connections/ssh-tunneling), choose **Open SSH Shell** in the **Database** menu or in the connection rail's Control-click menu. The shell runs over the tunnel's own SSH session, so there is no second sign-in, password or host key question. Through jump hosts it opens on the last one, the server the tunnel ends at. The command is dimmed while no tunnel is open.
+
+The tab shows `user@host`, and puts it before any title the shell sets.
+
+- A shell on the server can change its data, so [Safe Mode](/features/safe-mode) at **Read-Only** blocks it, and a level that confirms asks once as it opens.
+- Disconnecting ends the shell, and so does losing the SSH session. The tab then says **Connection Lost**, with **Reopen**.
+- A database that is down does not end it, so restart the server from there. Once the window shows the connection as unavailable, the shell runs on out of sight until **Retry** brings the tabs back.
+- After a reconnect an open shell stays on the old SSH session. A new one takes the new session.
+
+When the server refuses the account a terminal or a shell, an alert says so and no tab opens.
+
 ## Keys
 
 - A chord an enabled menu command uses stays the app's, such as Copy, Paste, Find, Close Tab and Clear to Start. Any other Control or Command chord goes to the program, `Ctrl+C` and `Ctrl+R` included.
@@ -140,19 +172,11 @@ The menu commands are dimmed until the shell marks a prompt, and in a full-scree
 
 ### What the shell has to send
 
-Nothing is added to your shell's startup files. The shell or its prompt has to send these sequences itself:
-
-| For | Sequence |
-|---|---|
-| The prompt jumps | OSC 133 `A` at each prompt |
-| **Select Last Command Output** | OSC 133 `A`, and OSC 133 `C` where a command's output starts |
-| A new tab in the same folder | OSC 7 with the folder as a `file://` URL that names this Mac |
-
-fish 4 sends them. zsh and bash need a prompt framework or an integration script that does.
+<TerminalShellMarks />
 
 ## Notifications
 
-A program can raise a notification (OSC 9 or OSC 777). It shows only while the tab's window is not in front: with the window in front, none shows, whichever tab is selected. The tab's title heads it, and clicking it brings the tab forward. A tab keeps its newest one only, and returning to the tab removes it.
+A program can raise a notification (OSC 9 or OSC 777). It shows only while the tab's window is not in front: with the window in front, none shows, whichever tab is selected. The tab's title heads it, which starts with `user@host` for an SSH shell, and clicking it brings the tab forward. A tab keeps its newest one only, and returning to the tab removes it.
 
 A terminal shows at most 3 notifications in 10 seconds and drops the rest. The first one asks for macOS's permission, and **Show notifications** in [**Settings > Notifications**](/customization/notifications) turns them off.
 
