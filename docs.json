@@ -2,7 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "aspen",
   "name": "TablePro",
-  "description": "Database guides for TablePro on macOS, iPhone and iPad, and Linux beta. Windows is in development.",
+  "description": "Database guides for TablePro on macOS, iPhone and iPad, and Linux. Windows is in development.",
   "colors": {
     "primary": "#A85A00",
     "light": "#FFBB6B",
@@ -468,7 +468,7 @@
         ]
       },
       {
-        "tab": "Linux beta",
+        "tab": "Linux",
         "icon": "linux",
         "groups": [
           {
