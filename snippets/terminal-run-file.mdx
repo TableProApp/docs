@@ -1,0 +1,11 @@
+The client signs in on a connection of its own, so temporary tables, `SET`s and an open transaction from the editor are not there, and nothing it runs reaches the query history. The SQL goes through a file only your account can read, never the command line, and the file goes when the client exits.
+
+`:name`, `&name` and `$(name)` mean what the client makes of them. An error is the client's to handle too:
+
+| Client | After an error | Exit code then |
+|---|---|---|
+| `mysql`, `clickhouse-client` | Stops | 1 |
+| `sqlite3` | Goes on | 1 |
+| `psql`, `mariadb`, `sqlcmd` | Goes on | 0 |
+
+Read the output rather than the code: `psql` exits with 0 after a statement failed. `mongosh` prints only what the file prints, so wrap an expression in `printjson()` to see its value.

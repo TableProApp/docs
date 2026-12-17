@@ -1,6 +1,6 @@
 ---
 title: Terminal
-description: Run your shell, or open a connection in its own command-line client, in a tab of TablePro for Linux
+description: Run your shell, a connection's own command-line client or a shell on its SSH server in a tab of TablePro for Linux
 ---
 
 import LinuxTerminalKeys from "/snippets/linux-terminal-keys.mdx";
@@ -11,8 +11,16 @@ import TerminalClients from "/snippets/terminal-clients.mdx";
 import TerminalPaste from "/snippets/terminal-paste.mdx";
 import TerminalClientPassword from "/snippets/terminal-client-password.mdx";
 import TerminalClientConfig from "/snippets/terminal-client-config.mdx";
+import TerminalRunFile from "/snippets/terminal-run-file.mdx";
+import TerminalShellMarks from "/snippets/terminal-shell-marks.mdx";
 
 The terminal is in the Flatpak from 0.1.0. The .deb and .rpm, from the PPA, COPR and GitHub Releases, are built without it for now, and their Preferences have no Terminal group. [Install the Flatpak](/linux/install#flatpak) to use it.
+
+These need a release after 0.1.0:
+
+- The MongoDB, ClickHouse and SQL Server clients, and any client through an SSH tunnel.
+- **Run File in Client** and **Open SSH Shell**.
+- Prompt jumps, copies and notifications from a program, and a new tab in the same folder.
 
 <Info>
 The macOS app has the terminal too: see [Terminal](/features/terminal). The Windows app gets it later.
@@ -20,11 +28,13 @@ The macOS app has the terminal too: see [Terminal](/features/terminal). The Wind
 
 ## Turn it on
 
-Turn on **Preferences > General > Terminal Tabs**. It is off by default. That adds **New Terminal Tab** and **Open in Command-Line Client** to the session menu, the three-dot button at the end of the header bar, and turns on `` Ctrl+` ``. Turning it off closes every terminal tab.
+Turn on **Preferences > General > Terminal Tabs**. It is off by default. That adds **New Terminal Tab**, **Open in Command-Line Client** and **Open SSH Shell** to the session menu, the three-dot button at the end of the header bar, adds **Run File in Client** to the editor's menu, and turns on `` Ctrl+` ``. Turning it off closes every terminal tab.
 
 ## Open a shell
 
 With a connection open in the window, choose **New Terminal Tab** in the session menu, or press `` Ctrl+` ``. Your login shell starts in your home folder and reads its startup files. The tab takes the title the shell sets, and a bell in a tab you are not looking at marks that tab.
+
+From a terminal tab, the same command starts the new shell in that tab's folder, if its shell [reports one](#what-the-shell-has-to-send). It starts at home when the folder is on another machine, is gone, is outside what the Flatpak can see, or takes over a second to answer. **Reopen** always starts at home.
 
 <Frame caption="The session's sidebar stays beside the shell">
   <img className="block dark:hidden" src="/images/linux-terminal.png" alt="A terminal tab beside a SQLite session's sidebar: sqlite3 -box lists three rows of an orders table, then echo prints Vietnamese and Japanese text" />
@@ -37,20 +47,19 @@ Choose **Open in Command-Line Client** in the session menu. The client opens on 
 
 <TerminalClients />
 
-0.1.0 opens the PostgreSQL, MySQL, MariaDB, SQLite and Redis clients. The MongoDB, ClickHouse and SQL Server ones need a later release.
-
 The server's own name decides between MySQL and MariaDB. The client is looked up on your login shell's `PATH`, then in the system's folders and `~/.local/bin`; in the Flatpak, on the host's `PATH`. When none is found, install one, or add its folder to `PATH` in your shell's startup file.
 
 The tab is named after the client until the client sets a title. The colors come from the editor's style scheme and the text from the editor font.
 
 ### What stops it
 
-**Open in Command-Line Client** is dimmed when the session in front has no client to offer: at **Read-Only** [Safe Mode](/linux/connect#options), since a client can run any statement; through an SSH tunnel, since the client dials the server itself; and when every client refuses one of the connection's settings. Use the SQL editor on those connections.
+**Open in Command-Line Client** is dimmed when the session in front has no client to offer: at **Read-Only** [Safe Mode](/linux/connect#options), since a client can run any statement; through an SSH tunnel, on ClickHouse, since the tunnel carries the HTTP port alone, and on MongoDB with a replica set, several hosts or a seed list, since it reaches one server; and when every client refuses one of the connection's settings. Use the SQL editor on those connections.
 
 | Setting | Refused by | What to change |
 |---|---|---|
 | **Encryption** at **Prefer** | `mariadb` | Use MySQL's `mysql`, or **Verify full** with the server's CA in **CA certificate** |
 | **Encryption** at **Verify full** | `redis-cli`; `mariadb` with **Host** `127.0.0.1`, `::1` or a socket, where it checks no name | Use the SQL editor. **Require** opens the client, but checks no certificate |
+| **Encryption** at **Verify full** or **Strict** through an SSH tunnel | `mysql`, `mariadb`, `mongosh`, and `sqlcmd` except the Go one from 1.9 on | Use the SQL editor |
 | **Encryption** at **Strict** | The ODBC `sqlcmd` before 18, the Go one before 1.9 | Install a newer `sqlcmd` |
 | A **TLS server name** other than **Host**, with encryption on | `mysql` and `mariadb`, except `localhost` on a socket; `psql` unless **Host** is an IP address; `sqlcmd` at **Verify full** and **Strict**, except the Go one from 1.9 on | Use the SQL editor. For `psql`, the server's IP address in **Host** keeps the name |
 | A comma in **Host** | `psql` | The host or socket folder without a comma |
@@ -58,6 +67,12 @@ The tab is named after the client until the client sets a title. The colors come
 **Prefer**, the default for MySQL and MariaDB connections over the network, opens in `mysql`. A `mysql` that is MariaDB's client under another name is refused when it opens, and the tab names the mode: change the setting as the table's first row says. A `sqlcmd` the table rules out is also refused only when it opens, since its version decides.
 
 At **Confirm Writes**, opening a client counts as one write: a question such as **Open psql?** asks once, and nothing the client runs afterwards is checked against Safe Mode. Moving the connection to or from **Read-Only** reconnects it and closes its terminal tabs, so let a client's work finish first.
+
+### Through an SSH tunnel
+
+The client dials a port on `127.0.0.1` opened for it alone, which carries it through the connection's tunnel and closes when it exits. `psql` still sends and checks the server's own name. Only the client and the programs it starts get through that port. In the Flatpak any program running as you can reach it while the client runs, and still has to sign in.
+
+A reconnect drops the client's connections but not the client: `psql` reaches the server again on its next command. A Flatpak without network access (`--unshare=network`) offers no client here.
 
 ### The password
 
@@ -75,6 +90,27 @@ The MySQL and MariaDB driver also trusts the public roots built into the app, wh
 
 <TerminalClientTls />
 
+## Run a query tab's file in the client
+
+Choose **Run File in Client** in the editor's **Editor Options** menu to run a query tab through the client instead of the editor, for `\copy`, `.mode` and whatever else only the client understands. It runs the tab's whole text, unsaved edits included and never the selection, in the tab's own database. The item is hidden when the session has no client to offer, and on Redis, whose `redis-cli` runs no file.
+
+<TerminalRunFile />
+
+At **Confirm Writes**, **Run File in psql?** asks once for the whole file, and not about its statements. The output stays readable under the banner when the client exits, and **Run Again** runs the same text again, with the same checks.
+
+## Open a shell on the SSH server
+
+On a connection through an SSH tunnel, choose **Open SSH Shell** in the session menu, which has it only for such a connection. The shell runs over the tunnel's own SSH session, so there is no second sign-in, password or host key question. Through jump hosts it opens on the server the tunnel ends at.
+
+The tab shows `user@host`, and puts it before any title the shell sets.
+
+- A shell on the server can change its data, so **Read-Only** Safe Mode takes the command out of the menu, and **Confirm Writes** asks once as it opens.
+- Closing the connection ends the shell, and so does losing the SSH session. The banner then says **The connection was lost**, with **Reopen**.
+- A database that is offline does not end it, so restart the server from there.
+- After a reconnect an open shell stays on the old SSH session. **Reopen** takes the new one.
+
+When the server refuses the shell, such as at its `MaxSessions` limit, the tab shows the server's message and exit code 255.
+
 ## Keys
 
 <LinuxTerminalKeys />
@@ -87,6 +123,27 @@ The MySQL and MariaDB driver also trusts the public roots built into the app, wh
 - What you select is the primary selection, which a middle click pastes anywhere. In a program that uses the mouse, hold `Shift` while you middle-click.
 
 <TerminalPaste />
+
+A program in the tab can put text on the clipboard or in the primary selection (OSC 52), one on a server you reached with SSH included. It works only while that tab has the keyboard, for plain text of at most 4 MB. No program can read either.
+
+## Prompts and command output
+
+- `Ctrl+Shift+Left` scrolls up to the nearest prompt out of view, passing over those on screen. `Ctrl+Shift+Right` scrolls back down a prompt at a time.
+- **Select Last Command Output** in the terminal's menu selects what the last command printed, or what a running one has printed so far.
+
+Both keys go to the program, and the menu leaves these commands out, until the shell marks a prompt.
+
+### What the shell has to send
+
+<TerminalShellMarks />
+
+## Notifications
+
+A program can raise a notification (OSC 9 or OSC 777). It shows only while the tab's window is not the active one. The tab's title heads it, which starts with `user@host` for an SSH shell, and clicking it brings the tab forward. A tab keeps its newest one only, and returning to the tab removes it. A terminal shows at most 3 in 10 seconds and drops the rest.
+
+## Links
+
+`Ctrl`-click a link to open it, or right-click it for **Open Link** and **Copy Link**. A link is text the program marks as one, an OSC 8 hyperlink; text that only looks like an address is not.
 
 ## Find and clear
 
@@ -112,11 +169,6 @@ The shell and the clients run on the host, outside the sandbox, with your host a
 - To take the access away, run `flatpak override --user --no-talk-name=org.freedesktop.Flatpak app.tablepro.TablePro`, then quit and start the app again: a running app keeps the access it started with. A terminal tab then shows **No Access to the Host** and starts nothing. To give it back, run the same command with `--talk-name`, then quit and start the app again.
 - A file the client opens, such as a SQLite database or a TLS file, has to be where the host sees it at the same path: your home folder, `/media`, `/run/media`, `/mnt`, or a file picked in a file chooser. Sockets work from `/run/postgresql` and `/run/mysqld`.
 - `tty` prints `not a tty`, so a startup file that sets `GPG_TTY=$(tty)` breaks a text pinentry. Use a graphical pinentry.
-
-## Limits
-
-- Links a program marks as OSC 8 hyperlinks do not open. Where the program prints the address itself, select and copy it.
-- Right-to-left text is drawn in the order it is stored.
 
 ## Accessibility
 
