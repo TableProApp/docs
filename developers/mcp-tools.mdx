@@ -189,7 +189,7 @@ A sort entry is `{ column, direction }`, `direction` being `ascending` (default)
 
 On an engine that cannot skip rows, such as Cloudflare R2 SQL, a nonzero `offset` is refused as an invalid argument and `limit` is lowered to the engine's maximum. The result echoes the `limit` actually used and sets `is_truncated` when the rows reached it.
 
-Sorting on a column left out of `columns` appends it to the result. The columns you asked for keep the positions you asked for, and the sort column follows them, because some drivers can only order by a column they select.
+The result holds only the columns in `columns`, in that order, on every engine and every page. Sorting on a column left out of `columns` sorts by it without returning it. A column named twice in `columns` or in `sort` is refused as an invalid argument. A requested column the server leaves out of its rows fails the call, such as an Oracle `INVISIBLE` column; on a document store a field no document of the page holds is left out.
 
 ### `count_rows`
 
