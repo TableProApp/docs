@@ -98,7 +98,7 @@ Drag a border to resize a column, or double-click it to fit the content; **Size 
 
 Point at a header for the column's type and, with **Show comments** on in [General settings](/customization/general-settings#sidebar), its comment.
 
-Hide columns from **View > Columns** or from the header menu. **View > Columns** works in the Data and JSON views: it checks each column on show, and carries **Show All Columns**, **Hide All Columns** and **Reset Columns**. A hidden column is not fetched, so hiding a large one makes the table load faster; the primary key and the sorted column are fetched either way. On a schemaless store the menu lists every field the grid can draw, including ones that turn up only in later documents.
+Hide columns from **View > Columns** or from the header menu. **View > Columns** works in the Data and JSON views: it checks each column on show, and carries **Show All Columns**, **Hide All Columns** and **Reset Columns**. A hidden column is not fetched, so hiding a large one makes the table load faster; the primary key and the sorted column are fetched either way. A table with no primary key fetches every column, since a save finds the edited row by all of them. On a schemaless store the menu lists every field the grid can draw, including ones that turn up only in later documents.
 
 Widths, order, hidden and frozen columns are remembered per table, scoped to the connection, database, and schema; **View > Columns > Reset Columns** puts them back. Right-click a header and choose **Display As** to read a column's stored values in a different form; [Cell and Row Viewers](/features/json-viewer) lists the formats.
 

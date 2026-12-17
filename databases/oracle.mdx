@@ -73,7 +73,7 @@ The database has to accept TLS without mutual TLS: set **Mutual TLS (mTLS) authe
 
 Table info carries columns, types, nullability, primary keys, indexes, foreign keys, and CREATE TABLE DDL. The DDL, and a SQL export, declare the table's primary key, unique and check constraints, so the foreign keys an export adds after the tables find the keys they reference. The structure editor writes `ALTER TABLE` with double-quoted identifiers for case-sensitive names: ADD, RENAME COLUMN, MODIFY, DROP, and CREATE INDEX.
 
-The editor runs SQL and PL/SQL, and grid paging is written as `OFFSET … ROWS FETCH NEXT … ROWS ONLY`. Import and export work as they do elsewhere, and a remote server reaches through an [SSH tunnel](/connections/ssh-tunneling).
+The editor runs SQL and PL/SQL. Its row limit stops the read at the limit and sends your SQL as written. Grid pages, foreign key previews and row-limited exports or copies are written as `OFFSET … ROWS FETCH NEXT … ROWS ONLY` on 12.1 and later, and with `ROWNUM` on 11g, going by the release the server reports at login. Import and export work as they do elsewhere, and a remote server reaches through an [SSH tunnel](/connections/ssh-tunneling).
 
 A partitioned table shows its partition count and lists the partitions under it, each with its position. `ALL_TAB_PARTITIONS.HIGH_VALUE` is a `LONG` column the driver cannot decode, so an Oracle partition row carries the position rather than the bound. Subpartitions nest under their partition. An interval-partitioned table reports no count: the server's figure there is the range it will extend into, not the partitions that exist. Query one with `SELECT * FROM orders PARTITION (p2024)`.
 
@@ -176,6 +176,8 @@ Through an SSH tunnel on iPhone or iPad, a listener redirect is not followed. En
 - No OS auth, wallets, Kerberos, or LDAP. Create a database user with a password and connect as that.
 - BFILE columns show the directory and file name, never the file's contents.
 - SQL*Plus commands such as `SET SERVEROUTPUT ON`, `SHOW ERRORS` and `EXEC` are not SQL and fail when sent. Delete them, and write `EXEC p` as `BEGIN p; END;`. Output needs no `SET SERVEROUTPUT ON`.
+- On 11g the Structure tab cannot reorder columns or make a column auto-increment. Both need invisible or identity columns, which arrived in 12.1.
+- A view is renamed with `RENAME`, which works only in the schema you log in as. Renaming a view in another schema shows why it cannot.
 - A view definition longer than 4000 bytes cannot be read. **Show DDL**, **Copy DDL**, **Edit View Definition** and SQL export report it instead of showing cut text. Read the full definition in SQL*Plus or SQLcl.
 - On a database whose character set is not Unicode, filters, imports, Copy To and copied SQL still send NCHAR, NVARCHAR2 and NCLOB text through that character set, so a character it lacks becomes `¿`. Write such values with `UNISTR` in the editor.
 
