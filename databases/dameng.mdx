@@ -46,6 +46,10 @@ The path is a schema, not a database. See [Connection URL Reference](/connection
 
 None. Native DM8 TLS is not implemented, the editor has no **SSL Mode**, and the connection is unencrypted. Reach a server outside a private network through an [SSH tunnel](/connections/ssh-tunneling), [SOCKS proxy](/connections/socks-proxy), or [Cloudflare tunnel](/connections/cloudflare-tunnel).
 
+## Character sets
+
+The driver reads the database's character set when it connects (GB18030, UTF-8 or EUC-KR, as `SELECT UNICODE()` reports it) and sends every statement in that set, so text you type or edit is stored as written. EUC-KR has no room for some characters, such as emoji: a statement holding one is refused before it reaches the server.
+
 ## Limitations
 
 - Stopping a query drops its connection. The driver reconnects on your next query, back on the schema you were using: a read reruns, an open transaction is gone, and a write is reported rather than retried. Check whether the write landed before running it again. A query timeout does the same.
@@ -62,5 +66,7 @@ None. Native DM8 TLS is not implemented, the editor has no **SSL Mode**, and the
 **Dameng did not switch to the requested schema.**: The schema does not exist or your user cannot reach it. List the schemas visible to your user with `SELECT OBJECT_NAME FROM ALL_OBJECTS WHERE OBJECT_TYPE = 'SCH'`.
 
 **Switch away from a schema before dropping it.**: A schema cannot drop itself out from under the session. Move to another one first.
+
+**the character '…' (U+…) cannot be stored in this database's EUC-KR character set**: The database was created with `CHARSET=2`. Remove the character from the statement or the cell, or store the text in a database created with UTF-8.
 
 If a server value fails to decode, include the DM8 version and the column type in a [GitHub issue](https://github.com/TableProApp/TablePro/issues).
