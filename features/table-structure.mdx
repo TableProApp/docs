@@ -217,7 +217,7 @@ Check constraints are table-level, so a rule spanning two columns is one row her
 
 **Columns** is filled from the catalog on PostgreSQL and SQL Server. MySQL, MariaDB and SQLite publish no such catalog, so the cell stays empty there.
 
-Renaming a constraint runs a single `RENAME CONSTRAINT` where the engine has one. Changing the expression drops and re-adds it, because no engine can alter a check in place. Both the re-add and a brand-new constraint scan every existing row and fail if any row violates the rule, so a failed save means the data disagrees with the constraint. Every drop runs first, and a rename waits for the rename that frees its name, so a constraint added or renamed in the same save can take the name of one you deleted or renamed. Two constraints that swap names are dropped and added back, which scans the table.
+Renaming a constraint runs a single `RENAME CONSTRAINT` where the engine has one. Changing the expression drops and re-adds it, because no engine can alter a check in place. Both the re-add and a brand-new constraint scan every existing row and fail if any row violates the rule, so a failed save means the data disagrees with the constraint. A constraint the server holds without enforcing it on existing rows, such as PostgreSQL's `NOT VALID` or a disabled one on Dameng, can be renamed but not changed here: re-adding it would enforce it. Change it in SQL. Every drop runs first, and a rename waits for the rename that frees its name, so a constraint added or renamed in the same save can take the name of one you deleted or renamed. Two constraints that swap names are dropped and added back, which scans the table.
 
 A constraint named `C` beside one named `c` is refused before anything runs, on every engine, because SQLite and MariaDB treat the two as one name. Give the second constraint another name.
 
@@ -301,7 +301,7 @@ Lists **Name**, **Timing** (BEFORE, AFTER, INSTEAD OF), **Event** (INSERT, UPDAT
 Trigger changes wait for **Save Changes** with the table's other changes, in the same bar: a new trigger is listed in green, an edited one in yellow, a dropped one struck through. **Review** shows their statements, and `Cmd+Z` and **Discard** take them back. Save runs the table's own changes first, then each trigger in the order you staged it, on its own connection like a structure save; a trigger the server refuses stays staged with the ones after it. A materialized view or a system table cannot carry a trigger, so the tab has no **+** or **−** there.
 
 <Info>
-Triggers are available for MySQL, MariaDB, PostgreSQL, SQLite, SQL Server, Oracle, libSQL, and Cloudflare D1; the tab is hidden elsewhere. Oracle does not return the trigger body, so the viewer and the editor start from the trigger header alone.
+Triggers are available for MySQL, MariaDB, PostgreSQL, SQLite, SQL Server, Oracle, Dameng, libSQL, and Cloudflare D1; the tab is hidden elsewhere. Oracle does not return the trigger body, so the viewer and the editor start from the trigger header alone.
 </Info>
 
 ## Privileges tab

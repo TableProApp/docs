@@ -7,10 +7,6 @@ import RegistryPlugin from "/snippets/registry-plugin.mdx";
 
 Host, port, username, password. The plugin speaks the DM8 wire protocol itself, so no part of the DM client stack has to be on your Mac and no DM8 version is ruled out.
 
-<Warning>
-A `CLOB` or `BLOB` that DM8 stored outside the row reads as an empty cell. Nothing marks it as truncated, so it looks exactly like an empty column. Cast `CLOB` values to `VARCHAR`, or wrap binary columns in `RAWTOHEX`, when you need the contents.
-</Warning>
-
 <Frame caption="The Dameng DM8 connection form">
   <img className="block dark:hidden" src="/images/dameng-connection-form.png" alt="Dameng DM8 connection form" />
   <img className="hidden dark:block" src="/images/dameng-connection-form-dark.png" alt="Dameng DM8 connection form" />
@@ -44,28 +40,46 @@ The path is a schema, not a database. See [Connection URL Reference](/connection
 
 ## SSL/TLS
 
-None. Native DM8 TLS is not implemented, the editor has no **SSL Mode**, and the connection is unencrypted. Reach a server outside a private network through an [SSH tunnel](/connections/ssh-tunneling), [SOCKS proxy](/connections/socks-proxy), or [Cloudflare tunnel](/connections/cloudflare-tunnel).
+New connections default to **Preferred**, which follows the server's `ENABLE_ENCRYPT` setting: TLS for the whole session at `1`, plain TCP at `0`, and at `2` a TLS handshake for the login and plain TCP after it. **Required** refuses a server at `0` or `2`, and **Disabled** refuses one at `1` or `2`. **Verify CA** checks the server's certificate against the file in **CA Certificate** and skips the hostname, so it needs a CA certificate. **Verify Identity** checks the hostname as well, against the system trust store when **CA Certificate** is empty. A client certificate and key are sent when the server asks for one. Through an [SSH tunnel](/connections/ssh-tunneling), Verify Identity checks the certificate against the server's host, not the tunnel's local address. See [SSL/TLS](/connections/ssl).
+
+The sample certificates in DM8's `bin/server_ssl` folder are signed with SHA-1 and name no host, so macOS rejects them under both Verify modes. Issue the server a SHA-256 certificate whose subject alternative name holds the host you connect to.
+
+The password is encrypted on the way in even without TLS, the way DM's own clients send it; statements and results are not. A server that asks for GMSSL or a `COMM_ENCRYPT_NAME` cipher is refused.
 
 ## Character sets
 
 The driver reads the database's character set when it connects (GB18030, UTF-8 or EUC-KR, as `SELECT UNICODE()` reports it) and sends every statement in that set, so text you type or edit is stored as written. EUC-KR has no room for some characters, such as emoji: a statement holding one is refused before it reaches the server.
 
+## Stopping a query
+
+DM8 stops a statement only for an account with the `DBA` role. For one, **Stop** ends the statement on the server within a few seconds, and the connection and its open transaction stay. For any other account, Stop closes the connection: the statement may still finish on the server, and the open transaction is rolled back. A query timeout stops a query the same way. In a script, Stop also skips the statements after the one it stopped; a statement that finished before Stop reached it keeps its result.
+
+After a lost connection the driver reconnects on your next query, back on the schema you were using. A read reruns by itself only when nothing but reads ran on that connection and it calls no function of your own. A write, or anything after one, is reported instead: check whether it landed before running it again. Once anything but reads ran on the old connection, each query reports the closed connection until the [health check](/connections/connection-form#connection-health) finds it and TablePro reconnects, as in [When a connection drops](/connections#when-a-connection-drops). The same goes for a commit when the connection closes while it runs: the commit may have landed, and the error says so. A commit or rollback the server refuses closes the connection, which rolls the transaction back.
+
 ## Limitations
 
-- Stopping a query drops its connection. The driver reconnects on your next query, back on the schema you were using: a read reruns, an open transaction is gone, and a write is reported rather than retried. Check whether the write landed before running it again. A query timeout does the same.
-- The server finishes the statement you stopped. A heavy query keeps running there, and a stop can take a few seconds to show up.
+- DM8 commits `CREATE`, `ALTER` and `DROP` as they run, including the work of an open transaction before them, so [Manual Commit](/features/sql-editor#manual-commit) is not offered.
 - A view definition longer than 8188 bytes is refused. The DDL tab reports the length instead of showing truncated text you could save back. Read the full definition on the server.
-- Username and password are the only authentication, and there is no trigger editor. Write trigger DDL in the SQL editor.
+- Authentication is a username and password, plus a client certificate over TLS.
+- A table split into subpartitions shows its partitions without them when the account owning its schema owns another schema with a table of the same name. DM8 lists subpartitions by account, not by schema.
+- A column of an object type made with `CREATE TYPE … AS OBJECT` cannot be read, and the query fails naming the column. Select the object's attributes instead.
+- Copying a table to another connection, or creating it in a schema sync, makes an `IDENTITY` column `IDENTITY(1,1)` whatever its seed and increment, and a copy with data writes identity values DM8 refuses. An SQL export and import keeps both.
 
 ## Troubleshooting
 
-**The Dameng connection is closed.**: The server, a tunnel, or the network dropped the connection. The driver rebuilds it on the next query; rerun the statement.
+**The Dameng connection is closed.**: The server, a tunnel, or the network dropped the connection. The driver rebuilds it on the next read, or the health check reconnects once anything but reads ran on it; rerun the statement.
 
-**The Dameng connection was lost, so the open transaction was rolled back.**: Nothing in that transaction committed. Run its statements again.
+**The Dameng connection was lost, so the open transaction was rolled back.**: Nothing in that transaction committed. Until it is rolled back, statements that change data are refused, so none of them lands outside it. Roll it back, then run its statements again.
 
 **Dameng did not switch to the requested schema.**: The schema does not exist or your user cannot reach it. List the schemas visible to your user with `SELECT OBJECT_NAME FROM ALL_OBJECTS WHERE OBJECT_TYPE = 'SCH'`.
 
 **Switch away from a schema before dropping it.**: A schema cannot drop itself out from under the session. Move to another one first.
+
+**The Dameng server does not offer TLS, and this connection's SSL mode requires it.**: The server runs with `ENABLE_ENCRYPT` at `0`. Set it to `1` in `dm.ini` and restart the server, or set **SSL Mode** to **Preferred**.
+
+**The Dameng server uses TLS only to check certificates (ENABLE_ENCRYPT 2), so the session would not be encrypted.**: **Required** and the Verify modes need TLS for the whole session. Set `ENABLE_ENCRYPT` to `1`, or use **Preferred**.
+
+**The Dameng server certificate was not accepted: …**: The reason after the colon comes from macOS. DM8's sample certificates fail every Verify mode; see [SSL/TLS](#ssl%2Ftls).
 
 **the character '…' (U+…) cannot be stored in this database's EUC-KR character set**: The database was created with `CHARSET=2`. Remove the character from the statement or the cell, or store the text in a database created with UTF-8.
 
