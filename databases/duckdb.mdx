@@ -100,12 +100,22 @@ ATTACH 'warehouse.duckdb' AS warehouse;
 
 Press `Cmd+K` to move between them, in place, with no reconnect. An `ATTACH` typed in the editor lasts until the next connect. To keep a file attached, add it under **Attached Databases** on the connection's **Advanced** tab: every connect attaches it again, named after its file without the extension, and a file that is missing is named in a warning while the rest attach. With **Open the File Read-Only** on, they attach read-only as well. `system` and `temp` are hidden, and with them `information_schema` and `pg_catalog`.
 
-Any connection can also read a file straight from SQL:
+## Read other files from SQL
 
 ```sql
 SELECT * FROM 'data.csv';
 SELECT * FROM read_parquet('analytics.parquet');
 ```
+
+A local connection created now reaches only its own file and its **Attached Databases**, and SQL that names another file is refused. To let it, turn the setting on in the connection, or use the button on the refused statement's error, which turns it on and reconnects:
+
+| App | Setting | Button |
+|---|---|---|
+| macOS | **Allow File Access**, on the **Advanced** pane | **Turn On Allow File Access…** |
+| Linux | **Allow File Access**, under **Database file** | **Allow File Access…** |
+| Windows | **Allow file access**, under **Options** | **Allow file access...** |
+
+With it on, SQL in the database can read and write any file you can, and so can a view, macro or trigger stored in it. Turn it on only for a database you trust. Connections from before the setting existed keep it on. It syncs to your own devices, and an exported or shared connection leaves it out.
 
 ## Sharing the file with another process
 
