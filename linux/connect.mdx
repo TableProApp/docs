@@ -177,7 +177,11 @@ Open a file from Files, through **Open With** on a SQLite database, or with the 
 tablepro app.sqlite3 sales.duckdb
 ```
 
-The file's own header picks the engine, whatever its name. Each file opens as a session. A file on a network or FUSE filesystem asks whether to open it read-only first, because neither engine's locking holds there.
+The file's own header picks the engine, whatever its name. Each file opens as a session.
+
+SQL on a new DuckDB connection reaches only its own database. To read a CSV or Parquet file, turn on **Allow File Access** under **Database file**, or choose **Allow File Access…** on the refused statement. With it on, a view or trigger stored in the database reaches your files too, so allow it only for a database you trust.
+
+A file on a network or FUSE filesystem asks whether to open it read-only first, because neither engine's locking holds there.
 
 ## SQL Server with Kerberos
 
