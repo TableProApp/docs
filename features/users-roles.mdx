@@ -3,7 +3,7 @@ title: "Users & Roles"
 description: "Manage database users, roles, and privileges without writing GRANT statements by hand"
 ---
 
-Nothing here touches the server on its own. A privilege you select, a password you set, an account you drop: all of it stages until you open the review sheet, read the exact `GRANT` and `REVOKE` statements, and press **Execute**.
+Nothing here touches the server on its own. A privilege you select, a password you set, an account you drop: all of it stages until you open the review sheet, read the exact `GRANT` and `REVOKE` statements, and press **Save Changes**.
 
 Available on MySQL, MariaDB, PostgreSQL, PGlite, SQL Server, Oracle, and Dameng. Open it from **Database > Server > Users & Roles**; the command is dimmed on every other connection.
 
@@ -25,7 +25,7 @@ Select the account, then the database in the Objects pane, and select **Connect*
 Expand the schema, select its tables (Shift-click for a range, Cmd-click to add one), and select the **Select** privilege under Data. A privilege set against several objects of one kind is granted on all of them.
 </Step>
 <Step title="Apply">
-**Save** in the bar at the bottom lists the statements. **Execute** runs them; **Open in Query Editor** hands them to a query tab instead.
+**Save** in the bar at the bottom lists the statements. **Save Changes** runs them; **Open in Query Editor** hands them to a query tab instead.
 </Step>
 </Steps>
 
@@ -50,15 +50,15 @@ The **Attributes** tab opens a form for the account itself: whether it can log i
 
 On SQL Server, **Can log in** enables or disables the login; on Oracle it unlocks or locks the account. A role there never logs in, so the switch is off for roles.
 
-**Change Password**, in the context menu and on the Attributes form, sets a new one. Statements that carry a password are never written to [query history](/features/query-history), which is stored unencrypted on disk. The review sheet still shows every one of them.
+**Change Password**, in the context menu and on the Attributes form, sets a new one. Statements that carry a password are never written to [query history](/features/query-history), which is stored unencrypted on disk. The review sheet lists them with `<password>` in place of what you typed, and so do **Copy All**, **Open in Query Editor** and a server error that quotes the statement.
 
 `ALTER USER` does not exist on MySQL before 5.7.6 or MariaDB before 10.2. A password and a connection limit go in there as `GRANT USAGE ON *.* … IDENTIFIED BY` and `GRANT USAGE ON *.* … WITH MAX_USER_CONNECTIONS`, which needs `GRANT OPTION` as well as write access to `mysql.*`.
 
 ## Applying changes
 
-While changes are staged, a bar at the bottom counts them. **Discard** throws the set away; **Save** shows every statement, including the ones that remove access, with **Copy All**, **Open in Query Editor**, and **Execute**.
+While changes are staged, a bar at the bottom counts them. **Discard** throws the set away; **Save** shows every statement, including the ones that remove access, with **Copy All**, **Open in Query Editor**, and **Save Changes**.
 
-PostgreSQL and SQL Server run them in one transaction, so a failure rolls the set back. MySQL, Oracle, and Dameng commit user management statements implicitly, so a failure there leaves the earlier ones applied and reports how many. A successful apply re-reads the server. Changes take the same guards as any other write: a read-only connection blocks them, and [Safe Mode](/features/safe-mode) asks for confirmation or authentication as configured.
+PostgreSQL and SQL Server run them in one transaction, so a failure rolls the set back. MySQL, Oracle, and Dameng commit user management statements implicitly, so a failure there leaves the earlier ones applied and reports how many. The accounts and their privileges are read again just before the statements run. If they changed since the list was read, nothing runs: refresh, then review the changes again. Your staged changes stay. A successful apply re-reads the server. Changes take the same guards as any other write: a read-only connection blocks them, and [Safe Mode](/features/safe-mode) asks for confirmation or authentication as configured.
 
 On PostgreSQL and SQL Server, an apply made while a transaction is already open on the connection joins it instead of opening one of its own. The statements are pending in that transaction until you commit or roll it back, and the failure sheet counts them as pending rather than as written. MySQL and Oracle would commit that transaction before the first statement, so the apply is refused until you commit or roll it back.
 

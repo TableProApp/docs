@@ -63,7 +63,7 @@ After a lost connection the driver reconnects on your next query, back on the sc
 - Authentication is a username and password, plus a client certificate over TLS.
 - A table split into subpartitions shows its partitions without them when the account owning its schema owns another schema with a table of the same name. DM8 lists subpartitions by account, not by schema.
 - A column of an object type made with `CREATE TYPE … AS OBJECT` cannot be read, and the query fails naming the column. Select the object's attributes instead.
-- Copying a table to another connection, or creating it in a schema sync, makes an `IDENTITY` column `IDENTITY(1,1)` whatever its seed and increment, and a copy with data writes identity values DM8 refuses. An SQL export and import keeps both.
+- An existing `IDENTITY` column's seed and increment cannot be changed, and `IDENTITY` cannot be added to or removed from a column. DM8 has no statement for any of them.
 
 ## Troubleshooting
 

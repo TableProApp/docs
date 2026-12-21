@@ -107,7 +107,7 @@ SELECT * FROM 'data.csv';
 SELECT * FROM read_parquet('analytics.parquet');
 ```
 
-A local connection created now reaches only its own file and its **Attached Databases**, and SQL that names another file is refused. To let it, turn the setting on in the connection, or use the button on the refused statement's error, which turns it on and reconnects:
+A local connection reaches only its own file and its **Attached Databases**, and SQL that names another file is refused. To let it, turn the setting on in the connection, or use the button on the refused statement's error, which turns it on and reconnects:
 
 | App | Setting | Button |
 |---|---|---|
@@ -115,7 +115,11 @@ A local connection created now reaches only its own file and its **Attached Data
 | Linux | **Allow File Access**, under **Database file** | **Allow File Access…** |
 | Windows | **Allow file access**, under **Options** | **Allow file access...** |
 
-With it on, SQL in the database can read and write any file you can, and so can a view, macro or trigger stored in it. Turn it on only for a database you trust. Connections from before the setting existed keep it on. It syncs to your own devices, and an exported or shared connection leaves it out.
+With it on, SQL in the database can read and write any file you can, and so can a view, macro or trigger stored in it. Turn it on only for a database you trust. It starts off for every connection, including ones saved before the setting existed. It syncs to your own devices, and an exported or shared connection leaves it out.
+
+The setting holds for the file it was turned on for. Point the connection at another file, here or on a synced device, and it is off until you turn it on again. TablePro compares the path, not the contents: another file put at the same path keeps the setting.
+
+A synced connection opens the same path on your Macs, Windows and Linux. Choosing another file on one of them moves the connection on the others too. On iPhone and iPad you pick the file on the device, and a change made on Windows or Linux asks for it again.
 
 ## Sharing the file with another process
 
