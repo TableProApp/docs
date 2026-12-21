@@ -128,7 +128,7 @@ Passwords, a Cloudflare D1 API token included, are a separate opt-in, off by def
 
 When a sync cannot finish, the connection list and **Settings > Sync** name the reason, and changes made meanwhile wait on the device. For **iCloud Storage Is Full**, open the Settings app, tap your name, then tap **iCloud**, and free up space or add storage. The upload is tried again after 5 minutes, then twice as long each time up to an hour; pull down on the list to try at once. For **TablePro Data Was Removed from iCloud**, choose **Upload Again** to send everything on the device back up, or **Turn Off iCloud Sync** to keep it here only.
 
-A change that syncs in while a connection is open leaves the screen where it is. A change to how it connects, such as a new host, port, username, database, SSH tunnel or SSL mode, reconnects it once no row or form on it has unsaved changes. Saving a new password, SSH password, key passphrase, private key or certificate for an open connection reconnects it the same way. A connection deleted on another device shows **Connection Deleted** before returning to the list.
+A change that syncs in while a connection is open leaves the screen where it is. A change to how it connects, such as a new host, port, username, database, SSH tunnel or SSL mode, reconnects it once no row or form on it has unsaved changes. Saving a new password, SSH password, key passphrase, private key or certificate for an open connection reconnects it the same way, in every window that has it open, and so does picking a DuckDB file again at the path the connection already names. A connection deleted on another device shows **Connection Deleted** before returning to the list.
 
 <Warning>
 Picking a SQLite file copies it into the app, and edits go to that copy, so the original never changes and the two drift apart. DuckDB writes back to the file you picked.
@@ -414,6 +414,7 @@ An export or import keeps running when you switch away. From iOS 26 the system s
 - **Changing Redis data.** Keys open read only; change them in **Query**.
 - **Whole MongoDB documents.** **Edit Document…**, **Insert Document…** and renaming or removing a field are Mac only; edit field by field here, or use **Query**.
 - **Socket connections.** A MySQL or MariaDB connection that uses a socket on the Mac opens there only. The connection list shows **Mac socket** and the path, marked **Opens on Mac only**, and a tap says why. Importing a `.tablepro` file marks such a row the same way. Its socket path syncs here and back intact.
+- **DuckDB Remote and MotherDuck.** A DuckDB connection whose **Connection Type** on the Mac is **Remote (Quack, experimental)** or **MotherDuck** opens there only, marked **Opens on Mac only**. Its form here hides the file and Test, so a save keeps the file the Mac stored with it. Set **Connection Type** to **Local File** on the Mac to open the file here.
 - **Some of export and import.** Parquet and Data Dictionary, a row filter on one table of an export, several files in one import, and **Copy To…** are Mac only.
 - **AI.** No chat, no inline suggestions, no MCP server.
 
