@@ -152,7 +152,7 @@ SQL Server connections can also run through the [Cloud SQL Auth Proxy](/connecti
 ## Limitations
 
 - Named instances are not supported. Give the host and the TCP port that instance listens on.
-- A `sql_variant` value shows as NULL, because FreeTDS does not report its base type. Select `CAST(col AS nvarchar(4000))` to read it.
+- A `sql_variant` cell shows the value it holds. An edit stores the text as `nvarchar`, or bytes as `varbinary`, and a value longer than 4,000 characters or 8,000 bytes is refused, since that is the most a `sql_variant` holds.
 - NTLM is not supported: Windows Authentication on macOS is Kerberos only.
 - Entra ID connections are created on the Mac only, through the device code flow only. iPhone and iPad take them over sync and prompt to sign in when you open one.
 - The **SSL/TLS** section takes no client certificate here, and your own `freetds.conf` is not read.

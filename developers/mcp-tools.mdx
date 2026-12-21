@@ -178,7 +178,7 @@ A lost connection, or a database where no schema could be read, fails the call i
 | `count_rows` | `connection_id`, `table` (`exact`, `filters`, `logic`, `database`, `schema`) | `table`, `row_count`, `is_approximate`, `filter_count` |
 | `execute_query` | `connection_id`, `query` (`max_rows`, `timeout_seconds`, `database`, `schema`, `read_only`) | A result set, plus `result_sets[]` when a SQL Server script returns more than one |
 | `explain_query` | `connection_id`, `query` (`analyze`, `variant`, `timeout_seconds`, `database`, `schema`) | `statement` as actually sent, `execution_time_ms`, `columns[]`, `rows[][]`, and where available `plan_text`, `plan` and `available_variants[]` (`id`, `label`, `sql_prefix`, `runs_statement`), plus `is_truncated` and `notes` when the [size limit](#answer-size) applied. On Oracle and SQL Server the driver builds the plan from several statements, so `statement` is the query alone and `sql_prefix` is empty |
-| `export_data` | `connection_id`, `format` (`query` **or** `tables`, `sql_table`, `output_path`, `max_rows`, `database`, `schema`) | `format`, `rows_exported`, `is_truncated`, `path` when a file was written, `exports[]` (`label`, `row_count`, `is_truncated`, `data`), and `notes` when the size limit left rows out |
+| `export_data` | `connection_id`, `format` (`query` **or** `tables`, `sql_table`, `output_path`, `max_rows`, `database`, `schema`) | `format`, `rows_exported`, `is_truncated`, `path` when a file was written, `exports[]` (`label`, `row_count`, `is_truncated`, `data`), `notes` when the size limit left rows out, and `warnings` when values hold SQL Server text the server sent unreadable |
 | `quote_identifiers` | `connection_id` and at least one of `identifiers`, `literals` (`database`, `schema`) | `identifiers[]` as `{ input, quoted }` and `literals[]` as `{ input, escaped }`, in the order supplied |
 
 ### `browse_table`
@@ -224,6 +224,8 @@ Pass the query with no `EXPLAIN` prefix. Without `variant` the engine's first va
 ### `export_data`
 
 Formats are `csv`, `json` and `sql`; pass exactly one of `query` or `tables[]`. Without `output_path` the text comes back inline in each export entry. With it, the file lands in the user's Downloads folder and never overwrites, so a name that is taken gets `-1`, `-2` and so on; the path must stay inside Downloads, end in the format's extension, and not name a hidden file. SQL output uses the connection's own quoting and literal rules, so exporting a query needs `sql_table` to name the target table.
+
+A value of SQL Server text the server sent in a form its code page cannot read is written with U+FFFD in place of that byte, and `warnings` says how many values hold it, one line per export.
 
 Every table in one call shares one 4 MB [answer](#answer-size), with or without `output_path`, and each table gets what the ones before it left. Values stay whole: a row that does not fit is left out with every row after it, so a later table can come back with no rows. Export fewer tables, columns or rows per call when `is_truncated` is set.
 
