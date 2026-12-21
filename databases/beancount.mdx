@@ -43,9 +43,11 @@ Only modules named `beancount.plugins.<name>` with no configuration argument run
 Other Python modules and configured plugins are skipped. A ledger's `insert_pythonpath` option
 does not add its folders to Python's import path while plugins run.
 
-Turn on **Run Ledger Plugins** to run those directives for this connection. Their code runs on your
-Mac. Skipped names appear in `diagnostics` with phase `security`. If a skipped plugin is required
-to load the ledger, the connection fails and names it.
+Turn on **Run Ledger Plugins** to run those directives for this connection's ledger. Their code runs
+on your Mac, and the toggle goes off when the connection points at another ledger. A ledger that had
+it on before the toggle was tied to one ledger file starts with it off. Skipped names
+appear in `diagnostics` with phase `security`. If a skipped plugin is required to load the ledger, the
+connection fails and names it.
 
 `rledger` runs the ledger plugins it supports. **Run Ledger Plugins** does not control that backend,
 and BQL always uses it. Choose `TABLEPRO_BEANCOUNT_BACKEND=python` and keep the toggle off to read

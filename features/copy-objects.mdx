@@ -352,10 +352,14 @@ schema.
 Duplicate Database needs a driver that creates one. Where it does not, the command still appears and
 the sheet names the engine that cannot rather than failing part way in.
 
-Identity and auto-increment values are written as they are. On SQL Server and on PostgreSQL columns
-declared `GENERATED ALWAYS AS IDENTITY`, the server refuses an explicit value and the table's error
-appears in the result. Copy the structure, then the data with the identity column removed from the
-target, or use **Add rows to it** against a table whose key is plain.
+Identity and auto-increment values are written as they are. SQL Server and Dameng take them under
+`SET IDENTITY_INSERT`, which the copy turns on for one table at a time and off again, and a PostgreSQL
+column declared `GENERATED ALWAYS AS IDENTITY` takes them with `OVERRIDING SYSTEM VALUE`. Oracle, SAP
+HANA and Teradata have no such form: they refuse the value, and the sheet warns before you run it.
+There, copy the structure, then the data with the identity column removed from the target, or use
+**Add rows to it** against a table whose key is plain.
+
+Between SQL Server and Dameng an `IDENTITY` column keeps its seed and increment.
 
 A PostgreSQL `SERIAL` column's default names a sequence. Within PostgreSQL a sequence in the table's
 own schema is copied ahead of the table, and the copied default reads the copy, including a default
