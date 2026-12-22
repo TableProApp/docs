@@ -354,10 +354,20 @@ the sheet names the engine that cannot rather than failing part way in.
 
 Identity and auto-increment values are written as they are. SQL Server and Dameng take them under
 `SET IDENTITY_INSERT`, which the copy turns on for one table at a time and off again, and a PostgreSQL
-column declared `GENERATED ALWAYS AS IDENTITY` takes them with `OVERRIDING SYSTEM VALUE`. Oracle, SAP
-HANA and Teradata have no such form: they refuse the value, and the sheet warns before you run it.
+column declared `GENERATED ALWAYS AS IDENTITY` takes them with `OVERRIDING SYSTEM VALUE`. A table the
+copy creates keeps each identity's kind, `ALWAYS` or `BY DEFAULT`, on PostgreSQL 10 and later and on
+Oracle; before PostgreSQL 10, or on a column whose type is not an integer, PostgreSQL gets a `SERIAL`,
+or a `BIGSERIAL` for a `bigint` or numeric key.
+Where the target has no form for an explicit value, an `ALWAYS` column is created `BY DEFAULT` so the
+rows go in, and Oracle sets it back to `ALWAYS` after them. Into a table that already exists, Oracle,
+SAP HANA and Teradata refuse the value of an `ALWAYS` column, and the sheet warns before you run it.
 There, copy the structure, then the data with the identity column removed from the target, or use
 **Add rows to it** against a table whose key is plain.
+
+After the rows, PostgreSQL and Oracle move each identity and serial column past the largest key the
+copy wrote, so the next insert does not collide with a copied row. One already further, or set by a
+pending `RESTART`, keeps its place. Into an existing Oracle table, the column keeps its own `ALWAYS`,
+`BY DEFAULT` or `ON NULL`.
 
 Between SQL Server and Dameng an `IDENTITY` column keeps its seed and increment.
 
