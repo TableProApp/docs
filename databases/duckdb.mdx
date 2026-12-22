@@ -117,7 +117,7 @@ A local connection reaches only its own file and its **Attached Databases**, and
 
 With it on, SQL in the database can read and write any file you can, and so can a view, macro or trigger stored in it. Turn it on only for a database you trust. It starts off for every connection, including ones saved before the setting existed. It syncs to your own devices, and an exported or shared connection leaves it out.
 
-The setting holds for the file it was turned on for. Point the connection at another file, here or on a synced device, and it is off until you turn it on again. TablePro compares the path, not the contents: another file put at the same path keeps the setting. Two paths that differ only in how an accented letter is encoded are two files.
+The setting holds for the file it was turned on for. Point the connection at another file, here or on a synced device, and it is off until you turn it on again. TablePro compares the path, not the contents: another file put at the same path keeps the setting. On iPhone and iPad, choosing another file at that path turns it off. Two paths that differ only in how an accented letter is encoded are two files.
 
 If another device moves the connection to another file, or to Remote or MotherDuck, while its form is open here, saving a change to the setting is refused with "This connection no longer opens that file, so nothing was changed." Open the connection again to see the file it names now.
 
