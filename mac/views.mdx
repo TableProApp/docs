@@ -1,90 +1,69 @@
 ---
 title: Views, sequences and types
-description: Browse the types a schema or keyspace declares, create and edit PostgreSQL types, and drop them
+description: Create and change views, fix a sequence, and work with enums and other types
 ---
 
-import StagedUntilSave from "/snippets/staged-until-save.mdx";
+## Views
 
-Expand a schema, or a keyspace on Cassandra and ScyllaDB, and **Types** sits beside **Functions** and **Triggers**, one row per type it declares. Select a row and press Return, or double-click it, and the type opens in a tab.
+A view is a saved query that looks like a table. Click one in the sidebar to see its rows.
 
-<Frame caption="An enum open from the Types section">
-  <img className="block dark:hidden" src="/images/user-defined-types-sidebar.png" alt="Sidebar tree with the Types section expanded under a PostgreSQL schema, and a tab showing the rebuilt CREATE TYPE statement" />
-  <img className="hidden dark:block" src="/images/user-defined-types-sidebar-dark.png" alt="Sidebar tree with the Types section expanded under a PostgreSQL schema, and a tab showing the rebuilt CREATE TYPE statement" />
+To create one, click **+** at the bottom of the sidebar, choose **New View…** and finish the SQL. Press `Cmd+Enter` to run it.
+
+To change one, right-click it and choose **Edit View Definition**. If you only want to read it, choose **Show DDL**.
+
+Dropping a view with **Drop View** doesn't touch the tables behind it.
+
+### Refresh a materialized view
+
+A materialized view keeps its own copy of the rows, so it gets old. Right-click it and choose **Refresh Materialized View…**.
+
+Nobody can read the view while it refreshes. On PostgreSQL, turn on **Refresh concurrently** to avoid that. If it's dimmed, one of these is missing:
+
+- The view has to have been filled once already.
+- It needs a unique index on plain columns, without a condition. [Add one](/mac/change-table#indexes) under **Indexes** in its structure.
+
+### Add a comment
+
+Right-click a table or view, choose **Edit Comment…**, write it and press `Cmd+S`. [Not every database](/databases/differences#comments) has comments.
+
+## Sequences
+
+PostgreSQL and MariaDB use sequences to number new rows. You'll find them under **Sequences** in the sidebar. Point at one to see which column uses it.
+
+### Fix a duplicate key error after an import
+
+If you add rows with their own numbers, the sequence doesn't notice. The next insert then fails, because it gets a number that's taken. On PostgreSQL:
+
+1. Right-click the sequence and choose **Set Next Value…**.
+2. Choose **After the Highest Value** and save.
+
+You can also enter a number yourself with **A Specific Value**.
+
+To change the step, the limits or whether it starts over, choose **Edit Sequence…**. On MariaDB, use `SETVAL` in a query tab.
+
+## Types
+
+PostgreSQL and PGlite let you create your own types, such as an enum with a few allowed values. They're under **Types** in the sidebar.
+
+<Frame caption="An enum and its labels">
+  <img className="block dark:hidden" src="/images/user-defined-types-sidebar.png" alt="The Types section in the sidebar, with an enum open next to it" />
+  <img className="hidden dark:block" src="/images/user-defined-types-sidebar-dark.png" alt="The Types section in the sidebar, with an enum open next to it" />
 </Frame>
 
-## Engine support
+To create one, right-click **Types** and choose **New Type…**:
 
-| Engine | Types listed | Created and edited |
-|---|---|---|
-| PostgreSQL, PGlite | Enums, composites, domains, ranges | Enums, composites and domains. A range is renamed, commented and dropped |
-| SQL Server | Alias types, table types, CLR types | Dropped only |
-| Cassandra, ScyllaDB | User-defined types | Dropped only |
-| Every other engine | None | None |
+- An **Enum Type** is a list of allowed values.
+- A **Composite Type** has several fields.
+- A **Domain** is another type with a rule, such as text that has to look like an email address.
 
-A table's own row type, the array type created beside every type, the multirange created beside every range, and any type an extension installed are left out. A type in another schema is listed under that schema. On SQL Server the built-in types are left out too, so the section holds only what the database declares.
+Double-click a type to change it, then press `Cmd+S`.
 
-## Reading a definition
+You can add labels to an enum and rename them, but PostgreSQL can't remove one or change the order. Create a new type instead, and move your columns over to it.
 
-On an engine that edits types, the statement is under **Definition** in the tab; elsewhere it is the whole tab. It is rebuilt from the catalog rather than read back as typed: comments inside the original statement are gone, names are quoted, and a domain's constraints appear in name order. A domain check added without validating the stored values follows the `CREATE DOMAIN` as its own `ALTER DOMAIN … NOT VALID`, because `CREATE DOMAIN` has no `NOT VALID`. It works like a routine's source: **File > Save As…**, **File > Open in New Query Tab** and **Data > Refresh**, with the properties the catalog reports in the inspector: a domain's base type, a range's subtype and the owner.
+A field in a composite type can't get another type while a table uses it.
 
-Hover a row in the sidebar for the same facts without opening it: an enum's labels, a composite's fields, a domain's base type.
+If a new rule on a domain is refused, some rows break it. Fix them first. Or turn off **Check the values already stored**, and click **Validate** once you've cleaned up.
 
-On SQL Server nothing is stored to read back at all, because a type has no `sys.sql_modules` row. A table type's statement is rebuilt from its columns and indexes, keeping identity, defaults, computed columns, inline indexes and any collation that differs from the database's; an alias type's is rebuilt from its base type and nullability. A CLR type names the assembly it came from, since its body is compiled .NET rather than T-SQL.
+**Drop Type…** is refused while something uses the type. On PostgreSQL, **Cascade** drops those columns and functions too.
 
-A SQL Server table type is a table-valued parameter and cannot declare a column, so it is left out of the column type picker. Alias types appear there.
-
-On Cassandra the statement is rebuilt from `system_schema.types`: the fields in declaration order, each with the type the server reports.
-
-## Creating a type
-
-Right-click **Types** and choose **New Type…**. Pick **Enum Type**, **Composite Type** or **Domain**, name it, and fill in its labels, its fields, or its base type with an optional default, **Not Null** and checks. The statement **Create** runs is shown at the bottom of the sheet, and the new type opens in a tab once it exists. The type goes in the schema whose **Types** section you right-clicked.
-
-## Editing a type
-
-<StagedUntilSave what="Type changes" />
-
-**General** holds the name and the comment, and for a domain its default and **Not Null**. Beside it, **Labels**, **Fields** or **Constraints** lists the type's members as they will be once the queue runs, and the **Change** column marks each one **New**, **Was "…"**, **Dropped** or **Validated on save**.
-
-| Kind | What changes |
-|---|---|
-| Enum | Add a label at the end, or before or after an existing one. Rename a label, on PostgreSQL 10 and later |
-| Composite | Add, drop and rename a field. **Edit…** renames a field and changes its type |
-| Domain | Set or clear the default and **Not Null**. Add a check, drop a constraint, and **Validate** a check added without checking the stored values |
-| Range | The name and the comment |
-
-An enum label cannot be removed or moved once it exists. To drop or reorder one, create a new type with the labels in the order you want, and convert the columns that use the old type.
-
-The queue under the tab lists the changes in the order they run; the cross beside one takes it out. Under it, the bar every staged edit uses counts them, with **Review**, **Discard** and **Save**. A rename always runs last. A change that no longer fits, such as a label placed after one whose addition you took out, says why in red, and **Save Changes** refuses until you fix or remove it.
-
-### Saving changes
-
-**Save Changes** asks at most once, on a sheet showing the statements, as the connection's [Safe Mode](/mac/safe-mode) level requires. A save that drops a field or a constraint, or changes a field's type, asks even at **Off**.
-
-The save runs on a connection of its own, in one transaction, so a change the server refuses saves nothing. A save that adds an enum label runs each statement on its own instead, because PostgreSQL before 12 refuses `ALTER TYPE … ADD VALUE` inside a transaction block. Then the changes before the refused one are saved and leave the queue.
-
-The server's message appears under the change it refused, and the rest stay queued. A check the stored values break reports `column "…" of table "…" contains values that violate the new constraint`: fix those rows, or add the check with **Check the values already stored** turned off and **Validate** it later.
-
-A composite that a table column uses cannot change a field's type. PostgreSQL answers `cannot alter type "…" because column "…" uses it`.
-
-Once a save runs, the **Types** section, the column type picker and every table tab on that database read the type again, in every window.
-
-## Renaming and dropping a type
-
-Right-click a type in the sidebar. **Rename** edits the name in place. **Drop Type…** asks first; on PostgreSQL, select **Cascade** to drop the columns, functions and other objects that use the type along with it. Confirming stages the drop, and `Cmd+S` runs it. Without **Cascade**, and always on SQL Server, Cassandra and ScyllaDB, the server refuses while a table or another type still uses the type, and its reason is shown. The **Types** section refreshes once the drop runs, and a tab open on the dropped type closes. A read-only connection has no **New Type…**, **Rename** or **Drop Type…**.
-
-## Using a type in a column
-
-In a table's **Structure** tab, the column type picker opens with a **User-Defined** group listing the types of every schema the sidebar's [schema filter](/mac/window#filtering-schemas) keeps, and of the table's own schema, ahead of the engine's. Every entry is schema-qualified and quoted where the name needs it, `sales.status` or `app."Order Status"`, so the column definition names the type and never a built-in of the same name. See [Table Structure](/mac/change-table#columns).
-
-On Cassandra and ScyllaDB the group lists the types of the table's own keyspace, the only one a column can use, by name, quoted where the name needs it. An entry comes wrapped as `frozen<address>` where a plain column cannot hold the type: when a field is a collection that is not frozen, on Cassandra before 3.6, and on ScyllaDB.
-
-## Finding a type
-
-The sidebar filter matches a type by name. **Navigate > Open Quickly…** (`Cmd+Shift+O`) indexes types alongside tables, routines and triggers, and choosing one opens its definition.
-
-## When the definition is missing
-
-| Message | What it means | What to do |
-|---|---|---|
-| … no longer exists | The type was dropped after the section was listed | Right-click the section and choose **Refresh** |
-| This database cannot show the source of … | The driver listed the type but could not rebuild its statement | Read it from the properties beside the empty source, or query `pg_type` in a query tab |
+SQL Server, Cassandra and ScyllaDB show their types as well, but you can only read and drop them.

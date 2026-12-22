@@ -1,50 +1,34 @@
 ---
 title: Build a join
-description: Build a multi-table SELECT from the foreign keys between your tables
+description: Pick tables and columns, and let TablePro write the query
 ---
 
-Pick the tables and their foreign keys become the join conditions. What comes out is plain SQL in a new query tab, to edit like any other query.
+If you don't feel like looking up which columns connect two tables, let TablePro do it. It uses the foreign keys.
 
-<Frame caption="Three tables picked from the ER diagram, joined along their foreign keys">
-  <img
-    className="block dark:hidden"
-    src="/images/join-builder.png"
-    alt="Build Join Query sheet with customers, orders and order_items picked, two join rows, one column from each and the SQL preview"
-  />
-  <img
-    className="hidden dark:block"
-    src="/images/join-builder-dark.png"
-    alt="Build Join Query sheet with customers, orders and order_items picked, two join rows, one column from each and the SQL preview"
-  />
+1. Choose **Database > Build Join Query…**.
+2. Pick the tables.
+3. Under each table, pick the columns you want.
+4. Click **Open in Query Tab**.
+
+<Frame caption="Three tables, and the query so far">
+  <img className="block dark:hidden" src="/images/join-builder.png" alt="The join builder with three tables, two joins and the SQL below" />
+  <img className="hidden dark:block" src="/images/join-builder-dark.png" alt="The join builder with three tables, two joins and the SQL below" />
 </Frame>
 
-## Open the builder
+You can also select tables in the sidebar or the [ER diagram](/mac/er-diagram) first.
 
-- Choose **Database > Build Join Query…**. Tables selected in the sidebar start out picked.
-- In an [ER diagram](/mac/er-diagram), click a table, then Command-click or Shift-click the others. Choose **Build Join Query…** in the **Diagram Options** menu, the ellipsis beside the zoom buttons, or right-click one of the selected tables and choose it there.
+If two tables are only connected through a third one, TablePro adds that one for you.
 
-The builder works in the schema of the diagram or of the selected tables.
+## Change the joins
 
-## Pick tables
+**Inner Join** leaves out rows without a match. To keep them, choose **Left Join**. For example, use it to include customers who've never ordered anything.
 
-Select a table in the list on the left to add it. The first table picked is the `FROM` table, and each one after it joins the tables before it on the shortest chain of foreign keys.
+If there's more than one foreign key between two tables, choose the right one under **On**. An order might have both a billing and a shipping address.
 
-| Picked table | What the query gets |
-|---|---|
-| Has a foreign key to or from a table already picked | `JOIN … ON` the key's columns |
-| Reaches a picked table only through a junction table | The junction table as well, joined to both |
-| Is reached by no foreign key | `CROSS JOIN`, with a note under the table list |
+Click **Add Filter** to add a condition.
 
-Deselect a table to take it out. A table that was joined on it switches to a key that reaches a remaining table, or to a cross join when none does.
+## If you get far too many rows
 
-## Shape the query
+Look for `CROSS JOIN` in the query. That means there's no foreign key between those tables, so every row is combined with every other row. Take the table out, or write the condition yourself.
 
-- **Joins** shows each table with its join type, **Inner Join** or **Left Join**, and its condition. **On** lists every foreign key to an earlier table: an `orders` table with `billing_address_id` and `shipping_address_id` offers both keys to `addresses`.
-- Select columns under a picked table to list them instead of `SELECT *`.
-- **Add Filter** adds a `WHERE` condition from a column, an operator and a value. Conditions combine with `AND`, and one still missing its value is left out.
-
-**SQL Preview** follows every change, with identifiers quoted for the engine and, on an engine with schemas, each table named with its schema. Click **Open in Query Tab** to open the query in a new tab on the same database.
-
-## Database support
-
-The command needs an engine that runs SQL and whose driver reports foreign keys, and is dimmed on the others. The engines that report foreign keys are listed under [ER Diagram](/mac/er-diagram#database-support).
+This only works on databases with [foreign keys](/mac/er-diagram#if-there-are-no-lines).

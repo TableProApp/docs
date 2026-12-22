@@ -1,0 +1,137 @@
+---
+title: Import
+description: Load a CSV, Excel, JSON or SQL file into your database
+---
+
+Press `Cmd+Shift+I` and choose a file. What happens next depends on the kind of file:
+
+- CSV, Excel and JSON files go into a table. You choose which one, or let TablePro create it.
+- SQL files run against the open database, one statement after the other.
+
+If **Import Data…** is dimmed, either the connection is read-only or [your database can't import files](/mac/move-data#which-databases-can-do-what).
+
+## Import a CSV, Excel or JSON file
+
+1. Press `Cmd+Shift+I` and choose the file.
+2. Choose the table it goes into, or create a new one.
+3. Check that each field goes to the right column.
+4. Click **Import**.
+
+You can also right-click a table and use **Import** in its menu.
+
+For Excel files, only the first sheet is read.
+
+### Match fields to columns
+
+A field with the same name as a column is matched for you. Any other field is set to **Skip**, so choose a column for it if you want it.
+
+If the names are different but the order is the same, use **Match Columns > Match by Position**. That isn't there for JSON, where fields have no order.
+
+TablePro remembers how you matched a table, and uses that the next time.
+
+### Create a new table
+
+TablePro reads the whole file and suggests a type for each column. You can change the names, types, primary key and defaults before the table is created, or untick a column to leave it out.
+
+### Update rows that already exist
+
+If your file has corrections for rows that are already there, change **Import as**:
+
+| Import as | The row is already there | The row is new |
+|---|---|---|
+| **Insert** | Fails | Added |
+| **Update** | Updated | Skipped |
+| **Insert or Update** | Updated | Added |
+| **Insert, Skip Existing** | Skipped | Added |
+
+**Match on** is the key TablePro uses to find a row. That's the primary key, or a unique index.
+
+<Frame caption="Updating customers that are already in the table">
+  <img className="block dark:hidden" src="/images/row-import-update.png" alt="The import sheet with Import as set to Update and Match on set to the primary key" />
+  <img className="hidden dark:block" src="/images/row-import-update-dark.png" alt="The import sheet with Import as set to Update and Match on set to the primary key" />
+</Frame>
+
+Only the columns in your file change. A file with `CustomerId` and `Email` updates the email and leaves the rest alone.
+
+### Replace everything in the table
+
+Turn on **Delete existing rows before import**.
+
+<Warning>
+This empties the table first. If the import fails halfway, you only get the old rows back when **On error** is set to **Stop and Rollback** and your database supports transactions for that table.
+</Warning>
+
+## Import several files at once
+
+Choose several files, or a whole folder. Each file goes into the table with the same name, or into a new one.
+
+<Frame caption="Each file has its own table">
+  <img className="block dark:hidden" src="/images/import-several-files.png" alt="Three files in a list, each with the table it goes into" />
+  <img className="hidden dark:block" src="/images/import-several-files-dark.png" alt="Three files in a list, each with the table it goes into" />
+</Frame>
+
+Click **Edit…** next to a file to check its columns. Files in subfolders and SQL files are left out. You can only add rows this way, so update existing rows one file at a time.
+
+## Run a SQL file
+
+Choose a `.sql` or `.sql.gz` file. You'll see the start of it before anything runs.
+
+<Frame caption="Check the preview before you click Import">
+  <img className="block dark:hidden" src="/images/import-dialog.png" alt="The import sheet with the first statements of a SQL file, the encoding and the options" />
+  <img className="hidden dark:block" src="/images/import-dialog-dark.png" alt="The import sheet with the first statements of a SQL file, the encoding and the options" />
+</Frame>
+
+Files made by `mysqldump`, `pg_dump` and other apps work. On Redshift and PGlite, make the file with `pg_dump --inserts`.
+
+If TablePro can't read the text, it tries another **Encoding**. If the preview still looks wrong, choose the encoding yourself.
+
+**Disable foreign key checks** lets rows go in before the rows they point to. On PostgreSQL you have to be a superuser for that, so turn it off if you get a permission error. Files that TablePro exported usually don't need it.
+
+SQL Server files run in batches, split at each `GO`. TablePro doesn't undo these for you, so read the message at the end. If it says a transaction is still open, commit it or roll it back.
+
+## If something goes wrong halfway
+
+**On error** decides what happens:
+
+- **Stop and Rollback** stops at the first problem and undoes the import. This is the default.
+- **Stop and Commit** stops at the first problem and keeps what's already in.
+- **Skip and Continue** leaves out what doesn't work and goes on. You get a list at the end, and **Save Report…** saves it as a CSV.
+
+Not everything can be undone. On MySQL and MariaDB, creating or dropping a table takes effect right away.
+
+If you click **Stop**, TablePro finishes the current step and then asks whether to keep the work or undo it.
+
+<Frame caption="You decide after you've clicked Stop">
+  <img className="block dark:hidden" src="/images/import-stop.png" alt="The Stop Import question, with buttons to roll back, commit or continue" />
+  <img className="hidden dark:block" src="/images/import-stop-dark.png" alt="The Stop Import question, with buttons to roll back, commit or continue" />
+</Frame>
+
+## Common problems
+
+### Everything ends up in one column
+
+The **Delimiter** is wrong. Files from Excel in many European countries use a semicolon.
+
+### The row has more fields than expected
+
+A value has a comma in it and isn't in quotes. The message has the line number. Fix that line, or export the file again with quotes around text.
+
+### Accented letters look wrong
+
+Choose another **Encoding**. **Windows-1252** is a good first guess for older files.
+
+### Empty values became empty text, or the other way around
+
+Change **Import empty fields as no value (NULL)**. If your file writes something like `\N` for no value, enter that under **Text for no value (NULL)**.
+
+### No format reads my file
+
+If the file has an unusual name, like `orders.txt`, use **File > Import > Import Data From** and choose the format yourself. For a `.csv.gz` file, [open it as a data file](/mac/data-files) first and import it from there.
+
+### Zero dates are refused
+
+Files from older versions of TablePro can fail on a strict MySQL server with dates like `0000-00-00`. Run this in a query tab first:
+
+```sql inline
+SET SESSION sql_mode = 'NO_AUTO_VALUE_ON_ZERO';
+```

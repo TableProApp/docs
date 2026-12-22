@@ -1,0 +1,40 @@
+---
+title: Choose how to move data
+description: Pick between exporting, copying, backing up and comparing
+---
+
+There are several ways to get data out of one place and into another. Which one you need depends on where it's going.
+
+| You want to | Use |
+|---|---|
+| Open the data in a spreadsheet, or send it to someone | [Export](/mac/export) |
+| Load a file into a table | [Import](/mac/import) |
+| Put tables into another database you can connect to | [Copy](/mac/copy) |
+| Make a second copy of a database on the same server | [Duplicate the database](/mac/copy#duplicate-a-whole-database) |
+| Keep a safe copy that you can restore later | [Back up](/mac/backup) |
+| Bring two databases that have drifted apart back in line | [Compare and sync](/mac/compare) |
+| Fill an empty table with something to test with | [Generate test rows](/mac/test-rows) |
+
+If you're not sure whether you want an export or a backup, think about what happens next. An export is for reading the data somewhere else. A backup is for putting the database back the way it was, with its views, functions and triggers.
+
+## Which databases can do what
+
+You can export from nearly every database. The rest depends on yours:
+
+| Database | Import a file | Copy to another kind of database | Back up |
+|---|:---:|:---:|:---:|
+| PostgreSQL, Redshift | Yes | Yes | Yes |
+| MySQL, MariaDB | Yes | Yes | Yes |
+| SQLite | Yes | Yes | Yes |
+| SQL Server | Yes | Yes | Yes |
+| DuckDB | Yes | Yes | Yes |
+| CockroachDB, PGlite, KingbaseES | Yes | Yes | No |
+| TiDB, OceanBase | Yes | Yes | No |
+| Oracle, Dameng | Yes | Yes | No |
+| ClickHouse | Yes | Yes | No |
+| Databend, Snowflake, Teradata | Yes | No | No |
+| StarRocks, Cloudflare D1 | No | Yes | No |
+| libSQL | No | Yes | Local files only |
+| MongoDB | No | No | Yes |
+
+Databases that don't use SQL, such as MongoDB and Redis, can still copy rows into a table that's already there. See [Copy only the rows](/mac/copy#copy-only-the-rows).

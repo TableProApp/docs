@@ -1,233 +1,61 @@
 ---
 title: Rename, empty or drop a table
-description: Delete tables or all their rows, run maintenance, manage views, and switch databases from the sidebar
+description: What each one does, and when it happens
 ---
-
-Dropping a table cannot be undone, and **Cascade** in the confirmation dialog widens it to every table that depends on this one. The dialog runs nothing on its own, though: the drop is staged on the table's row and reaches the server when you save.
-
-## Create a table or view
-
-Click **+** at the foot of the sidebar and choose **New Table…** or **New View…**, or use **Database > New > New Table…** and **Database > New > New View…**. **New Table…** opens the visual structure editor (see [Table Structure](/mac/change-table)); on [DynamoDB](/databases/dynamodb#creating-and-changing-tables) it opens a form for the keys, capacity and indexes instead. **New View…** opens a query tab holding a `CREATE VIEW` template for the engine. The same **+** menu carries **New Schema…** and **New Database…** where the engine has them, and **New Folder** for [sidebar folders](/mac/window#folders).
-
-The sidebar's right-click menu over empty space holds the same items. [Safe mode](/mac/safe-mode) dims them in the **+** menu and the menu bar, and removes them from the right-click menu. An item the engine cannot do is left out: Redis and Kafka get no **New Table…**, and an engine without views gets no **New View…**.
-
-## Delete a table or all its rows
-
-Right-click a table and choose **Delete Table…** to drop it, or **Delete All Rows…** to empty it and keep the structure, which runs `TRUNCATE`. **Database > Object > Delete All Rows…** and `Option+Delete` do the same. Cmd-click to select several tables first and one confirmation covers all of them, with the same options applied to each.
-
-| Option | Effect |
-|--------|--------|
-| Ignore foreign key checks | Skips constraint checks. Dimmed where the engine has no equivalent, and PostgreSQL's dialog points at Cascade instead |
-| Cascade | On a drop, takes every table that depends on this one. On **Delete All Rows**, takes every table linked by a foreign key. Dimmed where the engine has no CASCADE |
-
-Confirming with **Drop** or **Delete All Rows** stages the operation. The row picks up a red minus badge for a pending drop, an orange exclamation badge for a pending **Delete All Rows**. **Preview SQL** (`Cmd+Shift+P`) shows the statements, **Save Changes** (`Cmd+S`) runs them alongside any pending cell edits, and choosing the same menu item again takes the table back out of the queue. Once a drop reaches the server, the table leaves the sidebar and completion, and every tab showing it closes, in every window on the connection.
-
-<Frame caption="Drop table confirmation with options">
-  <img className="block dark:hidden" src="/images/drop-table-dialog.png" alt="Drop table products alert with a Cascade option and a dimmed foreign key option" />
-  <img className="hidden dark:block" src="/images/drop-table-dialog-dark.png" alt="Drop table products alert with a Cascade option and a dimmed foreign key option" />
-</Frame>
-
-<Danger>
-Dropping is irreversible. On MySQL and MariaDB, **Delete All Rows** also resets the auto-increment counter. Back up important data first.
-</Danger>
 
 ## Rename
 
-Renaming happens in the row itself. Choose **Rename** from a table's right-click menu and the label becomes a field: Return commits, Escape leaves the name alone, and clicking elsewhere commits. The item is absent where the engine cannot rename that kind of object.
+Right-click the table, choose **Rename**, type the new name and press `Return`. It changes on the server right away.
 
-The statement runs at once instead of joining the queue of drops and **Delete All Rows**, so **Preview SQL** never shows it. Everything bound to the table follows the new name: open tabs keep their rows, filters, sort and column widths, a favourite stays a favourite, and the Recent entry holds its place. A drop or **Delete All Rows** already queued against that table comes back out of the queue.
+Your open tabs, saved filters and favorites keep working with the new name. Queries you've written don't change, so look through those yourself.
 
-<Frame caption="The row's label becomes the rename field">
-  <img className="block dark:hidden" src="/images/rename-table.png" alt="A sidebar table row with its label replaced by an editable text field" />
-  <img className="hidden dark:block" src="/images/rename-table-dark.png" alt="A sidebar table row with its label replaced by an editable text field" />
+<Frame caption="Type the new name and press Return">
+  <img className="block dark:hidden" src="/images/rename-table.png" alt="A table in the sidebar with its name in an edit field" />
+  <img className="hidden dark:block" src="/images/rename-table-dark.png" alt="A table in the sidebar with its name in an edit field" />
 </Frame>
 
-| Database | Rename table | Rename database | Rename schema |
-|----------|--------------|-----------------|---------------|
-| MySQL | Yes | No | No schemas |
-| MariaDB | Yes | No | No schemas |
-| PostgreSQL | Yes | Yes | Yes |
-| Redshift | Yes | Yes | Yes |
-| CockroachDB | Yes | Yes | Yes |
-| PGlite | Yes | No | Yes |
-| SQLite | Tables, not views | No | No schemas |
-| LibSQL | Tables, not views | No | No schemas |
-| Cloudflare D1 | Tables, not views | No | No schemas |
-| ClickHouse | Yes | Yes | No |
-| SQL Server | Yes | No | No |
-| Oracle | Yes | No | No |
-| Dameng | Yes | No | No |
-| DuckDB | Yes | No | No |
-| BigQuery | Yes | No | No |
-| Snowflake | Yes | No | Yes |
-| Trino | Depends on the connector | No | Yes |
-| Teradata | Yes | No | No |
-| SAP HANA | No | No | No |
-| MongoDB | Yes | No | No |
+If there's no **Rename** in the menu, your database can't do it. See [How databases differ](/databases/differences#renaming).
 
-No other engine has a rename, so the item never appears on Bigtable, Cassandra, DynamoDB, Elasticsearch, etcd, Firestore, the Firebase Realtime Database, Kafka, Redis, SurrealDB, Typesense or Beancount. What resembles one there is a copy followed by a delete, and it changes record identity.
+## Delete all rows
 
-**Rename Database** and **Rename Schema** are absent on the container the connection is browsing. Switch to another one first, then rename the one you left.
+1. Right-click the table and choose **Delete All Rows…**.
+2. Click **Delete All Rows**.
+3. Press `Cmd+S`.
 
-## Drop or rename with SQL
+The table stays, without its rows. On MySQL and MariaDB, the next new row starts at 1 again.
 
-A `DROP TABLE`, `DROP VIEW`, `ALTER TABLE ... RENAME TO`, `RENAME TABLE` or SQL Server `sp_rename` run in a query tab, or by an MCP client, counts as a sidebar drop or rename once it commits. Tabs on the table close or take the new name, and its saved filters, column layout, highlight rules, value formats, foreign key label columns, folder, saved import mapping, Generate Rows settings, favorite, Recent entry and Table Health history go with it. A drop that is rolled back leaves all of them in place. So does every drop in a run that ends inside a transaction, every drop on a SQL Server session with `IMPLICIT_TRANSACTIONS` on, and every drop in a SQL Server script that uses `IF`, `WHILE`, `GOTO`, `RETURN` or `TRY...CATCH`. A SQL file run through **Import Data**, or a restored backup, refreshes the sidebar and keeps every table's settings.
+## Drop a table
 
-This works on MySQL, MariaDB, PostgreSQL, Redshift, SQLite, SQL Server, Oracle, ClickHouse and DuckDB. On PostgreSQL, Redshift and SQL Server, name the schema, as in `public.orders`, and on DuckDB the database and the schema, because a bare name there resolves through session state such as the search path or the login's default schema. On the other engines a name stops being followed once something on the connection could have redirected it: a temporary table of the same name, a procedure call or anonymous block, or a statement that changes the current schema, whether it ran in a query tab, in the connection's **Startup Commands** or in an imported SQL file. A rename written with `IF EXISTS` is never followed, since it succeeds when there was nothing to rename.
+1. Right-click the table and choose **Delete Table…**.
+2. Click **Drop**.
+3. Press `Cmd+S`.
 
-## Maintenance
-
-Right-click a table, choose **Maintenance**, and pick an operation. The sheet shows the operation's options and the statement the driver will run, rebuilt as each option changes, so what is previewed is what runs. The button names the operation, such as **Run VACUUM**. The operation runs in the sheet: it shows its progress, then whether it completed, how long it took and anything the server reported, and **Done** closes it.
-
-Each operation lists the object kinds it applies to, so a view offers only the operations its server accepts. On PostgreSQL that means VACUUM and REINDEX are absent on a view, which the server skips or refuses, and CLUSTER is absent on a partitioned table, which can never be clustered. An operation that acts on the whole database, such as SQLite's VACUUM and its integrity check, names the database rather than a table.
-
-| Database | Operations |
-|----------|-----------|
-| PostgreSQL | VACUUM, ANALYZE, REINDEX, CLUSTER |
-| MySQL / MariaDB | OPTIMIZE TABLE, ANALYZE TABLE, CHECK TABLE, REPAIR TABLE |
-| SQLite | VACUUM, ANALYZE, REINDEX, Integrity Check |
-| DynamoDB | Point-in-Time Recovery, Deletion Protection, Stream, Table Class, Switch to On-Demand Capacity, Turn Off Time to Live |
-
-PostgreSQL VACUUM carries FULL (rewrites the table and blocks access), ANALYZE, and VERBOSE toggles. MySQL CHECK TABLE offers QUICK, FAST, MEDIUM (the default), EXTENDED, and CHANGED. The options come from the driver, so an engine that adds one shows it without an app change. No other engine reports maintenance operations, so the submenu is hidden there, and in read-only safe mode.
-
-A run that comes back clean shows nothing more. When the server answers with a note, such as MySQL's "Table does not support optimize, doing recreate + analyze instead" or a problem SQLite's integrity check found, a sheet lists it.
-
-## Generate test rows
-
-Right-click a table and choose **Generate Rows…** to fill it with made-up data. Set the number of rows, from 1 to 1,000,000, pick a generator for each column on the left, and check the first 10 rows in the preview before anything runs.
-
-<Frame caption="Generate Rows with a column's generator and the preview">
-  <img className="block dark:hidden" src="/images/generate-rows.png" alt="The Generate Rows sheet listing a table's columns, the options for the selected column and a preview of ten rows" />
-  <img className="hidden dark:block" src="/images/generate-rows-dark.png" alt="The Generate Rows sheet listing a table's columns, the options for the selected column and a preview of ten rows" />
+<Frame caption="Nothing is dropped yet">
+  <img className="block dark:hidden" src="/images/drop-table-dialog.png" alt="The question before a table is dropped, with options for foreign keys and Cascade" />
+  <img className="hidden dark:block" src="/images/drop-table-dialog-dark.png" alt="The question before a table is dropped, with options for foreign keys and Cascade" />
 </Frame>
 
-Each column starts from its type and name: an `email` column gets addresses on the reserved example.com, example.net and example.org domains, `created_at` gets dates in this year and the four before it, an enum gets its own labels, and an integer key gets a sequence that starts after its largest value. Keep those unless the data needs a shape of its own.
+<Warning>
+You can't undo this after you've saved. [Make a backup](/mac/backup) if you're not sure.
+</Warning>
 
-| Generator | Writes |
-|-----------|--------|
-| Sequence | Numbers from a start, by a step |
-| Number Range, Decimal Range | Random numbers between a minimum and a maximum |
-| Text | Lorem ipsum, between a shortest and a longest length |
-| First Name, Last Name, Full Name, Email, Phone Number, Street Address, City, Country | Realistic values, cut to the column's length |
-| Date, Date and Time, Time | Values between two dates |
-| UUID | Version 4, or version 7 in insert order |
-| Boolean | True at the ratio set |
-| List of Values | One of the values entered, one per line |
-| Pattern | `#` a digit, `?` a letter, `*` either, `\` the next character as is |
-| JSON | A small object |
-| Referenced Value | A key that exists in the table the foreign key points at |
-| Server Default | Nothing: the column is left out of the `INSERT` |
+Until you press `Cmd+S`, the table is only marked. To take it back, choose the same command again. `Cmd+Shift+P` shows what will run.
 
-The sheet keeps every constraint the table declares, and stops **Generate** with the column's name when a setting cannot:
+To drop several tables, `Cmd`-click them first.
 
-- A primary key or unique column never repeats, and neither does a key over several columns. A range or list with fewer values than rows is refused up front.
-- A foreign key column picks from the first 10,000 keys of the referenced table. A `NOT NULL` key into an empty table is refused.
-- Identity, auto-increment, `serial`, SQLite `INTEGER PRIMARY KEY` and generated columns are left to the server.
-- A nullable column takes a NULL ratio.
+### Another table depends on it
 
-The same seed and settings give the same rows, as long as the referenced tables hold the same keys. After a run that adds rows, the sheet moves to a new seed and starts each key sequence after the rows just added, so a second run does not collide with the first. The result names the seed that made the rows; type it back in to make them again.
+The database refuses to drop a table that others point to. You have two options in the dialog:
 
-**Generate** inserts the rows in batches inside one transaction, with a progress bar. **Cancel** rolls the transaction back and nothing is kept, except on an engine without transactions, where the rows inserted so far stay. The run is a write like any other for [Safe Mode](/mac/safe-mode): a read-only connection has no **Generate Rows…**, and a mode that confirms writes asks first.
+- **Ignore foreign key checks** drops the table anyway. The others now point to something that's gone.
+- **Cascade** also removes whatever depends on the table.
 
-**Open in Query Editor** puts the `INSERT` statements in a new query tab instead, for up to 10,000 rows. The settings are saved per table for the next time.
+With **Delete All Rows…**, **Cascade** empties the other tables too. Be careful with that one.
 
-## Views
+Which options you get depends on your database.
 
-Views carry an eye icon in the sidebar; materialized views and foreign tables get their own. All three are read-only kinds, so their menus drop **Delete All Rows…** and **Import**, and the drop item reads **Drop View**, **Drop Materialized View**, or **Drop Foreign Table**. Dropping removes the definition only, and the data in the underlying tables stays.
+## If you do it in SQL
 
-Click **+** at the foot of the sidebar and choose **New View…** to write a new one; right-click an existing view and choose **Edit View Definition** to open the current definition in a query tab. Either way, execute the statement to apply it.
+You can also run `DROP TABLE` or `ALTER TABLE … RENAME TO` in a query tab. The sidebar follows. Tabs of a dropped table close, and its saved filters and settings are removed.
 
-**Show DDL** opens the definition in a read-only tab, which **File > Save As…** saves and **File > Open in New Query Tab** copies into a query tab; **Copy DDL** puts the same statement straight on the clipboard. Both stay available on a read-only connection, where **Edit View Definition** is hidden.
-
-A materialized view holds stored rows, so refreshing it is a server operation. Right-click one and choose **Refresh Materialized View…**, or use **Database > Object > Refresh Materialized View…**. The confirmation names the view and warns that other sessions cannot read it while the refresh runs. **Refresh concurrently** leaves readers alone; it is available on PostgreSQL for a view that has been populated and carries a unique index on plain columns with no `WHERE` clause, and the alert says which of the two is missing when it is dimmed. Tabs showing the view reload when the refresh finishes. A plain view stores nothing, so `Cmd+R` re-runs its query instead.
-
-Comments are edited in the inspector. Right-click a table or view and choose **Edit Comment…**: a table opens its Structure view with the inspector's [**Comment**](/mac/change-table#table-comment) field ready to type in, and a view opens its definition with the **Comment** field in the inspector. An empty field removes the comment. The comment waits with the window's other changes, and `Cmd+S` writes it. Column comments live in the [Columns section](/mac/change-table#columns).
-
-| Engine | Comments on |
-|--------|-------------|
-| PostgreSQL, PGlite | Tables, views, materialized views, foreign tables |
-| Redshift, SQL Server, Oracle, DuckDB, Snowflake, Trino, SAP HANA, BigQuery, Teradata | Tables and views |
-| MySQL, MariaDB, CockroachDB, Dameng, Cassandra | Tables |
-| ClickHouse 23.9 and later | Tables |
-
-Engines installed as plugins need their latest plugin version.
-
-## Sequences
-
-PostgreSQL and MariaDB sequences are listed under **Sequences** in each schema, with a number icon. Hover one to see the column that owns it, such as `orders.id` for a `serial` or identity column. The sidebar filter and Open Quickly find sequences by name.
-
-Double-click a sequence to open it. On PostgreSQL the grid shows `last_value`, `log_cnt` and `is_called`, and the DDL tab of **Show Structure** holds the `CREATE SEQUENCE` statement with the data type, start, increment, minimum, maximum and cache, followed by `OWNED BY` and the `setval` that restores its position. On MariaDB the grid shows every setting.
-
-A sequence is a read-only kind: its menu drops **Delete All Rows…** and **Import**, the Structure tab offers no edit, and the drop item reads **Drop Sequence**. **Rename** works on both engines.
-
-On PostgreSQL, right-click a sequence for two more commands, also under **Database > Object > Set Next Value…** and **Database > Object > Edit Sequence…**:
-
-- **Set Next Value…** sets what the next `nextval` returns. For a sequence a column owns, **After the Highest Value** moves it one step past that column's highest value, or its lowest for a descending sequence, which repairs a sequence that fell behind its table after a bulk load or a restore. It never moves a sequence back, and it holds inserts into the table until it is done. To move a sequence back, choose **A Specific Value** and type it.
-- **Edit Sequence…** shows the data type, start, next value and owner, and changes the increment, minimum, maximum, cache and cycling through `ALTER SEQUENCE`. **Save Sequence** runs it at once.
-
-Both sheets show the SQL before it runs and go through [Safe Mode](/mac/safe-mode). **New Sequence…** under the **+** button at the foot of the sidebar, or **Database > New > New Sequence…**, opens a `CREATE SEQUENCE` template in a query tab.
-
-MariaDB refuses `UPDATE`, `DELETE` and `TRUNCATE` on a sequence with error 1031, and `ALTER TABLE … ADD COLUMN` with error 4086. Rename goes through `RENAME TABLE`. Change a MariaDB sequence's value with `SETVAL` in the query editor.
-
-## System-versioned tables
-
-A MariaDB table declared `WITH SYSTEM VERSIONING` stays an ordinary table: row editing, **Import**, index edits, comments, rename and drop all work. **Delete All Rows…** alone is withheld, because the server refuses `TRUNCATE` with error 4137. Delete the history with `DELETE HISTORY FROM table_name` instead. On iPhone and iPad the listing reports such a table as a plain one, so **Truncate** is offered there and the server's refusal comes back as an alert.
-
-## Databases and schemas
-
-`Cmd+K` switches database, covered in [Managing Connections](/mac/connections#switch-connections-and-databases). The switcher takes the engine's own vocabulary: Schema on Oracle and Spanner, Keyspace on Cassandra, Dataset on BigQuery, Instance on Bigtable, Namespace on SurrealDB. SQLite is file-based, so it points at the welcome window to open a different file.
-
-<Frame caption="Database switcher with search">
-  <img className="block dark:hidden" src="/images/database-switcher.png" alt="Database switcher popover with a search field over music_store, postgres and shop" />
-  <img className="hidden dark:block" src="/images/database-switcher-dark.png" alt="Database switcher popover with a search field over music_store, postgres and shop" />
-</Frame>
-
-**New Database…** at the bottom of the switcher creates one. Its fields come from the driver: MySQL and MariaDB ask for a name, character set, and collation; other engines show their own. The button is absent where the engine cannot create databases.
-
-To drop one, right-click it in the switcher or the sidebar tree and choose **Drop Database “name”…**. The item is missing for system databases and for the database you are connected to, so switch away first. Confirming stages the drop, as a table drop is staged: nothing reaches the server until `Cmd+S`, **Preview SQL** lists it, and **Discard Changes…** takes it back.
-
-<Danger>
-Dropping a database permanently deletes every table in it. The server rejects the drop if your account lacks the privilege.
-</Danger>
-
-### Several at once
-
-Shift-click for a range, Cmd-click to add or remove one, and the menu counts what it covers: **Drop 3 Databases…**, **Copy 3 Names**. **Refresh** reloads every selected database. **Export…** opens the export dialog with every table of the selected database already selected, one database at a time; it is absent on DuckDB and PGlite for any database other than the active one. **Use as Active Database** appears only when a single row is selected and it is not already active.
-
-Databases the server will not drop are left out of the drop item. Save runs the staged drops in the order they were staged and stops at the first one that fails, which stays staged with the ones after it.
-
-### Schemas
-
-On engines that group tables by schema, the same menu appears on a schema row: PostgreSQL, SQL Server, SurrealDB, and Dameng. PostgreSQL and Dameng drop the schema with `CASCADE`. SQL Server has no cascade, so it refuses to drop a schema that still holds objects; drop those first. The confirmation only promises to take dependent objects with it on the engines that do.
-
-<Danger>
-Dropping a schema permanently deletes everything in it. On PostgreSQL and Dameng it also drops objects in other schemas that depend on it.
-</Danger>
-
-### Creating and editing a schema
-
-**New Schema…** and **Edit Schema…** sit on the schema row's menu, at the bottom of the schema switcher, and under **Database > Schema**. Both open a sheet whose last section is the statements it will run.
-
-| Database | Create | Owner | Privileges |
-|----------|--------|-------|------------|
-| PostgreSQL | Yes | Yes | `USAGE`, `CREATE` |
-| PGlite | Yes | Yes | `USAGE`, `CREATE` |
-| Redshift | Yes | Yes | No |
-| CockroachDB | Yes | Yes | No |
-| SQL Server | No | No | No |
-| Oracle | No | No | No |
-| Dameng | No | No | No |
-| SAP HANA | No | No | No |
-| Snowflake | No | No | No |
-| Trino | No | No | No |
-| DuckDB | No | No | No |
-| SurrealDB | No | No | No |
-| BigQuery | No | No | No |
-
-A schema on Oracle is a user, so it is created in [Users & Roles](/mac/drop-table) rather than here. Redshift and CockroachDB report an owner and a comment but no privilege grid, because neither reads a schema ACL the way PostgreSQL does.
-
-Only the boxes you change produce SQL: a role you never touch generates neither a `GRANT` nor a `REVOKE`. The grid is re-read against the server at the moment you press **Save**, so a grant another session added while the sheet was open survives.
-
-A checked box is dimmed when another role granted that privilege. `REVOKE` removes only what the role you are connected as granted, so clearing such a box would run a statement that succeeds and leaves the access in place. Connect as the granting role, or as a member of it, to change those.
-
-System schemas are refused for create, edit, rename and drop.
+On PostgreSQL and SQL Server, include the schema, such as `public.orders`. Otherwise TablePro can't be sure which table you mean, and leaves its tabs and settings as they are.
