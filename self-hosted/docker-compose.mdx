@@ -1,15 +1,13 @@
 ---
 title: Run with Docker Compose
-description: Run the self-hosted TablePro server and PostgreSQL 18 on one Linux host with Docker Compose, behind your own TLS reverse proxy
+description: Run the server and its database on one Linux host
 ---
 
-Three containers come up: PostgreSQL 18, `migrate`, which applies pending migrations and exits before every start of the server, and `app`, which serves on `127.0.0.1:8080`. Each server container runs read-only with every capability dropped, and logs rotate at 5 files of 10 MB.
+You need Docker with Compose v2, a reverse proxy with HTTPS, and the image digest and `credentials.sh` from [Image and keys](/self-hosted/image).
 
-You need Docker with Compose v2, the image digest and `credentials.sh` from [Image and keys](/self-hosted/image), and a TLS reverse proxy for both hostnames.
+## Create two files
 
-## Files
-
-Save both files in one directory on the host.
+Save both in the same folder.
 
 ```yaml compose.yaml
 # The self-hosted TablePro server with Docker Compose: https://docs.tablepro.app/self-hosted/docker-compose
@@ -155,30 +153,32 @@ IDP_DISPLAY_NAME=
 TABLEPRO_CREDENTIALS=
 ```
 
-`TABLEPRO_PUBLISH`, `TABLEPRO_SUBNET` and `POSTGRES_PASSWORD` are read by the Compose file. Everything else in `.env` goes to the server as it stands; [Settings](/self-hosted/settings) lists the rest.
-
 ## Start the server
 
 <Steps>
   <Step title="Fill in .env">
-    Set `TABLEPRO_IMAGE` to the digest you verified, a new `POSTGRES_PASSWORD`, both hostnames and your IdP. With SAML, delete the `OIDC_` lines and set `SAML_IDP_ENTITY_ID`. Then `chmod 600 .env`.
+    Enter the image with the digest you've checked, a password for the database, your two host names and your identity provider. For SAML, delete the lines with `OIDC_` and set `SAML_IDP_ENTITY_ID`. Then protect the file:
+
+    ```bash inline
+    chmod 600 .env
+    ```
   </Step>
-  <Step title="Add the keys">
-    Remove the empty `TABLEPRO_CREDENTIALS=` line, then append the keys from `credentials.sh`, with your SAML IdP's metadata file as its second argument when you use SAML:
+  <Step title="Add your keys">
+    Delete the empty `TABLEPRO_CREDENTIALS=` line. Set `TABLEPRO_IMAGE` in your shell to the same value as in the file, then run this. For SAML, add your provider's metadata file as a second argument.
 
     ```bash inline
     printf "TABLEPRO_CREDENTIALS='%s'\n" "$(./credentials.sh "$TABLEPRO_IMAGE")" >> .env
     ```
 
-    Set `TABLEPRO_IMAGE` in the shell to the value in `.env` first. Use `printf`, not `echo`: `echo` in dash turns the JSON's `\n` into line breaks.
+    Use `printf`, not `echo`, which breaks the keys in some shells.
   </Step>
   <Step title="Start it">
     ```bash inline
     docker compose up -d
     ```
   </Step>
-  <Step title="Point the reverse proxy at it">
-    Forward both hostnames to `127.0.0.1:8080` over TLS. The proxy passes `Host` unchanged and sets `X-Forwarded-For`. The server takes request bodies up to 16 MiB; a proxy with a lower limit, such as nginx's default `client_max_body_size 1m`, refuses larger Team Library publishes and sync uploads.
+  <Step title="Set up your reverse proxy">
+    Forward both host names to `127.0.0.1:8080`. It has to keep the `Host` header, set `X-Forwarded-For` and allow requests of 16 MB. With nginx, that's `client_max_body_size 16m`.
   </Step>
   <Step title="Install the license">
     ```bash
@@ -186,39 +186,41 @@ TABLEPRO_CREDENTIALS=
     docker compose run --rm --no-deps app license status
     ```
 
-    With a monthly license, also set `LICENSE_RENEWAL=on` in `.env`, then `docker compose up -d`. See [Renew](/self-hosted/operations#renew).
+    If you pay monthly, also set `LICENSE_RENEWAL=on` in `.env` and start it again.
   </Step>
-  <Step title="Claim the server">
-    Register `https://tablepro-account.example.com/api/auth/oidc/callback` with an OIDC IdP, or set up the SAML application first; see [Sign-in](/self-hosted/sign-in). Then:
-
+  <Step title="Become the owner">
     ```bash inline
     docker compose run --rm --no-deps app bootstrap "Data Team"
     ```
 
-    Open the printed link within the hour and sign in through the IdP. That account becomes the server's owner and the owner of the team.
+    "Data Team" is the name of your first team. Open the link within an hour and sign in.
   </Step>
 </Steps>
 
 <Check>
-`docker compose ps` shows `app` as healthy, and `https://tablepro-account.example.com` opens the portal with the owner signed in.
+`docker compose ps` shows `app` as healthy, and you're signed in at `https://tablepro-account.example.com`.
 </Check>
 
-A proxy on another machine reaches the server from outside the Compose network. Publish on an address it reaches with `TABLEPRO_PUBLISH`, and set `CLIENT_ADDRESS_TRUSTED_CIDRS` to the proxy's own addresses.
+If your proxy is on another machine, set `TABLEPRO_PUBLISH` to an address it can reach, and `CLIENT_ADDRESS_TRUSTED_CIDRS` to the address of the proxy.
 
 ## Run a command
 
-Every server command runs in a one-off `app` container:
+Put this in front of each command:
+
+```bash inline
+docker compose run --rm --no-deps app
+```
 
 | Command | What it does |
 |---|---|
-| `docker compose run --rm --no-deps -T app license install - < license.jwt` | Installs a license file. See [License](/self-hosted/operations#license) |
-| `docker compose run --rm --no-deps app license status` | Shows the installed license and the seats taken |
-| `docker compose run --rm --no-deps app bootstrap "<team name>"` | Prints the link that claims the server. Refused once it has an owner |
-| `docker compose run --rm --no-deps app bootstrap --replace-owner` | Prints a link that replaces an owner who can no longer sign in |
-| `docker compose run --rm --no-deps app sync new-epoch` | After a database restore, before `app` starts. Prints the new epoch's ID. See [Restore](/self-hosted/operations#restore-a-backup) |
-| `docker compose run --rm --no-deps app passkeys reset <email>` | Deletes every passkey of the account, for someone who lost theirs. See [Lost passkeys](/self-hosted/operations#lost-passkeys) |
-| `docker compose run --rm --no-deps app mail test <address>` | Sends one test email through the SMTP relay. See [Email](/self-hosted/settings#email) |
-| `docker compose run --rm --no-deps app migrate status` | Lists every migration with the time it was applied, or `pending`. `migrate up` prints nothing when it succeeds |
-| `docker compose run --rm --no-deps app version` | Prints the release |
+| `license install -` | Installs a license. Add `-T` before `app`, and `< license.jwt` at the end |
+| `license status` | Shows the license and how many seats are taken |
+| `bootstrap "Data Team"` | Prints the link for the first owner |
+| `bootstrap --replace-owner` | Prints a link that makes someone else the owner |
+| `passkeys reset ada@example.com` | Deletes someone's [passkeys](/self-hosted/operations#lost-passkeys) |
+| `mail test you@example.com` | Sends a test email |
+| `sync new-epoch` | Needed after you [restore a backup](/self-hosted/operations#restore-a-backup) |
+| `migrate status` | Shows whether the database is up to date |
+| `version` | Shows the version |
 
-Upgrades and backups are under [License and upkeep](/self-hosted/operations).
+Next, set up [backups](/self-hosted/operations#back-up) and [alerts](/self-hosted/operations#alerts).

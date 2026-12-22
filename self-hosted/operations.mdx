@@ -1,121 +1,111 @@
 ---
 title: License and upkeep
-description: Install, check and renew the self-hosted server's license, upgrade it one release at a time, back it up and restore it, reset lost passkeys, test the mail relay, and the log events to alert on
+description: Renew the license, update the server, back it up and know when something is wrong
 ---
 
-Server commands on this page, such as `license install`, run in a one-off container. [Docker Compose](/self-hosted/docker-compose#run-a-command) and [AWS Fargate](/self-hosted/aws#run-a-command) show how on each platform.
+The commands on this page run as shown for [Docker Compose](/self-hosted/docker-compose#run-a-command) or [AWS](/self-hosted/aws#run-a-command).
 
 ## License
 
-The license file is one signed line of text that TablePro issues for your API address. It sets the seats, the features and the end of the license, and every seat includes Pro on the Mac. A staging server needs a file of its own for its own address.
-
-`license install <file>`, or `license install -` to read the file from standard input, checks the file and installs it in place of the one installed. It refuses a file that:
-
-- was not signed by TablePro, or names another address than `https://` plus `API_HOST`;
-- is past its grace;
-- is older than the installed file of the same license;
-- is perpetual, and its maintenance ended before this release.
-
-`license status` prints the license and file IDs, the type, the seats, the end and the grace, or a perpetual file's end of maintenance, the address, the features and the state, then `seats taken: <taken> of <seats>`. With no file installed, it prints `no license: no license is installed`.
+`license install` installs the file, and `license status` shows what's installed and how many seats are taken. A server for testing needs its own file.
 
 ### Renew
 
-A renewal, or a change of seats, is a new file of the same license. Sign in at [account.tablepro.app](https://account.tablepro.app) with the email address you paid with: **Billing** lists your licenses under **Self-hosted licenses**, each with **Download**, and an email tells you when a new file is there. Install it as above, or let the server fetch it. A file with fewer seats than are taken keeps everyone who has one, and no one new signs in until enough seats are freed under [Remove someone](/self-hosted/roles#remove-someone).
+You get an email when a new file is ready. Download it under **Billing** at [account.tablepro.app](https://account.tablepro.app) and install it the same way.
 
-To fetch renewals, set `LICENSE_RENEWAL=on`. It is off by default, and with it off the server makes no call to tablepro.app. Once a day, and at each start, the server asks `https://api.tablepro.app/v2/licenses/latest` for the newest file of its license. The first fetch runs about a minute after the server starts. It sends the installed file and nothing else: no seat count, usage or version.
+To let the server do this, set `LICENSE_RENEWAL=on`. It then asks `api.tablepro.app` once a day, and only sends the file it has. You need this if you pay monthly. If you got your first file for a trial, install the first one from **Billing** yourself.
 
-- The server fetches renewals only from a file tablepro.app issued through **Billing**. An evaluation file fetches nothing: install the first file from **Billing** by hand, and the server fetches from then on. Until then, each try logs `license renewal failed`.
-- It installs the answer only when it is a later file of the same license for the same address, after the checks `license install` makes. The audit log records it as `license.installed` with `source` `renewal`.
-- A failed fetch logs `license renewal failed` and tries again the next day. The installed file keeps working to the end of its grace, and the file from **Billing** still installs by hand.
-- A monthly license needs it. A server that cannot reach tablepro.app takes a yearly or longer term.
-- To bind the license to this install, send support the ID `license status` prints after `install key:`, the `install-key` credential's (see [Add a key](/self-hosted/image#add-a-key)). The license's next files name that key, and each fetch then proves it, so a copy of a file renews nothing anywhere else. Keep the key with the offline copy of the credentials: without it, such a file stops renewing, and each try logs `license renewal failed`.
+If the server reaches the internet through a proxy, set `HTTPS_PROXY`. Everything goes through it then, so add your identity provider to `NO_PROXY` if it's inside your network.
 
-Behind a proxy, set `HTTPS_PROXY`, such as `http://proxy.example.com:3128`. Every outbound call of the server then goes through it, the OIDC identity provider's too: list an IdP inside your network in `NO_PROXY`. A proxy that inspects TLS needs its CA in `SSL_CERT_FILE`, as under [Settings](/self-hosted/settings#identity-provider).
+If you buy fewer seats than are taken, everyone keeps theirs, but nobody new can sign in until you've [removed someone](/self-hosted/roles#remove-someone).
 
 ### When a license ends
 
-A file with an end date has a grace after it, written into the file: 21 days for a monthly license, 30 days for every other.
-
-| State | From | What works |
+| | When | What still works |
 |---|---|---|
-| `active` | Until the end date | Everything |
-| `grace` | The end date, until the grace ends | Everything. The Mac shows the grace under **License** in **Settings > Account** |
-| `lapsed` | The end of the grace | Pulls, administration, and key changes such as Sign Out, approving and removing devices, recovery and resets. The server refuses data uploads with `license_expired`, Team Library publishes included, and changes wait on each Mac; see [Company server](/account/company-server#what-is-different-on-a-company-server) |
+| `grace` | 30 days after the end, 21 if you pay monthly | Everything |
+| `lapsed` | After that | People get changes, but can't send any. They wait on each Mac |
 
-A perpetual file has no end date. It covers every release dated up to its end of maintenance, and keeps them running for good. `migrate up`, `serve` and `license install` refuse a later release and name the last date the file covers; `migrate up` refuses before it changes the schema. Extending maintenance is a new file with a later date.
+A one-time license never ends. It covers the versions that came out while you had updates. The server refuses to install a newer one before it changes anything.
 
 ## Upgrades
 
-Read the release's notes under [Self-hosted releases](/self-hosted/releases) first.
+1. Read what's new in [Self-hosted releases](/self-hosted/releases).
+2. [Make a backup](#back-up). It's the only way back.
+3. Update one minor version at a time, for example 0.5 to 0.6 and then to 0.7.
 
-- **One minor version at a time**, such as 0.5 to 0.6, then 0.6 to 0.7. Each release's migrations only promise that the release before it runs on the new schema. To skip a minor version, stop the old server first.
-- **Back up first**, as under [Back up](#back-up). Migrations only go forward, so going back to the earlier release means restoring the backup taken before the upgrade.
-- **A perpetual license** must cover the new release; `migrate up` refuses it otherwise, before it changes anything.
+<Tabs>
+  <Tab title="Docker Compose">
+    Set `TABLEPRO_IMAGE` in `.env` to the new version, then run:
 
-With Docker Compose, set `TABLEPRO_IMAGE` in `.env` to the new digest, then run the migrations while the old server still serves, and start the new one only once they exit 0:
+    ```bash
+    docker compose run --rm migrate
+    docker compose up -d --no-deps app
+    ```
 
-```bash
-docker compose run --rm migrate
-docker compose up -d --no-deps app
-```
+    Only run the second one if the first one worked. Don't use a plain `docker compose up -d`. It stops the old server first, and if the update fails, nothing runs.
+  </Tab>
+  <Tab title="AWS">
+    Enter the new digest in both task definitions, also in the one for the license. Then run:
 
-<Warning>
-A plain `docker compose up -d` removes the old `app` before `migrate` runs, so a migration that fails leaves nothing serving.
-</Warning>
+    ```bash
+    revision=$(aws ecs register-task-definition --cli-input-json file://ecs-task-definition.json \
+      --query 'taskDefinition.revision' --output text)
+    aws ecs register-task-definition --cli-input-json file://ecs-license-task-definition.json \
+      --query 'taskDefinition.revision' --output text
+    aws ecs update-service --cluster tablepro --service tablepro-cloud --task-definition "tablepro-cloud:$revision" \
+      --query 'service.serviceName' --output text
+    ```
 
-On AWS, set the new digest in both task definition files, `tablepro-cloud` and `tablepro-cloud-license`, and register a new revision of each. A license task left on the old revision installs the next file with the old release. Then deploy the service with the first:
+    Wait until it's done, and check that it shows the new revision and `COMPLETED`:
 
-```bash
-revision=$(aws ecs register-task-definition --cli-input-json file://ecs-task-definition.json \
-  --query 'taskDefinition.revision' --output text)
-aws ecs register-task-definition --cli-input-json file://ecs-license-task-definition.json \
-  --query 'taskDefinition.revision' --output text
-aws ecs update-service --cluster tablepro --service tablepro-cloud --task-definition "tablepro-cloud:$revision" \
-  --query 'service.serviceName' --output text
-```
+    ```bash
+    aws ecs wait services-stable --cluster tablepro --services tablepro-cloud
+    aws ecs describe-services --cluster tablepro --services tablepro-cloud \
+      --query "services[0].deployments[?status=='PRIMARY'].[taskDefinition,rolloutState]" --output text
+    ```
 
-A new task whose `migrate` fails never starts `app`. The old task keeps serving and the circuit breaker rolls the deployment back, but it cannot undo a migration that ran.
+    If the update of the database fails, the old version keeps running.
+  </Tab>
+</Tabs>
 
-Wait for the rollout, then check which revision it ended on:
+Afterwards, `migrate status` should show a time or `yes` in every row under `APPLIED`.
 
-```bash
-aws ecs wait services-stable --cluster tablepro --services tablepro-cloud
-aws ecs describe-services --cluster tablepro --services tablepro-cloud \
-  --query "services[0].deployments[?status=='PRIMARY'].[taskDefinition,rolloutState]" --output text
-```
-
-It prints the new revision and `COMPLETED`. A deployment the circuit breaker rolled back is stable too, on the old revision. Last, a one-off `version`, as under [Run a command](/self-hosted/aws#run-a-command), prints the new release.
-
-`migrate up` prints nothing when it succeeds. To check the schema, run `migrate status` as a one-off command: it lists every migration, and its `APPLIED` column shows the time it was applied, `yes` for a `river` row, or `pending`. After an upgrade, every row shows a time or `yes`. Read that column rather than search the output for `pending`: one `river` migration has the word in its name.
+If it stops with exit code 75, something else was using the database. Run it again.
 
 ## Back up
 
-Back up the database, and keep the `TABLEPRO_CREDENTIALS` value next to the backups: a database restored without its `identity-tokens` key cannot read the IdP refresh tokens it holds.
+Keep your `TABLEPRO_CREDENTIALS` together with the backups. One doesn't work without the other.
 
-With Docker Compose, dump the database, at least before each upgrade:
+<Tabs>
+  <Tab title="Docker Compose">
+    ```bash inline
+    docker compose exec -T postgres pg_dump -U tablepro -Fc tablepro > tablepro.dump
+    ```
+  </Tab>
+  <Tab title="AWS">
+    RDS makes backups every day. Before an update, make one yourself:
 
-```bash inline
-docker compose exec -T postgres pg_dump -U tablepro -Fc tablepro > tablepro.dump
-```
-
-On AWS, RDS keeps automated backups. Before each upgrade, also take a manual snapshot, and deploy only once it is available. A snapshot name takes letters, digits and single hyphens, and starts with a letter:
-
-```bash
-aws rds create-db-snapshot --db-instance-identifier <db-instance-id> \
-  --db-snapshot-identifier tablepro-before-0-3-0 --query 'DBSnapshot.Status' --output text
-aws rds wait db-snapshot-available --db-snapshot-identifier tablepro-before-0-3-0
-```
+    ```bash
+    aws rds create-db-snapshot --db-instance-identifier <db-instance-id> \
+      --db-snapshot-identifier tablepro-before-0-3-0 --query 'DBSnapshot.Status' --output text
+    aws rds wait db-snapshot-available --db-snapshot-identifier tablepro-before-0-3-0
+    ```
+  </Tab>
+</Tabs>
 
 ## Restore a backup
 
-A restore rolls the server's sync data back, while the Macs hold positions past it. A new sync epoch makes every Mac take a fresh copy from the restored server, and a Mac on TablePro Sync then sends back the changes it still holds that the restore lost.
+<Warning>
+Everything that was saved on the server after the backup is lost there. Macs that use TablePro Sync send back what they still have. The Team Library goes back to the state of the backup.
+</Warning>
 
 <Steps>
   <Step title="Stop the server">
-    `docker compose stop app`, or set the service's desired count to 0.
+    Run `docker compose stop app`, or set the desired count to 0 on AWS.
   </Step>
   <Step title="Restore the database">
-    With Compose, into an empty database:
+    With Docker Compose:
 
     ```bash
     docker compose exec -T postgres dropdb -U tablepro tablepro
@@ -123,99 +113,71 @@ A restore rolls the server's sync data back, while the Macs hold positions past 
     docker compose exec -T postgres pg_restore -U tablepro -d tablepro < tablepro.dump
     ```
 
-    On AWS, restore the RDS instance to a point in time as a new instance, and point `DATABASE_URL` in a new task definition revision at it.
+    On AWS, restore it as a new instance and enter its address in `DATABASE_URL`.
   </Step>
-  <Step title="Start a new sync epoch">
-    Once, before the server starts: `docker compose run --rm --no-deps app sync new-epoch`, or the same command as a one-off task on AWS. It prints the epoch's ID.
+  <Step title="Run sync new-epoch">
+    Run it once, before the server starts. It tells every Mac to compare its data with the server again. Without it, changes can go missing.
   </Step>
   <Step title="Start the server">
-    `docker compose up -d`, or the desired count back to 1.
+    Run `docker compose up -d`, or set the desired count back to 1.
   </Step>
 </Steps>
 
-<Danger>
-Everything written to the server after the restore point is lost there. Only what a Mac on TablePro Sync still holds comes back. A Mac without TablePro Sync takes the restored Team Library and drops its newer copy.
-</Danger>
-
-Keys come back the same way: each Mac sends back the keys its own account made that the restore lost. Two cases need a person:
-
-- A Mac whose account keys cannot go back shows **Your keys could not be restored**. The person signs out, then uses their recovery key or resets their keys; see [Sync](/account/sync#lost-the-recovery-key).
-- A team key that someone else made waits on each teammate's Mac until that person's device sends it back, then sync carries on by itself. A team key that cannot go back ends the team's keys: an owner creates a new team and shares its connections again.
+If someone sees **Your keys could not be restored**, they have to sign out and use their [recovery key](/account/recovery-key). If a team's key can't be restored, create a new team and share the connections again.
 
 ### The restore check
 
-`serve` also checks for a restore by itself, at start and on each new database connection. It compares the database cluster's system identifier and timeline with the ones it stored. A point-in-time recovery, a promoted standby and a dump restored into a new cluster each change one, and the server opens a new epoch at once and logs `the database was restored, so a new sync epoch started and every app refills` at WARN. A storage snapshot, or a restore into the same cluster, changes neither, so run `sync new-epoch` after every restore. A second epoch costs each Mac one more fresh copy and loses nothing.
+The server also notices most restores itself. It can't if you go back to a storage snapshot, or if there's a pooler such as PgBouncer or RDS Proxy in between. So always run the command.
 
-A connection pooler between the server and PostgreSQL that keeps its own server connections, such as PgBouncer in transaction mode or RDS Proxy, hides a database swapped behind it. Neither reference deploy has one. Behind one, only `sync new-epoch` after every restore opens the new epoch.
+If sync stops with `restore_check_unavailable`, look at the log:
 
-The check reads `pg_control_system()`, `pg_current_wal_insert_lsn()` and `pg_walfile_name()`, which PostgreSQL lets every role run. When it cannot, every TablePro Sync call answers 503 `restore_check_unavailable`, Macs without TablePro Sync still get Team Library, and the server logs why at ERROR:
-
-| `msg` | Fix |
+| The message says | What to do |
 |---|---|
-| `the restore check cannot read the database's control data, so /v2/sync answers 503 restore_check_unavailable` | The three functions were revoked, or the database has none of them. Run the `grant execute` the log line names, as a superuser |
-| `the database is a standby or still recovering, so /v2/sync answers 503 restore_check_unavailable until it is promoted` | Point `DATABASE_URL` at the primary, or promote the standby |
-| `the database holds sync writes but no identity for the restore check, so /v2/sync answers 503 restore_check_unavailable until sync new-epoch runs` | Stop the server, run `sync new-epoch`, then start it |
+| "cannot read the database's control data" | Run the `grant execute` from the log as a superuser |
+| "is a standby or still recovering" | Use the address of the primary |
+| "no identity for the restore check" | Stop the server, run `sync new-epoch`, then start it |
 
 ## Lost passkeys
 
-Someone who lost every passkey can still use a synced copy at its provider, such as iCloud Keychain or a password manager. Otherwise, run `passkeys reset` with their address, as a one-off command on [Docker Compose](/self-hosted/docker-compose#run-a-command) or [AWS](/self-hosted/aws#run-a-command):
+Owners and admins confirm important changes with a passkey. If someone has lost all of theirs, run:
 
 ```bash inline
 docker compose run --rm --no-deps app passkeys reset ada@example.com
 ```
 
-It deletes every passkey of the account, the owner's included, and ends its portal sessions. App sessions stay. It prints the account's ID and how many it deleted, never the address, and records `account.passkeys_reset` in the audit log. With an SMTP relay set, the person gets an email. They add a new passkey at their next step-up, after the IdP signs them in again; see [Step-up](/self-hosted/sign-in#step-up).
+They create a new one the next time they need it.
 
-Nobody resets passkeys from the portal.
-
-Moving the portal to another host makes every passkey useless there. After the move, run `passkeys reset` for everyone who has one, starting with the owner and admins.
+If you move the website to another host name, all passkeys stop working. Run this for everyone who has one.
 
 ## Test the mail relay
-
-With the `SMTP_*` settings in place, send yourself one message:
 
 ```bash inline
 docker compose run --rm --no-deps app mail test you@example.com
 ```
 
-It goes straight through the relay, not the server's queue, and prints `The relay at <host>:<port> took the test message <id>.` A failure exits 1 and names the step that failed: connect, tls, authentication, sender, recipient or data. [Email](/self-hosted/settings#email) lists the settings.
+If it fails, it tells you at which step.
 
 ## Alerts
 
-The server writes one JSON object per line to standard output, with `level` and `msg`. A command that fails, a `serve` that refuses to start and `migrate up` included, writes one more JSON line to standard error, with `"level":"ERROR"`, `"msg":"command failed"`, `command` and `error`, and exits 1. Wrong arguments print the error and the usage as plain text and exit 2, which a filter on the JSON never sees, so alert on the exit code too:
+The server writes one line of JSON for each event. Set up an alert for these:
 
-| Signal | Means |
+| Watch for | What it means |
 |---|---|
-| `"level":"ERROR"` from `app`, `migrate` or a one-off command. In CloudWatch, the metric filter `{ $.level = "ERROR" }` | Something failed while serving, or a command failed |
-| `migrate`, `app` or a one-off command exiting non-zero. On AWS, the EventBridge rule under [Service](/self-hosted/aws#service); with Compose, `die` events from `docker events` | A start, a deploy or a command failed |
-| The ALB's `UnHealthyHostCount` at 1 or more for 5 minutes, and `HTTPCode_Target_5XX_Count` | The server is down or failing requests |
-| RDS `FreeStorageSpace` under 2 GB, `CPUCreditBalance` running low, `FreeableMemory` | The database is running out of room |
+| `"level":"ERROR"` | Something failed |
+| A container that stops with an exit code other than 0 | It didn't start, or a command failed |
+| No answer from `/readyz` | The server or the database is down |
+| Little free space in the database | You need more storage |
 
-The server also logs these events once a day and at each start. A metric filter `{ $.msg = "license*" && $.level != "INFO" }` catches the license ones and leaves out `license active` and `license renewed`.
+And for these messages:
 
-| `msg` | Level | When |
-|---|---|---|
-| `license not installed` | WARN | No license file verifies |
-| `license expires soon` | WARN | From 30 days before the end date, unless `LICENSE_RENEWAL=on` |
-| `license expired, in grace` | WARN | Past the end date, within the grace |
-| `license lapsed, sync pushes refused` | ERROR | Past the grace |
-| `license renewal failed` | WARN | With `LICENSE_RENEWAL=on`: no route, a proxy that refused, tablepro.app down, or an answer the server does not take. It tries again the next day |
-| `license renewed` | INFO | With `LICENSE_RENEWAL=on`: a later file was installed |
-| `license renewal found no newer file` | INFO | With `LICENSE_RENEWAL=on`: nothing newer yet |
-| `license maintenance ends soon` | WARN | A perpetual file, in the 30 days before its maintenance ends |
-| `idp certificate expiring` | WARN | A trusted SAML signing certificate ends within 30 days |
-| `idp certificate expired` | ERROR | A trusted SAML signing certificate has ended, and sign-ins it signs fail |
+| Message | What to do |
+|---|---|
+| `license expires soon`, `license expired, in grace` | Install the new file |
+| `license lapsed, sync pushes refused` | People can't sync anymore. Install the new file |
+| `license renewal failed` | The server can't reach tablepro.app. It tries again tomorrow |
+| `license maintenance ends soon` | Your one-time license soon has no updates |
+| `idp certificate expiring`, `idp certificate expired` | [Change the certificate](/self-hosted/sign-in#change-the-signing-certificate), or nobody can sign in |
+| `an email failed on its last attempt`, `the mail service refused an email` | Test your mail relay |
+| `passkey added`, `passkey removed`, `passkeys reset` | Check with the person that it was them |
 
-These events come as they happen:
-
-| `msg` | Level | When |
-|---|---|---|
-| `passkey added`, `passkey removed` | INFO | Someone added or removed a passkey. Without a relay, these lines and the audit log are the only notice outside the portal. A filter `{ $.msg = "passkey*" }` catches them |
-| `passkeys reset` | INFO | `passkeys reset` ran. The command writes it to its own standard error |
-| `email off: passkey notices are only in the audit log and these logs; set SMTP_* to send them` | WARN | At start, with no SMTP relay set |
-| `an email failed on its last attempt` | ERROR | A passkey notice never went, after about four hours of retries |
-| `the mail service refused an email` | ERROR | The relay refused the recipient or the message for good |
-| `the database was restored, so a new sync epoch started and every app refills` | WARN | The [restore check](#the-restore-check) found a restored database |
-| Three messages that contain `restore_check_unavailable` | ERROR | Sync is down until the cause is fixed; see [The restore check](#the-restore-check) |
-
-`email not sent` at INFO is expected: a self-hosted server sends no email but the passkey notices, and those only with a relay.
+`email not sent` is normal. The server doesn't send most emails.

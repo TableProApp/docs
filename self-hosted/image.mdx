@@ -1,43 +1,39 @@
 ---
 title: Image and keys
-description: Pull the TablePro server image from GHCR, verify its Sigstore signature, SBOM and provenance, mirror it to a private registry, verify it offline, and generate the server's keys
+description: Get the server's image, check that it's ours, and create your keys
 ---
 
-Pull from `ghcr.io/tableproapp/tablepro-cloud`. It is public and built for `linux/amd64` and `linux/arm64`. The current release is `0.6.0`; [Self-hosted releases](/self-hosted/releases) lists every release and what it changed.
+The image is `ghcr.io/tableproapp/tablepro-cloud`. The current version is `0.6.0`. There's no `latest` tag. [Self-hosted releases](/self-hosted/releases) lists all of them.
 
-| | |
-|---|---|
-| Tags | `X.Y.Z` and `X.Y`, such as `0.6.0` and `0.6`. There is no `latest` |
-| Base | `gcr.io/distroless/static-debian13:nonroot`. No shell |
-| User | 65532. The root filesystem can be read-only |
-| Entry point | `/tablepro-cloud`, default command `serve`, listening on `:8080` |
-| `version` | Prints the release, such as `0.6.0` |
-| Third-party notices | `/usr/share/doc/tablepro-cloud/THIRD_PARTY_NOTICES` |
-| Amazon RDS CA bundle | `/etc/ssl/rds-global-bundle.pem`, for `sslrootcert` in `DATABASE_URL` |
+Use the digest in your setup, not only the tag, so that you always run what you've checked. For `0.6.0`, it's:
 
-Deploy by digest, not by tag. The index digest of `0.6.0` is `sha256:e1e39ac1e13e94c6163d1780301b69912770a3a926ad0b6b75babdcac37f83aa`. Check it, or get another release's, with:
+```text inline
+sha256:e1e39ac1e13e94c6163d1780301b69912770a3a926ad0b6b75babdcac37f83aa
+```
+
+You can look it up yourself:
 
 ```bash inline
 docker buildx imagetools inspect ghcr.io/tableproapp/tablepro-cloud:0.6.0
 ```
 
-`Digest:` at the top is the index digest. Each entry under `Manifests:` names one platform's digest.
+It runs as user 65532 without a shell, and its file system can be read-only.
 
 ## Verify the image
 
-Each release is signed in GitHub Actions with Sigstore keyless signing. No long-lived key exists: the signing key lives for one command, and its certificate, valid for 10 minutes, names the workflow run that signed. Sigstore's public Rekor log records every signature. Each platform also carries an SPDX SBOM and SLSA v1 provenance, attested the same way.
+Every image is signed with Sigstore. You need cosign 3.
 
-The certificate identity depends on the release:
+| Release | `--certificate-identity` |
+|---|---|
+| 0.7.0 and later | `https://github.com/TableProApp/cloud/.github/workflows/image.yml@refs/tags/vX.Y.Z` |
+| 0.5.0 and 0.6.0 | `https://github.com/TableProApp/cloud/.github/workflows/image.yml@refs/heads/main` |
 
-| Release | Index digest | `--certificate-identity` |
-|---|---|---|
-| 0.7.0 and later | In [Self-hosted releases](/self-hosted/releases) | `https://github.com/TableProApp/cloud/.github/workflows/image.yml@refs/tags/vX.Y.Z`, with the release's tag |
-| 0.6.0 | `sha256:e1e39ac1e13e94c6163d1780301b69912770a3a926ad0b6b75babdcac37f83aa` | `https://github.com/TableProApp/cloud/.github/workflows/image.yml@refs/heads/main` |
-| 0.5.0 | `sha256:252d45984f0cff0e8fae3c228efed3b1431aa6cd974da490e805aa35e7448c7c` | `https://github.com/TableProApp/cloud/.github/workflows/image.yml@refs/heads/main` |
+Only accept the second one with these two digests. Older releases aren't signed this way.
 
-0.5.0 and 0.6.0 were built before signing moved to GitHub Actions and were signed there afterwards, from `main`. Accept the `main` identity with those two digests only. 0.1.0 to 0.4.0 carry no keyless signature; upgrade to 0.5.0 or later.
-
-With cosign 3, set the identity for your release, then verify the index and each platform's attestations:
+| Release | Digest |
+|---|---|
+| 0.6.0 | `sha256:e1e39ac1e13e94c6163d1780301b69912770a3a926ad0b6b75babdcac37f83aa` |
+| 0.5.0 | `sha256:252d45984f0cff0e8fae3c228efed3b1431aa6cd974da490e805aa35e7448c7c` |
 
 ```bash
 identity=<certificate identity from the table>
@@ -53,47 +49,33 @@ cosign verify-attestation --type slsaprovenance1 --certificate-identity "$identi
   --use-signed-timestamps ghcr.io/tableproapp/tablepro-cloud@sha256:<platform digest>
 ```
 
-`--certificate-identity` is one exact name, so a signature from any other workflow, branch, tag or repository fails. `--use-signed-timestamps` checks the certificate against the signed timestamp each signature carries. cosign fetches Sigstore's trusted root on first use and keeps it in `~/.sigstore/root`.
+The digests for `amd64` and `arm64` are in the output of `imagetools inspect`, under `Manifests`.
 
 ### Mirror to a private registry
+
+Use ORAS 1.3 or later. It also copies the signatures, which `cosign copy` leaves behind.
 
 ```bash inline
 oras cp -r ghcr.io/tableproapp/tablepro-cloud@sha256:<index digest> registry.example.com/tablepro-cloud:0.6.0
 ```
 
-ORAS 1.3 or later copies the signatures and attestations with the image, since cosign 3 stores them as OCI referrers. `cosign copy` 3.1 leaves them behind. Run the verify commands against the mirror afterwards.
+### Verify without internet
 
-### Verify offline
-
-Each signature travels with the image as a Sigstore bundle: the certificate, the signature, its Rekor inclusion proof and the timestamp. With the bundles and Sigstore's trusted root, cosign needs no network access except to the registry.
-
-1. On a connected machine, run `cosign initialize`, then copy `~/.sigstore/root/tuf-repo-cdn.sigstore.dev/targets/trusted_root.json` into the air-gapped network.
-2. Mirror the image with `oras cp -r`, as in the previous section.
-3. Inside, run the verify commands against the mirror, each with `--trusted-root trusted_root.json`:
+1. On a computer with internet, run `cosign initialize`.
+2. Copy `~/.sigstore/root/tuf-repo-cdn.sigstore.dev/targets/trusted_root.json` into your network.
+3. Copy the image with `oras cp -r`, as above.
+4. Check it with that file:
 
 ```bash
 cosign verify --trusted-root trusted_root.json --certificate-identity "$identity" --certificate-oidc-issuer "$issuer" \
   --use-signed-timestamps registry.example.com/tablepro-cloud@sha256:<index digest>
 ```
 
-A newer trusted root still verifies older releases. Copy in a new one when Sigstore rotates a key.
+Do the same with the other two commands.
 
-## Generate the keys
+## Create your keys
 
-The server's keys go in `TABLEPRO_CREDENTIALS` as one JSON value:
-
-| Credential | What it is |
-|---|---|
-| `oauth-access` | Ed25519 key that signs the apps' access tokens. Required |
-| `entitlement` | Ed25519 key that signs each Mac's plan. Required |
-| `identity-tokens.1` | 32 random bytes that encrypt the IdP refresh tokens the server keeps. Required |
-| `oauth-id-token` | RSA key that signs ID tokens with RS256. Without it, `oauth-access` signs them and the server logs a WARN at start |
-| `install-key` | P-256 key the license's files can be bound to, so that only this install renews them. See [Renew](/self-hosted/operations#renew) |
-| `saml-idp-metadata` | With a SAML IdP only: the IdP's metadata file |
-| `saml-idp-certificates` | Optional, SAML only: extra IdP signing certificates in PEM, for a [certificate rotation](/self-hosted/sign-in#rotate-the-idps-signing-certificate) |
-| `oidc-client-secret`, `smtp-password` | Optional: `OIDC_CLIENT_SECRET` and `SMTP_PASSWORD`, kept here instead of in a variable. Each wins over its variable |
-
-Save this script as `credentials.sh`. It runs the image's own `keys generate`, with no network, and prints the JSON:
+Save this as `credentials.sh`:
 
 ```sh credentials.sh
 #!/bin/sh
@@ -134,7 +116,7 @@ done
 printf '}\n'
 ```
 
-Run it once per install, with the image by digest, and with your SAML IdP's metadata file when you use SAML. It prints the install key's ID on stderr; send it to support, who bind the license's files to it:
+Run it once for each server:
 
 ```bash
 chmod +x credentials.sh
@@ -146,15 +128,34 @@ chmod +x credentials.sh
 ./credentials.sh ghcr.io/tableproapp/tablepro-cloud:0.6.0@sha256:<index digest> idp-metadata.xml > credentials.json
 ```
 
+It also prints the ID of your install key. Send it to us, so that nobody else can renew your license with a copy of it.
+
 <Warning>
-Keep a copy of the output offline and encrypted, next to the database backups. A database restored without the same `identity-tokens.1` cannot read the IdP refresh tokens it holds, and a new `entitlement` key makes every Mac fetch the keys again. Each run makes new keys.
+Keep a copy of `credentials.json` offline and encrypted, together with your backups. Without the same keys, a restored database can't be used properly. Every run creates new keys.
 </Warning>
 
-To rotate the access token key, move the current key to `oauth-access-previous`, put a new one from the image's `keys generate` under `oauth-access`, and restart. Access tokens live 15 minutes: after that, remove `oauth-access-previous` and restart again. The ID token key rotates the same way, with `keys generate --type rsa`, `oauth-id-token` and `oauth-id-token-previous`. To rotate the refresh token key, add `identity-tokens.2`, from `openssl rand -base64 32`, beside `identity-tokens.1` and restart. New values use the highest number, and the older keys still decrypt.
+### What's in it
+
+| Name | What it's for |
+|---|---|
+| `oauth-access` | Signs the app's sign-ins. Required |
+| `entitlement` | Signs each person's plan. Required |
+| `identity-tokens.1` | Encrypts what your identity provider gives the server. Required |
+| `oauth-id-token` | Signs ID tokens |
+| `install-key` | Ties the license to this server |
+| `saml-idp-metadata` | Your SAML provider's metadata |
+| `saml-idp-certificates` | More certificates of your SAML provider, while you [change them](/self-hosted/sign-in#change-the-signing-certificate) |
+| `oidc-client-secret`, `smtp-password` | Two passwords that you can keep here instead of in a variable |
+
+### Change a key
+
+- **`oauth-access`:** rename the old one to `oauth-access-previous`, add a new one from `keys generate` and restart. After 15 minutes, remove the old one and restart again.
+- **`oauth-id-token`:** the same, with `--type rsa` and `oauth-id-token-previous`.
+- **`identity-tokens`:** add `identity-tokens.2` with the output of `openssl rand -base64 32` and restart. Keep the old one.
 
 ### Add a key
 
-An install made before 0.4.0 has no `oauth-id-token` or `install-key`. Make them with the 0.4.0 image, since earlier images make Ed25519 keys only, in an empty directory:
+If you set up your server before 0.4.0, you don't have `oauth-id-token` and `install-key`. Create them in an empty folder:
 
 ```bash
 image=ghcr.io/tableproapp/tablepro-cloud:0.4.0@sha256:<index digest>
@@ -164,11 +165,16 @@ docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD:/keys" "$imag
   keys generate --type p256 --name install-key --dir /keys
 ```
 
-Each prints its key ID; send support the install key's, the `key id` the second prints. Then, with the current `TABLEPRO_CREDENTIALS` in the shell without its quotes, print the new value on one line:
+The second one prints the ID to send us. Then put your current `TABLEPRO_CREDENTIALS` into your shell, without the quotes, and run:
 
 ```bash
 printf '%s' "$TABLEPRO_CREDENTIALS" | jq -c --rawfile idt oauth-id-token --rawfile ik install-key \
   '. + {"oauth-id-token": $idt, "install-key": $ik}' > credentials.json
 ```
 
-With Docker Compose, put it back in `.env` in single quotes, as `credentials.sh`'s output goes, then `docker compose up -d --no-deps app`. On AWS, replace the secret with `aws secretsmanager put-secret-value --secret-id tablepro/keys --secret-string file://credentials.json`, then deploy a new revision: a task reads it only when it starts. Delete the two key files and replace the offline copy of the credentials.
+Use the result as your new `TABLEPRO_CREDENTIALS` and restart:
+
+- **Docker Compose:** put it into `.env` in single quotes and run `docker compose up -d --no-deps app`.
+- **AWS:** run `aws secretsmanager put-secret-value --secret-id tablepro/keys --secret-string file://credentials.json`, then deploy again.
+
+Delete the two key files, and replace your offline copy.

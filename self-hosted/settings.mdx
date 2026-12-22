@@ -1,107 +1,94 @@
 ---
 title: Server settings
-description: Every environment variable the self-hosted TablePro server reads, with its default, and how the server learns a client's address behind a proxy
+description: Every environment variable of the self-hosted server
 ---
 
-Every setting is an environment variable read at start. A missing or invalid value stops the process with a message that names the variable.
+The server reads these when it starts. If one is wrong, it stops and tells you which.
 
 ## Server
 
-| Variable | Default | Meaning |
+| Variable | Default | What it is |
 |---|---|---|
-| `PROFILE` | `saas` | Set `selfhosted`. Required |
-| `ACCOUNT_HOST` | | The account portal's hostname, such as `tablepro-account.example.com`. Required, and a DNS name, not an IP address |
-| `API_HOST` | | The API's hostname, such as `tablepro.example.com`. Required, and different from `ACCOUNT_HOST`. The license file must name `https://` plus this host |
-| `ACCOUNT_BASE_URL` | `https://` plus `ACCOUNT_HOST` | The portal's address as browsers reach it, with no path. `https`, or `http` on a loopback host. Its host must be a DNS name, not an IP address: passkeys belong to it, and a passkey takes no IP address. `serve`, `migrate up` and every other command refuse an IP address. A trial on one machine over `http` on a loopback host, such as `http://account.localhost:8080` with `ACCOUNT_HOST=account.localhost`, works in Safari and the Mac app: the portal then sets its cookies without `Secure`, which WebKit drops over `http`. Set it only when the portal is not on `https://` plus `ACCOUNT_HOST` |
-| `API_BASE_URL` | `https://` plus `API_HOST` | The API's address as the apps reach it, with no path. Its host must be `API_HOST` |
-| `DATABASE_URL` | | A PostgreSQL URL, such as `postgres://tablepro@db.example.com:5432/tablepro?sslmode=verify-full`. Required |
-| `PGPASSWORD` | | The database password, kept out of `DATABASE_URL` as the reference deploys do |
-| `LISTEN` | `:8080` in the image | The address and port `serve` listens on |
-| `GOMEMLIMIT` | | Go's soft memory limit. Set it below the container's memory, such as `700MiB` for 1 GB |
-| `DATABASE_MAX_CONNS` | `25` | The most connections `serve` opens to the database, shared by requests and background jobs. More than `JOB_WORKERS` plus 7, which the jobs can hold at once |
-| `JOB_WORKERS` | `10` | Workers for background jobs other than email |
+| `PROFILE` | `saas` | Has to be `selfhosted` |
+| `ACCOUNT_HOST` | | Host name of the website. Required. An IP address doesn't work |
+| `API_HOST` | | Host name for the app. Required. It has to match the license |
+| `ACCOUNT_BASE_URL`, `API_BASE_URL` | `https://` and the host | Only for a trial without HTTPS on your own computer |
+| `DATABASE_URL` | | `postgres://tablepro@db.example.com:5432/tablepro?sslmode=verify-full`. Required |
+| `PGPASSWORD` | | Password of the database |
+| `TABLEPRO_CREDENTIALS` | | [Your keys](/self-hosted/image#create-your-keys). Required |
+| `CREDENTIALS_DIRECTORY` | | A folder with one file for each key, instead of the line above |
+| `LISTEN` | `:8080` | Address and port |
+| `GOMEMLIMIT` | | Memory limit, a bit below that of the container, such as `700MiB` for 1 GB |
+| `DATABASE_MAX_CONNS` | `25` | Connections to the database. At least 8 more than `JOB_WORKERS` |
+| `JOB_WORKERS` | `10` | Tasks in the background at the same time |
 
-The server routes requests by `Host` and answers `/healthz` and `/readyz` on any host. `tablepro-cloud healthcheck` GETs `/healthz` on the `LISTEN` port and exits 1 unless it answers 200 within 5 seconds: use it as the container's health check, since the image has no shell. `/healthz` does not check the database, so a database outage restarts nothing; `/readyz` does, for a load balancer.
+For health checks, use `/readyz` in a load balancer. It also checks the database. In the container, use the command `/tablepro-cloud healthcheck`.
 
 ## Client address
 
-The server keys its rate limits by the client's address. `CLIENT_ADDRESS` says where that address comes from, and it is required.
+The server limits how often someone can try to sign in. For that, it has to know their address, even behind a proxy.
 
-| `CLIENT_ADDRESS` | Address used | Needs |
-|---|---|---|
-| `none` | The TCP peer | Nothing else. Use it only with no proxy in front |
-| `xff` | `X-Forwarded-For`, walked from the right past the proxies | `CLIENT_ADDRESS_TRUSTED_CIDRS` |
-| `header` | One header your proxy overwrites with one address, such as `X-Real-IP`, named in `CLIENT_ADDRESS_HEADER` | `CLIENT_ADDRESS_TRUSTED_CIDRS` |
+| `CLIENT_ADDRESS` | When to use it |
+|---|---|
+| `xff` | Your proxy sets `X-Forwarded-For`, as most do |
+| `header` | Your proxy uses another header. Enter its name in `CLIENT_ADDRESS_HEADER` |
+| `none` | There's no proxy |
 
-`CLIENT_ADDRESS_TRUSTED_CIDRS` is a comma-separated list of the proxies' own prefixes, such as `10.0.1.0/24,10.0.2.0/24`. A request from any other peer is keyed by the peer, whatever headers it sends.
+With the first two, also set `CLIENT_ADDRESS_TRUSTED_CIDRS` to the addresses of the proxy, such as `10.0.1.0/24`.
 
 <Warning>
-List only the proxies' addresses, never a range clients are in. A client inside a trusted range sets its own rate-limit key.
+Only enter your proxies here. Anyone inside this range can get around the limits.
 </Warning>
 
 ## Identity provider
 
-Set exactly one of `OIDC_ISSUER` and `SAML_IDP_ENTITY_ID`. That choice picks the protocol. [Sign-in](/self-hosted/sign-in) has the IdP side of each.
+Set either `OIDC_ISSUER` or `SAML_IDP_ENTITY_ID`. See [Sign-in](/self-hosted/sign-in).
 
-| Variable | Default | Meaning |
+| Variable | Default | What it is |
 |---|---|---|
-| `IDP_ADMIN_GROUP_ID` | | The IdP group whose members are the server's admins, by an ID that never changes. Unset, the owner picks admins in the portal. See [Roles](/self-hosted/roles#server-roles) |
-| `IDP_DISPLAY_NAME` | | The IdP's name on the sign-in button: **Sign in with** and the name. Unset, the button reads **Sign in with your organization** |
-| `OIDC_ISSUER` | | The issuer URL, `https`, or `http` on a loopback host, with no query or fragment |
-| `OIDC_CLIENT_ID` | | Required with `OIDC_ISSUER` |
-| `OIDC_CLIENT_SECRET` | | The client secret of a confidential client. A public client takes none |
-| `OIDC_SCOPES` | `openid,email,profile,offline_access` | Comma-separated. Must include `openid` |
-| `OIDC_GROUPS_CLAIM` | `groups` | The claim that lists a person's groups |
-| `SAML_IDP_ENTITY_ID` | | The IdP's `entityID`, as its metadata states it, at most 1024 characters. Any `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, `OIDC_SCOPES` or `OIDC_GROUPS_CLAIM` with it stops the server |
+| `IDP_DISPLAY_NAME` | | The name on the sign-in button |
+| `IDP_ADMIN_GROUP_ID` | | The group whose members are [admins](/self-hosted/roles) |
+| `OIDC_ISSUER` | | The address of your provider |
+| `OIDC_CLIENT_ID` | | Required with OIDC |
+| `OIDC_CLIENT_SECRET` | | If your client has one |
+| `OIDC_SCOPES` | `openid,email,profile,offline_access` | What the server asks for |
+| `OIDC_GROUPS_CLAIM` | `groups` | Where the groups are |
+| `SAML_IDP_ENTITY_ID` | | The `entityID` from your provider's metadata |
 
-An IdP behind a private CA, or a proxy that inspects TLS: set `SSL_CERT_FILE` to a bundle that holds the public roots and that CA, or `SSL_CERT_DIR` to a directory of them, mounted into the container. On Fargate that takes an image built `FROM` this one by digest, with the bundle added.
+If your provider has a certificate from your own company, set `SSL_CERT_FILE` to a file with your CA and the public ones.
 
 ## Sessions
 
-| Variable | Default | Meaning |
+| Variable | Default | What it is |
 |---|---|---|
-| `UPSTREAM_REVALIDATE` | `1h` | How long an OIDC sign-in goes before the server asks the IdP again |
-| `SESSION_MAX_AGE` | `168h` | The longest an app stays signed in from the portal sign-in that approved it |
-| `SESSION_MAX_AGE_WITHOUT_IDP_REFRESH` | `10h` | The cap when the IdP gives no refresh token, which a SAML IdP never does. Also the portal's session length. No more than `SESSION_MAX_AGE` |
-
-Durations take Go's form: `90m`, `10h`, `168h`. [Sign-in](/self-hosted/sign-in#sessions) covers what ends a session.
+| `SESSION_MAX_AGE` | `168h` | How long the app stays signed in |
+| `SESSION_MAX_AGE_WITHOUT_IDP_REFRESH` | `10h` | The same with SAML, or if OIDC gives no refresh token. Also for the website |
+| `UPSTREAM_REVALIDATE` | `1h` | How often the server asks an OIDC provider whether someone may still sign in |
 
 ## License renewal
 
-| Variable | Default | Meaning |
+| Variable | Default | What it is |
 |---|---|---|
-| `LICENSE_RENEWAL` | `off` | `on` fetches the license's next file from tablepro.app once a day and at each start; any other value stops the server. See [Renew](/self-hosted/operations#renew) |
-| `HTTPS_PROXY` | | The proxy every outbound HTTPS call goes through, such as `http://proxy.example.com:3128` |
-| `NO_PROXY` | | Comma-separated hosts reached without the proxy, such as an IdP inside your network |
+| `LICENSE_RENEWAL` | `off` | `on` gets a new license by itself. See [Renew](/self-hosted/operations#renew) |
+| `HTTPS_PROXY` | | A proxy for everything the server calls |
+| `NO_PROXY` | | Hosts that don't go through it |
 
 ## Email
 
-The server sends one kind of email: a notice to a person when a passkey is added to or removed from their account, or when `passkeys reset` deletes them. It goes through your SMTP relay, in the person's language, to the address the IdP gives. With no relay, the audit log and the server's log are the only notice.
+The server only sends one kind of email: when a passkey is added, removed or reset. If you don't set this up, it's only in the log.
 
-| Variable | Default | Meaning |
+| Variable | Default | What it is |
 |---|---|---|
-| `SMTP_HOST` | | The relay's host name or address. Unset sends nothing |
-| `SMTP_TLS` | | `starttls` or `implicit`. Required with `SMTP_HOST`. There is no plaintext mode, and `starttls` fails when the relay offers no STARTTLS |
-| `SMTP_PORT` | `587` with `starttls`, `465` with `implicit` | The relay's port |
-| `SMTP_USERNAME`, `SMTP_PASSWORD` | | Both, or neither for a relay that takes no login. The login is PLAIN, else LOGIN, inside TLS only |
-| `SMTP_FROM` | | One bare address, such as `tablepro@example.com`. Required with `SMTP_HOST`. The emails come from "TablePro" at it |
+| `SMTP_HOST` | | Your mail server |
+| `SMTP_TLS` | | `starttls` or `implicit`. Required. It doesn't work without encryption |
+| `SMTP_PORT` | `587` or `465` | Depends on the line above |
+| `SMTP_USERNAME`, `SMTP_PASSWORD` | | Both or neither |
+| `SMTP_FROM` | | The sender, such as `tablepro@example.com`. Required |
 
-The server checks the relay's certificate for `SMTP_HOST` against the system's roots, with TLS 1.2 or later. A relay behind a private CA needs it in `SSL_CERT_FILE` or `SSL_CERT_DIR`, as under [Identity provider](#identity-provider). `HTTPS_PROXY` does not apply to the relay.
+[Send a test](/self-hosted/operations#test-the-mail-relay) afterwards.
 
-`serve` checks these settings at start and stops on a mistake, but never connects then, so a relay that is down stops nothing. It logs `email on: passkey notices go through the SMTP relay` at INFO, or the `email off` warning under [Alerts](/self-hosted/operations#alerts). Send yourself a test with `mail test`, as under [Test the mail relay](/self-hosted/operations#test-the-mail-relay). A notice that fails is retried for about four hours, a refused login included, so fixing the settings and restarting still sends it. A relay's permanent refusal of the recipient or the message gives up at once.
+## The server says a setting isn't allowed
 
-`MAIL_FROM_ACCOUNT`, `MAIL_FROM_NEWS` and `MAIL_REPLY_TO` are tablepro.app's. A self-hosted server sends no email they apply to, and `SMTP_FROM` is the only sender.
+It stops if it finds a setting that only our own service uses, such as `POLAR_*`, `SES_*`, `POSTHOG_*`, `APPLE_*` or `PASSKEY_*`. Remove the one from the message.
 
-## Sync
-
-Sync has no environment variable. The owner and admins choose what the server keeps under **Server > Sync** in the portal; see [Personal sync and Team Library](/self-hosted/sync#sync-switches).
-
-## Keys
-
-`TABLEPRO_CREDENTIALS` holds the server's keys as one JSON object, from each credential's name to the file's contents. [Image and keys](/self-hosted/image#generate-the-keys) makes it and lists each credential. `serve` refuses to start without `oauth-access`, `entitlement` and an `identity-tokens.<n>`. `OIDC_CLIENT_SECRET` and `SMTP_PASSWORD` may be kept there as `oidc-client-secret` and `smtp-password`, which win over the variables.
-
-`CREDENTIALS_DIRECTORY`, a directory with one file per credential named after it, takes its place when set.
-
-## Refused settings
-
-The server stops when one of tablepro.app's own settings is set, so a copied configuration cannot reach an outside service: `POLAR_*`, `SES_*`, `NEWSLETTER_LINK_KEY`, `POSTHOG_API_KEY`, `POSTHOG_HOST`, `TURNSTILE_*`, `CRISP_WEBSITE_ID`, `GITHUB_TOKEN`, `WATCHDOG_PING_URL`, `APPLE_*`, `GITHUB_CLIENT_*`, `GOOGLE_CLIENT_*`, `PASSKEY_*`, `LEGACY_*`, `LICENSE_MACHINE_BINDING_*`, `SHARE_CREATE_DISABLED`, `EMAIL_VERIFICATION_*`, `EDUCATION_DOCUMENTS_*`, `CHECKOUT_OPEN`, `ENTITLEMENT_KMS_KEY_ARN`, `ENTITLEMENT_KMS_NEXT_KEY_ARN`, `ENTITLEMENT_KMS_RETIRED_KEY_ARN`, `PRODUCT_DOMAIN`, `PRODUCT_NAME`, `SUPPORT_EMAIL`, `PRIVACY_URL`, `TERMS_URL`, `ENVIRONMENT` and `MAIL_FROM_NAME`, and `PRODUCT` set to anything but `tablepro`. `PASSKEY_RP_ID` and `PASSKEY_ORIGINS` are among them: a self-hosted server's passkeys belong to the host in `ACCOUNT_BASE_URL`, with that address as their only origin. `OIDC_ADMIN_GROUP_ID` and `OIDC_DISPLAY_NAME` stop it too: they are now `IDP_ADMIN_GROUP_ID` and `IDP_DISPLAY_NAME`.
+`OIDC_ADMIN_GROUP_ID` and `OIDC_DISPLAY_NAME` have new names: `IDP_ADMIN_GROUP_ID` and `IDP_DISPLAY_NAME`.

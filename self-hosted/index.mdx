@@ -1,72 +1,57 @@
 ---
 title: Self-hosted server
-description: What the Enterprise Self-Hosted preview runs, what it needs from your infrastructure, the order to set it up in, and its limits
+description: Run TablePro's server on your own infrastructure
 ---
 
-One OCI image serves your teams, their Team Library and each person's [TablePro Sync](/self-hosted/sync) to the Macs, from your own PostgreSQL. People sign in through your identity provider. The server sends no telemetry. Its only outbound calls go to an OIDC identity provider, to your SMTP relay when you [set one](/self-hosted/settings#email) for passkey notices, and, when you turn on [license renewal](/self-hosted/operations#renew), to tablepro.app for the license's next file.
+With the [Enterprise Self-Hosted](/account/plans#enterprise-self-hosted) plan, your team's connections and everyone's synced data stay on your own server. People sign in with your company's accounts.
+
+It's one container and a PostgreSQL database. It sends no usage data. It only talks to your identity provider, to your mail server if you set one, and to tablepro.app if you want licenses to renew by themselves.
 
 <Info>
-This is a preview. It serves TablePro for macOS. The other apps follow. To try it, write to [hello@tablepro.app](mailto:hello@tablepro.app) with the subject "TablePro Enterprise Self-Hosted"; plans and prices are under [Enterprise Self-Hosted](/account/plans#enterprise-self-hosted).
+This is a preview, and made for the Mac app. To try it, write to [hello@tablepro.app](mailto:hello@tablepro.app) with the subject "TablePro Enterprise Self-Hosted".
 </Info>
 
-## Requirements
+## What you need
 
-| Part | What it takes |
+| | |
 |---|---|
-| Container host | Docker Compose on one Linux host, or AWS ECS on Fargate. The image runs on `linux/amd64` and `linux/arm64` |
-| Database | PostgreSQL 18. The Compose file brings its own; on AWS, RDS for PostgreSQL 18 |
-| Two hostnames | One for the account portal, one for the API. They must differ, and the portal's must be a DNS name: passkeys take no IP address |
-| TLS | A reverse proxy or load balancer in front that terminates TLS for both hostnames and forwards to port 8080. It has to pass request bodies of up to 4 MiB to the API: a Mac sends smaller uploads to a proxy that takes less, as nginx's default of 1 MiB does, but keeps a record larger than the proxy's limit on the Mac as too large |
-| Identity provider | One IdP over OpenID Connect or SAML 2.0. See [Sign-in](/self-hosted/sign-in) |
-| License file | Issued by TablePro for your API address |
-| SMTP relay | Optional. It sends the passkey notices; see [Email](/self-hosted/settings#email) |
-
-These pages use two example hostnames:
-
-| Host | Example | Who reaches it |
-|---|---|---|
-| Account portal, `ACCOUNT_HOST` | `tablepro-account.example.com` | Browsers: sign-in, teams, members, the Team Library page |
-| API, `API_HOST` | `tablepro.example.com` | The Macs. People type this address in [Use a Company Server](/account/company-server) |
-
-The license file names the API address as `https://` plus `API_HOST`, and the server refuses a file issued for another address. Settle the API hostname before you ask for the file.
+| A place to run it | Docker Compose on a Linux server, or AWS Fargate. The image is for `amd64` and `arm64` |
+| A database | PostgreSQL 18. With Docker Compose, it's included |
+| Two host names | One for the website, one for the app. These pages use `tablepro-account.example.com` and `tablepro.example.com` |
+| HTTPS | A reverse proxy or load balancer in front, which forwards both names to port 8080 and allows requests of 16 MB |
+| An identity provider | One that speaks OpenID Connect or SAML 2.0 |
+| A license file | We make it for the second host name. It doesn't work for another one, so decide on the name first |
 
 ## Set it up
 
 <Steps>
-  <Step title="Get the license file">
-    Send TablePro your API address, such as `https://tablepro.example.com`. The file comes back as one line of text, `license.jwt` in these pages.
+  <Step title="Get your license">
+    Send us the address for the app, such as `https://tablepro.example.com`. You get a file with one line of text.
   </Step>
-  <Step title="Pull and verify the image, then generate the keys">
+  <Step title="Get the image and create your keys">
     See [Image and keys](/self-hosted/image).
   </Step>
-  <Step title="Set up your identity provider">
-    Create the SAML application or the OIDC client first. [Sign-in](/self-hosted/sign-in) lists the values for each.
+  <Step title="Connect your identity provider">
+    See [Sign-in](/self-hosted/sign-in).
   </Step>
-  <Step title="Start the server">
-    With [Docker Compose](/self-hosted/docker-compose) or on [AWS Fargate](/self-hosted/aws). [Settings](/self-hosted/settings) lists every variable.
+  <Step title="Start the server and install the license">
+    Use [Docker Compose](/self-hosted/docker-compose) or [AWS Fargate](/self-hosted/aws).
   </Step>
-  <Step title="Install the license">
-    `license install`, on the page for your platform. No one signs in until a license is installed.
+  <Step title="Become the owner">
+    The command `bootstrap` prints a link. The first person who opens it and signs in owns the server.
   </Step>
-  <Step title="Claim the server">
-    `bootstrap "<first team's name>"` prints a link that works for one hour. Open it and sign in through your IdP: that account becomes the server's owner and the owner of the first team.
-  </Step>
-  <Step title="Point the Macs at it">
-    Each person signs in with **Use a Company Server…**, or an MDM profile sets the address for every Mac. See [Company server](/account/company-server).
+  <Step title="Tell everyone the address">
+    They [sign in](/account/company-server) to `tablepro.example.com`, or you [set it for all computers](/account/manage-computers).
   </Step>
 </Steps>
 
-<Check>
-`license status` prints the license and `seats taken: 1 of <seats>` once the owner has signed in.
-</Check>
+Read [Personal sync and Team Library](/self-hosted/sync) before you invite everyone. People can lose data if they don't keep their recovery key.
 
-## Preview limits
+## Limits of the preview
 
-- **macOS only.** The other TablePro apps cannot sign in to a self-hosted server yet.
-- **Team Library and TablePro Sync are what sync.** Shared links, billing and plan purchases are tablepro.app services and are not on a self-hosted server; [Company server](/account/company-server#what-is-different-on-a-company-server) lists what the Mac hides.
-- **Passkey notices are the only email.** An invitation is a link to copy and send yourself. Every other email the server would send is dropped and logged as `email not sent`.
-- **One IdP, one protocol.** Moving to another IdP or protocol later gives every person a new identity, and nothing links the old accounts to the new ones.
-- **SAML is SP-initiated only.** A Response the IdP sends unasked is refused, and the server reads no encrypted assertion and sends no Single Logout.
-- **No SCIM, no LDAP.** People appear at their first sign-in. An LDAP directory goes through an OIDC broker you run, such as Keycloak's LDAP user federation or Dex's LDAP connector.
-- **One server task.** Each start migrates the database first, and two starts at once can collide. Run one `serve` container per database.
-- **Upgrades one minor version at a time**, and migrations only go forward: going back means restoring the backup taken before the upgrade. See [Upgrades](/self-hosted/operations#upgrades).
+- There are no shared links and no payments, because those are on tablepro.app.
+- The server doesn't send invitations. You copy a link and send it yourself.
+- You can only use one identity provider. If you change it later, everyone becomes a new person.
+- There's no SCIM and no LDAP. People appear when they sign in for the first time. For LDAP, put something like Keycloak or Dex in between.
+- Only run one server for each database.
+- You update one minor version at a time, and can't go back without a backup.
