@@ -38,14 +38,14 @@ To drop several, select them in the sidebar with `Cmd` or `Shift`. They're dropp
 
 ## Rename a database
 
-Switch to another one first, then right-click it and choose **Rename**. PostgreSQL, Redshift, CockroachDB and ClickHouse can do this. For MySQL, [make a copy](/mac/copy) with the new name.
+Switch to another one first, then right-click it and choose **Rename**. PostgreSQL, KingbaseES, Redshift, CockroachDB and ClickHouse can do this. For MySQL, [make a copy](/mac/copy) with the new name.
 
 ## Schemas
 
-On PostgreSQL, PGlite, Redshift and CockroachDB, choose **Database > Schema > New Schema…** to create one. You can set its owner. PostgreSQL and PGlite also let you choose which roles can use it.
+On PostgreSQL, PGlite, Redshift and CockroachDB, choose **Database > Schema > New Schema…** to create one. You can set its owner. PostgreSQL and PGlite also let you choose which roles can use it. To change this later, right-click the schema and choose **Edit Schema…**.
 
 If a privilege is ticked and dimmed, another role gave it out. Only that role can take it back.
 
-You can drop a schema on PostgreSQL, SQL Server, SurrealDB and Dameng. PostgreSQL and Dameng drop everything in it, and anything elsewhere that depends on it. SQL Server only drops a schema that's empty.
+You can drop a schema on PostgreSQL, PGlite, KingbaseES, Redshift, CockroachDB, SQL Server, SurrealDB and Dameng. PostgreSQL and Dameng drop everything in it, and anything elsewhere that depends on it. SQL Server only drops a schema that's empty.
 
 On Oracle, a schema is a user. [Create a user](/mac/users) instead.

@@ -1,184 +1,101 @@
 ---
 title: Filter rows
-description: Build a WHERE clause from conditions or write one by hand, and save it for every table
+description: Show only the rows you need, without writing a query
 ---
 
-A filter is a WHERE clause, and it runs at the database. That is the difference between filtering and the find bar: matches come from every row in the table, not from the page you are looking at. Open the filter bar with `Cmd+Shift+F` or **Filter** in the [toolbar](/mac/window#the-toolbar), type a condition, and press `Enter`.
+A filter looks through the whole table, not only the rows you've loaded. The examples on this page use **Customer** from the sample music store.
 
-<Frame caption="Three rows under Match any, with the title row applied alone">
-  <img className="block dark:hidden" src="/images/filter-panel.png" alt="Filter bar above the album grid, its title row's play button on and the header reading Only one condition applied" />
-  <img className="hidden dark:block" src="/images/filter-panel-dark.png" alt="Filter bar above the album grid, its title row's play button on and the header reading Only one condition applied" />
+## Filter on a value you can see
+
+Right-click a cell and open **Filter**. On a **Country** cell that says Brazil, choose `Country = "Brazil"`. Five customers are left.
+
+To pick from everything in a column, right-click its header and choose **Filter by Value…**. Tick the values you want.
+
+<Frame caption="Tick the values you want to keep">
+  <img className="block dark:hidden" src="/images/value-filter-popover.png" alt="A list of values with a checkbox and a count for each" />
+  <img className="hidden dark:block" src="/images/value-filter-popover-dark.png" alt="A list of values with a checkbox and a count for each" />
 </Frame>
 
-The bar has two modes. Switch between them with the segmented control at its right end:
+## Build a filter
 
-| Mode | What it runs |
-|---|---|
-| **Conditions** | Rows of column, operator and value, joined with AND or OR |
-| **SQL** | One WHERE condition you write. See [SQL mode](#sql-mode) |
+1. Press `Cmd+Shift+F`.
+2. Choose a column, choose how to compare it, and enter a value.
+3. Press `Return`.
 
-The control shows only where the database takes a written condition; elsewhere the bar has **Conditions** alone. An empty bar opens in **Conditions** with one row on the primary key; set **Default column** in the [settings](#settings) to Raw SQL to open it in **SQL** instead. A mode you pick stays while you edit, and a table reopens in the mode its filter ran in.
+Click **+** to add another condition. At the top, choose whether **all** of them have to be true, or **any**.
 
-An edit waits for **Apply** or `Enter`. Until then, turning a page, sorting, refreshing or counting rows reruns the filter that last ran, not the edit. The bar says **Not applied** while checked rows have not run yet, **Changes not applied** once the bar no longer matches what the grid shows, and **Only one condition applied** while a row runs alone. `Escape` puts the bar back the way the filter last ran; with nothing to put back, it closes the bar.
-
-Filters are saved per connection, database, schema, and table, and survive a relaunch, unchecked rows and rows you never applied included. ⋯ > **Turn Off Filter** shows every row and keeps the filter, so its rows are still in the bar when you reopen the table. **Clear** removes every condition, the SQL one included, and shows all rows; the bar stays open. A table with an active filter opens in a new tab rather than replacing the current one. When the filter matches no row, the grid says **No Matching Rows** and offers **Clear Filter**, and **Edit Filter** while the bar is closed. Renaming or dropping a column in the Structure tab updates the filter rows on it.
-
-<Info>
-On Redis the bar searches keys by pattern instead: see [Key patterns](#key-patterns). In a [data file](/mac/data-files) window the same filter bar runs over the file itself, in **Conditions** only.
-</Info>
-
-## Conditions
-
-The header reads **Show rows where all of the following are true**. Choose **any** in place of **all** to join the rows with OR; the menu is dimmed until there are two rows. The checkbox at the start of the header selects or deselects every row.
-
-Each row has a drag grip, a checkbox, a column picker, an operator, a value field, a play button, and **−**/**+** buttons. Right-clicking a column header in the grid and choosing **Filter with Column** adds a row for that column. A value field suggests column names and keywords as you type; `Enter` runs what you typed, and `Down` then `Enter` takes a suggestion instead.
-
-| Control | What it does |
-|---------|--------------|
-| **Apply**, or `Cmd+Enter` | Runs every checked row |
-| `Enter` in a value field | Runs the rows again the way they are applied: a row applied alone stays alone, otherwise every checked row runs |
-| Row checkbox | Turns that row off without deleting it. Press **Apply** to re-run |
-| Row play button, `Option+Cmd+Enter` in its value field, or right-click > **Apply Only This Filter** | Filters by that row alone, checked or not, without touching any checkbox. Turn the button off, or press **Apply**, to run the checked rows again |
-| Row grip | Reorders the list. Order never changes the result |
-| Row **−**, or right-click > **Remove Filter** | Removes the row. Removing the last one closes the bar |
-
-## Filter by cell value
-
-Right-click a cell in a table and open **Filter**. The conditions it offers are built from that cell's stored value, not from its **Display As** text:
-
-| Cell | Conditions |
-|---|---|
-| A value | `status = “paid”`, `status != “paid”`, plus `>` and `<` on a number or date column |
-| NULL | **has no value (NULL)**, **has a value** |
-| Empty text | **is empty**, **is not empty** |
-
-<Frame caption="A number cell adds greater than and less than">
-  <img className="block dark:hidden" src="/images/cell-filter-menu.png" alt="Cell context menu with the Filter submenu open, listing AlbumId = 3, != 3, > 3 and < 3" />
-  <img className="hidden dark:block" src="/images/cell-filter-menu-dark.png" alt="Cell context menu with the Filter submenu open, listing AlbumId = 3, != 3, > 3 and < 3" />
+<Frame caption="Three conditions, one of them used on its own">
+  <img className="block dark:hidden" src="/images/filter-panel.png" alt="The filter bar above a table, with three conditions" />
+  <img className="hidden dark:block" src="/images/filter-panel-dark.png" alt="The filter bar above a table, with three conditions" />
 </Frame>
 
-Choose one and it lands in the filter bar as a checked row and runs. It narrows what the grid already shows: rows that were running stay checked, and every other row is unchecked, including the ones **Turn Off Filter** left behind. Under **any**, with two or more rows running, the new condition becomes the only checked row. A running SQL condition stops, and the bar switches to **Conditions**. A `!=` condition also leaves out rows where the column is NULL.
+You can turn a condition off with its checkbox, without deleting it. To try one condition alone, click its play button.
 
-There is no **Filter** item on a query result, on Redis, or on a new row or an edited cell. Binary, JSON, XML, spatial, array and large-object columns have none either, and neither does text with a leading or trailing space or over 10,000 characters: type those conditions into the filter bar instead.
+If you change a condition, the table stays as it is until you press `Return` or click **Apply**.
 
-**Filter by Value…** in a column header's menu adds a condition the same way, built from the values you pick. See [Filtering in the data grid](/mac/browse#filtering).
+### Ways to compare
 
-## Operators
-
-Eighteen of them. The menu names each in words with its SQL under the name, as the operator menus of [highlight rules](/mac/browse#highlighting) and the [Join Builder](/mac/join-builder) do. It shows the common form of the SQL, and an engine can spell it its own way, such as `ILIKE` on PostgreSQL when case is ignored. ⋯ > **Preview Query** shows the whole query the checked rows run.
-
-| Operators | SQL |
+| Condition | Example |
 |---|---|
-| equals, does not equal | `=`, `!=` |
-| contains, does not contain | `LIKE %…%`, `NOT LIKE %…%` |
-| starts with, ends with | `LIKE …%`, `LIKE %…` |
-| greater than, greater or equal, less than, less or equal | `>`, `>=`, `<`, `<=` |
-| has no value (NULL), has a value | `IS NULL`, `IS NOT NULL` |
-| is empty, is not empty | `IS NULL OR = ''`, `IS NOT NULL AND != ''` on a text column. On any other column, the same as has no value (NULL) and has a value |
-| in list, not in list | `IN (…)`, `NOT IN (…)`, from comma-separated values |
-| between | `BETWEEN … AND …`, with two value fields |
-| matches pattern (regex) | `REGEXP` in the menu. The engine's own operator or function runs, such as `~` on PostgreSQL. Where the engine has none, it falls back to contains |
+| equals, does not equal | `Brazil` |
+| contains, does not contain, starts with, ends with | `gmail` finds `luis@gmail.com` |
+| greater than, less than, greater or equal, less or equal | `10` |
+| between | `10` and `20` |
+| in list, not in list | `Brazil, France, India` |
+| has no value (NULL), has a value | |
+| is empty, is not empty | Also counts NULL as empty |
+| matches pattern (regex) | `^\+55` |
 
-## Case sensitivity
+**contains** and the ones like it ignore upper and lower case, and **equals** doesn't. To change that, open the menu with the comparisons and choose **Match Case**. On MySQL, MariaDB, SQL Server and SQLite the database decides, so it's dimmed there.
 
-Contains, does not contain, starts with, and ends with ignore case. Equals, does not equal, in list, not in list, and matches pattern respect it. Open the operator menu and use **Match Case** to flip either one for that row; an `Aa` badge marks a row that is not on its usual setting. Picking another operator returns the row to that operator's usual setting.
+**does not equal** also leaves out rows where the column is NULL. Add **has no value (NULL)** and choose **any** if you want those too.
 
-A new row on a text column starts on contains, so `germany` finds `Germany`. A row on any other column starts on equals. Pick another column for a row still on the operator it started with, and the operator follows the new column. **Default operator** in the [settings](#settings) sets **equals** for every column instead.
+## Write the condition yourself
 
-<Info>
-On MySQL, MariaDB, SQL Server, SQLite, libSQL, and Cloudflare D1 the column's collation decides, and no query can override it, so **Match Case** is dimmed. Their default collations already ignore case. Cassandra and Redis have no case-insensitive matching at all, so it is dimmed there too.
-</Info>
-
-## Combining conditions
-
-**all** or **any** in the header joins every row with AND or OR. Cassandra, ScyllaDB and the Firebase Realtime Database have no OR, so their header reads **all** with no menu. There is no per-row choice and no grouping, so a mixed expression cannot be built out of rows. Write it in [SQL mode](#sql-mode) instead:
+Conditions can't be put in groups. If you need "A and B, or C", click **SQL** at the right of the bar and write what comes after `WHERE`:
 
 ```sql inline
-(status = 'open' AND priority > 3) OR escalated
+(Country = 'Brazil' AND SupportRepId = 4) OR Company IS NOT NULL
 ```
 
-⋯ > **Preview Query** shows the WHERE clause the filter produces in the editor's colors, with **Copy**. Select part of it and press `Cmd+C` to copy that part, or `Cmd+F` to search it.
+Write one condition, without a semicolon or a comment. The other conditions aren't used while you're in **SQL**.
 
-An applied filter reaches an export only through the grid. **File > Export > Export Results…** writes the rows the grid holds; **Export Tables…** beside it reads the table itself and ignores the filter bar. See [Import & Export](/mac/export).
+MongoDB has **Raw Filter** instead, which takes a filter document such as `{"customer.country": "US"}`. etcd, DynamoDB, Memcached, Weaviate and InfluxDB only have conditions.
 
-## Nested fields
+## Turn a filter off
 
-On a document store such as MongoDB, a field holding an object or an array of objects is one column showing its JSON. The column picker also lists the paths inside it, so `customer.country` and `items.sku` filter directly.
+In the bar's `...` menu, choose **Turn Off Filter** to see every row and keep the filter for later. **Clear** removes it.
 
-<Frame caption="Column picker listing nested field paths under their parent">
-  <img className="block dark:hidden" src="/images/filter-nested-fields.png" alt="Filter column picker with nested paths grouped under their top-level field" />
-  <img className="hidden dark:block" src="/images/filter-nested-fields-dark.png" alt="Filter column picker with nested paths grouped under their top-level field" />
+If you filtered a query's results with **Filter by Value…**, right-click the header and choose **Clear Value Filter**.
+
+TablePro remembers the filter of each table, and uses it again when you come back. If you'd rather start with the whole table, change **Saved filters** in **Settings > Data > Filters**.
+
+## Save a filter for other tables
+
+In the `...` menu, choose **Save Filter…** and enter a name. You can use it on every table that has the same columns.
+
+## See the query
+
+Choose **Preview Query** in the `...` menu to see the SQL behind your filter. You can copy it to a query tab.
+
+An export made with **Export Results…** follows your filter. **Export Tables…** exports the whole table.
+
+## Look inside documents
+
+On MongoDB, you can filter on a field inside another one, such as `customer.country`. If yours isn't in the list, open the list of all fields next to it and type the path.
+
+<Frame caption="Fields inside a document">
+  <img className="block dark:hidden" src="/images/filter-nested-fields.png" alt="The list of columns, with fields inside an object below it" />
+  <img className="hidden dark:block" src="/images/filter-nested-fields-dark.png" alt="The list of columns, with fields inside an object below it" />
 </Frame>
 
-The paths come from a sample of the collection and only the first two levels reach the picker. The button beside it opens a searchable list of every path found, and a path typed there that no sampled document carried is used anyway, which is how to reach a field only some documents have. See [MongoDB](/databases/mongodb) for the fields this leaves out.
+In a list of items, two conditions can be true for two different items. If you want one item that matches both, set both conditions to **same element**:
 
-### Fields inside an array
-
-A row on a field inside an array gets one more control:
-
-| Setting | What it matches |
-|---------|-----------------|
-| **any element** | The row is satisfied by any entry in the array. Two rows can be satisfied by two different entries |
-| **same element** | Every row set to **same element** for that array must be satisfied by one single entry |
-
-Filtering `items.price` greater than 500 and `items.name` equal to `Laptop` with **any element** returns an order holding an expensive item and, separately, an item called Laptop. With **same element** on both rows it returns only orders holding one item that is both. **any element** is the default.
-
-<Frame caption="Two rows on items set to same element, so one array entry must satisfy both">
-  <img className="block dark:hidden" src="/images/filter-array-element-scope.png" alt="Filter rows on an array field showing the any element and same element control" />
-  <img className="hidden dark:block" src="/images/filter-array-element-scope-dark.png" alt="Filter rows on an array field showing the any element and same element control" />
+<Frame caption="One item has to match both">
+  <img className="block dark:hidden" src="/images/filter-array-element-scope.png" alt="Two conditions on the same list, set to same element" />
+  <img className="hidden dark:block" src="/images/filter-array-element-scope-dark.png" alt="Two conditions on the same list, set to same element" />
 </Frame>
 
-Rows sharing an array and set to **same element** group together, and **all** or **any** applies inside the group too.
+## Search keys in Redis
 
-## SQL mode
-
-**SQL** takes one WHERE condition. Type it after the `WHERE` in front of the field:
-
-```sql inline
-created_at > NOW() - INTERVAL 7 DAY
-```
-
-The condition always runs on its own: the rows in **Conditions** wait there and never join it. A long condition wraps onto more lines. To order the rows, click a column header: the filter is the WHERE clause only.
-
-One condition means no comment, no second statement, and every quote and parenthesis closed. **Apply** refuses anything else with `A raw SQL filter must be one condition: no comment, no second statement, and every quote and parenthesis closed.` and the rows on screen stay as they were.
-
-<Warning>
-A condition that passes that check runs as written. Syntax the database does not accept fails the query, and the server's error shows in red under the field.
-</Warning>
-
-As you type, `(` `[` `{` `"` and `'` close themselves with the caret between, typing the closer in front of an inserted one steps over it, and a backspace between an empty pair removes both. `Cmd+Z` and `Shift+Cmd+Z` undo and redo within the field.
-
-Autocomplete offers the table's columns and SQL keywords, after AND and OR included, on the same rules as the [query editor](/mac/autocomplete): a typed character opens it, so does a dot and a `::` cast, and a position where the whole column list would be noise stays shut. With nothing selected, `Tab` inserts the first match while `Return` applies the filter; `Up` or `Down` selects a row, and then `Return` or `Tab` inserts it. `Escape` dismisses the list without closing the filter bar.
-
-On a database that does not speak SQL the mode is **Raw Filter**, with no `WHERE` in front, and takes that database's own syntax: on MongoDB, a filter document such as `{"customer.country": "US"}`. etcd, DynamoDB, Memcached, Weaviate, InfluxDB and Kafka have **Conditions** only, and [Kafka](/databases/kafka#limitations) cannot filter a topic at all.
-
-A filter saved by an earlier version with several raw SQL rows opens as one condition: each row in parentheses, joined with AND or OR the way they ran.
-
-## Key patterns
-
-On Redis the filter bar is a key pattern search, `user:*` and the like, with a key type menu beside it. Press `Enter` in the field, or **Apply** (`Cmd+Enter`), to show the keys that match. Picking a type from the menu applies at once, and **All Types** lifts it. **Clear** empties both and shows every key. See [Redis](/databases/redis#filtering) for the pattern syntax.
-
-## Saving a filter
-
-A filter you save by name lives in the ⋯ menu and appears there for every table. **Save Filter…** asks for a name and stores what the current mode runs: the conditions with **all** or **any**, or the SQL condition. Choose a name to load it, and remove one from the **Delete Saved Filter** submenu. A warning sign beside a name means some of its columns are not in the current table.
-
-## Settings
-
-The settings live in **Settings > Data > Filters**, and ⋯ > **Filter Settings…** opens that page.
-
-| Setting | Options |
-|---|---|
-| **Default column** | **Primary Key**, the default, and **First Column** open an empty bar in **Conditions** with a row on that column. **Raw SQL** opens it in SQL mode, and a new condition row starts on the primary key |
-| **Default operator** | **contains**, the default, starts a row on a text column on contains and a row on any other column on equals. **equals** starts every row on equals |
-| **Column order** | The column picker in table order or alphabetically. ⋯ > **List Columns Alphabetically** switches it from the bar. A new row's default column still follows table order |
-| **Always show the filter bar** | Keeps the bar open on a table that has no filter |
-
-**Saved filters** decides what reopening a table does with the filter saved for it.
-
-| Option | Reopening a table |
-|---|---|
-| **Restore and apply** | Runs the filter the table was last showing, a row applied alone included |
-| **Restore without applying** | Brings the filter back in the bar over unfiltered results. Press **Apply** to run it |
-| **Don't save** | Opens unfiltered. Filters last as long as the tab, and rows already saved are kept rather than deleted |
-
-**Restore and apply** is the default. Pick **Restore without applying** to see a table whole before deciding to filter it.
+Redis has a search field instead of conditions. Type a pattern such as `user:*` and press `Return`. See [Redis](/databases/redis#filtering).

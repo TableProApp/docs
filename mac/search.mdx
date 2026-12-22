@@ -1,91 +1,41 @@
 ---
 title: Search every table
-description: Find every table and column that holds a value, such as an email address, an order number or a UUID, and open the matching rows
+description: Find out where a value is stored
 ---
 
-Type the value once and every table is checked for it, one `SELECT` per table. Each result names the
-columns that hold the value and opens the table already filtered to those rows.
+Someone sends you an order number, and you don't know which table it's in. You can search them all.
 
-<Frame caption="The Search navigator with the tables that hold the value">
-  <img className="block dark:hidden" src="/images/search-database.png" alt="Search navigator listing the tables that hold the value, each with its matching columns and row count" />
-  <img className="hidden dark:block" src="/images/search-database-dark.png" alt="Search navigator listing the tables that hold the value, each with its matching columns and row count" />
+1. Press `Ctrl+Cmd+4`, or click **Search** at the top of the sidebar.
+2. Type the value and press `Return`.
+3. Double-click a table in the results to open it with just the matching rows.
+
+<Frame caption="Each table that has the value">
+  <img className="block dark:hidden" src="/images/search-database.png" alt="The search in the sidebar, with the tables that contain the value and how many rows match" />
+  <img className="hidden dark:block" src="/images/search-database-dark.png" alt="The search in the sidebar, with the tables that contain the value and how many rows match" />
 </Frame>
 
-## Running a search
+Each table is a separate query, so a large database takes a while. Click **Stop** at any time and you keep what's been found.
 
-<Steps>
-  <Step title="Open the Search navigator">
-    Click **Search** in the navigator bar at the top of the sidebar, press `Ctrl+Cmd+4`, or choose
-    **Database > Search Database…**. Each searches the database being browsed. In the sidebar,
-    right-click a database row and choose **Search Database…**, or a schema row and choose
-    **Search Schema…**, to search that one instead.
-  </Step>
-  <Step title="Pick the match">
-    The menu under the field picks a **Match** mode, and **Match Case** to tell `Ada` from `ada`.
-    Where the column's collation decides case, **Match Case** is dimmed and the menu says why; see
-    [Case sensitivity](/mac/filter#case-sensitivity).
-  </Step>
-  <Step title="Choose the tables">
-    The menu on the right reads **All Tables**, or the schema you searched from. Pick a schema
-    there, or **Choose Tables…** to tick tables one by one: a schema's checkbox selects or deselects
-    all of its tables, **Filter Tables** narrows the list, and **Select All** and **Deselect All**
-    act on what it shows.
-  </Step>
-  <Step title="Type the value and press Return">
-    A progress bar counts the tables done out of the total. **Stop** ends the search after the
-    table being read, and keeps what was found so far.
-  </Step>
-</Steps>
+## Search faster
 
-**Contains** is the mode to start with. Use **Matches Exactly** for an identifier such as an order
-number, so a longer value that contains it does not match.
+Click **All Tables** and pick a schema, or choose **Choose Tables…** and tick the ones that make sense.
 
-## Which columns are searched
+You can also right-click a schema in the sidebar and choose **Search Schema…**.
 
-| Column type | Searched |
-|---|---|
-| Text | Always, with the chosen **Match** mode |
-| Enum, set | With **Contains** and **Starts With**; with **Matches Exactly** when the value is one of the labels |
-| JSON | With **Contains** and **Starts With**, matched against the document's text |
-| Integer, decimal | When the value is a number, as an exact comparison |
-| Date | When the value is a date such as `2024-02-29`, as an exact comparison |
-| Timestamp, datetime | When the value is a date and time such as `2024-02-29 13:45:10`, as an exact comparison |
-| UUID | When the value is a UUID, as an exact comparison |
-| Binary | Only with **Include Binary Columns** selected in the match menu, and never with **Matches Exactly** |
-| Boolean, time, array, spatial | Never |
+## Find exactly this value
 
-With **Matches Exactly**, large text types such as `CLOB` and `NTEXT`, and types stored as text such
-as `inet`, are skipped. A table with no column to search is left out of the results.
+At first, `100` also finds `51003`. In the menu under the search field, choose **Matches Exactly**. **Starts With** and **Match Case** are there too.
 
-Enum, set, JSON and binary columns are searched on the MySQL, PostgreSQL, SQLite, SQL Server,
-ClickHouse and DuckDB families, and skipped on Oracle. On Trino, Snowflake, BigQuery and the other
-engines outside those families, only text and number columns are searched.
+## What's searched
 
-## Reading the results
+Text columns are always searched. Numbers, dates and UUIDs are searched if you type one, and have to match completely. Write dates like `2026-03-14`.
 
-Each table that holds the value shows the matching columns and how many rows match. Counting stops at
-1,000 rows per table, shown as **1,000+ rows**. A table that could not be searched, for lack of
-permission or because the query timed out, is listed under **Not Searched** with the server's error.
-Each query runs under the connection's query timeout.
+Files and other binary data are skipped, unless you choose **Include Binary Columns**. Yes-or-no columns, times, lists and shapes are never searched. On Oracle, Trino, Snowflake and BigQuery, neither are JSON columns.
 
-Double-click a table, or select it and press `Return`, to open it in a new tab. The filter bar holds
-one condition per matching column, joined with **any**, so the tab shows exactly the rows the
-search counted. When the count reads **1,000+ rows**, the tab gets a condition for every searched
-column instead. Right-click for **Open** and **Copy Name**.
+You can use this on databases that work with SQL. Cassandra, ScyllaDB and DynamoDB don't have it.
 
-**Retry** under the summary searches every table under **Not Searched** again, one at a time. `Return`
-on one of them retries that table alone, and its right-click menu adds **Copy Error**.
+## If a table wasn't searched
 
-The results stay in the navigator while you open them, and through a switch to another navigator.
-Change the value or the options and press `Return` to search again. A navigator with no value typed
-follows the database you browse; one you opened on another database's row stays on that database.
+Look under **Not Searched**. You'll see the reason, usually that you're not allowed to read the table or that it took too long. Select it and press `Return` to try again.
 
-<Info>
-Search runs on databases queried in SQL. It is not offered on Cassandra, ScyllaDB or DynamoDB, nor
-on MongoDB, Redis and the other engines that do not use SQL.
-</Info>
-
-## Related
-
-- [Filtering](/mac/filter): the filter bar a result opens with
-- [Open Quickly](/mac/open-quickly): jump to a table, view or routine by name
+If a table says **1,000+ rows**, counting stopped there. Open it to see them all.

@@ -9,11 +9,12 @@ Most things work the same whatever you're connected to. This page lists the ones
 
 | Database | In the Structure view you can |
 |---|---|
-| MySQL, MariaDB, PostgreSQL, PGlite, SQL Server, DuckDB, Dameng | Change everything |
+| MySQL, MariaDB, TiDB, OceanBase, PostgreSQL, PGlite, KingbaseES, SQL Server, DuckDB, Dameng | Change everything |
 | SQLite, libSQL files | Change everything except the primary key. Some changes build the table again |
 | Oracle | Change everything except the primary key |
 | Turso, Cloudflare D1 | Change columns and indexes. Foreign keys and new defaults come as a script to run yourself |
 | Snowflake | Change columns and the primary key. You can remove a default, but not set one |
+| Databend | Change columns |
 | ClickHouse | Change columns, and drop indexes. Add an index with `ALTER TABLE … ADD INDEX` |
 | Cassandra, ScyllaDB | Add and drop columns |
 | MongoDB | Rename and remove fields |
@@ -23,10 +24,10 @@ Most things work the same whatever you're connected to. This page lists the ones
 
 | Database | Tables | Databases | Schemas |
 |---|:---:|:---:|:---:|
-| PostgreSQL, Redshift, CockroachDB | Yes | Yes | Yes |
+| PostgreSQL, KingbaseES, Redshift, CockroachDB | Yes | Yes | Yes |
 | PGlite, Snowflake | Yes | No | Yes |
 | ClickHouse | Yes | Yes | No |
-| MySQL, MariaDB, SQL Server, Oracle, Dameng, DuckDB, BigQuery, Teradata, MongoDB | Yes | No | No |
+| MySQL, MariaDB, TiDB, OceanBase, Databend, SQL Server, Oracle, Dameng, DuckDB, BigQuery, Teradata, MongoDB | Yes | No | No |
 | SQLite, libSQL, Cloudflare D1 | Yes, but not views | No | No |
 | Trino | Depends on the connector | No | Yes |
 

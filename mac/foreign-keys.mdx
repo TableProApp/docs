@@ -1,0 +1,50 @@
+---
+title: Follow foreign keys
+description: Go from a row to the one it belongs to
+---
+
+In the sample music store, a track only has the number of its album: `AlbumId` is 3. You don't have to look that up yourself.
+
+## Go to the other row
+
+Click the arrow in the cell. The album opens in its own tab. `Ctrl+Cmd+[` takes you back.
+
+If you only want a quick look, select the cell and press `Space`:
+
+<Frame caption="The row behind a foreign key">
+  <img className="block dark:hidden" src="/images/fk-lookup-popover.png" alt="The row a foreign key points to, in a small window below the cell" />
+  <img className="hidden dark:block" src="/images/fk-lookup-popover-dark.png" alt="The row a foreign key points to, in a small window below the cell" />
+</Frame>
+
+`Cmd`-click the arrow to always open a new tab.
+
+## Choose a row by its name
+
+When you edit a foreign key, you don't have to know the number:
+
+1. Double-click the cell.
+2. Search for the row you want.
+3. Click it.
+
+<Frame caption="Pick an employee by name">
+  <img className="block dark:hidden" src="/images/fk-value-picker.png" alt="A list of employees by name, with their numbers" />
+  <img className="hidden dark:block" src="/images/fk-value-picker-dark.png" alt="A list of employees by name, with their numbers" />
+</Frame>
+
+At the bottom of the list, **Display** lets you choose which columns are shown next to the key. TablePro remembers that for the table.
+
+The list has the first 50 matches. If you don't see yours, type more, or type the key itself.
+
+If a key is made of several columns, type the values.
+
+## See related rows in one place
+
+The [inspector](/mac/values#read-a-whole-row) can show a row as JSON and open its foreign keys inside it, up to five levels deep.
+
+To see how all your tables are connected, use the [ER diagram](/mac/er-diagram).
+
+## If there's no arrow
+
+The column has no foreign key in the database, even if its name ends in `_id`. You can [add one](/mac/change-table#foreign-keys).
+
+Some databases don't have foreign keys at all, such as ClickHouse and MongoDB. The [ER diagram page](/mac/er-diagram#if-there-are-no-lines) lists the ones that do.
