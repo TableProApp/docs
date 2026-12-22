@@ -1,0 +1,66 @@
+---
+title: Transactions
+description: Try a change first, and decide afterwards whether to keep it
+---
+
+In a transaction, nothing is final until you commit. If the result isn't what you expected, you roll back and it never happened.
+
+## Try a change
+
+Run these one at a time with `Cmd+Return`:
+
+```sql
+BEGIN;
+UPDATE Customer SET Country = 'Brasil' WHERE Country = 'Brazil';
+SELECT * FROM Customer WHERE Country = 'Brasil';
+```
+
+A bar appears at the top that says **Transaction Open**. If five customers are right, click **Commit**. If not, click **Roll Back**.
+
+While a transaction is open, others may have to wait for the rows you've changed. Don't leave it open during lunch.
+
+## Always decide yourself
+
+If you'd like this for every change, choose **Database > Transaction > Manual Commit**. From then on, your first change opens a transaction, and nothing is saved until you commit. That includes rows you edit in a table, and imports.
+
+It's saved with the connection. You can also find it on the **Safety** tab of its form.
+
+Some things don't wait, even with Manual Commit on: changes to a table's structure, users, **Copy To…**, generated rows and Apple Shortcuts.
+
+### Manual Commit is dimmed
+
+MySQL, MariaDB, TiDB, OceanBase, Oracle, Dameng, ClickHouse, Redshift and CockroachDB save some commands on their own, whatever you do. TablePro can't promise you that everything waits, so it doesn't offer it. You can still use `BEGIN`.
+
+Databases without transactions don't have it either.
+
+## Running a whole script
+
+When you run everything in a tab, TablePro puts it in one transaction. If a statement fails, or you stop it, all of it is undone.
+
+There are exceptions:
+
+- **Your script has its own `BEGIN`.** Then your script decides. If it stops halfway, what it left open is rolled back.
+- **A transaction was already open.** Your script joins it, and it stays open for you to decide.
+- **It has a statement that can't be in a transaction**, such as `VACUUM` or `CREATE INDEX CONCURRENTLY` on PostgreSQL. Then every statement counts on its own, and what ran before an error stays.
+- **You're on SQL Server.** Every statement counts on its own, unless you write `BEGIN TRAN`.
+- **It creates or changes tables on MySQL, MariaDB, Oracle or CockroachDB.** Those save right away, together with everything before them.
+
+After an error, the message tells you how many statements are still in effect.
+
+## If something goes wrong
+
+### Transaction Failed
+
+A statement in the transaction failed. On PostgreSQL, even a typo in a `SELECT` is enough. You can only roll back, then start again.
+
+### A Transaction Is Open
+
+You're changing a table while a transaction is still open. The change may have to wait for it. Commit or roll back first.
+
+### You lost the connection
+
+Whatever you hadn't committed is gone. If it happened during the commit itself, nobody can say whether it went through. Look at the data before you do it again.
+
+### You want to close the window
+
+TablePro asks whether to commit or roll back first.

@@ -1,48 +1,39 @@
 ---
 title: SQL files and Git folders
-description: Open .sql files as query tabs, save back to them, and resolve edits made outside TablePro
+description: Open, edit and save .sql files
 ---
 
-Three ways in: double-click in Finder, **File > Open File…** (`Cmd+O`), or drag onto the Dock icon. `.sql`, `.psql` and `.pgsql` all work, and what you get is an ordinary query tab with a file behind it.
+Double-click a `.sql` file in Finder, or press `Cmd+O`. It opens in a query tab, and nothing runs until you say so.
 
-`Cmd+O` is not restricted to those three. It offers every file TablePro reads, and each one goes where its type belongs: a query tab for SQL, a connection window for a database file, a [data file](/mac/data-files) window for a `.csv`. A file whose name says nothing is enabled on its contents, so a SQLite database saved without an extension is selectable. The command works with no connection open, from the welcome window too.
+`Cmd+S` saves it back to the file. `Cmd+Shift+S` saves a copy. If you have unsaved rows in the results too, the first `Cmd+S` saves those and the second one the file.
 
-## Opening
+To see where the file is, `Cmd`-click its name at the top of the window.
 
-Each file opens in a new tab. Opening one that is already open focuses its existing tab instead of making a second, and files opened before any connection exists wait in a queue until you connect.
+## Work with a whole folder
 
-The encoding comes from the file: its byte order mark first, then the encoding a Mac app recorded for it when saving, then UTF-8, then UTF-16 or an East Asian encoding (Shift JIS, EUC-JP, GB 18030, Big5 or EUC-KR) matched from the text. Bytes that fit none of those open as ISO Latin-1.
+Link the folder and its files show up in the sidebar for every connection. You can commit, pull and push there as well. See [Share a folder of SQL files](/mac/saved-queries#share-a-folder-of-sql-files).
 
-The title bar carries the filename, and the close button gets the standard macOS unsaved-changes dot.
+## Run a file without opening it
 
-## Saving
+For a very large script, such as a database dump, use **File > Import** instead. It doesn't load the file into the editor. See [Import data](/mac/import).
 
-`Cmd+S` saves back to the source file, and does a Save As when the tab has no file yet. `Cmd+Shift+S` always opens Save As.
+## If the file changes somewhere else
 
-`Cmd+click` the title bar for the standard path menu, then pick a folder to open it in Finder.
+Say you run `git pull` while the file is open. If you haven't changed it, the tab updates by itself. If you have, you'll see **Changed on Disk**:
 
-When a tab has both unsaved file changes and pending data grid edits, `Cmd+S` saves the grid changes first. Press it again once that finishes to save the file.
+- **Reload** uses the file and drops your changes.
+- **Keep My Changes** overwrites the file when you save.
 
-Closing a query tab keeps its SQL either way. Reopen it with `Cmd+Shift+T` or **File > Reopen Closed Tab**. See [Tabs](/mac/tabs).
+Before it overwrites anything, TablePro shows you both next to each other.
 
-### File encoding
+If the file was deleted, your text is still in the tab. Choose **Save As** to keep it.
 
-A save writes the file in the encoding it was opened in. A byte order mark stays, and UTF-16 and UTF-32 keep their byte order. A file known only by the encoding a Mac app recorded for it keeps that record. A file recorded as ASCII saves as UTF-8.
+## If it can't be saved
 
-In a Shift JIS or EUC-JP file, `¥` saves as the byte Japanese Windows shows as `¥`, which reads back as `\`. If the text holds a character the encoding cannot store, such as an emoji in an ISO Latin-1 file, the save stops. An alert names the file and its encoding, the file on disk is left as it was, and the tab stays open with your text. This holds for `Cmd+S`, for **Save** when closing a tab or a window, and for closing several tabs at once.
+### The encoding can't store a character
 
-Save As always writes UTF-8, which is how to convert a file. The tab then points at the new file and keeps saving it as UTF-8.
+Older files often use an encoding that doesn't know emoji, for example. Press `Cmd+Shift+S` to save it as UTF-8.
 
-## When the file changes underneath you
+### Letters look wrong
 
-An open file is compared with the copy on disk whenever its window becomes active, and whenever a [linked SQL folder](/mac/saved-queries#linked-sql-folders) sees a change. Any difference counts: a `git pull`, an edit in another editor, or an older copy restored over it.
-
-A tab with no unsaved edits takes the new text by itself. A tab with edits shows **“name” Changed on Disk** at its top, with a **Reload** button that replaces your tab's contents with what is now on disk. Close the notice and it stays closed until the file changes again.
-
-Saving over a file that changed since you opened it opens a diff sheet instead of overwriting. **Your Changes** and **On Disk** sit side by side, with changed lines highlighted unless the changes span more than 2,000 lines. Three buttons resolve it: **Keep My Changes**, **Reload from Disk**, or **Cancel**.
-
-A file renamed or moved on the same disk is followed: the tab keeps it and takes its new name. A file deleted or moved to the Trash gets **“name” Was Deleted**, with **Save As** in place of **Reload**. The tab keeps its text, and `Cmd+S` opens Save As instead of writing the file back to its old path. Choosing **Save** as you close the tab opens Save As too, and the tab closes once the new file is written.
-
-## A folder at a time
-
-To watch a whole directory of `.sql` files rather than opening them one by one, use [Linked SQL Folders](/mac/saved-queries#linked-sql-folders).
+TablePro guessed the encoding from the text. Open the file in a text editor, save it as UTF-8, and open it again.
