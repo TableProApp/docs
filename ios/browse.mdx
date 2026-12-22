@@ -1,0 +1,83 @@
+---
+title: Browse and edit rows
+description: Look through a table and change what's in it
+---
+
+Tap a table under **Objects** to see its rows. An iPhone shows each row as a card, and an iPad as a table. You can switch under **More**.
+
+<Frame caption="Rows as a table on an iPhone">
+  <img className="block dark:hidden" src="/images/ios-row-grid.png" alt="A table on an iPhone, with the first column fixed" />
+  <img className="hidden dark:block" src="/images/ios-row-grid-dark.png" alt="A table on an iPhone, with the first column fixed" />
+</Frame>
+
+## Find a row
+
+- **Search** looks in all columns, except those with binary data. Tap the search key on the keyboard to start.
+- **Filter** gives you conditions. Tap **Add Condition**, choose a column, a comparison and a value, then tap **Apply**.
+- **Sort** by tapping a column's name. With cards, use **More > Sort By**.
+
+With several conditions, choose whether all or any of them have to match. If [Safe Mode](/ios/security#safe-mode) is off, you can also write the condition yourself under **SQL**.
+
+At the bottom, you go to the next page. Tap the page number to go to a certain page or to show more rows at once. On MySQL and some others, sort the table first if you want to be sure that no row is missing between two pages.
+
+## Look at a row
+
+Tap it. Swipe to go to the next one.
+
+Long values are cut off until you tap **Load full value**. JSON can be shown as a tree.
+
+<Frame caption="JSON as text and as a tree">
+  <img className="block dark:hidden" src="/images/ios-json-viewer.png" alt="JSON as text, and the same JSON as a tree" />
+  <img className="hidden dark:block" src="/images/ios-json-viewer-dark.png" alt="JSON as text, and the same JSON as a tree" />
+</Frame>
+
+If a value points to another table, tap the link below it. **Open Table** takes you there.
+
+<Frame caption="Follow a link to another table">
+  <img className="block dark:hidden" src="/images/ios-foreign-key-preview.png" alt="A customer with a link to an employee" />
+  <img className="hidden dark:block" src="/images/ios-foreign-key-preview-dark.png" alt="A customer with a link to an employee" />
+</Frame>
+
+To copy a value, touch and hold it. **Share** sends the whole row as text, JSON, CSV or SQL.
+
+## Change a row
+
+1. Open the row and tap **Edit**.
+2. Change what you need.
+3. Tap **Save**.
+
+There's no undo after that.
+
+A number, date or JSON you leave empty is saved as `NULL`. Text you leave empty is saved as empty text. Use the **NULL** button if you want `NULL` there.
+
+### If you can't edit
+
+- The table has no primary key, or it's a view.
+- The connection is read-only.
+- It's the primary key itself, a computed column or binary data. Use an `UPDATE` instead.
+
+### Row Not Found
+
+Someone else has changed or deleted this row. Load the table again to see how it looks now.
+
+## Add a row
+
+Tap **+**. Each column uses its default until you enter something. To save empty text, tap the label next to the field and choose **Empty String**.
+
+## Delete
+
+- **One row:** touch and hold it, then tap **Delete Row**.
+- **Several rows:** tap **More > Select Rows**, choose them and tap **Delete**.
+- **All rows, or the table:** touch and hold the table in the list, and choose **Truncate Table** or **Drop Table**.
+
+You can't undo any of these.
+
+## See how a table is built
+
+Switch from **Data** to **Structure** at the top for the columns, indexes and foreign keys. To change them, use a [query](/ios/query).
+
+## If the rows disappear
+
+**Results Cleared** means that your device ran out of memory. Tap **Reload** and show fewer rows per page.
+
+For Redis, you see up to about 100,000 keys, and you can't filter them. Use a command such as `SCAN` in a query for the others.

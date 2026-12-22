@@ -1,0 +1,77 @@
+---
+title: Bring connections from your Mac
+description: Get the connections you already have onto your iPhone or iPad
+---
+
+There are two ways: iCloud keeps both sides the same, and a file brings them over once.
+
+## Use iCloud
+
+On the Mac, this needs a [paid plan](/account/plans).
+
+1. On the Mac, go to **Settings > Sync** and choose iCloud.
+2. On your iPhone, tap the gear and turn on **iCloud Sync**.
+3. Pull down on the list if you don't want to wait.
+
+Both have to use the same Apple Account. From now on, connections, groups, tags and saved queries are the same on both. If you delete one here, it's gone on the Mac too.
+
+TablePro Sync doesn't exist on iPhone and iPad. If your Mac uses that, switch it to iCloud, or use a file.
+
+### Passwords
+
+They aren't synced at first, so you enter each one once. To get them from the Mac, turn on **Sync Passwords** on both, then save the password on the Mac again. They go through iCloud Keychain.
+
+## Use a file
+
+This works without a plan:
+
+1. On the Mac, [export your connections](/account/share-connections) to a `.tablepro` file.
+2. Send it to your iPhone with AirDrop, or put it in Files.
+3. Open it and choose which ones you want.
+
+If you already have a connection, you can keep it, replace it, or add the new one as a copy.
+
+The file has no passwords in it, unless you chose an encrypted export on the Mac. That's part of a paid plan.
+
+## What you have to add again
+
+- **Certificates.** Open the connection and choose them under **SSL/TLS**.
+- **SSH keys.** Choose the file or paste the key.
+- **SQLite and DuckDB files.** Open the connection and choose the file.
+
+These never leave the device they're on. Your history and your projects aren't synced either.
+
+## If a connection doesn't open
+
+<Frame caption="This one only works on the Mac">
+  <img className="block dark:hidden" src="/images/ios-mac-only-connections.png" alt="A connection in gray with the note Opens on Mac only" />
+  <img className="hidden dark:block" src="/images/ios-mac-only-connections-dark.png" alt="A connection in gray with the note Opens on Mac only" />
+</Frame>
+
+### Opens on Mac only
+
+There's no driver for this database on iPhone and iPad. See [which ones work](/ios#supported-databases).
+
+### Authentication Failed
+
+Your password probably wasn't synced. Edit the connection and enter it.
+
+### Socket Unavailable, Kerberos Unavailable
+
+The connection uses something that only works on the Mac. Change it to a host and port, or to a password.
+
+### It just doesn't connect
+
+Google Cloud's proxy, SOCKS and tunnel commands don't work here. If the server is only reachable that way, use SSH or a VPN app.
+
+## If sync doesn't work
+
+| You see | What to do |
+|---|---|
+| Sign in to iCloud in the Settings app to sync your connections. | Do that, then come back |
+| Cannot reach iCloud. | Go online. It continues by itself |
+| Sync waits until you unlock this device. | Unlock it |
+| Screen Time or device management does not allow iCloud | Ask whoever manages your device |
+| This version of TablePro can no longer sync | Update TablePro in the App Store |
+
+If your iCloud storage is full, TablePro keeps trying. Free up some space, and it goes on.

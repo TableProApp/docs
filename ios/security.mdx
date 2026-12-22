@@ -1,0 +1,39 @@
+---
+title: Security and privacy
+description: Lock TablePro, and prevent changes you didn't mean to make
+---
+
+## Lock the app
+
+Go to **Settings > Security** in TablePro and turn on **Require Face ID** or **Require Touch ID**. You need a passcode on your device first, or this setting isn't there.
+
+TablePro asks when you open it. If you just switch to another app, it asks after 5 minutes. You can change that under **Auto-Lock**. As long as TablePro is on the screen, it doesn't lock by itself.
+
+While the lock is on, your data is also hidden in the app switcher. The names of your connections can still be seen in the widget and in search.
+
+## Safe Mode
+
+It's easy to tap the wrong thing on a phone. Edit a connection and choose its **Safe Mode**:
+
+| Choice | What it does |
+|---|---|
+| **Off** | Runs everything right away |
+| **Ask First** | Asks before each change |
+| **Ask with Face ID or Passcode** | Asks, and checks that it's you |
+| **Read-Only** | Doesn't change anything |
+
+For new connections, choose the default under **Settings > Connections**.
+
+If you use [iCloud](/ios/sync), the setting is the same on your Mac.
+
+Safe Mode only protects you from your own mistakes in TablePro. If it really matters, ask for a database user that isn't allowed to write.
+
+## Your passwords
+
+They're in the Keychain of this device. With **Sync Passwords**, they're also in your iCloud Keychain. SSH keys and certificates always stay on this device.
+
+## What TablePro sends
+
+If you allowed it the first time, TablePro tells us that you opened the app, that a connection worked and similar things. It never sends your queries, rows, passwords or the names of your servers. You can turn this off under **Settings > Privacy > Share Usage Data**. See [exactly what's sent](/account/usage-data).
+
+Your query history stays on this device.
