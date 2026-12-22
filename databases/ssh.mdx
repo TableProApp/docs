@@ -33,7 +33,9 @@ Host db-staging
 | `IdentityFile`, `IdentityAgent`, `Match exec` | `%%` `%C` `%d` `%h` `%i` `%j` `%k` `%L` `%l` `%n` `%p` `%r` `%u` |
 | `Include` | `%%` `%d` `%i` `%L` `%l` `%u` |
 
-You can use `${VAR}` and `~` in the same places.
+`${VAR}` and `~` work in `IdentityFile`, `IdentityAgent` and `Include`.
+
+TablePro doesn't use `ProxyCommand`. If a server can only be reached that way, use `ProxyJump`, or a [tunnel command](/mac/tunnel-command).
 
 ## Host keys
 
@@ -110,7 +112,7 @@ TablePro doesn't offer methods based on SHA-1 or MD5, because they're no longer 
 
 Your key is an RSA key, and the server only accepts the old kind of RSA signature. Use an Ed25519 key, or add `rsa-sha2-256` to `PubkeyAcceptedAlgorithms` on the server.
 
-### The SSH host … contains characters ssh does not allow
+### The SSH host … contains characters TablePro does not allow in a host name
 
 There's a stray character in a host or username, such as a quote or a space. Look in the form, in your jump hosts and in the `HostName` lines of your config.
 

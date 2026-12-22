@@ -1,59 +1,28 @@
 ---
 title: PGlite
-description: Connect to a PGlite database over its socket server using the PostgreSQL wire protocol
+description: Connect to PostgreSQL that runs in Node.js
 ---
 
-[PGlite](https://pglite.dev) is PostgreSQL 17 compiled to WebAssembly, and it runs inside a JavaScript process instead of listening on a socket of its own. Nothing can reach it until you start `@electric-sql/pglite-socket` yourself. After that the connection is ordinary [PostgreSQL](/databases/postgresql), served by the same driver, with the same introspection, DDL, and EXPLAIN, and nothing extra to install.
-
-<Frame caption="The PGlite connection form pointed at a running socket server">
-  <img className="block dark:hidden" src="/images/pglite-connection-form.png" alt="PGlite connection form" />
-  <img className="hidden dark:block" src="/images/pglite-connection-form-dark.png" alt="PGlite connection form" />
-</Frame>
-
-## Start the socket server
-
-It listens on `127.0.0.1:5432` unless `--port` says otherwise. Leave it running for as long as the connection is open.
+[PGlite](https://pglite.dev) is PostgreSQL inside a JavaScript program. Other programs can't reach it until you start a small server for it:
 
 ```bash
-# In-memory database, gone when the server stops
+# An empty database that's gone when you stop the server
 npx @electric-sql/pglite-socket
 
-# Persist to a data directory
+# A database in a folder
 npx @electric-sql/pglite-socket --db=./my-pgdata
 ```
 
-## Connection settings
+Keep it running. In TablePro, choose **PGlite** and click **Connect**. Everything is already filled in. The driver is built in.
 
-| Field | Default | Notes |
-|-------|---------|-------|
-| **Host** | `127.0.0.1` | The socket server binds loopback IPv4, not `localhost` |
-| **Port** | `5432` | Match the server's `--port` |
-| **Database** | `postgres` | The single database PGlite exposes |
-| **Username** | `postgres` | Trust auth; any username connects |
+You can browse, edit and change tables as with [PostgreSQL](/databases/postgresql).
 
-The socket server never checks a password, so the form has no password field, and it has no TLS, so SSL Mode is fixed to Disabled. Fill in the form and click **Connect**.
+## What's different
 
-## Connection URL
+- Only one program can be connected. If you see **Too many connections**, close the other one, or the other TablePro window.
+- You can't stop a query once it's running.
+- There's one database, and no password or encryption.
 
-```text inline
-pglite://postgres@127.0.0.1:5432/postgres
-```
+## Can't reach a PGlite socket server
 
-See [Connection URL Reference](/databases/connection-urls) for all parameters.
-
-## What you get
-
-Real PostgreSQL 17, so `pg_catalog` and `information_schema` are complete: table and view definitions, indexes, foreign keys, structure editing, and the visual `EXPLAIN` and `EXPLAIN ANALYZE` plan tree all behave as they do on a server. The default schema is `public`, and `postgres` is the only entry in the `Cmd+K` database list.
-
-## Limitations
-
-- One connection at a time. A second client, or a second TablePro window on the same server, is refused: close the other one first.
-- No cross-database tabs. A tab bound to a database the connection is not on refuses to run and names that database instead of guessing.
-- Cancel has no effect. `Cmd+.` returns without stopping anything and the query runs to completion, so keep exploratory queries small.
-- No TLS. SSL Mode is fixed to Disabled, and the editor has no **Network** tab.
-
-## Troubleshooting
-
-**Can't reach a PGlite socket server**: nothing is listening at that address. Start it with `npx @electric-sql/pglite-socket`, and check the host is `127.0.0.1` rather than `localhost`, which can resolve to IPv6 first.
-
-**Too many connections**: something else is already talking to the socket server. Close that client and connect again.
+Check that the server is still running, and that **Host** is `127.0.0.1`. `localhost` may not work.

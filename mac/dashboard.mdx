@@ -51,7 +51,7 @@ The server only shows what your user is allowed to see. Ask your administrator f
 
 ### There are no slow queries
 
-MongoDB only records them if you turn on the profiler. Run `db.setProfilingLevel(1)` in a query tab. Redis and ClickHouse show queries that have already finished.
+MongoDB only records them if you turn on the profiler. Run `db.runCommand({ profile: 1 })` in a query tab. Redis and ClickHouse show queries that have already finished.
 
 ### The menu item is dimmed
 

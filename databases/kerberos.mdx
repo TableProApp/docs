@@ -1,9 +1,9 @@
 ---
 title: Sign in with Kerberos
-description: Use your company's Kerberos ticket to sign in to PostgreSQL or SQL Server
+description: Use your company's Kerberos ticket to sign in to PostgreSQL, MariaDB or SQL Server
 ---
 
-If your company uses Active Directory or another Kerberos realm, you may be able to sign in to PostgreSQL and SQL Server without a database password. For SQL Server on a Mac, this is what "Windows Authentication" means.
+If your company uses Active Directory or another Kerberos realm, you may be able to sign in to PostgreSQL, MariaDB and SQL Server without a database password. For SQL Server on a Mac, this is what "Windows Authentication" means.
 
 ## Get a ticket
 
@@ -19,7 +19,7 @@ Your Mac has to be able to reach the company network for this, so connect to the
 
 In the connection form, open **Method** under **Authentication**:
 
-- For PostgreSQL, choose **Kerberos (GSSAPI)** and fill in **Username** with your PostgreSQL role.
+- For PostgreSQL and MariaDB, choose **Kerberos (GSSAPI)** and fill in **Username** with your user in the database.
 - For SQL Server, choose **Windows Authentication (Kerberos)**.
 
 Leave **Kerberos Principal** and **Password** empty, and TablePro uses the ticket you already have. If you'd rather not run `kinit` every morning, fill them in with your work account and its password, and TablePro gets a ticket each time it connects.

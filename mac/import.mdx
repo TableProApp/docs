@@ -19,7 +19,7 @@ If **Import Data…** is dimmed, either the connection is read-only or [your dat
 
 You can also right-click a table and use **Import** in its menu.
 
-For Excel files, only the first sheet is read.
+For Excel files, only the first sheet that isn't hidden is read.
 
 ### Match fields to columns
 
@@ -31,7 +31,7 @@ TablePro remembers how you matched a table, and uses that the next time.
 
 ### Create a new table
 
-TablePro reads the whole file and suggests a type for each column. You can change the names, types, primary key and defaults before the table is created, or untick a column to leave it out.
+TablePro suggests a type for each column. For CSV and Excel, it only looks at the first 200 rows, so check the types if later rows are different. You can change the names, types, primary key and defaults before the table is created, or untick a column to leave it out.
 
 ### Update rows that already exist
 

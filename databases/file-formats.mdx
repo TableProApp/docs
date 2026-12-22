@@ -47,7 +47,9 @@ An export has one sheet per table. A sheet holds 1,048,576 rows, so a longer tab
 | **Include column headers** | | On |
 | **Convert NULL to empty** | | On |
 
-An import reads the first sheet of an `.xlsx` file. Older `.xls` files don't work.
+A number with more than 15 digits, or with zeros in front, is written as text, because Excel would change it.
+
+An import reads the first sheet that isn't hidden. The file has to be an `.xlsx`. Older `.xls` files don't work.
 
 | Option | What it does | Default |
 |---|---|---|
@@ -59,7 +61,7 @@ An import reads the first sheet of an `.xlsx` file. Older `.xls` files don't wor
 
 | Option | What it does | Default |
 |---|---|---|
-| **Layout** | One JSON object with a list per table, or one row per line. The second is better for large files and gets the ending `.ndjson` | One object |
+| **Layout** | One JSON object with a list per table, or one row per line. The second is better for large files and gets the ending `.ndjson`, but doesn't say which table a row is from | One object |
 | **Pretty print (formatted output)** | Adds line breaks and spaces. Not for one row per line | On |
 | **Include NULL values** | When it's off, empty fields are left out | On |
 | **Preserve all values as strings** | Writes numbers as text, so no program rounds them | Off |
@@ -91,7 +93,7 @@ A field that holds an object or a list is saved as JSON text. In a new PostgreSQ
 |---|---|---|
 | **Rows per INSERT** | 1, 100, 500 or 1,000 | 500 |
 | **Max INSERT size** | Starts a new `INSERT` before it gets larger than this. Keep it below `max_allowed_packet` on MySQL | 1 MB |
-| **On existing rows** | What the file does when a row is already there: fail, skip it, replace it or update it. Updating needs a primary key | Insert |
+| **On existing rows** | What the file does when a row is already there: fail, skip it, replace it or update it. Updating needs a primary key. Works on MySQL, PostgreSQL, SQLite, DuckDB and their relatives | Insert |
 | **Split every** | Starts a new file at this size. Restore the parts in order | One file |
 | **Read every table at one snapshot** | All tables are from the same moment. Works on MySQL, PostgreSQL and SQLite | Off |
 | **Exclude the AUTO_INCREMENT counter** | The counter starts after the highest key instead. MySQL and MariaDB | On |
@@ -110,7 +112,7 @@ Permissions are written for the whole server. If the file has a `GRANT` for a ta
 |---|---|---|
 | **On error** | Undo everything, keep what ran, or skip and go on | **Stop and Rollback** |
 | **Wrap in transaction (BEGIN/COMMIT)** | Lets the import be undone | On |
-| **Disable foreign key checks** | PostgreSQL and its relatives need a superuser for this. MySQL, MariaDB, TiDB, OceanBase and SQLite don't need anything. Other databases ignore it | On |
+| **Disable foreign key checks** | PostgreSQL, PGlite and KingbaseES need a superuser for this. MySQL, MariaDB, TiDB, OceanBase and SQLite don't need anything. Other databases ignore it | On |
 | **Encoding** | UTF-8, UTF-16, Latin-1, Windows-1252, ASCII, Shift JIS, EUC-JP, GB 18030, Big5 or EUC-KR | UTF-8 |
 
 A file with `COPY … FROM STDIN` works on PostgreSQL, CockroachDB and KingbaseES. On Redshift and PGlite, make the file with `pg_dump --inserts`.

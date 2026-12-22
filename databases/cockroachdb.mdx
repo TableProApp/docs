@@ -1,65 +1,33 @@
 ---
 title: CockroachDB
-description: Connect to CockroachDB clusters over the PostgreSQL wire protocol, including CockroachDB Cloud with cluster routing
+description: Connect to a CockroachDB cluster or CockroachDB Cloud
 ---
 
-Everything on the [PostgreSQL](/databases/postgresql) page holds here. The same libpq driver serves both, out of the PostgreSQL plugin the app already ships, and no minimum cluster version is enforced. This page is only the differences.
+Choose **CockroachDB** and enter the host, username and password. The port is `26257`. The driver is built in.
 
 <Frame caption="The CockroachDB connection form">
-  <img className="block dark:hidden" src="/images/cockroachdb-connection-form.png" alt="CockroachDB connection form" />
-  <img className="hidden dark:block" src="/images/cockroachdb-connection-form-dark.png" alt="CockroachDB connection form" />
+  <img className="block dark:hidden" src="/images/cockroachdb-connection-form.png" alt="The connection form for CockroachDB" />
+  <img className="hidden dark:block" src="/images/cockroachdb-connection-form-dark.png" alt="The connection form for CockroachDB" />
 </Frame>
 
-## Connection settings
+Or paste a connection string:
 
-| Field | Default | Notes |
-|-------|---------|-------|
-| **Port** | `26257` | Not 5432 |
-| **Database** | `defaultdb` | Required. New clusters start with `defaultdb` and `postgres`, and only `system` is marked a system database |
-| **Username** | - | Not pre-filled. `root` on a local insecure cluster |
-| **SSL Mode** | **Preferred** | TLS first, plain text if the server refuses |
-
-For a node started with `cockroach start-single-node --insecure`, set SSL Mode to **Disabled** and leave the password empty. Otherwise fill in the form and click **Connect**.
-
-## Connection URL
-
-```text inline
+```
 cockroachdb://user:password@host:26257/defaultdb
 ```
 
-`cockroach://` also works. See [Connection URL Reference](/databases/connection-urls).
+For a server you started with `--insecure`, sign in as `root` without a password and set **SSL Mode** to **Disabled**.
 
 ## CockroachDB Cloud
 
-A Cloud connection string carries a cluster routing parameter that the form has no field for. Copy the host, port, user, password, and database from the Cloud console, then put the routing value in **Connection Options** on the **Advanced** tab:
+1. Copy the host, username, password and database from the Cloud console.
+2. On the **Network** tab, set **SSL Mode** to **Verify Identity**.
+3. If the connection string in the console has a cluster name in it, enter that on the **Advanced** tab under **Connection Options**, as `--cluster=my-cluster-1234`.
 
-```text inline
---cluster=my-cluster-1234
-```
+If it doesn't connect, that last value is usually what's missing.
 
-Set SSL Mode to **Verify Identity** for Cloud. With no CA certificate chosen, the server is checked against the roots this Mac trusts. **Connection Options** goes straight to libpq, so it takes any other libpq option a self-hosted cluster needs.
+## What's different from PostgreSQL
 
-## What is different
-
-Table and view DDL comes from CockroachDB's own `SHOW CREATE`, so the DDL tab shows the statement the cluster itself would emit rather than a reconstruction.
-
-`EXPLAIN` and `EXPLAIN ANALYZE` render as a visual plan tree. CockroachDB returns text plans rather than JSON, and the text is parsed into the tree. See [EXPLAIN Visualization](/mac/explain).
-
-As on PostgreSQL, each database browsed from the connections strip keeps a connection of its own, so moving between databases does not reconnect, and a tab runs on its database's connection. See [Cross-database tabs](/databases/postgresql#cross-database-tabs).
-
-## Limitations
-
-- No structure editing at all: no column changes, no index changes, no primary key changes. The Structure tab is read-only. Run schema changes as SQL in the editor.
-- No `pg_dump` or `pg_restore`. **File > Back Up Database…** and **File > Restore Database…** stay dimmed. Use CockroachDB's `BACKUP` and `RESTORE` statements.
-- No Table Maintenance submenu. CockroachDB garbage-collects on its own and offers no `VACUUM` to run.
-- Foreign key checks cannot be deferred.
-
-## Troubleshooting
-
-**Connection refused**: Check the cluster is running and port 26257 is reachable. For a local cluster, confirm `cockroach start` is still running.
-
-**Authentication fails**: On a local insecure cluster use `root`, no password, and SSL Mode **Disabled**. On Cloud, copy the credentials from the console and use **Verify Identity**.
-
-**Cloud connection hangs or is rejected**: The cluster routing value is missing. Put `--cluster=your-cluster-name` in **Connection Options**.
-
-**EXPLAIN shows raw text**: The plan did not match the shape the parser expects, so it fell back to the server's own text. The plan is complete; only the tree is missing.
+- You can look at a table's structure, but you need SQL to change it.
+- **Back Up Database…** isn't available. Use CockroachDB's `BACKUP` and `RESTORE`.
+- There's nothing to clean up, so there's no maintenance menu.

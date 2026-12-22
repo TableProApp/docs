@@ -71,7 +71,7 @@ Nearly every database on a server can use all of them. SAP HANA, PGlite and clou
 | **Startup Commands** | SQL that runs every time you connect |
 | **Pre-Connect Script**, **Post-Disconnect Script** | Run something on your Mac [before and after](#run-something-before-you-connect) |
 | **Connect Timeout** | How many seconds connecting may take, including the tunnel. Normally 30 |
-| **Query Timeout** | Different from the one in [Settings](/mac/settings#query-timeout), only for this connection. `0` is no limit |
+| **Query Timeout** | Different from the one in [Settings](/mac/settings#query-timeout), only for this connection. `0` is no limit. It [doesn't work the same everywhere](/databases/differences#query-timeout) |
 | **Large Value Limit** | Longer values are only loaded when you open them. Normally 64 KB, on PostgreSQL, MySQL, MariaDB and SQLite |
 | **Identifier Case** | Upper or lower case for the [names suggested to you](/mac/autocomplete#upper-or-lower-case), on PostgreSQL, PGlite, Oracle and Snowflake |
 | **Attached Databases** | More files to open with this one, on SQLite, DuckDB and libSQL |

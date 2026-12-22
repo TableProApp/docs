@@ -1,0 +1,47 @@
+---
+title: Oracle types and listeners
+description: How Oracle values are shown, and what to do about listener redirects
+---
+
+## How values are shown
+
+| Type | What you see |
+|---|---|
+| `NUMBER` | All digits, exactly |
+| `DATE` | `2026-01-31 13:45:00`. Oracle dates always have a time |
+| `TIMESTAMP` | The same, with fractions of a second |
+| `TIMESTAMP WITH TIME ZONE` | Followed by `+02:00` or `Europe/Paris` |
+| `INTERVAL DAY TO SECOND` | `3 04:05:06` |
+| `INTERVAL YEAR TO MONTH` | `2-06` |
+| `RAW`, `BLOB` | Hex, up to 4 KB |
+| `JSON`, `CLOB` | Text |
+| `BFILE` | The folder and name of the file, not what's in it |
+| `XMLTYPE`, `SDO_GEOMETRY`, `REF` | `<unsupported: …>` |
+
+For a location, use `SELECT SDO_UTIL.TO_WKTGEOMETRY(location)`.
+
+You can type dates in the format shown here, whatever your server's settings are.
+
+If a time zone shows as `+00:00` instead of its name, your user can't read `V$TIMEZONE_NAMES`. The time is still right.
+
+## You can't edit a row
+
+Without a primary key, TablePro compares all the columns. Oracle can't compare `LOB`, `LONG`, `JSON`, `XMLTYPE`, `VECTOR` and objects, so a table with one of those needs a primary key.
+
+## Some letters turn into ¿
+
+The database isn't in Unicode and doesn't have that letter. `NVARCHAR2` columns can store it: edit the value in the grid, or write it with `UNISTR` in a query. Imports and copies still lose it.
+
+## The listener sends you somewhere else
+
+In a cluster, the address you connect to often answers with another one. TablePro follows it, also through SSH and SOCKS.
+
+If you see **Listener Redirect Not Followed**, look at the address in the message:
+
+| What's wrong | What to do |
+|---|---|
+| You use a Cloudflare tunnel or a tunnel command | Enter the new address as **Host** and **Port**, or use SSH |
+| Your Mac or the SSH server can't reach the address | Ask for one that works from outside, or use the VPN |
+| It's an IP address, and **SSL Mode** is **Verify Identity** | Use **Verify CA** |
+| It needs TLS | Choose an **SSL Mode** |
+| There are too many redirects | Ask the administrator to check `LOCAL_LISTENER` and `REMOTE_LISTENER` |
