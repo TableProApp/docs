@@ -1,0 +1,58 @@
+---
+title: Create and change tables
+description: Add columns, indexes and foreign keys, or make a new table
+---
+
+## Create a table
+
+1. Click **Add** at the top of the sidebar and choose **New Table…**.
+2. Type a name.
+3. Click **Add Column** for each column and choose its type.
+4. Press `Ctrl+S`.
+
+On ClickHouse, write the statement in a [query tab](/linux/query). MongoDB makes a collection by itself when you insert something.
+
+## Change a table
+
+1. Open the table and click **Structure** at the bottom.
+2. Change what you need under **Columns**, **Indexes** or **Foreign Keys**.
+3. Look at **SQL Preview**.
+4. Press `Ctrl+S`.
+
+If you'd lose data, or the save could stop halfway, TablePro tells you what will happen. Click **Apply** if that's what you want.
+
+On MySQL, MariaDB, ClickHouse, Cassandra and ScyllaDB, each statement counts on its own. If the third one fails, the first two stay.
+
+To rename a table, use a query:
+
+```sql inline
+ALTER TABLE Customer RENAME TO Client;
+```
+
+An index with a condition or an expression needs a query as well.
+
+### What your database allows
+
+| Database | What doesn't work in the form |
+|---|---|
+| ClickHouse | New indexes and foreign keys, and changes to the primary key |
+| Cassandra, ScyllaDB | Changing the type of a column, and new indexes. You can only rename key columns |
+| DuckDB | Foreign keys on a table you already have |
+| SQL Server, DuckDB | Turning auto increment on or off for a column you already have |
+| SQLite | Comments. For some changes, TablePro builds the table again and copies the rows |
+
+On MySQL and MariaDB, **Options** lets you change the character set. **Convert existing columns** also rewrites the text you already have, which can take a while.
+
+## Empty or delete a table
+
+Right-click it and choose **Truncate Table…** to delete all its rows, or **Drop Table…** to delete the table itself. You can't undo either.
+
+If other tables point to it, the database may refuse. Remove those foreign keys first.
+
+To delete a view or a function, use a query.
+
+## Create a schema or a database
+
+Right-click the connection in the sidebar and choose **New Schema…** or **New Database…**. On Cassandra and ScyllaDB, that's **New Keyspace…**.
+
+**Drop Database…** in the same menu deletes a database with everything in it.

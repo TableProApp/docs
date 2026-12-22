@@ -9,7 +9,7 @@ TablePro follows the usual Linux folders:
 
 | Folder | What's in it |
 |---|---|
-| `~/.config/tablepro` | Connections, column widths and filters |
+| `~/.config/tablepro` | Connections, column widths, filters and row colors |
 | `~/.local/state/tablepro` | Query history, saved queries, open tabs and crash reports |
 | `~/.local/share/tablepro` | The text of your query tabs, and the sample database |
 
@@ -22,6 +22,14 @@ Your passwords are in your desktop's keyring, not in these folders. With Flatpak
 Quit TablePro first, so it isn't writing to a file while you copy it. Then copy the three folders above, or the one Flatpak folder, somewhere safe.
 
 Copy the folders whole. The query history is made up of several files that only work together.
+
+With the `.deb` or `.rpm`, your preferences are somewhere else. Save them too:
+
+```bash inline
+dconf dump /app/tablepro/TablePro/ > tablepro-preferences.ini
+```
+
+Passwords aren't in the backup. On another computer, you'll enter each one again.
 
 ## Move between a package and Flatpak
 
@@ -38,6 +46,8 @@ If you see that message, install the newer version again and everything will be 
 ## Delete everything
 
 This deletes your connections, history and saved queries, and there's no way to get them back. The databases you connect to aren't affected.
+
+If you've connected an AI app such as Claude Code, choose **Remove…** next to it in **Preferences > MCP** first. Otherwise its settings still mention TablePro.
 
 If you installed a `.deb` or `.rpm`, quit TablePro and run:
 

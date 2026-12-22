@@ -1,67 +1,80 @@
 ---
 title: Browse and filter a table
-description: Page through a table, filter and sort it on the server, edit rows and save them together in TablePro for Linux
+description: Find a table, look through its rows, and only see the ones you need
 ---
 
-A table opened from the sidebar fills a table tab one page at a time, 1,000 rows by default. The bottom bar switches the tab between 100 and 10,000 rows per page, and **Preferences > General > Default page size** sets where new tabs start.
+Click a table in the sidebar to see its rows. To find one quickly, press `Ctrl+Shift+O` and type part of its name. That also finds saved queries and ones you ran before.
 
-<Frame caption="Review the pending stock edit before choosing Save">
-  <img src="/images/linux-data-grid.png" alt="Products table with the Hand Grinder stock cell changed to 24 and one unsaved change" />
+<Frame caption="A table and its rows">
+  <img src="/images/linux-data-grid.png" alt="A table with its rows, and the list of tables on the left" />
 </Frame>
 
-## Pages and row counts
+If you can't find a table, it may be in a schema that isn't listed. Click **Schemas** at the bottom of the sidebar and tick it. On MySQL and ClickHouse, the button is called **Databases**.
 
-`Alt+Page Down` and `Alt+Page Up` move between pages. A table of about 100,000 rows or fewer is counted on its own; a larger one shows an estimate and offers **Count Rows** for the exact number.
+## Go through the rows
 
-A MongoDB collection opens in a table tab too: its top-level fields are the columns, `_id` first, and nested documents and arrays show as JSON. An edited number keeps the type the document stored it as, so an int stays an int in a field other documents hold as a long or a double.
+- Click a column header to sort, and again to turn it around.
+- `Alt+Page Down` and `Alt+Page Up` go to the next and previous page.
+- A page has 1,000 rows. You can change that at the bottom.
 
-## Sort and filter
+Large tables aren't counted by themselves. Click **Count Rows** if you want the number, or if you want to go to the last page.
 
-Click a column header to sort by it, one column at a time. In a table tab the server sorts the whole table; in query results the grid sorts the rows it holds. A Cassandra or ScyllaDB table keeps the server's order.
+## Filter
 
-`Ctrl+F`, or **Filter Rows**, opens the filter bar over the grid:
+Press `Ctrl+F` and type a condition, as you'd write it after `WHERE`:
 
-- Each rule is a column, an operator and a value. **Match** chooses whether any or all of them have to hold.
-- In place of rules, type a WHERE fragment such as `created_at > now() - interval '1 day'`. It is checked as one expression before it runs. On MongoDB it is a query document instead.
-- **Filter by Value** and **Exclude Value** in a cell's menu add a rule from that cell.
-- On Cassandra and ScyllaDB the filter offers only the operators the server evaluates, all of them matched, with `ALLOW FILTERING`.
+```sql inline
+Country = 'Brazil' AND Company IS NOT NULL
+```
 
-A table's filter is kept, and so is each tab's across a restart.
+If you'd rather not write SQL, open **Or use the rule editor**, click **Add Rule** and choose a column, a comparison and a value. Then click **Apply**.
 
-## Edit rows
+The quickest way is often to right-click a value and choose **Filter by Value** or **Exclude Value**.
 
-Editing works in a table tab on a table with a primary key. Query results have separate [editing requirements](/linux/query#edit-query-results). Key, generated and auto-increment columns are read-only. Check the [cell type limits](/linux/connections#limits) before editing other columns.
+TablePro remembers the filter of each table. If rows seem to be missing, click **Clear All**.
 
-| To | Press |
+**is empty** finds `NULL`, but not empty text. For that, type `Company = ''`.
+
+Cassandra and ScyllaDB can only filter in some ways. You can't search for part of a text on Cassandra, for example. On MongoDB, type a query document instead, such as `{ "status": "paid" }`.
+
+## Look at a value or a row
+
+Press `Alt+Enter` for **Row Details**. It shows the whole row from top to bottom, which is easier for long text, JSON and pictures.
+
+If a column points to another table, `Ctrl+J` takes you to that row. **Show Referencing Rows** in the menu of a cell goes the other way.
+
+Select several rows to see the sum and average of a column at the bottom. **JSON** next to **Data** shows the page as JSON.
+
+## Arrange the columns
+
+Right-click a header to hide a column or make it fit. `Alt+Left` and `Alt+Right` move it. **Wrap Text** shows long values on several lines.
+
+With **Highlight Rules…** you can color rows, for example all unpaid orders in red. That only changes what you see.
+
+## Copy rows
+
+`Ctrl+C` copies the selected cell or rows. Right-click and choose **Copy As** for CSV, JSON, Markdown, `INSERT` statements or a list for `IN`.
+
+## Draw a diagram
+
+Right-click a table or schema and choose **Show ER Diagram** to see the tables and how they're connected. Drag them around, and save the picture as PNG or SVG. This doesn't exist for Redis and MongoDB.
+
+## Look at functions and triggers
+
+Click one in the sidebar to read its code. **Open in Editor** puts it in a query tab, where you can change it.
+
+## Redis
+
+You see the keys of one database, up to 5,000. If there are more, search: `user:*` finds all keys that start with `user:`. Click a key to see what's in it. To change it, use a command in a [query tab](/linux/query#redis-and-mongodb).
+
+## Tabs
+
+| You want to | Do this |
 |---|---|
-| Edit the focused cell | `F2` or `Enter` |
-| Toggle a boolean cell | `Space` |
-| Set the cell to NULL | `Ctrl+Backspace` |
-| Insert a row | `Ctrl+N` |
-| Mark the selected rows for deletion | `Delete` |
-| Edit a long value, or the whole row | `Alt+Enter` for **Row Details** |
-| Undo or redo a change | `Ctrl+Z`, `Ctrl+Shift+Z` |
+| Open a table next to the one you have | `Ctrl`-click it |
+| Close a tab, or bring it back | `Ctrl+W`, `Ctrl+Shift+T` |
+| Go back to the last tab | `Ctrl+E` |
+| Go to the next tab | `Ctrl+Tab` |
+| See all tabs | `Ctrl+Alt+O` |
 
-Dates get a calendar, and JSON is checked before it is kept. Typing `NULL` stores NULL in a number, date, UUID, network or enum cell; a text cell keeps the word as text, and a JSON cell keeps `null` as JSON's own null. A date, time or timestamp cell also takes the engine's own `NOW()`, `CURRENT_TIMESTAMP` and the like, typed in or picked from the cell's menu.
-
-`Ctrl+V` with tab-separated rows on the clipboard adds them as new rows, filling the columns from the focused one, or by name when the first line holds the headers. More than 1,000 rows asks first, and 100,000 is the most one paste takes.
-
-## Save or discard
-
-Every change waits in the pending changes bar. **Save** (`Ctrl+S`) writes them together, in one transaction where the engine has them, and **Discard** drops them. Deleting 10 rows or more asks first, unless **Confirm Before Deleting Rows** is off under **Preferences > General**.
-
-On ClickHouse, Cassandra and ScyllaDB a save is a series of statements, each landing on its own. **Stop Saving** there takes effect between statements.
-
-## Copy and export
-
-`Ctrl+C` copies the focused cell or the selected rows. **Copy As** in the cell's menu writes them as CSV, JSON, JSON Lines, Markdown, a text table or an `IN` clause, and in a table tab as `INSERT` statements.
-
-**Export Rows…** writes CSV, JSON, Markdown, HTML, XML, Excel or SQL `INSERT` to a file, from the current page with its pending edits or from every saved row under the filter and sort.
-
-## Columns and foreign keys
-
-- `Alt+Left` and `Alt+Right` move the focused column, and `Shift+Alt+Left` and `Shift+Alt+Right` narrow and widen it. Dragging a header moves the column, and dragging its edge resizes it.
-- **Columns…** hides and shows columns. **Reset Columns** there goes back to the table's own order.
-- Order, hidden columns and widths are kept per table.
-- **Wrap Text** on a header's menu shows long values on up to 10 lines, with a line break in the value starting a new line. It applies to the tab's whole grid, and **Wrap Text** in Preferences sets it for new tabs.
-- `Ctrl+J` on a foreign key cell opens the row it points at in a new tab. **Show Referencing Rows** on a saved row opens the rows that point at it.
+If a long query or export finishes while you're somewhere else, you get a notification.

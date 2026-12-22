@@ -1,0 +1,77 @@
+---
+title: AI and MCP
+description: Ask an assistant about your database, or let another AI app use it
+---
+
+## Set up the assistant
+
+You need an account with Anthropic or OpenAI, or a model on your own computer.
+
+1. Open **Preferences > AI** and choose a **Provider**.
+2. Paste your **API Key**.
+3. Pick a **Model**.
+
+For Ollama, choose **Ollama or Compatible Server**. It doesn't need a key.
+
+## Ask something
+
+Press `Ctrl+Alt+A` and type your question. **Insert** puts the SQL it suggests in your query tab. It never runs anything itself.
+
+With a query in the editor, you can also right-click and choose **Explain with AI**, **Review with AI** or **Optimize with AI**. When a query fails, **Fix with AI** suggests a correction.
+
+To get suggestions while you write, turn on **Suggest While Typing**. `Tab` takes one. This sends something to your provider every time you pause, so keep an eye on your costs.
+
+Conversations are gone when you close the window.
+
+## What's sent
+
+Your provider gets your question, the SQL in the editor, and the structure of the tables in it. It doesn't get any rows. With **Fix with AI**, it also gets the error, which can contain a value from your data.
+
+The first time you ask about a connection, TablePro asks whether that's OK. To always or never allow it, edit the connection and change **AI Assistant** under **Options**.
+
+## Let another AI app use your databases
+
+Apps such as Claude Code, Cursor or VS Code can connect to TablePro through MCP:
+
+1. Turn on **Preferences > MCP > Enable MCP Server**.
+2. Find your app under **Clients** and click **Install**.
+3. Do what the message says, such as starting a new session.
+
+TablePro has to be open while you use it. Only programs on your own computer can connect.
+
+These are on the list: Claude Code, Codex CLI, ChatGPT, Cursor, VS Code, Devin Desktop, Zed, Gemini CLI, GitHub Copilot CLI, opencode, Cline, Goose, LM Studio, Kiro, Warp, Junie and JetBrains AI Assistant. For a few of them, you get a **Copy** button instead, and paste the settings yourself.
+
+Claude Desktop doesn't work on Linux, because it can't connect to an address.
+
+### Another app, or by hand
+
+Copy the **Address** and the **Authorization Header** into the app's settings. For Claude Code in the terminal:
+
+```bash
+claude mcp add --scope user --transport http tablepro http://127.0.0.1:23508/mcp \
+  --header "Authorization: Bearer tp_your_token_here"
+```
+
+## What they may do
+
+Edit a connection and look for **External Clients** under **Options**:
+
+| Setting | What it means |
+|---|---|
+| **Blocked** | They don't see this connection |
+| **Read Only** | They can read your rows, but not change anything. This is how it starts |
+| **Read & Write** | They can also change data. You confirm each change by clicking **Run** |
+
+If you're in a [project](/linux/connections#keep-them-in-order), they only see the connections in it. Everything they run is in your [history](/linux/query#find-an-old-query). The [list of tools](/developers/mcp-tools) shows everything they can do.
+
+To lock all of them out, click **Regenerate Access Token…**. To remove TablePro from one app, open it in the list and choose **Remove…**.
+
+## If it doesn't work
+
+### The port is in use by another program
+
+Choose another one under **Port**. Then click **Update** next to each app.
+
+### The app doesn't see TablePro
+
+Start a new session in it. If that doesn't help, check that TablePro is open and that **Status** says it's running.
