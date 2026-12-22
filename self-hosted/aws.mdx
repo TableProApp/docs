@@ -28,7 +28,7 @@ The task has to reach the internet for the image and your identity provider. Use
 
 ## Database
 
-Create an RDS instance with PostgreSQL 18, 20 GB of `gp3`, encryption and deletion protection. `db.t4g.small` is enough. Check that you can get it in your region:
+Create an RDS instance with PostgreSQL 18, 20 GB of `gp3`, encryption, deletion protection and automated backups kept for 7 to 35 days. `db.t4g.small` is enough. Check that you can get it in your region:
 
 ```bash inline
 aws rds describe-orderable-db-instance-options --engine postgres --engine-version 18.6 --db-instance-class db.t4g.small
@@ -233,7 +233,7 @@ The server shouldn't use the main user of the database. This creates its own, wi
 aws ecs register-task-definition --cli-input-json file://ecs-task-definition.json
 ```
 
-- **With SAML,** replace `OIDC_ISSUER` and `OIDC_CLIENT_ID` with `SAML_IDP_ENTITY_ID` in `migrate` and `app`, and remove the OIDC secret.
+- **With SAML,** replace `OIDC_ISSUER` and `OIDC_CLIENT_ID` with `SAML_IDP_ENTITY_ID` in `migrate` and `app`, and remove the OIDC secret. Do the same in the [license task](#install-the-license), or it stops.
 - **If you pay monthly,** add `LICENSE_RENEWAL` with `on` to `app`.
 - **For email,** add the [SMTP settings](/self-hosted/settings#email) to `app`, and the password as a secret.
 

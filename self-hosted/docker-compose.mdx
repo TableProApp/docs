@@ -186,7 +186,7 @@ TABLEPRO_CREDENTIALS=
     docker compose run --rm --no-deps app license status
     ```
 
-    If you pay monthly, also set `LICENSE_RENEWAL=on` in `.env` and start it again.
+    If you pay monthly, also set `LICENSE_RENEWAL=on` in `.env` and run `docker compose up -d`. A `restart` doesn't read the new value.
   </Step>
   <Step title="Become the owner">
     ```bash inline

@@ -84,7 +84,7 @@ Keep your `TABLEPRO_CREDENTIALS` together with the backups. One doesn't work wit
     ```
   </Tab>
   <Tab title="AWS">
-    RDS makes backups every day. Before an update, make one yourself:
+    RDS makes a backup every day if you set a retention time. Before an update, make one yourself:
 
     ```bash
     aws rds create-db-snapshot --db-instance-identifier <db-instance-id> \

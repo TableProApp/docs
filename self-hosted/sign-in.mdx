@@ -83,7 +83,7 @@ You need an organization instance.
 </Steps>
 
 <Warning>
-If someone's user name changes in Identity Center, they're a new person for TablePro and can't sign in. Remove their old account from the server first.
+If someone's user name changes in Identity Center, they're a new person for TablePro and can't sign in: their email address still belongs to the old account. Change the user name back. Removing the old account doesn't help.
 </Warning>
 
 ## OneLogin
@@ -159,7 +159,7 @@ You can [change these](/self-hosted/settings#sessions). With SAML, someone you r
 
 Important changes need a passkey, such as Touch ID or a security key: changing roles, removing people, inviting an admin, creating API tokens, turning off sync, exporting data and deleting an account. You're not asked again for 5 minutes.
 
-The first time, you're sent to your provider to sign in again, and then you add a passkey. Only owners and admins need this. Others need one when they remove a computer or reset their keys.
+The first time, you're sent to your provider to sign in again, and then you add a passkey. Owners and admins need one for their daily work. Everyone else needs one the first time they remove a computer, reset their keys, export their data or delete their account.
 
 If you've lost it, someone with access to the server has to [reset it](/self-hosted/operations#lost-passkeys).
 
