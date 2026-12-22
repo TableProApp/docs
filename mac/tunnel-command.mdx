@@ -66,6 +66,10 @@ The command itself failed. Its own message comes after this one. A wrong namespa
 
 The command is still running but nothing is listening. For Kubernetes, check that you can reach the cluster. For AWS, check that the instance shows up in Systems Manager.
 
+### Your connections file was changed outside TablePro
+
+TablePro won't run a command that something else may have put there. Open the connection, check the command and save it again.
+
 ### No instance tagged … is registered with Systems Manager
 
 Tags are case-sensitive, so check **Tag Key** and **Tag Value** first. Then check that **Profile** and **Region** are the ones the instance is in.

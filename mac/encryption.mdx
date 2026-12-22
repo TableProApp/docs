@@ -5,13 +5,13 @@ description: Choose an SSL mode and fix certificate errors
 
 If your database is on another computer, the connection to it should be encrypted. Otherwise anyone on the network in between can read your password and your data.
 
-**SSL Mode** is on the **General** tab of the connection form, and again on the **Network** tab next to the certificate files.
+**SSL Mode** is on the **Network** tab of the connection form.
 
 ## Which mode to choose
 
 Use **Verify Identity** when you can. It encrypts the connection and checks that you're talking to the right server.
 
-If that fails because TablePro doesn't trust the certificate, ask your provider for its CA certificate. Amazon RDS and Supabase both have one to download. Choose the file under **CA Certificate** on the **Network** tab.
+If that fails because TablePro doesn't trust the certificate, ask your provider for its CA certificate. Amazon RDS and Supabase both have one to download. Choose the file under **CA Certificate**.
 
 <Frame caption="Choose the CA certificate you got from your provider">
   <img className="block dark:hidden" src="/images/connection-ssl-settings.png" alt="The Network tab with SSL Mode at Verify CA, a CA certificate, and a client certificate and key" />
@@ -40,7 +40,9 @@ Some servers only let in computers that have their own certificate. Choose yours
 
 ## Behind a tunnel
 
-With SSH, a proxy or another tunnel, the certificate can't be checked, so **Verify CA** and **Verify Identity** become **Required**. The connection stays encrypted.
+You can use the same modes through SSH or another tunnel. TablePro checks the certificate against the name in **Host**, so that has to be the database's real name, not `localhost`.
+
+If you see **… doesn't work through a tunnel**, this database can't check certificates that way. Choose **Required (skip verify)**. The connection is still encrypted.
 
 ## Fix an error
 

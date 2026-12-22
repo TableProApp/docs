@@ -14,6 +14,8 @@ Leave **Host** on the **General** tab as the database's real address, even if yo
 
 Click **Test Connection**.
 
+This needs macOS 14 or later.
+
 ## Use an SSH server as a proxy
 
 SSH can act as a SOCKS proxy. Run this in Terminal, then use `127.0.0.1` and port `1080` in TablePro:
@@ -28,7 +30,7 @@ If you only need one database, [SSH](/mac/ssh) is simpler. You don't have to kee
 
 ### Timed out connecting through the SOCKS proxy
 
-Either the proxy didn't answer or it couldn't reach the database. Check the proxy's address, then ask whether the database is reachable from there.
+The proxy didn't answer, refused your login, or couldn't reach the database. Check the address and password first, then ask whether the database is reachable from there.
 
 ### Local Network Access Required
 

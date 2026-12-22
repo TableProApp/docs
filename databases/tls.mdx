@@ -11,12 +11,12 @@ A new connection starts with the mode in this table.
 
 | Database | Default | What **Preferred** does |
 |---|---|---|
-| PostgreSQL, Redshift, CockroachDB | Preferred | Encrypts if the server offers it |
-| MySQL, MariaDB | Preferred | Encrypts if the server offers it. Also connects without encryption if the TLS handshake fails |
+| PostgreSQL, Redshift, CockroachDB, KingbaseES | Preferred | Encrypts if the server offers it |
+| MySQL, MariaDB, TiDB, Databend, OceanBase, StarRocks | Preferred | Encrypts if the server offers it. Also connects without encryption if the TLS handshake fails |
 | SQL Server | Preferred | Encrypts only the sign-in, unless the server insists on more |
 | Teradata | Disabled | Tries TLS first, then connects without it |
 | Oracle | Disabled | Doesn't encrypt. Choose **Required** |
-| MongoDB, Redis, Cassandra, ClickHouse, Elasticsearch, Typesense, SurrealDB, Weaviate, Qdrant, Trino, Presto | Disabled | The same as **Required** |
+| MongoDB, Redis, Cassandra, ClickHouse, Elasticsearch, Typesense, SurrealDB, Weaviate, Qdrant, Trino, Presto, Kafka, InfluxDB, Memcached | Disabled | The same as **Required** |
 | SAP HANA | Verify Identity | The same as **Required** |
 
 Cloud services are always encrypted, so there's nothing to choose. That's Snowflake, BigQuery, Bigtable, Spanner, Firestore, Firebase Realtime Database, DynamoDB, Cloudflare D1, Cloudflare R2 SQL, and libSQL or Turso over the network. Databases that are files on your Mac, such as SQLite, don't have a connection to encrypt.
@@ -39,3 +39,14 @@ Some ports are only used for encrypted connections. If you enter one and haven't
 |---|---|
 | Trino, Presto | 443 |
 | ClickHouse | 443, 8443 |
+| SAP HANA | 443 |
+
+## Through a tunnel
+
+Most databases can check a certificate through a tunnel, as long as **Host** is the server's real name. These can't do all of it:
+
+| Database | The strictest mode through a tunnel |
+|---|---|
+| SQL Server, Cassandra | **Verify CA** |
+| Teradata | **Preferred** |
+| InfluxDB, Qdrant | **Required (skip verify)** |

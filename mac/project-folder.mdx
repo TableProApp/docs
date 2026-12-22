@@ -16,7 +16,7 @@ Your project already knows how to reach its database. TablePro can read that fro
 
 You see whether a password was found, but never the password itself. It goes into your Keychain when you save.
 
-If the file or the database has `prod`, `production` or `live` in its name, the connection starts with [Safe Mode](/mac/safe-mode) on **Ask First**.
+If the file, the host or the database has `prod`, `production` or `live` in its name, the connection starts with [Safe Mode](/mac/safe-mode) on **Ask First**.
 
 ## Which files it reads
 
@@ -28,7 +28,9 @@ If the file or the database has `prod`, `production` or `live` in its name, the 
 - `application.properties` and `application.yml` in Spring
 - `appsettings.json` in .NET
 
-It looks four folders deep. It skips examples such as `.env.example`, and folders such as `node_modules` and `vendor`.
+It looks four folders deep. It skips examples such as `.env.example`, folders such as `node_modules` and `vendor`, and files over 1 MB. It doesn't read `.envrc`, because that's a script.
+
+If a row says **Looks like a placeholder value**, the password is probably one like `changeme` that you're meant to replace.
 
 ## If a database is missing or won't connect
 

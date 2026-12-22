@@ -7,7 +7,7 @@ This page is for looking things up. To set up a tunnel, see [SSH](/mac/ssh).
 
 ## What it reads from ~/.ssh/config
 
-Choose a server from **Config Host** and TablePro takes these settings from the file: `HostName`, `User`, `Port`, `IdentityFile`, `IdentitiesOnly`, `IdentityAgent` and `ProxyJump`. It also follows `Include`, `Match`, `CanonicalizeHostname` and the options that go with it.
+Choose a server from **Config Host** and TablePro takes these settings from the file: `HostName`, `User`, `Port`, `IdentityFile`, `IdentitiesOnly`, `IdentityAgent`, `HostKeyAlias` and `ProxyJump`. It also follows `Include`, `Match`, `CanonicalizeHostname` and the options that go with it.
 
 Anything you type in the form wins over the file.
 
@@ -121,6 +121,18 @@ Your config completes short names with `CanonicalDomains`, and none of those dom
 ### Jump host … failed
 
 The problem is on that jump host, not on the final server. Check its details under **Jump Hosts**. If the message mentions a channel, the jump host may not be allowed to forward connections.
+
+### A jump host asks for a password
+
+Jump hosts can only use a key or an agent. Add your key to `~/.ssh/authorized_keys` on the jump host.
+
+### Your key is on a hardware security key
+
+TablePro can't use that key file by itself. Add the key to an SSH agent and set **Method** to **SSH Agent**.
+
+### The SSH server does not offer that authentication method
+
+The server doesn't accept the **Method** you chose. Try **Keyboard Interactive** if it wants a password, or a key.
 
 ### Something else
 

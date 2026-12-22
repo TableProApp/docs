@@ -42,7 +42,7 @@ gcloud sql users create name@example.com --instance=INSTANCE --type=cloud_iam_us
 
 With the proxy, turn on **Use IAM Database Authentication** and leave the password empty.
 
-You can also do this without the proxy if your Mac can already reach the instance. Leave **Connect Via** on **Direct**, enter the instance's IP address in **Host**, and set **Method** on the **General** tab to **Google Cloud IAM (Application Default)**. This works for MySQL and PostgreSQL.
+You can also do this without the proxy if your Mac can already reach the instance. Leave **Connect Via** on **Direct**, enter the instance's IP address in **Host**, and set **Method** on the **General** tab to **Google Cloud IAM (Application Default)**. This works for MySQL and PostgreSQL. To use a service account's key instead of your own account, choose **Google Cloud IAM (Service Account)**.
 
 The username isn't always your full email address:
 
@@ -60,6 +60,8 @@ Run it yourself to see what it says:
 ```bash inline
 cloud-sql-proxy --port 5433 my-project:us-central1:app-db
 ```
+
+If the port is taken, turn on **Choose Port Automatically**.
 
 ### Permission or authentication errors
 

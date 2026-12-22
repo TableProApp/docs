@@ -24,8 +24,10 @@ This is where most people get stuck. With an SSH tunnel, a SOCKS proxy or a tunn
 
 If the database runs on the same server you connect to with SSH, for example, **Host** is `localhost`.
 
-With Cloudflare and the Cloud SQL Auth Proxy, **Host** isn't used. The hostname or instance name on the **Network** tab decides where you end up.
+With Cloudflare and the Cloud SQL Auth Proxy, the hostname or instance name on the **Network** tab decides where you end up, not **Host**.
 
 ## Certificates behind a tunnel
 
-A tunnel ends on your own Mac, so TablePro can't check that the database's certificate matches its name. **Verify CA** and **Verify Identity** become **Required** when you use one. The connection is still encrypted. See [Encrypt the connection](/mac/encryption).
+You can still check the database's certificate. TablePro compares it with the name in **Host**, so enter the real name there, even with Cloudflare.
+
+A few databases can't do this through a tunnel. The form then says so under **SSL Mode**, and you have to choose another mode. [TLS by database](/databases/tls#through-a-tunnel) has the list.

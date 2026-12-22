@@ -20,7 +20,9 @@ Open the connection form, click the **Network** tab and set **Connect Via** to *
   <img className="hidden dark:block" src="/images/cloudflare-tunnel-pane-dark.png" alt="The Network tab with an Access hostname, Browser Sign-In and the Sign In with Browser button" />
 </Frame>
 
-Click **Test Connection**. **Host** and **Port** on the **General** tab don't matter here, because Cloudflare decides where the hostname leads. You still need the database's own username and password.
+Click **Test Connection**. Cloudflare decides where the hostname leads, so **Host** and **Port** on the **General** tab don't. You still need the database's own username and password.
+
+If **SSL Mode** is **Verify CA** or **Verify Identity**, enter the name on the database's certificate in **Host**.
 
 ## Connect without a browser
 

@@ -16,7 +16,7 @@ Click the shield in the toolbar and choose a level.
 
 - **Off** runs everything right away. That's fine for a database on your own Mac.
 - **Ask First** shows you the SQL and waits for you to click **Run**. Use it for a database you share with others.
-- **Ask with Touch ID or Password** also wants your fingerprint. That's harder to click through without reading.
+- **Ask with Touch ID or Password** also wants your fingerprint or your Mac's password. That's harder to click through without reading.
 - **Read-Only** refuses every change. Use it for a database you only look things up in.
 
 You'll find the same choices on the **Safety** tab of the connection form. If you set **Environment** to **Production** on a new connection, it starts on **Ask First**.
@@ -26,15 +26,21 @@ You'll find the same choices on the **Safety** tab of the connection form. If yo
   <img className="hidden dark:block" src="/images/safe-mode-confirmation-dark.png" alt="A dialog titled Run 1 Statement That Changes Data, showing the whole UPDATE statement" />
 </Frame>
 
-Normally you're only asked about changes. If you want to approve reads too, turn on **Ask for Every Statement** in the same menu.
+Normally you're only asked about changes. If you want to approve reads too, turn on **Ask for Every Statement** in the same menu. The form calls it **Ask for every statement, not only changes**.
 
 Even with Safe Mode off, TablePro asks before the statements that do the most damage: `DROP`, `TRUNCATE`, and a `DELETE` without a `WHERE`.
+
+<Warning>
+An `UPDATE` without a `WHERE` isn't one of them. With Safe Mode off, it changes every row without asking.
+</Warning>
 
 ## What it covers
 
 Safe Mode applies to everything you do in TablePro, not only the SQL you type: saving edited rows, changing a table, importing, and what the [AI assistant](/mac/ai) or [other AI apps](/mac/ai-clients) want to run.
 
-You can always browse, export and back up. Those don't change anything.
+You can always browse, export and back up. Those don't change anything. On **Read-Only**, commands that do, such as importing or dropping a table, are dimmed or gone from the menus.
+
+Two things aren't covered: ending someone's session in the [server dashboard](/mac/dashboard) and sending a [live message](/mac/live-messages). They work even on **Read-Only**.
 
 ## What counts as a read
 

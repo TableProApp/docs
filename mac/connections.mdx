@@ -32,9 +32,11 @@ You can also bring connections over from [another database app](/mac/switch), [y
 
 ## Mark the one that matters
 
-It's easy to mix up staging and production when both windows look the same. Set **Environment** to **Production** on the real one, and TablePro will ask before it changes anything there. You can make it stricter with [Safe Mode](/mac/safe-mode).
+It's easy to mix up staging and production when both windows look the same. When you create the real one, set **Environment** to **Production**, and TablePro asks before it changes anything there.
 
-Then give it a color under **Appearance**. The toolbar takes that color whenever the connection is open. You can also pick an icon.
+If the connection already exists, setting **Environment** isn't enough. Click the **Safety** tab too and choose **Ask First** or **Read-Only**. See [Safe Mode](/mac/safe-mode).
+
+Give it a color under **Appearance**. The toolbar takes that color whenever the connection is open. You can also pick an icon.
 
 <Frame caption="A color and an icon make production hard to miss">
   <img className="block dark:hidden" src="/images/connection-customization.png" alt="The Appearance section with a red color, a flame icon, a Production group and a production tag" />
@@ -43,11 +45,13 @@ Then give it a color under **Appearance**. The toolbar takes that color whenever
 
 ## Keep a long list tidy
 
-Put connections that belong together in a group. Choose **File > New Group…**, then drag connections into it. If you delete a group, its subgroups go too, but the connections inside are kept.
+Put connections that belong together in a group. Choose **File > New Group…**, then drag connections into it. Groups can hold other groups. If you delete a group, the ones inside it go too, but the connections are kept.
 
-Tags work across groups. You could tag every connection a client gave you, for example, then filter the list by that tag. Add tags under **Appearance** in the connection form.
+Tags work across groups. You could tag every connection a client gave you, for example, then choose that tag from the tag menu in the toolbar. If connections seem to be missing later, a tag filter is probably still on. Click **Clear Filters**.
 
-Right-click a connection you use every day and choose **Add to Favorites** to keep it at the top.
+Add tags under **Appearance** in the connection form.
+
+Right-click a connection you use every day and choose **Add to Favorites** to keep it at the top. To change the order of the rest, use the sort menu in the toolbar. **Manual** lets you drag them where you want.
 
 If you work on several products, give each one a [project](/mac/projects) so you only see its connections.
 
@@ -68,6 +72,12 @@ If the server has more than one database, press `Cmd+K` to choose another. You c
 
 ## Edit or delete a connection
 
-Right-click it in the welcome window and choose **Edit…** or **Delete**. If the connection is open, most changes take effect the next time you connect.
+Right-click it in the welcome window and choose **Edit…**. If the connection is open, most changes take effect the next time you connect.
 
-Deleting a connection only removes it from TablePro. Your database isn't touched.
+The same menu has **Duplicate**, which is handy when you need the same server with another login, and **Delete…**.
+
+<Warning>
+Deleting a connection also deletes the saved queries that belong to it. Your database isn't touched.
+</Warning>
+
+If you've changed the sample database and want it back the way it was, right-click it in the welcome window and choose **Reset Sample Database…**.
