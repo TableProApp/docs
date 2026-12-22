@@ -1,0 +1,51 @@
+---
+title: Filter operators
+description: Which conditions work in the filter bar on each kind of database
+---
+
+On SQL databases, you can use every condition in the [filter bar](/mac/filter). This page lists where that's different.
+
+## Matches pattern
+
+A pattern uses the rules of your database, so `\d` may work in one and not in another.
+
+SQL Server, SQLite, libSQL, Turso, Cloudflare D1, SAP HANA and Beancount don't have patterns. There, TablePro looks for the text itself. `^A` then finds rows with `^A` in them, not the ones that start with A.
+
+## Conditions that don't work
+
+| Database | What you can't use |
+|---|---|
+| Cassandra | does not equal, NULL, empty, not in list, pattern. contains, starts with and ends with need a search index |
+| ScyllaDB | does not equal, NULL, empty, not in list, pattern |
+| Firestore | ends with, empty, does not contain, pattern. contains only works on lists |
+| Firebase Realtime Database | Only equals, greater, less, between, starts with and NULL, on one column |
+| Typesense | ends with, NULL, empty, pattern |
+| Qdrant | starts with, ends with, pattern. contains looks for whole words |
+| Weaviate | pattern. NULL and empty need a setting in the collection |
+| Memcached | Everything except conditions on the key. No greater, less or between |
+| Redis | You search for keys with `*` and `?`. See [Redis](/databases/redis#filtering) |
+| Kafka | You can't filter in the table. Use `CONSUME` |
+| InfluxDB 2 | NULL on a field, and patterns on numbers |
+
+On Cassandra, ScyllaDB and the Firebase Realtime Database, all conditions have to match. There's no **any**.
+
+## Upper and lower case
+
+**contains** ignores the difference, and **equals** doesn't. On MySQL, MariaDB, SQL Server and SQLite, the database decides. Firestore always minds the difference, and Typesense never does.
+
+## What you can write yourself
+
+The button at the right of the filter bar says **SQL** or **Raw Filter**. This is what goes in:
+
+| Database | What to write | Example |
+|---|---|---|
+| SQL databases, Cassandra | What comes after `WHERE` | `total > 100 AND country = 'Brazil'` |
+| MongoDB | A filter document | `{"customer.country": "US"}` |
+| Elasticsearch | Lucene | `price:>10 AND name:widget` |
+| Typesense | A `filter_by` | `year:>2000 && tag:=[fiction]` |
+| Qdrant | One condition as JSON | `{"key": "city", "match": {"value": "Berlin"}}` |
+| Firestore | One `Filter` from the REST API | `{"fieldFilter": {…}}` |
+| Firebase Realtime Database | The parameters of a request | `orderBy="age"&startAt=18` |
+| Bigtable | One `RowFilter` as JSON | `{"valueRegexFilter": "…"}` |
+| Neo4j | A condition on `n` | `n.age > 30` |
+| SurrealDB | A condition that only reads | `->likes->person CONTAINS person:alice` |
