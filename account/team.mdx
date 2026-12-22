@@ -1,117 +1,85 @@
 ---
 title: Teams
-description: Share one Team plan across your team, manage members and seats in your account, join from an emailed invitation, and sync the Team Library
+description: Share connections, passwords and queries with the people you work with
 ---
 
-Joining a team happens in the browser, from an emailed invitation. The app's part is that you are signed in to the account that accepted it. Members, seats, roles and billing all live in your account at [account.tablepro.app](https://account.tablepro.app).
+With the [Team plan](/account/plans), everyone with a seat gets Pro and can use the Team Library. You manage people and payments at [account.tablepro.app](https://account.tablepro.app).
 
-## Roles and seats
+## Invite people
 
-Team is sold per seat, from 2 seats, monthly or yearly, at the prices under [Plans](/account/plans#plans). The team's seats are the sum of the seats it bought.
+1. Open your team and click **Invite people…**.
+2. Enter an email address, choose a role and turn on **Give a seat**.
 
-| Role | Can |
-|------|-----|
-| Owner | Everything an admin can, plus billing, transferring ownership and deleting the team. Exactly one per team, and never removed |
-| Admin | Change members' roles and seats, invite and remove members, edit and publish to the team library, manage API tokens, read the audit log. Nothing that touches the owner |
-| Editor | Everything a member can, plus edit and publish the team library's connections and saved queries, and delete its items |
-| Member | Use the team's features and library, and leave the team |
-
-A seat turns the team's paid features on for one person, on up to 3 of their devices. The limit is per account, so a seat and a Pro plan on the same account share those 3; see [Devices](/account/plans#devices). Someone in the team without a seat keeps a Free plan unless they have one of their own. The owner does not need a seat.
-
-A seat includes everything in Pro. If you also pay for Pro yourself, your account offers to cancel it at the end of the period you paid for. Nothing is canceled unless you do it.
-
-## Manage your team
-
-Sign in at [account.tablepro.app](https://account.tablepro.app) and open the team from **Overview**. For owners and admins, the team's page has **Seats**, with the seats taken, such as `3 of 5 taken`; **Members**, one row per person with their role and seat, such as `Admin, seat`; and **Invitations** while any are pending.
-
-- **Invite people…** sends an invitation to an email address, with a role and, while a seat is free, **Give a seat**. The seat stays reserved until the invitation is accepted or revoked.
-- Select a member to change their **Role**, turn their **Seat** on or off, or click **Remove from team…**. Taking someone's seat asks first. With every seat taken, the switch is dimmed until one is free.
-- Select a pending invitation for **Resend invitation**, which sends a new link, and **Revoke invitation…**, which frees a reserved seat.
-- The owner adds or removes seats with **Change seats…** on the **Seats** row, down to 2 and never below the seats taken. The price difference is prorated.
-
-At the end of the page are **Library**, **Billing** and **Settings**. **Billing**, for the owner, opens the team's plans, payment method and invoices. **Settings**, for owners and admins, opens **Team settings**: the team's name, **Policies**, **Records** such as the audit log and API tokens, and **Ownership**.
-
-Editors and members see a shorter page: whether they hold a seat, who runs the team, the **Library**, and **Leave team**.
-
-A member whose seat is taken, or who is removed, loses the team's features at their app's next check, within a day while online. On a device that stays offline, they last until its plan file expires, at most 14 days.
-
-In TablePro, **Settings > Account > Teams** lists your teams, with your role, **Seat assigned** or **No seat**, and **Manage…**, which opens the team in your account.
-
-## Join a team
-
-<Steps>
-  <Step title="Open the invitation">
-    The link in the email opens the invitation in your browser. It works for 7 days, and the page says your role and whether a seat comes with it.
-  </Step>
-  <Step title="Accept it">
-    Sign in, then click **Accept invitation**. Any TablePro account can accept, not only the address it was sent to, except for an invitation to admin: only the account with that address accepts it. Signing in with that address creates an account if you have none.
-  </Step>
-  <Step title="Sign in on your Mac">
-    Sign in to the same account under **Settings > Account**; see [Sign in](/account/plans#sign-in). The team's features turn on at the next check; **Refresh** under **Plan** checks now.
-  </Step>
-</Steps>
-
-<Check>
-**Teams** in **Settings > Account** lists the team with **Seat assigned**, and **Features** marks Team Catalog and Team Library **Included**.
-</Check>
-
-<Frame caption="An invitation that includes a seat">
-  <img className="block dark:hidden" src="/images/team-invitation.png" alt="Invitation page naming the team, the invited address, the Member role and a reserved seat, above Accept invitation" />
-  <img className="hidden dark:block" src="/images/team-invitation-dark.png" alt="Invitation page naming the team, the invited address, the Member role and a reserved seat, above Accept invitation" />
+<Frame caption="What the other person sees">
+  <img className="block dark:hidden" src="/images/team-invitation.png" alt="An invitation to a team in the browser" />
+  <img className="hidden dark:block" src="/images/team-invitation-dark.png" alt="An invitation to a team in the browser" />
 </Frame>
 
-An expired invitation says so; ask an owner or admin to resend it. When every seat is taken and the invitation's seat was taken back, the page says that too, and accepting works once a seat is free.
+They click the link in the email, sign in and choose **Accept invitation**. The link works for 7 days. Then they sign in to TablePro with the same account. If nothing happens there, click **Refresh** next to the plan.
 
-To leave a team, open it in your account. Editors and members click **Leave team** on its page, and admins click **Leave** under **Team settings > Ownership**. The owner cannot leave, only transfer ownership or delete the team there.
+| Role | What they can do |
+|---|---|
+| Member | Use the library |
+| Editor | Also add, change and delete what's in it |
+| Admin | Also manage people and see the audit log |
+| Owner | Everything, including payments. There's only one |
 
-Versions of TablePro before accounts can no longer join a team with an invite code. Update TablePro, then accept the invitation from its email.
+Someone without a seat is in the team, but can't use the library. The owner doesn't need one to pay and manage.
 
-## Share connections with your team
+## Share a connection
 
-Two routes, and the choice is whether your team already shares a folder. If it does, publish connection definitions into it with [Team Catalog](/account/share-connections#team-catalog). If it does not, use Team Library, which keeps the shared set in your account instead.
+Right-click it and choose **Share > Publish to Team Library…**. On Windows, it's **Publish to Team Library**. Everyone sees it under **Team Library** in their list, and has to approve it once.
 
-### Team Library
+To change it for everyone, right-click it there and choose **Edit…**.
 
-Every member with a seat reads the library. Owners, admins and editors also publish to it from the app and edit what is in it, and delete any item on the team's **Library** page in your account, which lists who last changed each one.
+Some things aren't shared: SQL that runs when you connect, passwords of SSH keys, and the keys themselves. Each person needs their own copy of a key file. On Windows, team connections that use a [tunnel command](/mac/tunnel-command) don't open yet.
 
-To publish connections, right-click one and choose **Share > Publish to Team Library…**. Someone who publishes to several teams picks one from a submenu. Publishing again updates the team's copy.
+If your team already shares a folder or a Git repository, you can use [Team Catalog](/account/share-connections#share-a-folder) instead, without passwords.
 
-To publish saved queries, choose **File > Share > Publish Saved Queries to Team** and pick the team, or right-click empty space in the Queries navigator and choose **Publish Saved Queries to Team…**. Your saved queries go up with their folders, and the ones you published from this Mac and deleted since leave the library. What other people published stays.
+## Share passwords
 
-To change a team connection, right-click it in the welcome window's **Team Library** section and choose **Edit…**. The connection form opens on the team's copy with its passwords, and **Save** publishes the change to the team, not to your own connections. A password changes only when you change or clear its field. An empty field you did not touch keeps the team's password. Quitting with the edit unsaved asks as any connection editor does, and **Save** publishes before TablePro quits. A publish the team refuses, or one that meets a teammate's change, keeps TablePro open.
+Passwords are locked with a key that only your team has. We can't read them. Before that works, each person has to be confirmed once.
 
-Everything but the [passwords](#passwords-in-team-library) travels as records the server can read. The server refuses a publish holding an item over 256 KiB or a readable field named like a credential, and stores none of it.
+**Create the key.** An owner or admin goes to **Settings > Account > Teams**, opens the team and clicks **Create Team Keys**. They need a [recovery key](/account/recovery-key) of their own first.
 
-TablePro pulls the library at launch, every 15 minutes and right after each publish, and sends only what changed. The **Team Library** header shows a spinner while it syncs and a warning icon after a sync that failed; hover the header for when it last updated. A publish the server cannot take right now says **Not published yet** and stays on the Mac, after a quit too. The header counts it, such as **1 Not Uploaded**, and it goes out once the server answers.
+**Confirm someone:**
 
-Teammates find the connections in a **Team Library** section of the welcome window, without startup SQL. A kubectl or AWS SSM [tunnel command](/mac/tunnel-command#sharing-a-connection-that-has-one) comes along; a custom one does not. Queries land under **Team Library** in the Favorites sidebar, each labeled with who last changed it, or with its folder when the library names no one. A teammate's change to where a connection goes or how it signs in, a lower Safe Mode or a looser AI policy [waits for your approval](/account/sync#team-library-changes-that-wait-for-your-approval) before it applies on your Mac.
+1. The new person sets up a recovery key under **Settings > Account > End-to-End Encryption** and clicks **Show My Words…**. On Windows, the words are under **Settings > Sync > Team keys**.
+2. They read the six words to an owner or admin, in person or on a call.
+3. The owner or admin clicks **Confirm…** next to their name and checks that the words are the same.
 
-Before a Team Library connection uses this Mac's cloud credentials, Kerberos tickets, SSH agent or SSH keys, the AWS profile or kube context its tunnel command runs with, or a database file on this Mac, TablePro [asks once for each destination](/mac/connection-form#sign-ins-from-this-mac).
+Until then, they can see the connections but have to enter the passwords themselves.
 
-On Windows, team connections show in a **Team Library** section at the end of the Connections page, and open with a double-click or **Enter**. To publish, right-click a saved connection, choose **Publish to Team Library** and pick the team. Owners, admins and editors right-click a team connection and choose **Edit** to change the team's copy; **Save** publishes the change, and a password changes only when you change or clear its field. A team connection that opens through a tunnel command does not open on Windows yet: open it on a Mac.
+<Warning>
+**Accept Without Comparing** skips the check. If someone else has taken over the account, they get all your team's passwords.
+</Warning>
 
-Before a team connection uses this computer's SSH agent, SSH keys or a database file, the app asks **Sign in with credentials from this computer?** once for each destination. A connection the app opens again at launch does not ask: it says **Connect again to review the sign-in**, and **Retry** asks.
+If you don't want to share passwords at all, turn off **Password sync** under **Team settings > Policies**. We then delete the ones we have.
 
-### Passwords in Team Library
+## Share queries
 
-A published connection carries its password, SSH password and TOTP secret, encrypted with the team's key, so teammates connect without typing them. Key passphrases stay on the Mac that saved them. So do key files: the team's copy names the file's path, and each teammate needs that file on their own Mac.
+Choose **File > Share > Publish Saved Queries to Team**. This sends **all** your saved queries. On Windows, it's in the **Saved queries** pane.
 
-Passwords go while the team's password sync is on, which it is from the start. On tablepro.app, owners and admins turn it off with **Password sync** under **Team settings > Policies** in your account, and the server deletes the team's passwords it holds. On a company server one switch covers every team; see [Sync switches](/self-hosted/sync#sync-switches). With it off, the publish confirmation says passwords are not included, and teammates enter their own.
+The others see them under **Team Library**, and can't change them. If you delete one of yours and publish again, it's gone for everyone.
 
-A teammate's Mac opens the passwords once an owner or admin has confirmed that teammate's keys. Each member sets up keys of their own first, under **Settings > Account > End-to-End Encryption**; see [Set up your recovery key](/account/sync#set-up-your-recovery-key). Then an owner or admin opens **Settings > Account > Teams**, picks the team, and clicks **Confirm…** beside the member under **Members**, once the six words match the ones the member sees under **Show My Words…**. Until then, that person's Mac asks for each password, and their publishes say **Published without passwords**.
+## Two people changed the same thing
 
-From TablePro 0.91.0 (beta.2), a connection with a kubectl or AWS SSM tunnel command seals its password for that tunnel too. A Mac on an earlier version cannot open that seal, and a seal an earlier version made opens on a current one only after the connection is published again from a current version.
+You see **1 Team Library conflict**. Click **Resolve…**, compare the two, and choose **Keep Mine** or **Keep Theirs**.
 
-### Library conflicts
+## When someone leaves
 
-A publish that changes an item someone else changed since your last sync leaves a conflict instead. When your publish meets it, the conflict sheet opens. When a later sync meets it, as for an edit kept on the Mac while the team library was out of reach, nothing opens: **Status** in **Settings > Sync** and the welcome window say **1 Team Library conflict**. The header shows **1 Conflict**. Open the sheet from any of them, with **Resolve…** in **Settings > Sync**, or choose **Resolve Team Library Conflicts…** from a right-click. The sheet lists only the fields you both changed, **Your Version** beside **Team's Version**, and names who changed it:
+1. Remove them at [account.tablepro.app](https://account.tablepro.app), or turn off their seat. The library disappears from their computer within a day, or after 14 days at the latest if it's offline.
+2. In TablePro, open the team under **Settings > Account > Teams**. **Credentials to Rotate** lists the passwords this person could read. Change them on your servers.
+3. If the team key has to be changed too, click **Rotate Team Key…**.
 
-- **Keep Mine** replaces the team's version with yours.
-- **Keep Theirs** leaves the team's version, and holds until your copy on this Mac changes again.
-- **Decide Later** closes the sheet and keeps the conflict.
+If no owner or admin can open the key anymore, **Start Over…** creates a new one. All shared passwords have to be entered again.
 
-**Keep Mine** and **Keep Theirs** each keep the team password that goes with the version that stays.
+## Leave a team or end it
 
-When the team's plan ends, or your seat goes, Team Library connections and queries disappear from the Mac. The library stays in your account until the owner deletes the team.
+Open the team in your account and click **Leave team**. As the owner, you first have to give the team to someone else, or delete it.
 
-Versions before TablePro accounts pull the library at launch, at most once a week, and right after they publish. A publish from one of them replaces what that account published before, and skips any item changed since through a newer version or your account.
+When the plan ends, the library disappears from everyone's computers but stays in your account.
+
+## On Linux
+
+A seat gives you Pro, but there's no Team Library yet. Ask for a [file with the connections](/account/share-connections).

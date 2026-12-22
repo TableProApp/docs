@@ -1,48 +1,77 @@
 ---
 title: Sign in and manage devices
-description: Sign in to your TablePro account on Windows, check your plan, and remove a device from the license
-tag: "Preview"
+description: Sign in to your TablePro account, and choose which computers use your plan
 ---
 
-Connections, queries and every other part of the app work signed out. [Shared links](/account/share-results) need an account, and signing in puts your Free or Pro plan on this computer. The account is the one the Mac and Linux apps use.
+You don't need an account to use TablePro. You need one to use a plan you've bought, to [share results as links](/account/share-results) and to join a [team](/account/team).
 
 ## Sign in
 
-<Steps>
-  <Step title="Open Settings">
-    Choose **Settings** in the **File** menu. **Account** is the first section.
-  </Step>
-  <Step title="Click Sign in">
-    Click **Sign in...**. The sign-in page opens in your web browser, and the button turns into **Cancel** until you finish there.
-  </Step>
-  <Step title="Approve in the browser">
-    Sign in, or create an account, at account.tablepro.app. When the page says so, close the tab and go back to TablePro.
-  </Step>
-</Steps>
+<Tabs>
+  <Tab title="Mac">
+    1. Go to **Settings > Account** and click **Sign In**.
+    2. Choose email, a passkey, Apple, GitHub or Google.
+    3. If you chose email, type the 6-digit code you get. Don't click the link in the email, because that signs you in to your browser instead.
+  </Tab>
+  <Tab title="Windows">
+    1. Choose **File > Settings** and open **Account**.
+    2. Click **Sign in...**. Your browser opens.
+    3. Sign in there, then go back to TablePro.
+  </Tab>
+  <Tab title="Linux">
+    1. Open **Preferences > Account** and click **Sign In…**. Your browser opens.
+    2. Sign in there, then go back to TablePro.
 
-<Check>
-The card names the account and shows its email and plan, Free or Pro, with **Sign out**.
-</Check>
+    If you're asked again each time you start TablePro, your desktop has no keyring to keep the sign-in. Install one, such as GNOME Keyring.
+  </Tab>
+  <Tab title="iPhone and iPad">
+    Tap **Settings > Account**, then **Sign In**.
+  </Tab>
+</Tabs>
 
-<Frame caption="Signed in on a Pro plan, with Devices expanded">
-  <img className="block dark:hidden" src="/images/windows-account.png" alt="Account section of Settings with the account card, Plan with Refresh, and Devices listing this computer and a Mac" />
-  <img className="hidden dark:block" src="/images/windows-account-dark.png" alt="Account section of Settings with the account card, Plan with Refresh, and Devices listing this computer and a Mac" />
+There's no password. If you don't have an account yet, signing in creates one.
+
+If you've bought a plan, use the email address you paid with.
+
+<Frame caption="Your plan and your devices">
+  <img className="block dark:hidden" src="/images/account-settings.png" alt="The Account page with the plan, the features and the devices" />
+  <img className="hidden dark:block" src="/images/account-settings-dark.png" alt="The Account page with the plan, the features and the devices" />
 </Frame>
 
-The sign-in is kept in Windows Credential Manager for your Windows user. When Credential Manager does not take it, a notice says **Sign-in not saved**, and the next start asks you to sign in again.
+## Use your plan on 3 devices
 
-## Your plan
+A plan works on 3 computers at the same time. Macs, Windows and Linux computers all count. If you have Pro and a seat in a team, it's still 3.
 
-Your plan is checked once a day. **Refresh** under **Plan** checks it now; a plan changed on the web shows after the next check. Expand **Plan** for **Manage account** and **Manage shared links**, which open account.tablepro.app in the browser.
+On the fourth, TablePro says that the limit is reached and keeps working without the plan. Remove one of the others, and this one takes its place.
 
-A plan that has not been checked lately says **Plan not verified lately** with **Refresh**, and a check that failed says **Could not verify your plan** with **Try again**.
+To remove a device, open **Devices** in your account settings and click **Remove…** next to it. It's signed out the next time it's online. You can also do this at [account.tablepro.app](https://account.tablepro.app).
 
-**Buy a license** at the end of the Account section opens the pricing page while you are signed out. Signed in on Free, it opens checkout in your account instead; its tooltip says which. Billing, license keys and offline files are managed at [account.tablepro.app](https://account.tablepro.app), not in the app. After a week of use without having paid, a tip at the bottom right of the window asks for a license; see [The ask for a license](/account/plans#the-ask-for-a-license).
+If you use TablePro Sync, you need your [recovery key](/account/recovery-key) to remove a device that can read your data.
 
-## Devices
+Signing out doesn't free the place. Remove the device if you want to use another one.
 
-Expand **Devices** to list the computers signed in to your account, this computer first, each with its platform and the day it was last seen. **Remove** takes a device off the account, and that device is signed out at its next check. This computer, and a device whose offline file has not expired, have no **Remove**.
+## When you're offline
 
-With end-to-end keys on your account, **Remove** works as it does under **End-to-end encryption**: confirm it's you in your browser, then enter your recovery key so your keys change. A device that never held the keys needs only the browser step. A computer that does not have the keys yet says to approve it first, or to remove the device from one of your other devices. A browser confirmation left unfinished for 10 minutes asks whether to **Try again**.
+TablePro checks your plan once a day and remembers it for up to 14 days. After that, paid features stop until you're online again.
 
-A Free account has no device limit. A license covers 3 devices at a time, counting Macs, Linux and Windows computers together. On a fourth, the Account section says **Device limit reached** and the computer keeps working on Free. Click **Remove a device...**, remove one of the 3, and the license moves to this computer. With end-to-end keys on your account, a computer that just signed in does not have them yet, so remove the device from one of your other devices that has them.
+### On a computer that's never online
+
+1. On that computer, find the **Machine ID**. On a Mac, it's under **Settings > Account > Offline File and License Key**. On Linux, it's under **Preferences > Account > Offline**.
+2. On any other computer, go to [account.tablepro.app](https://account.tablepro.app), open **Devices** and click **Create offline file…**. Choose **Another machine** and enter the ID.
+3. Take the file to the first computer and click **Import Offline File…**.
+
+It works until the end of the time you've paid for, or for a year if you bought Pro once. Until then, it takes one of your 3 places, and you can't undo that.
+
+## If you have a license key
+
+Older versions used a key. When you update, your Mac signs in with it by itself.
+
+If that doesn't happen, go to **Settings > Account > Offline File and License Key** and click **Use License Key…**. Then click **Sign In…** and use your account too. You need that for TablePro Sync and teams.
+
+On Windows and Linux, sign in with the email address you bought it with.
+
+## Sign out
+
+Click **Sign Out…** in the same place. Paid features stop on this computer. If you have changes for your team that haven't been sent, choose **Upload and Sign Out**.
+
+If you use TablePro Sync, this computer has to be approved again when you sign back in.

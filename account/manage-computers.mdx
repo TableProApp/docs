@@ -1,62 +1,154 @@
 ---
 title: Manage company computers
-description: "Pinning update behavior across a fleet with a configuration profile"
+description: Settings an administrator can choose for everyone, on Mac, Windows and Linux
 ---
 
-TablePro reads its update preferences from the `com.TablePro` domain before falling back to the values inside the app. A managed preference written by MDM therefore wins over anything a person picks in **Settings > General > Software Update**. The control is not dimmed: it takes the click, and then reads back at the pinned value.
+You can set these for all computers, and people can't change them. Settings for the account server are only useful with [Enterprise Self-Hosted](/account/plans#enterprise-self-hosted).
 
-Four keys decide the behavior.
+| Setting | Mac | Windows | Linux |
+|---|:---:|:---:|:---:|
+| Which server people sign in to | Yes | Yes | Yes |
+| How they can sync | Yes | Yes | |
+| Usage data | Yes | Not needed | Yes |
+| Updates | Yes | Yes | With apt, dnf or Flatpak |
+| Lowest Safe Mode level | Yes | | |
+| Installing drivers | Yes | | |
 
-| Key | Type | Meaning | Shipped default |
-| --- | --- | --- | --- |
-| `SUEnableAutomaticChecks` | Boolean | Whether the app checks for updates at all. `false` leaves **Check Now** and **Check for Updates…** as the only routes. | `true` |
-| `SUAutomaticallyUpdate` | Boolean | Whether a new version downloads and installs on quit without being accepted first. | `true` |
-| `SUScheduledCheckInterval` | Integer | Seconds between checks. `86400` is daily, `604800` weekly. Sparkle clamps anything under one hour. | `86400` |
-| `com.TablePro.updates.receivesBetaUpdates` | Boolean | Whether checks offer [betas](/mac/update) as well as stable releases. `true` is the **Beta** update channel. | `false` |
+## Mac
 
-Pinning `SUAutomaticallyUpdate` on its own does nothing while `SUEnableAutomaticChecks` is `false`. Sparkle derives the install setting from the check setting, so the install never runs and the switch stays dimmed.
+Use a configuration profile for `com.TablePro` from your MDM, such as Jamf or Kandji. What you write with `defaults write` doesn't count.
 
-Pinning `com.TablePro.updates.receivesBetaUpdates` to `false` leaves a Mac already on a beta where it is until a stable release passes it. Install the current stable over the beta to move it back sooner.
+| Key | Type | What it does |
+|---|---|---|
+| `com.TablePro.policy.AccountServerURL` | String | The server people sign in to, such as `https://tablepro.example.com` |
+| `com.TablePro.policy.AllowOtherAccountServers` | Boolean | `false` only allows that server. Links from tablepro.app don't open then |
+| `com.TablePro.policy.PersonalSyncProvider` | Array | What people can choose: `off`, `icloud`, `tablepro-sync`. With only one, it's fixed |
+| `com.TablePro.policy.ICloudSyncAllowed` | Boolean | `false` turns iCloud off |
+| `com.TablePro.policy.UsageDataAllowed` | Boolean | `false` turns [usage data](/account/usage-data) off |
+| `com.TablePro.policy.PluginCatalogAllowed` | Boolean | `false` stops downloads of drivers. Install the ones people need first |
+| `com.TablePro.policy.minimumSafeModeLevel` | String | The lowest [Safe Mode](/mac/safe-mode) level, see below |
+| `SUEnableAutomaticChecks` | Boolean | `false` stops the check for updates. People can still check themselves |
+| `SUAutomaticallyUpdate` | Boolean | `false` doesn't install updates without asking |
+| `SUScheduledCheckInterval` | Integer | Seconds between two checks. `86400` is a day |
+| `com.TablePro.updates.receivesBetaUpdates` | Boolean | `false` keeps people away from betas |
 
-A profile that turns off background updating entirely:
+### Safe Mode levels
+
+From the lowest to the highest. Write them exactly like this. If there's a typo, there's no minimum at all.
+
+| Value | What people get at least |
+|---|---|
+| `silent` | Nothing |
+| `alert` | A question before each change |
+| `alertFull` | A question before every query |
+| `safeMode` | A question before each change, with Touch ID or a password |
+| `safeModeFull` | The same before every query |
+| `readOnly` | No changes |
+
+This protects against mistakes. To really stop someone from changing data, give them a database user that can't.
+
+### Example
 
 ```xml
-<key>SUEnableAutomaticChecks</key>
-<false/>
-<key>SUAutomaticallyUpdate</key>
-<false/>
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>PayloadType</key>
+    <string>Configuration</string>
+    <key>PayloadVersion</key>
+    <integer>1</integer>
+    <key>PayloadIdentifier</key>
+    <string>com.example.tablepro</string>
+    <key>PayloadUUID</key>
+    <string>8D6E0C4E-6F3A-4B0B-9C8E-1D2A3B4C5D6E</string>
+    <key>PayloadDisplayName</key>
+    <string>TablePro</string>
+    <key>PayloadContent</key>
+    <array>
+        <dict>
+            <key>PayloadType</key>
+            <string>com.apple.ManagedClient.preferences</string>
+            <key>PayloadVersion</key>
+            <integer>1</integer>
+            <key>PayloadIdentifier</key>
+            <string>com.example.tablepro.preferences</string>
+            <key>PayloadUUID</key>
+            <string>2F4B6D8A-1C3E-4A5B-8D7F-9E0A1B2C3D4E</string>
+            <key>PayloadContent</key>
+            <dict>
+                <key>com.TablePro</key>
+                <dict>
+                    <key>Forced</key>
+                    <array>
+                        <dict>
+                            <key>mcx_preference_settings</key>
+                            <dict>
+                                <key>com.TablePro.policy.minimumSafeModeLevel</key>
+                                <string>alert</string>
+                                <key>com.TablePro.policy.PersonalSyncProvider</key>
+                                <array>
+                                    <string>off</string>
+                                </array>
+                            </dict>
+                        </dict>
+                    </array>
+                </dict>
+            </dict>
+        </dict>
+    </array>
+</dict>
+</plist>
 ```
 
-One that keeps updates flowing but checks weekly:
+Replace both `PayloadUUID` values with your own from `uuidgen`.
 
-```xml
-<key>SUEnableAutomaticChecks</key>
-<true/>
-<key>SUAutomaticallyUpdate</key>
-<true/>
-<key>SUScheduledCheckInterval</key>
-<integer>604800</integer>
+To check what a Mac has received:
+
+```bash inline
+defaults read com.TablePro com.TablePro.policy.minimumSafeModeLevel
 ```
 
-Deploy either as a `com.TablePro` payload through whichever MDM the fleet runs.
+## Windows
+
+Use Group Policy or Intune with the files [TablePro.admx](https://github.com/TableProApp/TablePro/blob/main/windows/policy/TablePro.admx) and [TablePro.adml](https://github.com/TableProApp/TablePro/blob/main/windows/policy/en-US/TablePro.adml).
+
+They write these values under `SOFTWARE\Policies\TablePro\TablePro`, for the computer (`HKLM`) or the user (`HKCU`):
+
+| Value | Type | What it does |
+|---|---|---|
+| `AccountServerURL` | `REG_SZ` | The server people sign in to |
+| `AllowOtherAccountServers` | `REG_DWORD` | `0` only allows that server |
+| `PersonalSyncProvider` | A key with one value for each | `off`, `tablepro-sync` or both |
+| `UpdateChecksAllowed` | `REG_DWORD` | `0` stops TablePro's own check. Windows may still update the app |
+
+## Linux
+
+Create the file `/etc/tablepro/policy.json`:
+
+```json
+{
+  "AccountServerURL": "https://tablepro.example.com",
+  "AllowOtherAccountServers": false,
+  "UsageDataAllowed": false
+}
+```
+
+The file and the folder have to belong to `root`, and nobody else may be able to write to them. A link to another file doesn't work.
 
 <Warning>
-Pinning `SUEnableAutomaticChecks` to `false` means security fixes never arrive on their own. Pair it with whatever process pushes the new build instead.
+If the file has a mistake or the wrong owner, nobody can sign in. They see **Organization Policy Unreadable**. The log says why, under `account.policy_refused`.
 </Warning>
 
-## What this does not change
-
-**Check Now** and **Check for Updates…** still work and still reach the feed. It is a person asking, not a background check, so no key here suppresses it.
-
-Signature checking is not configurable. The feed and every build are verified against the EdDSA public key inside the app before anything installs, and there is no key that turns that off. [Privacy](/account/privacy#update-checks) covers what an update check sends.
-
-## Auditing what a Mac is set to
+Flatpak can't see `/etc`. Link the folder, then restart TablePro:
 
 ```bash
-defaults read com.TablePro SUEnableAutomaticChecks
-defaults read com.TablePro SUAutomaticallyUpdate
-defaults read com.TablePro SUScheduledCheckInterval
-defaults read com.TablePro com.TablePro.updates.receivesBetaUpdates
+sudo mkdir -p /var/lib/flatpak/extension/app.tablepro.TablePro.Policy/$(uname -m)
+sudo ln -s /etc/tablepro /var/lib/flatpak/extension/app.tablepro.TablePro.Policy/$(uname -m)/1
 ```
 
-A key that reads `does not exist` is unset, and the shipped default in the table above applies.
+Updates come from your package manager, so hold the version there.
+
+## iPhone and iPad
+
+Use a managed app configuration in `com.apple.configuration.managed`. The keys don't have a prefix: `AccountServerURL`, `AllowOtherAccountServers`, `PersonalSyncProvider` (`off` or `icloud`), `ICloudSyncAllowed` and `UsageDataAllowed`.
