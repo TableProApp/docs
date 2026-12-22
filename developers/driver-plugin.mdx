@@ -1,28 +1,30 @@
 ---
 title: Write a driver plugin
-description: Write a database driver plugin, implement the PluginKit protocols, and package it as a .tableplugin bundle
+description: Add a database to the Mac app
 ---
 
-Start from a plugin that already works. `apple/Plugins/SurrealDBDriverPlugin/` is the compact reference: no C bridge, an HTTP transport, the schema-aware query hooks filled in, and an editor language of its own.
+A driver is a Swift bundle that connects to a database and lists its tables. TablePro does the rest: the form, the sidebar, the grid, the editor, import and export.
 
-Two protocols do the work. `DriverPlugin` describes the database (name, port, capabilities, SQL dialect) and creates driver instances; `PluginDatabaseDriver` is the connection itself. Implement both in a `.tableplugin` bundle linked against **TableProPluginKit**, and `PluginDriverAdapter` bridges your driver to the app's internal `DatabaseDriver`. A driver that connects and lists tables gets the whole UI without asking: connection form, sidebar, data grid, editor, import, export.
+<Warning>
+TablePro only loads plugins we've signed. You can [test yours](/developers/test-plugin) in a build you've made yourself. For others to use it, it has to be [part of our repository](#publish-it).
+</Warning>
 
-## Bundle layout
+Start with a copy of a plugin that works. [`SurrealDBDriverPlugin`](https://github.com/TableProApp/TablePro/tree/main/apple/Plugins/SurrealDBDriverPlugin) is a small one that uses HTTP and no C library.
 
-A plugin is a macOS loadable bundle target with `WRAPPER_EXTENSION = tableplugin` that links TableProPluginKit. Set `INFOPLIST_KEY_NSPrincipalClass` to your `DriverPlugin` class.
+## The bundle
 
-| Key | Type | Required | Purpose |
-|-----|------|----------|---------|
-| `TableProPluginKitVersion` | integer | Yes | The PluginKit ABI the plugin was built against. Current value: 53 |
-| `TableProProvidesDatabaseTypeIds` | array of strings | Recommended | Database type IDs the plugin serves, which is what makes lazy loading possible |
-| `CFBundleShortVersionString` | string | Yes | Plugin version shown in **Settings > Plugins** |
-| `CFBundleVersion` | string | Yes | Build number. Of two copies of a plugin the higher build loads, and a registry update needs a higher build |
+Create a bundle target with `WRAPPER_EXTENSION = tableplugin` that links TableProPluginKit. Set `INFOPLIST_KEY_NSPrincipalClass` to your class.
 
-Leave `TableProProvidesDatabaseTypeIds` out and the plugin loads eagerly at startup, blocking launch, and `PluginManager` logs a warning naming the key. With it, the app registers your metadata from `Info.plist` and loads the binary on first use.
+| In Info.plist | What it is |
+|-----|---------|
+| `TableProPluginKitVersion` | The version of PluginKit you've built it with, now 53. TablePro loads 19 and later |
+| `TableProProvidesDatabaseTypeIds` | The IDs of your databases. Without it, the plugin slows down every launch |
+| `CFBundleShortVersionString` | The version people see |
+| `CFBundleVersion` | The build number. If there are two copies, the higher one is used |
 
-## Implementing DriverPlugin
+## The plugin
 
-Your principal class conforms to `TableProPlugin` and `DriverPlugin`. Nine members have no default, and this is all of them:
+Your class says what the database is called and creates connections. These nine are required:
 
 ```swift
 final class SurrealDBPlugin: NSObject, TableProPlugin, DriverPlugin {
@@ -42,21 +44,16 @@ final class SurrealDBPlugin: NSObject, TableProPlugin, DriverPlugin {
 }
 ```
 
-`DriverConnectionConfig` carries host, port, username, password, database, SSL settings, and an `additionalFields` dictionary filled from whatever `additionalConnectionFields` you declared.
+Everything else has a default, such as the SQL dialect, the URL schemes, the colors and what the database can do. The full list is in [`DriverPlugin.swift`](https://github.com/TableProApp/TablePro/blob/main/apple/Plugins/TableProPluginKit/DriverPlugin.swift).
 
-When the server sends your driver on to another address, as an Oracle listener's redirect does, call `openForward(host, port)`. Behind an SSH tunnel or a SOCKS proxy it opens a forward to that address through the same tunnel and returns the loopback `PluginForwardedEndpoint` to dial; the forward closes with the tunnel. It is `nil` for a direct connection and for a tunnel that carries one address, so dial the address yourself or report it.
+`DriverConnectionConfig` has the host, user, password and SSL settings. Your own fields from `additionalConnectionFields` are in `additionalFields`. TablePro also puts `connectTimeoutSeconds`, `connectTimeoutMilliseconds` and `queryTimeoutSeconds` there, so don't use these names.
 
-The host also injects three reserved `additionalFields` keys before it creates a driver: `connectTimeoutSeconds`, `connectTimeoutMilliseconds`, and `queryTimeoutSeconds`. Their values are base-10 integer strings containing the effective connection policy, including the remaining shared connection budget and the resolved query timeout (`0` means no query limit). Read the unit your transport needs, but do not declare or reuse these names for plugin-specific fields.
+- For a number with a decimal point, use a `.text` field. `.number` only takes whole numbers from 0.
+- If the server sends you to another address, call `openForward(host, port)`, so it also works through an SSH tunnel.
+- If you sign in again later, use `config.passwordForNewSignIn()`. Some passwords expire.
+- Only set `schemaSwitchScopesUnqualifiedNames` if `switchSchema` really changes where the server looks for tables.
 
-A `.number` field takes a whole number of 0 or more. The form keeps ASCII digits only and will not save anything else. Use `.stepper(range:)` for a bounded or signed integer, and `.text` for a value with a decimal point.
-
-The remaining fifty-odd statics all have defaults: connection mode, URL schemes, brand color, editor language, `sqlDialect` (keywords, functions, completions), navigation model, system database names, and two dozen `supports*` capability flags. Override the ones that differ. `apple/Plugins/TableProPluginKit/DriverPlugin.swift` is the full list.
-
-Set `schemaSwitchScopesUnqualifiedNames` to `true` only when `switchSchema` changes where the server resolves unqualified names in the statements your driver runs, as `SET search_path` or `USE SCHEMA` do. It defaults to `false`, and then an MCP or AI call that runs SQL is refused any `schema`.
-
-## Implementing PluginDatabaseDriver
-
-Twelve requirements have no default. Everything else on the protocol does.
+## The connection
 
 | Group | Methods |
 |-------|---------|
@@ -65,47 +62,65 @@ Twelve requirements have no default. Everything else on the protocol does.
 | Schema | `fetchTables(schema:)`, `fetchColumns(table:schema:)`, `fetchIndexes(table:schema:)`, `fetchForeignKeys(table:schema:)`, `fetchTableDDL(table:schema:)`, `fetchViewDefinition(view:schema:)`, `fetchTableMetadata(table:schema:)` |
 | Databases | `fetchDatabases()`, `fetchDatabaseMetadata(_:)` |
 
-These defaults are worth a second look before you accept them:
+These twelve are required. Check whether the defaults for these fit your database:
 
-- `ping()` runs `SELECT 1`, and the transaction methods run `BEGIN` / `COMMIT` / `ROLLBACK` through `execute(query:)`. An engine without those keywords overrides all four.
-- `sessionTransactionState()` answers `.unknown`, and a driver that cannot read its session leaves it there. The app treats `.idle` as permission to open a transaction of its own, so a guess hands a multi-statement batch or a grid save the power to commit work the user has not finished. Answer `.inTransaction`, `.abortedTransaction` or `.holdsSessionLocks` only from something the server said.
-- `fetchAllColumns(schema:)` and `fetchAllForeignKeys(schema:)` loop one round-trip per table. Any SQL driver should replace them with a single catalog query.
-- `quoteIdentifier`, `escapeStringLiteral`, `executeParameterized`, and `streamRows` assume generic SQL.
-- The app calls the `context:` variants of `execute`, `executeParameterized`, `executeUserQuery` and `streamRows`, and the defaults forward to the plain ones. `context.readOnly` is true when the app ran the statement as a proven read, skipping Safe Mode's write confirmation. A driver whose statements can do more than their text shows, such as one that evaluates a script with state, implements the variants and refuses every write while `readOnly` is set.
-- A driver that signs in again on its own, to reconnect or to open the side connection that stops a query, takes the password from `config.passwordForNewSignIn()`, not `config.password`. For an AWS or Google Cloud IAM connection the password is a token that expires, and the app mints a new one there.
-- A non-SQL database implements `buildBrowseQuery`, `buildFilteredQuery`, and `generateRowWrites` instead, which is what makes browsing and editing work without SQL. Implement the `schema:`-aware overloads if your database has schemas; the schema-less defaults throw the schema away.
-- A driver whose row-limit syntax depends on the server release implements `windowedStatement(_:columns:limit:offset:)`. The app asks it before it bounds a statement it wrote itself, such as a grid page, a preview or a row-limited export, and never for SQL the user typed. `columns` names the statement's result columns, empty when the app cannot name them. Return `nil` to keep the dialect's spelling.
-- Name the `rowIndex` of every change a `PluginRowWrite` writes, and throw `PluginRowWriteRefusal` with a reason for a change, or a value in one, that the driver cannot write. The app refuses a save in which a pending change has no statement, but it cannot see a value left out of one, so only the driver can refuse that.
-- A database whose tables are not a list of typed columns returns a `PluginCreateTableFormSpec` from `createTableFormSpec(schema:)` and turns the filled-in form into statements in `createTableStatements(for:schema:)`. **New Table…** then shows that form in place of the column grid. The default returns `nil`, which keeps the grid.
+| Method | What the default does |
+|---|---|
+| `ping()` | Runs `SELECT 1` |
+| Transactions | Run `BEGIN`, `COMMIT` and `ROLLBACK` |
+| `sessionTransactionState()` | Says `.unknown`. Only say something else if the server told you. If you say `.idle` and it isn't, TablePro can commit someone's work |
+| `fetchAllColumns`, `fetchAllForeignKeys` | One request for each table. Use a single query if you can |
+| `quoteIdentifier`, `escapeStringLiteral`, `executeParameterized`, `streamRows` | Normal SQL |
+| `windowedStatement` | Uses the dialect's `LIMIT`. Change it if it depends on the server's version |
 
-[Testing a Custom Plugin](/developers/test-plugin) covers getting the built bundle into a running app and reading the failure if it does not load.
+**If a statement can do more than it looks like,** for example because it's a script, write the versions with `context:` too, and refuse every change while `context.readOnly` is true.
 
-## Optional protocols
+**If your database has no SQL,** write `buildBrowseQuery`, `buildFilteredQuery` and `generateRowWrites`, and use the ones with `schema:` if it has schemas. Set `rowIndex` for every change you write. If you can't write a value, throw `PluginRowWriteRefusal`, or it's lost without a message.
 
-Adopt these on top of `PluginDatabaseDriver` to reach more of the UI. The app finds them with a runtime cast, so leaving one out costs nothing.
+**If tables have no typed columns,** return a `PluginCreateTableFormSpec`. **New Table…** then shows your form.
 
-| Protocol | What adopting it gets you |
+## Do more
+
+Add any of these protocols:
+
+| Protocol | What people get |
 |----------|---------------------------|
-| `PluginDiagnosticProvider` | A driver-written explanation in front of a raw connection error |
-| `PluginProcedureFunctionSupport` | Stored procedures and functions in the structure tab |
-| `PluginDefaultSortProvider` | Per-table control of default sorting: `.useAppDefault`, `.suppress`, or `.forceColumns([String])` |
-| `PluginPrincipalManagement` | Users, roles, and grants in the Users & Roles tab |
-| `PluginBrowseFilterProvider` | Control of the sidebar object filter: glob syntax, case sensitivity, type scopes |
-| `SettablePlugin` | Settings of your own on the plugin's page in **Settings > Plugins** |
+| `PluginDiagnosticProvider` | Better messages when connecting fails |
+| `PluginProcedureFunctionSupport` | Procedures and functions |
+| `PluginRoutineDebugging` | The debugger |
+| `PluginPrincipalManagement` | Users & Roles |
+| `PluginTableAccess` | A table's owner and permissions |
+| `PluginStorageParts` | Partitions and their size |
+| `PluginLiveMessaging` | Live messages |
+| `PluginDefaultSortProvider` | Another order when a table opens |
+| `PluginBrowseFilterProvider` | Another way to filter the sidebar |
+| `SettablePlugin` | A page in **Settings > Plugins** |
 
-## ABI compatibility
+## File formats
 
-TableProPluginKit builds with Swift Library Evolution, so a plugin built against an older PluginKit keeps loading under a newer app: the runtime fills requirements it never implemented from their defaults. Adding a requirement that has a default costs nothing.
+For an export format, use `ExportFormatPlugin` and the key `TableProProvidesExportFormatIds`. For an import format, use `ImportFormatPlugin` and `TableProProvidesImportFormatIds`. To open a file in its own window, use `DocumentInspectorPlugin`. `CSVExportPlugin` and `CSVImportPlugin` are good examples.
 
-Two changes look additive and are not. Both have shipped, and both surface the same way: every registry plugin fails to load with "Bundle failed to load executable".
+## Publish it
 
-- **Removing a published requirement, even one that defaulted to `nil`.** Library Evolution rescues a requirement added after a plugin was built, never one removed out from under it. Removing one deletes its method descriptor and its default-implementation symbol, and every shipped plugin hard-references both in its witness table. If the app stops using a requirement, leave it in place with its default. (0.58, #1917: MongoDB, Oracle, Cassandra, Elasticsearch.)
-- **Adding a parameter to an existing public initializer or function, even with a default value.** It replaces the mangled symbol. Add a new overload for the new field and mark the old one `@_disfavoredOverload`, so new code gets the full initializer and old binaries keep theirs.
+Open a pull request in [TableProApp/TablePro](https://github.com/TableProApp/TablePro) with
 
-[`.claude/rules/plugin-system.md`](https://github.com/TableProApp/TablePro/blob/main/.claude/rules/plugin-system.md) in the app repository carries the full additive-versus-breaking list and the checklist a breaking bump obliges you to run, including re-releasing every registry plugin before the app ships.
+1. your plugin in `apple/Plugins/`
+2. its target in `apple/project.yml`, also under `RegistryPlugins`
+3. its name in `.github/plugin-registry.json`
+
+It comes out with the next release of the app. People get it when they choose your database.
+
+## Change PluginKit
+
+Plugins that people have installed keep working with a new version of the app, as long as PluginKit only gets new things with a default. These two break them:
+
+- **Removing something,** even if nothing uses it. Leave it there.
+- **Adding a parameter to a public function,** even with a default value. Add a second function, and mark the old one `@_disfavoredOverload`.
+
+This compares your PluginKit with the last one that was released:
 
 ```bash inline
-apple/scripts/check-pluginkit-abi.sh [base-ref]
+apple/scripts/check-pluginkit-abi.sh
 ```
 
-Run it before merging any change under `apple/Plugins/TableProPluginKit/`. It builds the framework at your tree and at the base ref with one toolchain and diffs the two public interfaces, so a Swift version difference between machines can never fake a diff. The base ref defaults to `origin/main`; pass the merge base when reviewing a branch. Commit or stash first, since it refuses a dirty working tree.
+The full rules are in [plugin-system.md](https://github.com/TableProApp/TablePro/blob/main/.claude/rules/plugin-system.md).

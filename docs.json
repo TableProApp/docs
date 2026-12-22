@@ -50,7 +50,8 @@
             "pages": [
               "account/plans",
               "account/sign-in",
-              "account/sync"
+              "account/sync",
+              "account/recovery-key"
             ]
           },
           {
@@ -64,7 +65,9 @@
           {
             "group": "Privacy",
             "pages": [
-              "account/privacy"
+              "account/privacy",
+              "account/usage-data",
+              "account/files"
             ]
           },
           {
@@ -143,7 +146,11 @@
               "mac/filter",
               "mac/search",
               "mac/edit",
+              "mac/undo",
               "mac/values",
+              "mac/foreign-keys",
+              "mac/charts",
+              "mac/highlight",
               "mac/tabs",
               "mac/open-quickly",
               "mac/data-files"
@@ -153,6 +160,7 @@
             "group": "Write and run SQL",
             "pages": [
               "mac/query",
+              "mac/transactions",
               "mac/autocomplete",
               "mac/parameters",
               "mac/results",
@@ -167,8 +175,10 @@
             "group": "Change the schema",
             "pages": [
               "mac/change-table",
+              "mac/create-table",
               "mac/drop-table",
               "mac/views",
+              "mac/create-database",
               "mac/routines",
               "mac/er-diagram",
               "mac/join-builder"
@@ -177,10 +187,13 @@
           {
             "group": "Move data",
             "pages": [
+              "mac/move-data",
               "mac/export",
+              "mac/import",
               "mac/copy",
               "mac/backup",
-              "mac/compare"
+              "mac/compare",
+              "mac/test-rows"
             ]
           },
           {
@@ -198,6 +211,8 @@
             "group": "AI and automation",
             "pages": [
               "mac/ai",
+              "mac/ai-ask",
+              "mac/ai-access",
               "mac/ai-clients",
               "mac/ai-tools",
               "mac/command-line",
@@ -217,6 +232,7 @@
               "mac/settings",
               "mac/notifications",
               "mac/themes",
+              "mac/formatter",
               "mac/licenses"
             ]
           }
@@ -239,7 +255,20 @@
               "windows/connections",
               "windows/safe-mode",
               "windows/browse",
-              "windows/edit"
+              "windows/edit",
+              "windows/query",
+              "windows/change-table",
+              "windows/export",
+              "windows/terminal",
+              "windows/ai",
+              "windows/command-line"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "windows/keyboard-shortcuts",
+              "windows/settings"
             ]
           }
         ]
@@ -261,8 +290,12 @@
               "linux/connections",
               "linux/safe-mode",
               "linux/browse",
+              "linux/edit",
               "linux/query",
+              "linux/change-table",
+              "linux/export",
               "linux/terminal",
+              "linux/ai",
               "linux/command-line"
             ]
           },
@@ -270,6 +303,7 @@
             "group": "Reference",
             "pages": [
               "linux/keyboard-shortcuts",
+              "linux/settings",
               "linux/files"
             ]
           }
@@ -281,7 +315,19 @@
           {
             "group": "Get started",
             "pages": [
-              "ios/index"
+              "ios/index",
+              "ios/sync"
+            ]
+          },
+          {
+            "group": "Everyday work",
+            "pages": [
+              "ios/connections",
+              "ios/browse",
+              "ios/query",
+              "ios/export",
+              "ios/shortcuts",
+              "ios/security"
             ]
           }
         ]
@@ -300,9 +346,18 @@
             "group": "Reference",
             "pages": [
               "databases/connection-urls",
+              "databases/differences",
+              "databases/filter-operators",
               "databases/tls",
               "databases/ssh",
-              "databases/kerberos"
+              "databases/kerberos",
+              "databases/file-formats",
+              "databases/mongodb-shell",
+              "databases/mysql-old-servers",
+              "databases/redis-cluster",
+              "databases/oracle-types",
+              "databases/sqlite-extensions",
+              "databases/sql-server-scripts"
             ]
           },
           {
@@ -363,7 +418,8 @@
               "developers/index",
               "developers/url-scheme",
               "developers/applescript",
-              "developers/connection-import"
+              "developers/connection-import",
+              "developers/connection-file"
             ]
           },
           {

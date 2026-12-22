@@ -1,38 +1,36 @@
 ---
 title: Choose an interface
-description: Pick the surface for the job, find TablePro by bundle ID, and know what stays stable before you ship
+description: Open things in TablePro, read data from it, or add a database to it from your own code
 ---
 
 import StabilityMatrix from "/snippets/stability-matrix.mdx";
 
-What you need back decides the surface. Putting something on screen needs no setup at all; reading
-rows back needs AppleScript, Shortcuts or a token.
+Which one you need depends on whether you want something back.
 
 ## Pick a surface
 
-| Job | Surface | Data back | What the user approves |
-| --- | --- | --- | --- |
-| Open a saved connection, table or query | [`tablepro://` links](/developers/url-scheme) | No | The SQL of a query link, and a connection's pre-connect script |
-| Open a database nobody saved | [Database URLs](/databases/connection-urls), opened by bundle ID | No | **Connect to “host” from a Link?**, with **Always allow links to this server** for a database on this Mac |
-| Hand over a connection to keep | [Connection import](/developers/connection-import) | No | A review sheet before the connection is saved |
-| List connections or run a query from a script | [AppleScript](/developers/applescript) | Yes | Automation permission, once per sending app |
-| Run a query or add rows from a shortcut | [Shortcuts](/mac/apple-shortcuts) | Yes | None; the connection's **External Clients** level and Safe Mode apply |
-| Give an AI client or a long-running tool schema and rows | [MCP](/developers/mcp-protocol) | Yes | A token or the bundled bridge, then each connection on first use |
-| Get a token for your own extension | [Pairing](/developers/pairing) | A token | The pairing sheet |
-| Add a database engine or a file format | [A plugin](/developers/driver-plugin) | Runs inside the app | Trust in the developer who signed it |
+| You want to | Use | Gives data back |
+| --- | --- | --- |
+| Open a connection, a table or a query | [`tablepro://` links](/developers/url-scheme) | No |
+| Open a database that isn't saved | [Database URLs](/databases/connection-urls) | No |
+| Give someone a connection to keep | [Import links](/developers/connection-import) or a [`.tablepro` file](/developers/connection-file) | No |
+| Run a query in a shell script | The [`tablepro` command](/mac/command-line) | Yes |
+| Run a query from another Mac app | [AppleScript](/developers/applescript) | Yes |
+| Use TablePro in a shortcut | [Shortcuts](/mac/apple-shortcuts) | Yes |
+| Let an AI app or your own tool work with databases | [MCP](/developers/mcp-protocol) | Yes |
+| Get a token for your app without copy and paste | [Pairing](/developers/pairing) | A token |
+| Add a database or a file format | [A plugin](/developers/driver-plugin) | |
 
-A launcher needs two of these: AppleScript or MCP to list connections, and a
-`tablepro://connect/<uuid>` link to open one. On iPhone and iPad, an integration has
-[two connection links](/developers/url-scheme#on-iphone-and-ipad) and the
-[Shortcuts actions](/mac/apple-shortcuts).
+A launcher usually needs two: AppleScript or MCP to list the connections, and a link to open one.
+
+Links, AppleScript, MCP and plugins are for the Mac app. Linux has the [`tablepro` command](/linux/command-line) and [its own MCP tools](/developers/mcp-tools#tablepro-for-linux). iPhone and iPad have [two links](/developers/url-scheme#on-iphone-and-ipad) and Shortcuts.
 
 ## Find the app
 
-Look TablePro up by its bundle ID, `com.TablePro`, through Launch Services. A path check fails twice
-over: the app runs from `/Applications`, `~/Applications` or any other folder, and an unrelated app
-also installs itself as `/Applications/TablePro.app`.
+Look for the bundle ID `com.TablePro`. Don't look for a path. People keep the app in different folders, and another app is also called `TablePro.app`.
 
 <CodeGroup>
+
 ```swift Swift
 import AppKit
 
@@ -58,84 +56,45 @@ if (installed) {
   await open("tablepro://connect/9f1f0c3e-2e3d-4b14-9c3a-1d2f4ad1f6f1", "com.TablePro");
 }
 ```
+
 </CodeGroup>
 
-Check the version before relying on a newer surface: `CFBundleShortVersionString` in the bundle,
-or the `serverInfo` version once the MCP server answers.
+If you need something that's new, check `CFBundleShortVersionString` first.
 
-Read nothing the app writes to disk: not `~/Library/Application Support/TablePro`, not the
-`com.TablePro` preferences, not its Keychain items. None of them is under the contract,
-[Versioning](/developers/versioning#what-is-not-under-the-contract) names what to call instead, and
-the directory [refuses](/developers/listing-policy#rules) an integration that reads them.
+Don't read the files, settings or Keychain items TablePro saves. They can change with every version, and the [directory](/developers/listing-policy#rules) doesn't accept integrations that do it.
 
-## What stays stable
+## What your code may do
 
-<StabilityMatrix />
+People decide this for each connection, under **External Clients** in its **Safety** tab: **Blocked**, **Read Only** or **Read & Write**. It counts for MCP, AppleScript and Shortcuts. On top of that:
 
-[Versioning](/developers/versioning) has the rule for each surface and how a break is announced.
+- [Safe Mode](/mac/safe-mode) can ask before a change. TablePro always asks before something is deleted for good.
+- With MCP, your [token](/developers/tokens) has its own limits. The lower one of the two counts.
+- With MCP, a connection whose AI policy is **Never** is off limits.
+- With AppleScript, macOS asks once whether your app may control TablePro.
 
-## Security model
-
-The MCP server accepts local HTTP and Unix socket clients. Every request carries a token. A call is
-allowed only where the token's scope, the token's connection allowlist, and the connection's own
-**External Clients** level all permit it; the effective permission is the lowest of them.
-[Tokens](/developers/tokens) has the full model. On top of that, an AI policy of **Never** refuses
-the connection outright, and [Safe Mode](/mac/safe-mode) still holds destructive statements
-behind a confirmation.
-
-AppleScript has no token. macOS asks the sending app for Automation permission instead, and the
-connection's **External Clients** level and Safe Mode apply exactly as they do over MCP. The AI
-policy does not: it governs the assistant, not other apps.
-
-A database URL that matches no saved connection opens at **Off** unless it sets
-`safeModeLevel`: `1` asks before each write and `2` refuses writes. A URL that matches a saved
-connection runs at that connection's own level and ignores the parameter. A listed integration may
-lower Safe Mode, such as with `safeModeLevel=0`, only for local development databases, and its
-directory page says so.
-
-Each request lands in the activity log with the token behind it, and a statement is stored as a
-SHA-256 digest rather than as text. Open **Settings > AI** and click **View Activity** to
-read it.
+Every request shows up under **TablePro > MCP Activity…**, without the text of the query.
 
 ### What Read Only allows
 
-A statement from MCP, AppleScript or Shortcuts is
-[classified as a read or write](/mac/safe-mode#what-counts-as-a-read) before it reaches the driver.
-**Read Only** refuses anything classified as a write. A token or connection with write access does
-not turn an approved read into a write: the driver receives it as read-only.
+TablePro looks at each statement before it runs, and refuses it if it isn't [clearly a read](/mac/safe-mode#what-counts-as-a-read). Where the database has a read-only mode, it uses that too. If you need to be sure, connect with a database user that can only read.
 
-The driver uses the engine's read-only mode where supported. Some engines still allow session or
-temporary-object changes; others depend on command checks and the database login's privileges.
-The note under **External Clients** on the connection editor's **Safety** tab describes that engine's limit. Use a
-login that can only read when that limit matters. Update the driver in **Settings > Plugins**
-to get its current enforcement.
+Such a read fails while the connection has a transaction open. Commit it or roll it back first.
 
-A read that needs its own read-only transaction fails while the session has a transaction open.
-Commit or roll it back in the app, then retry.
+### What's never allowed
 
-These requests fail at every external access level, including **Read & Write**:
+These are refused even with **Read & Write**:
 
-- More than one statement, or an unfinished block. Send one statement per call. SQL Server scripts
-  are the exception: they run in batches at `GO` lines.
-- File access or server-side code, including `COPY`, `ATTACH`, `LOAD`, `VACUUM INTO`, DuckDB's
-  `read_csv`, ClickHouse's `file`, `url` and `s3`, and T-SQL string execution.
-- MotherDuck's `md_` functions, `get_md_token()`, and `PRAGMA print_md_token` with its other sign-in pragmas, on a DuckDB connection. They read the access token or act on the MotherDuck account.
-- Non-built-in function calls on a connection that loads SQLite extensions. Run those in the app.
-- Private requests built for the app's grid. Send the database statement instead.
+- More than one statement in a call. Only SQL Server takes a whole script.
+- Reading and writing files, or running code on the server, such as `COPY`, `ATTACH`, `LOAD`, `VACUUM INTO`, `read_csv` in DuckDB, `file`, `url` and `s3` in ClickHouse, or `EXEC` with a string in T-SQL.
+- Functions that show MotherDuck's access token.
+- Functions that aren't built in, on a SQLite connection that loads extensions.
 
-The AI assistant follows the same statement rules. Its access comes from the connection's AI
-policy and Safe Mode, rather than **External Clients**. See
-[Tool calling](/mac/ai#tool-calling).
+## What stays the same
 
-A write goes through Safe Mode with its connection, database, schema and parameter values fixed.
-Only the approved statements run in that scope. Destructive statements always need approval,
-including `DROP`, `TRUNCATE`, `ALTER … DROP`, and `DELETE` without `WHERE`.
-MCP and the assistant route them through `confirm_destructive_operation`.
+<StabilityMatrix />
 
-## Publish it
+[Versioning](/developers/versioning) has the details.
 
-Listed integrations appear at [tablepro.app/integrations](https://tablepro.app/integrations), and
-each one is a folder in [TableProApp/integrations](https://github.com/TableProApp/integrations).
-[Submit to the directory](/developers/submit) walks through the pull request, the
-[listing policy](/developers/listing-policy) is what review holds the entry to, and
-[Review process](/developers/listing-policy) covers the time from pull request to listing.
+## Show it to others
+
+[tablepro.app/integrations](https://tablepro.app/integrations) lists what people have built. [Add yours](/developers/submit) with a pull request.

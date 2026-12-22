@@ -1,16 +1,9 @@
 ---
 title: Pairing
-description: One-click flow that issues a scoped MCP token to an extension through a PKCE-style code exchange
+description: Let people connect your app to TablePro with one click
 ---
 
-Four steps: generate a verifier, open a deep link, catch the one-time code, trade it for a token over
-localhost. TablePro releases the token only to the caller that can produce the verifier, so an app
-that intercepts the redirect holds a code it cannot spend.
-
-Nothing about this is Raycast-specific. Any client that can receive a callback, through its own URL
-scheme or a loopback HTTP listener, can pair.
-
-## Sequence
+Your app opens a link, the person approves it in TablePro, and your app gets a token. Nobody has to copy anything. It works for any app that can open a link and receive one, either with its own URL scheme or a small web server on the same Mac.
 
 ```mermaid
 sequenceDiagram
@@ -33,16 +26,7 @@ sequenceDiagram
     E->>E: store token in the Keychain
 ```
 
-The name in the heading is whatever `client` asked to be called, so read the line under it: it names
-the address the code is delivered to. Approve only when that address belongs to the app you started
-the pairing from.
-
-<Frame caption="Scope, connections and expiry are all editable before Approve">
-  <img className="block dark:hidden" src="/images/mcp-pairing-approval-sheet.png" alt="Approval sheet headed Allow Raycast to access TablePro, with the delivery address, a permissions picker, a connection list and an expiry picker" />
-  <img className="hidden dark:block" src="/images/mcp-pairing-approval-sheet-dark.png" alt="Approval sheet headed Allow Raycast to access TablePro, with the delivery address, a permissions picker, a connection list and an expiry picker" />
-</Frame>
-
-## The whole client, in one file
+## An example
 
 ```ts
 import { randomBytes, createHash } from "node:crypto";
@@ -88,135 +72,66 @@ export async function exchange(callback: URL, port = 23508): Promise<string> {
 }
 ```
 
-Three constraints decide whether TablePro accepts the request at all:
+- The **verifier** has 43 to 128 characters: letters, digits, `-`, `.`, `_` and `~`.
+- The **challenge** is its SHA-256 in base64url, always 43 characters.
+- The **redirect** has to be `http://127.0.0.1`, `localhost` or `::1`, or a URL scheme of an app that's installed. Schemes of browsers, databases and network protocols aren't allowed.
 
-- The **verifier** is 43 to 128 characters from `A-Z a-z 0-9 - . _ ~`. 32 random bytes in base64url
-  is 43.
-- The **challenge** is its base64url SHA-256, so exactly 43 base64url characters.
-- The **redirect** is a loopback `http` or `https` URL (`127.0.0.1`, `localhost`, `::1`), or a
-  private-use scheme an installed app has registered. Anything else is refused with *"The redirect
-  address is not a local callback, so pairing was refused."* That covers a redirect carrying
-  credentials, `tablepro://` and the database URL schemes TablePro opens, a scheme a web browser
-  handles (such as `google-chrome:`), and network schemes whose handler fetches from the host they
-  name, such as `smb://`, `ssh://` and `webcal://`.
+All parameters are on [URL scheme](/developers/url-scheme#pair-your-app).
 
-The exchange endpoint takes no bearer token: the single-use code plus the verifier is the credential.
-The public HTTP routes are `/v1/integrations/exchange` and `/mcp`; both accept `POST` only.
-The bundled command also uses a [private revocation route](#revoking-a-token).
+## What people see
+
+<Frame caption="What people see when your app asks">
+  <img className="block dark:hidden" src="/images/mcp-pairing-approval-sheet.png" alt="The approval window with the app's name, its address, the permission and the connections" />
+  <img className="hidden dark:block" src="/images/mcp-pairing-approval-sheet-dark.png" alt="The approval window with the app's name, its address, the permission and the connections" />
+</Frame>
+
+They see your app's name and where the token goes, and choose the permission, the connections and how long it lasts. They have 5 minutes. If they don't click **Approve** themselves, it's a no: Return and Escape both choose **Deny**.
 
 ## Response modes
 
-`response_mode` decides how the answer reaches `redirect`. Send `query`. Use `context` when your host
-passes an extension a single launch parameter named `context`, as Raycast does.
+Send `response_mode=query`. Only use `context` if your host passes everything in one parameter with that name, as Raycast does.
 
-| `response_mode` | Approve | Deny |
-|-----------------|---------|------|
+| `response_mode` | Approved | Denied |
+|---|---|---|
 | `query` | `?code=<uuid>&state=<state>` | `?error=access_denied&error_description=user_denied&state=<state>` |
 | `context` | `?context={"code":"<uuid>","state":"<state>"}` | `?context={"error":"access_denied","error_description":"user_denied","state":"<state>"}` |
-| absent (deprecated) | `?context={"code":"<uuid>"}` for `raycast://`, `?code=<uuid>` for any other scheme | `error=denied` and `error_description=user_denied`, wrapped the same way |
 
-When the user approves and TablePro then cannot issue the token, the redirect carries
-`error=server_error` and `error_description=token_not_issued`, with `state`, in the same shape as a
-deny for the request's mode. Treat it as a failure to retry, not as a refusal.
+If you get `error=server_error`, the person said yes, but the token couldn't be saved. Try again.
 
-The `context` value is JSON with sorted keys, percent-encoded like any other query value. Any other
-`response_mode` drops the link: no sheet opens and nothing reaches `redirect`. Query items already on
-`redirect` stay as they were, with these appended after them.
+<Warning>
+Links without `response_mode` still work, but won't forever. They return `context` for `raycast://` and `query` for everything else, with the error `denied`.
+</Warning>
 
-### State
-
-`state` is optional and opaque: up to 1,024 UTF-8 bytes, returned unchanged on approve and on deny,
-in every mode. A longer one drops the link the same way. Send a fresh random value with each request
-and drop any callback whose `state` does not match the request you started.
-
-### Deprecated: no `response_mode`
-
-A link without `response_mode` still gets the delivery in the last row of the table, and is
-deprecated. A later release will read a missing `response_mode` as `query`, so send it explicitly.
-[Versioning](/developers/versioning) has the policy.
+`state` can be up to 1,024 bytes. Send something random each time, and ignore an answer with a different one.
 
 ## Scopes
 
-`scopes` holds one permission level (`readOnly`, `readWrite` or `fullAccess`) plus, for a launcher,
-`connections:display`, separated by spaces or commas. Unknown entries are skipped. When the list
-names more than one level, the sheet starts at the lowest.
+In `scopes`, ask for `readOnly`, `readWrite` or `fullAccess`. If you leave it out, it's `readOnly`.
 
-`connections:display` lets the token call [`list_connections`](/developers/mcp-tools#listing-for-display)
-with `purpose: "display"`, which adds connections hidden from AI and each connection's user name. Ask
-for it only to show the user their connections, never to feed a model. The sheet offers it only while
-**Allow apps to list connections hidden from AI** is on under **Access** in **Settings > AI**, and its checkbox
-starts off. Otherwise the token is issued without it.
+To show people their list of connections, also ask for `connections:display`. With it, [`list_connections`](/developers/mcp-tools#list-connections-for-a-launcher) also returns connections that are hidden from AI. Never give that list to a model. People have to turn this on in **Settings > AI** and tick it for your app.
 
-The exchange response names what was granted:
+The answer says what you really got:
 
 ```json inline
 { "token": "tp_…", "scope": "connections:display resources:read tools:read" }
 ```
 
-`scope` lists every granted scope, sorted and space separated. Read it instead of assuming the
-request went through: the user can lower the permission level or leave the checkbox off.
-
-## What the user approves
-
-The sheet names the client and counts down the five minutes the request is good for, dimming
-**Approve** when it runs out. Three controls sit under that: **Permissions** (starting at what
-the link asked for, movable in either direction), **Connections** (**All**, or **Selected** with a
-searchable checklist and **Select All** and **Select None**), and **Expires** (**Never**, 1, 7, 30, 60
-or 90 days, or **Custom** with a date). A link that asks for `connections:display` adds
-**List connections hidden from AI**, off until the user ticks it. The link's parameters are a
-request, not a grant. **Deny** is the default button: Return and Escape both deny, and **Approve**
-takes a click. The sheet does not take focus from another app; TablePro's Dock icon bounces instead.
-
-Approving mints the token, holds the plaintext against a one-time code for 5 minutes, and opens the
-redirect. Pairing again creates a separate token. Retire an old token through
-[revocation](#revoking-a-token) once the client uses its replacement.
-
-## Revoking a token
-
-Revoke a client's token in **Settings > AI > Tokens**. For the bundled macOS command,
-use [`tablepro unpair`](/mac/command-line#status-and-pairing).
-
-The command sends `POST /v1/integrations/revoke` over the private Unix socket, with a form-encoded
-`token` field. The route does not exist on the TCP listener and is outside the
-[stability contract](/developers/versioning#what-is-not-under-the-contract). Do not use it as a
-public client API.
-
-A successful response is `200 {}`, including for an unknown or already revoked token. A `503`
-means revocation was not saved: the token remains valid. The server refuses the stdio bridge
-credential with `400 unsupported_token_type`.
-
-## Security properties
-
-| Property | How |
-|----------|-----|
-| The token is never in a URL | It travels over localhost HTTP; the deep link carries only a code. |
-| Intercepting the redirect is useless | The code cannot be exchanged without the verifier. |
-| A code is single-use | Success, a failed verification, or 5 minutes deletes it. |
-| The plaintext token is not persisted | Only a salted SHA-256 hash is saved, in the login keychain. |
-
 ## Errors
 
-With **MCP server** off, the pair link stops before the approval sheet with an alert that
-names **Settings > AI**. No redirect is opened, so the extension sees no answer.
+If the MCP server is off, TablePro says so and your app hears nothing. If something else is wrong with the request, people see **Couldn't Pair**.
 
-Approving can still fail before the client gets a code, such as when the token cannot be saved to the
-Keychain. TablePro shows **Pairing Failed** with the reason and opens the redirect with the
-[`server_error` answer](#response-modes). Start a new pair request once the cause is fixed. The bundled
-`tablepro pair` reports this as a failure and exits 1; see
-[Status and pairing](/mac/command-line#status-and-pairing).
+When you exchange the code:
 
-A failed verification burns the code, so retrying with a guessed verifier is not an option: start a
-new pair request.
-
-| Code | Meaning |
+| Status | What it means |
 |------|---------|
-| `400` | Malformed body, a missing `code` or `code_verifier`, a field over 1,024 bytes, or a verifier that is not 43 to 128 unreserved characters. |
-| `403 Challenge mismatch` | The verifier does not hash to the stored challenge. |
-| `404 Pairing code not found` | The code never existed, or was already exchanged. |
-| `410 Pairing code expired` | The pending exchange is older than 5 minutes. |
-| `429 Too Many Requests` | Five failed exchanges from this address within 5 minutes. Locked out for 15, with `Retry-After` on the response. |
+| `400` | Something's missing or has the wrong form |
+| `403 Challenge mismatch` | The verifier doesn't belong to the challenge |
+| `404 Pairing code not found` | The code was used already, or never existed |
+| `410 Pairing code expired` | It's older than 5 minutes |
+| `429 Too Many Requests` | Five wrong tries in 5 minutes. Wait as long as `Retry-After` says, up to 15 minutes |
 
-Every failed exchange lands in the activity log under the `auth` category with outcome `denied`.
+A code works once, even if the verifier was wrong. Start again to get a new one. If you see "Too many pending pairing codes", 50 are waiting already.
 
-Clicking **Deny** opens the redirect with the deny response for the request's
-[mode](#response-modes).
+## Revoke a token
+
+People do this in [**Settings > AI > Tokens**](/developers/tokens#revoke-a-token). Your app can't revoke its own.

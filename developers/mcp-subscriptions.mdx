@@ -1,11 +1,9 @@
 ---
 title: Subscriptions
-description: subscriptions/listen, the notification filter TablePro honors, and what it deliberately does not send
+description: Get told when a connection opens or its tables change
 ---
 
-Hold one POST open and TablePro streams every notification you asked for down it until you hang up. `subscriptions/listen` replaces `resources/subscribe` and the old `GET` stream, and it is modern-era only: a legacy client gets `-32601`.
-
-## Opening a subscription
+Send `subscriptions/listen` and keep the request open. TablePro sends you messages on it until you close it. This needs the [newest protocol version](/developers/mcp-protocol#protocol-versions).
 
 ```json
 {
@@ -25,13 +23,11 @@ Hold one POST open and TablePro streams every notification you asked for down it
 }
 ```
 
-`params.notifications` is required and must be an object. Send `Mcp-Method: subscriptions/listen` like any other request.
+The request's `id` is also the ID of the subscription. It's in every message, so you can have several.
 
-The request id is the subscription id, so it must not be null. Every notification on this stream carries it in `_meta.io.modelcontextprotocol/subscriptionId`, which is how a client with several subscriptions open tells them apart.
+## Check what you get
 
-## The acknowledgment
-
-Before anything else, the server answers with what it will actually send:
+The first message says what TablePro will send you:
 
 ```json
 {
@@ -44,34 +40,21 @@ Before anything else, the server answers with what it will actually send:
 }
 ```
 
-Compare it against what you asked for. Anything missing will never arrive.
+If something you asked for isn't there, it never comes. You don't get an error.
 
-## What TablePro honors
+| You ask for | You get it |
+|---|---|
+| `resourcesListChanged` | Yes |
+| `resourceSubscriptions` | Yes, for addresses such as `tablepro://connections/{id}/schema` |
+| `toolsListChanged`, `promptsListChanged` | No. These lists never change |
 
-| Filter field | Honored | Notes |
-|--------------|:--------:|-------|
-| `resourcesListChanged` | yes | Fires when the set of connected connections this token can see changes. |
-| `resourceSubscriptions` | yes | Only `tablepro://connections/{id}/schema` URIs. |
-| `toolsListChanged` | no | Both lists are fixed, and `server/discover` reports `listChanged: false` for each. |
-| `promptsListChanged` | no | Same. |
+For a schema, the connection has to be one your token can use, and you need `resources:read`.
 
-Every URI in `resourceSubscriptions` is checked twice. It has to parse as a connection schema URI, and its connection has to be inside the token's allowlist. Anything else is dropped silently, so the acknowledgment is the only place you find out. A token without `resources:read` gets an empty filter back, whatever it asked for.
+## Messages
 
-The URI you get back is canonical, so one that differs only in case or percent-encoding comes back normalized.
+The answer is `text/event-stream`. Each message is a line that starts with `data: `. Every 15 seconds there's a line that starts with `:`, which you can skip. If a message has your request's `id`, it's the last one.
 
-## Reading the stream
-
-The response switches to `text/event-stream` at the acknowledgment and stays open. Frames carry no event name, so each one is `data: ` plus a JSON line, terminated by a blank line. A line starting with `:` is the keepalive TablePro sends every 15 seconds to stop an intermediary timing the connection out; skip it.
-
-Tell the two kinds of frame apart by the envelope. A frame with an `id` equal to your request id is the final JSON-RPC response and the stream is over. A frame with a `method` and no `id` is a notification.
-
-## The notifications
-
-### `notifications/resources/list_changed`
-
-Sent when the set of connections visible to this token changes: one connects, one disconnects, one is blocked for external clients, or its AI policy changes to **Never**.
-
-TablePro compares the visible set against the last one it sent you, so a change that does not move your set produces no notification. A connection you cannot see connecting is not your event.
+### A connection opened or closed
 
 ```json
 {
@@ -81,9 +64,9 @@ TablePro compares the visible set against the last one it sent you, so a change 
 }
 ```
 
-### `notifications/resources/updated`
+You also get this when one is blocked or its AI policy changes to **Never**. You only hear about connections your token can see. You don't hear about it when someone switches to another project, so read the list again from time to time.
 
-Sent when a subscribed connection's schema changes, carrying the URI:
+### The tables changed
 
 ```json
 {
@@ -96,14 +79,10 @@ Sent when a subscribed connection's schema changes, carrying the URI:
 }
 ```
 
-It fires on a completed schema load, not on the start of one, so a refresh in flight and a schema that has never loaded both produce nothing. Re-read `tablepro://connections/{id}/schema` when it arrives.
+Read the schema again. This comes after TablePro has loaded the tables. While a connection is closed or blocked, nothing comes, even if you subscribed to it.
 
-## Closing
+## Stop
 
-The subscription ends when the client closes the connection, cancels the request with `notifications/cancelled`, or the server stops. The final JSON-RPC response is an empty result carrying the subscription id in `_meta`.
+Close the connection or send `notifications/cancelled`. There's no time limit, and it doesn't count as one of your 8 requests at the same time.
 
-There is no deadline on `subscriptions/listen`. It is the one method exempt from the 330-second handler timeout and from the per-caller concurrency limit. The server checks every open subscription for a dropped connection every 15 seconds and closes the ones that went away, so a client that dies without closing does not leak.
-
-## Progress is not a subscription
-
-Progress notifications for a running request travel on that request's own response stream, not here. See [Progress](/developers/mcp-protocol#progress). Do not open a subscription expecting to receive them.
+[Progress](/developers/mcp-protocol#progress) of a query comes with that query's own answer, not here.

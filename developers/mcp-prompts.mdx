@@ -1,15 +1,34 @@
 ---
 title: Prompts
-description: The eight prompts TablePro renders from a live schema, and how completion/complete fills their arguments
+description: Use TablePro's eight ready-made prompts, and complete names while someone types
 ---
 
-import MCPGates from "/snippets/mcp-gates.mdx";
+A prompt from TablePro already has the real columns, indexes and DDL in it, so the model doesn't have to guess.
 
-Picking `explain_table` from your client's prompt menu makes TablePro read the table first. So the model gets its real columns, indexes and DDL rather than a template asking it to guess. Rendering happens on the server, inside `prompts/get`.
+| Prompt | Arguments, optional ones in brackets | What the model gets and what it should do |
+|--------|-----------|------------------------------|
+| `explain_schema` | `connection` (`database`, `schema`, `audience`) | The names of up to 200 tables and the 8 largest in full. Gives a tour of the database |
+| `explain_table` | `connection`, `table` (`database`, `schema`, `audience`) | One table with its columns, keys, indexes and DDL. Explains it and suggests three queries |
+| `data_quality_audit` | `connection`, `table` (`database`, `schema`) | One table. Writes queries that check its data, the fastest first |
+| `question_to_sql` | `connection`, `question` (`tables`, `database`, `schema`) | The names of up to 150 tables and up to 6 in full. Writes a query with a `LIMIT` |
+| `review_query` | `connection`, `query` (`explain_plan`, `database`, `schema`) | Your query and up to 12 tables in it. Checks whether it's correct, fast and safe |
+| `propose_indexes` | `connection`, `query` (`explain_plan`, `database`, `schema`) | The same, with the indexes there are. Suggests new ones, and ones you can remove |
+| `write_migration` | `connection`, `change` (`table`, `database`, `schema`) | The table's DDL, if you name one, and the Safe Mode level. Writes the migration, a way back and a query to check it |
+| `summarize_query_history` | `connection` (`period`, `limit`) | The queries that were run. Sums up what they were for, and points out changes, errors and slow ones |
 
-## Listing and getting
+These work the same in every prompt. `summarize_query_history` only takes the connection:
 
-`prompts/list` returns the catalog with each prompt's arguments. `prompts/get` renders one:
+| Argument | What it is |
+|---|---|
+| `connection` | The connection's name or ID. Always required. Use the ID if two have the same name |
+| `database`, `schema` | If you leave them out, it's the current one |
+
+- `audience` is `newcomer`, `analyst` or `engineer`.
+- `period` is `today`, `this_week`, `this_month` or `all`. `limit` is 1 to 500, normally 50.
+- `tables` is a list with commas. The first 6 are used.
+- A long `query` or `explain_plan` is cut after 8,000 characters.
+
+## Get a prompt
 
 ```json
 {
@@ -22,45 +41,9 @@ Picking `explain_table` from your client's prompt menu makes TablePro read the t
 }
 ```
 
-The result is a `description` and one user message. Argument values must be scalars: a number or a boolean is read as its text, an array or object is rejected. An argument the prompt does not declare is rejected with `-32602`, as is a missing required one.
+Values can be text, numbers or booleans. An argument the prompt doesn't have gives `-32602`. You need `resources:read`, and the [rules for connections](/developers/mcp-tools#who-can-use-which-connection) apply.
 
-<MCPGates what="render" />
-
-The read is recorded in the activity log.
-
-## Shared arguments
-
-Most prompts take these:
-
-| Argument | Required | Meaning |
-|----------|:--------:|---------|
-| `connection` | yes | Connection name or UUID. Name matching is case-insensitive and exact, and two connections sharing a name are ambiguous, so pass the UUID there. |
-| `database` | no | Database to read. The connection's current one when omitted. |
-| `schema` | no | Schema to read. The connection's current one when omitted. |
-| `table` | varies | Table name. Required where the prompt is about one table. |
-
-## The catalog
-
-Required arguments come first; optional ones follow in parentheses.
-
-| Prompt | Arguments | What it renders and asks for |
-|--------|-----------|------------------------------|
-| `explain_schema` | `connection` (`database`, `schema`, `audience`) | An inventory of up to 200 tables with row counts, then full structure for the 8 largest. Asks for a guided tour of the schema. |
-| `explain_table` | `connection`, `table` (`database`, `schema`, `audience`) | One table's columns, keys, indexes and DDL, explained to someone who has never used it, ending in three queries worth running. |
-| `data_quality_audit` | `connection`, `table` (`database`, `schema`) | One table's structure, turned into a checklist of runnable data quality queries ordered cheapest first. |
-| `question_to_sql` | `connection`, `question` (`tables`, `database`, `schema`) | An inventory of up to 150 tables plus full structure for up to 6, and rules that forbid inventing columns and require a `LIMIT`. |
-| `review_query` | `connection`, `query` (`explain_plan`, `database`, `schema`) | Your query, your plan if you pass one, and the structure of up to 12 tables the SQL names, in query order, with the ones not found or not readable listed. Reviews correctness, then cost, then risk. |
-| `propose_indexes` | `connection`, `query` (`explain_plan`, `database`, `schema`) | The same tables with the indexes they already have, including each index's predicate and whether it is valid. Asks for ranked `CREATE INDEX` statements and any index the query makes redundant. |
-| `write_migration` | `connection`, `change` (`table`, `database`, `schema`) | Current structure with DDL when a table is named, plus the connection's Safe Mode level. Asks for the migration, the rollback and a verifying query. |
-| `summarize_query_history` | `connection` (`period`, `limit`) | The recorded history for that connection, summarized by intent, with every write, every failure and the slowest statements called out. |
-
-`audience` is `newcomer` (default), `analyst` or `engineer`. `period` is `today`, `this_week` (default), `this_month` or `all`, and `limit` runs 1 to 500, default 50. `tables` on `question_to_sql` is comma-separated. The prompt carries the columns of at most 6 tables: the first 6 you name, or the first 6 by name when `tables` is omitted. When that leaves tables out, the prompt says how many it covers and tells the model to call `describe_table` for the rest.
-
-Statement text is truncated at 8,000 characters where `review_query` and `propose_indexes` echo your `query` and `explain_plan`, and at 600 characters per row in the `summarize_query_history` table.
-
-## What comes back
-
-One user message, as Markdown. `explain_table` renders this shape:
+You get one message in Markdown, for example:
 
 ````markdown
 Explain the table `orders` on a live PostgreSQL database.
@@ -94,7 +77,7 @@ Cover, in this order:
 
 ## Completions
 
-`completion/complete` resolves a prompt argument or a resource-template variable against the live schema. It needs `resources:read`.
+`completion/complete` finishes names while someone types, in prompts and in the addresses of [resources](/developers/mcp-resources).
 
 ```json
 {
@@ -112,10 +95,6 @@ Cover, in this order:
 { "completion": { "values": ["orders", "order_items"], "total": 2, "hasMore": false } }
 ```
 
-`ref` is either `{ "type": "ref/prompt", "name": ... }` or `{ "type": "ref/resource", "uri": ... }`. An unknown prompt or an unrecognized template is `-32602`.
-
-### What resolves
-
 | Argument or variable | Resolves to |
 |----------------------|-------------|
 | `connection` | Connection names, falling back to UUIDs when two connections share a name |
@@ -128,18 +107,12 @@ Cover, in this order:
 | `date_filter` | `today`, `thisWeek`, `thisMonth` |
 | `row_counts` | `true`, `false` |
 
-Anything else returns an empty list rather than an error.
+For databases, schemas and tables, say which connection you mean in `context.arguments`, as `connection`, `connection_id` or `id`. For a resource, TablePro takes it from the address.
 
-### Context matters
+You get at most 100 values. Names that start with the text come first. `total` says how many there are, and tables are read again after 15 seconds.
 
-`database`, `schema` and `table` need to know which connection to read. Pass it in `context.arguments` under `connection`, `connection_id`, or `id`. Without one, the result is empty.
+### The list is empty
 
-They also need that connection approved for this client, and completion never asks. It reads the connection once the user has allowed this client at **Ask Once for Each Connection**, under **Never Ask**, or on a connection whose AI policy is **Always Allow**. Otherwise the result is empty. A forgotten or revoked approval applies from the next request.
-
-For a `ref/resource` completion TablePro fills the context from the URI itself, so completing `table` in `tablepro://connections/{id}/tables/{table}` already knows the connection, and the `database` and `schema` query parameters if the URI carries them. Anything you pass in `context.arguments` wins.
-
-### Matching and limits
-
-Values whose name starts with what you typed come first, then values that merely contain it, each group sorted naturally, case ignored. Fixed value lists such as `audience` keep their declared order instead. Completing `connection` with a value that matches no name falls back to matching UUIDs, so pasting an id into a field that normally takes a name still works.
-
-At most 100 values come back; `total` counts the matches before that cap and `hasMore` says whether it applied. Schema reads are cached for 15 seconds per token and per scope, so typing a table name does not hit the database on every keystroke. The connection list is read on every request, so a connection set to **Never** or **Blocked** stops completing at once.
+- The connection isn't open. Completions never open it.
+- Your app hasn't been allowed to use it yet. Completions don't ask. Call a tool first, so the person can say yes.
+- You didn't say which connection.

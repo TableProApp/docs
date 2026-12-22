@@ -1,30 +1,20 @@
 ---
 title: Build TablePro
-description: Build TablePro from source, contribute a change, or write a database driver plugin
+description: Build the apps from source and send us a change
 ---
 
-Choose the source guide for the platform you want to work on:
+Everything is in [TableProApp/TablePro](https://github.com/TableProApp/TablePro). Start with the guide for your platform:
 
-| Platform | Start here | Covers |
-|---|---|---|
-| macOS and iOS | [Apple contributing guide](https://github.com/TableProApp/TablePro/blob/main/apple/CONTRIBUTING.md) | Setup, builds, tests, code style, and translation |
-| Linux | [Linux contributing guide](https://github.com/TableProApp/TablePro/blob/main/linux/CONTRIBUTING.md) | Development workflow, checks, and pull requests |
-| Windows, in development | [Windows source](https://github.com/TableProApp/TablePro/tree/main/windows) | App, interop library, tests, and build instructions |
+| | |
+|---|---|
+| Mac, iPhone and iPad | [apple/CONTRIBUTING.md](https://github.com/TableProApp/TablePro/blob/main/apple/CONTRIBUTING.md) |
+| Linux | [linux/CONTRIBUTING.md](https://github.com/TableProApp/TablePro/blob/main/linux/CONTRIBUTING.md) |
+| Windows | [windows/](https://github.com/TableProApp/TablePro/tree/main/windows) |
 
-Read the repository's [AGENTS.md](https://github.com/TableProApp/TablePro/blob/main/AGENTS.md) and the platform's own rules before making a change. For Mac releases, follow [apple/RELEASING.md](https://github.com/TableProApp/TablePro/blob/main/apple/RELEASING.md).
+If you use a coding agent, it should read [AGENTS.md](https://github.com/TableProApp/TablePro/blob/main/AGENTS.md) first.
 
-These pages live in [TableProApp/docs](https://github.com/TableProApp/docs). A docs change that goes with an app change is a pull request there.
+To add a database or file format to the Mac app, see [Write a driver plugin](/developers/driver-plugin).
 
-## macOS plugins
+## Change these docs
 
-<Columns cols={3}>
-  <Card title="Plugin Development" icon="puzzle-piece" href="/developers/driver-plugin">
-    Write a driver plugin against TableProPluginKit.
-  </Card>
-  <Card title="Testing a Custom Plugin" icon="flask" href="/developers/test-plugin">
-    Load a locally built plugin in a debug build.
-  </Card>
-  <Card title="Plugin Registry" icon="box" href="/developers/driver-plugin">
-    Publish and distribute database driver plugins.
-  </Card>
-</Columns>
+They're in [TableProApp/docs](https://github.com/TableProApp/docs). To fix something on a page, click **Suggest edits** at the bottom. If you change something in an app that people see, change the docs in a second pull request.
