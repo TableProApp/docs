@@ -5,12 +5,14 @@ description: List connections, run queries and read the grid from a script
 
 ```applescript
 tell application "TablePro"
-  set result to run query "SELECT id, email FROM users LIMIT 5" in connection "Production"
-  columns of result --> {"id", "email"}
-  row count of result --> 5
-  values of item 1 of rows of result --> {"1", "ada@example.com"}
+  set people to run query "SELECT id, email FROM users LIMIT 5" in connection "Production"
+  columns of people --> {"id", "email"}
+  row count of people --> 5
+  values of item 1 of rows of people --> {"1", "ada@example.com"}
 end tell
 ```
+
+Don't name the variable `result`. AppleScript uses that name itself and overwrites it after every line.
 
 The first time, macOS asks whether your app may control TablePro. You can take that back in **System Settings > Privacy & Security > Automation**.
 
@@ -24,7 +26,7 @@ This depends on **External Clients** in the connection's **Safety** tab:
 |---|---|
 | **Blocked** | Nothing. It can't even see the connection |
 | **Read Only** | Read. This is the default |
-| **Read & Write** | Also change rows |
+| **Read & Write** | Also change rows and tables. TablePro asks before a `DROP` |
 
 [Safe Mode](/mac/safe-mode) counts too, and TablePro always asks before something is deleted for good. Some statements are [never allowed](/developers#never-allowed).
 
@@ -70,12 +72,11 @@ Put `results` into a variable before you count it, as here. `count of results of
 
 ```applescript
 tell application "TablePro"
-  set t to open table "orders" in connection "Production" schema "public"
-  row count of current result of t
+  open table "orders" in connection "Production" schema "public"
 end tell
 ```
 
-If the table doesn't open within 8 seconds, this fails.
+If the table doesn't open within 8 seconds, this fails. It's done when the tab is there, which can be before the rows are. To work with rows, use `run query`.
 
 ```applescript
 tell application "TablePro"

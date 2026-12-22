@@ -23,7 +23,7 @@ Send `subscriptions/listen` and keep the request open. TablePro sends you messag
 }
 ```
 
-The request's `id` is also the ID of the subscription. It's in every message, so you can have several.
+The request's `id` is also the ID of the subscription. It's in every message, so you can have several. Use a random one, such as a UUID. If another app uses the same ID, it takes over yours.
 
 ## Check what you get
 
@@ -64,7 +64,7 @@ The answer is `text/event-stream`. Each message is a line that starts with `data
 }
 ```
 
-You also get this when one is blocked or its AI policy changes to **Never**. You only hear about connections your token can see. You don't hear about it when someone switches to another project, so read the list again from time to time.
+If a connection is blocked or its AI policy changes to **Never**, that counts right away, but you only hear about it the next time a connection opens or closes. You only hear about connections your token can see. You don't hear about it when someone switches to another project, so read the list again from time to time.
 
 ### The tables changed
 

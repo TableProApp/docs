@@ -23,7 +23,7 @@ Which one you need depends on whether you want something back.
 
 A launcher usually needs two: AppleScript or MCP to list the connections, and a link to open one.
 
-Links, AppleScript, MCP and plugins are for the Mac app. Linux has the [`tablepro` command](/linux/command-line) and [its own MCP tools](/developers/mcp-tools#tablepro-for-linux). iPhone and iPad have [two links](/developers/url-scheme#on-iphone-and-ipad) and Shortcuts.
+AppleScript, plugins and most links are for the Mac app. Windows and Linux have the `tablepro` command ([Windows](/windows/command-line), [Linux](/linux/command-line)) and [their own MCP tools](/developers/mcp-tools#tablepro-for-windows-and-linux). Windows also opens links to a connection, a table or a query. iPhone and iPad have [two links](/developers/url-scheme#on-iphone-and-ipad) and Shortcuts.
 
 ## Find the app
 
@@ -72,7 +72,7 @@ People decide this for each connection, under **External Clients** in its **Safe
 - With MCP, a connection whose AI policy is **Never** is off limits.
 - With AppleScript, macOS asks once whether your app may control TablePro.
 
-Every request shows up under **TablePro > MCP Activity…**, without the text of the query.
+Every MCP request shows up under **TablePro > MCP Activity…**, without the text of the query. Queries from AppleScript and Shortcuts are in the query history, with their text. So are the ones from MCP, unless you turn that off.
 
 ### What Read Only allows
 

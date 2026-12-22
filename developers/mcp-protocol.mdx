@@ -7,7 +7,7 @@ Most apps connect with `tablepro-mcp`, which does all of this for you. [Connect 
 
 ## Your first request
 
-[Create a token](/developers/tokens#create-a-token), then:
+In **Settings > AI**, turn on **MCP server**. [Create a token](/developers/tokens#create-a-token), then:
 
 ```bash
 curl -sS http://127.0.0.1:23508/mcp \
@@ -55,7 +55,7 @@ POST http://127.0.0.1:<port>/mcp
 
 - The server only answers on this Mac, without TLS. The normal port is 23508. If it's taken, TablePro uses another one, which you see in **Settings > AI**, next to **Status**.
 - Only `POST` works. `GET` and `DELETE` give 405.
-- In `Host`, use `localhost`, `127.0.0.1` or `::1`, with the right port.
+- Connect to `localhost` or `127.0.0.1`, with the right port. It doesn't listen on IPv6.
 - In a browser, only pages from `https://claude.ai` and `https://app.cursor.com` are allowed.
 
 `tablepro-mcp` uses a private socket instead, so other programs can't pretend to be TablePro. [It isn't meant for you](/developers/versioning#not-covered).
@@ -261,7 +261,7 @@ Show the whole text, and send the same call again with the answer:
 | `-33002` | 200 | Canceled |
 | `-33003` | 200 | It took too long |
 | `-33005` | 413 | The body is larger than 10 MB |
-| `-33007` | 403 | Not allowed, by the token, the connection, its AI policy or the open project. `data.requiredScopes` says if a scope is missing |
+| `-33007` | 403 | There's no such connection, or it's not allowed, by the token, the connection, its AI policy or the open project. `data.requiredScopes` says if a scope is missing |
 | `-33008` | 401 | The token has expired |
 | `-33009` | 401 | There's no token, or it's unknown or revoked |
 | `-33010` | 429 | [Too many requests](/developers/tokens#limits). See `Retry-After` |

@@ -24,8 +24,8 @@ If you get "The new MCP token could not be saved to the Keychain", unlock your K
 | Level | Scopes | What it can do |
 |-------|--------|----------------|
 | **Read Only** | `tools:read`, `resources:read` | Read tables and run queries that only read |
-| **Read & Write** | and `tools:write` | Also change rows, connect, and open tabs |
-| **Full Access** | and `admin` | Also `DROP`, `TRUNCATE` and other statements that delete for good. TablePro still asks |
+| **Read & Write** | and `tools:write` | Also change rows and tables, create databases, stop sessions, connect, and open tabs. It can drop a table or a database with `drop_database_object`, but TablePro asks first |
+| **Full Access** | and `admin` | Also run its own `DROP`, `TRUNCATE` and other statements that delete for good. TablePro still asks |
 
 There's one more scope, `connections:display`, for apps that show a list of connections. You only get it by [pairing](/developers/pairing#scopes).
 

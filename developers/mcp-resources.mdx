@@ -18,7 +18,7 @@ Resources are for looking around before you call a [tool](/developers/mcp-tools)
 
 `resources/list` gives you the list of connections, and the schema, tables, databases and history of each one that's connected. `resources/templates/list` gives you the others as templates. Both return 50 entries at a time.
 
-`{connection_id}` is the ID, not the name. `row_counts` can be `true`, `1` or `yes`. You can [complete](/developers/mcp-prompts#completions) every part of these addresses.
+`{connection_id}` is the ID, not the name. `row_counts` can be `true`, `1` or `yes`. You can [complete](/developers/mcp-prompts#completions) every part of these addresses except `limit` and `search`.
 
 <Note>
 These only work inside MCP. They're not the [`tablepro://` links](/developers/url-scheme) you open from a shell, even though they look like them.
@@ -135,9 +135,9 @@ This is the only resource you can [subscribe](/developers/mcp-subscriptions) to.
 
 | Code | What it means |
 |------|---------|
-| `-32602` | The address is wrong or unknown, or there's no such connection |
+| `-32602` | The address is wrong or unknown |
 | `-32020` | The header `Mcp-Name` isn't the same as `params.uri` |
 | `-32603` | The connection couldn't be opened. Call `connect` to see why |
-| `-33007` | You're not allowed to use this connection, or someone said no |
+| `-33007` | There's no such connection, you're not allowed to use it, or someone said no |
 | `-33003` | Nobody answered TablePro's question |
 | `-33002` | It was canceled |

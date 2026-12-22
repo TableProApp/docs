@@ -107,7 +107,7 @@ Cover, in this order:
 | `date_filter` | `today`, `thisWeek`, `thisMonth` |
 | `row_counts` | `true`, `false` |
 
-For databases, schemas and tables, say which connection you mean in `context.arguments`, as `connection`, `connection_id` or `id`. For a resource, TablePro takes it from the address.
+For databases, schemas and tables, say which connection you mean in `context.arguments`, as `connection`, `connection_id` or `id`. For a resource, TablePro takes it from the address if there's a real ID in it. If you send the template, add `connection_id` to `context.arguments`.
 
 You get at most 100 values. Names that start with the text come first. `total` says how many there are, and tables are read again after 15 seconds.
 

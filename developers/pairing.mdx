@@ -48,7 +48,9 @@ const params = new URLSearchParams({
   state,
   scopes: "readWrite",
 });
-await openUrl(`tablepro://integrations/pair?${params}`); // however your host opens a URL
+// URLSearchParams writes a space as "+", and TablePro reads "+" as a plus sign.
+const query = params.toString().replace(/\+/g, "%20");
+await openUrl(`tablepro://integrations/pair?${query}`); // however your host opens a URL
 
 // Step 3. Your callback receives ?code=<uuid>&state=<state>, ?error=access_denied when the user says no,
 // or ?error=server_error when TablePro could not issue the token after the user approved.

@@ -41,7 +41,7 @@ These have to be true for each call:
 
 1. **The token allows it.** 14 tools need `tools:write`: `connect`, `disconnect`, `switch_database`, `switch_schema`, `insert_rows`, `confirm_destructive_operation`, `transaction_control`, `create_database`, `drop_database_object`, `run_maintenance`, `stop_server_session`, `focus_query_tab`, `open_connection_window` and `open_table_tab`. So do `execute_query`, `explain_query` and `export_data` if the statement changes something. The rest need `tools:read`.
 2. **The connection allows it.** **External Clients** isn't **Blocked**, and is **Read & Write** if you want to change something. Its AI policy isn't **Never**.
-3. **The person allows it.** TablePro asks the first time your app uses a connection. The question has no time limit.
+3. **The person allows it.** TablePro asks the first time your app uses a connection. If nobody answers within 330 seconds, the call ends with `-33003`. After a no, calls to that connection are refused for 60 seconds without asking again.
 4. **Safe Mode allows it.** It can [ask](/developers/mcp-protocol#approvals) before a change.
 
 If one of the first two isn't true, you get `-33007` or `denied`. If TablePro asks about a script or this Mac's sign-ins and nobody answers, you get `timeout`.
@@ -52,7 +52,7 @@ If the person has a [project](/mac/projects) open, you only see its connections.
 
 ### Masked connections
 
-With [masking rules](/mac/data-masking), values in some columns are replaced. The rest of the answer stays the same, but on databases where TablePro can't tell where a column comes from, every column is masked.
+With [masking rules](/mac/data-masking), values in some columns are replaced. A column that TablePro can't trace back to a table, such as `count(*)`, is masked too, and `status_message` names it. On some databases, that's every column.
 
 Some other text is hidden too, because a value could be in it: error messages of the database, except their code, the plan in `explain_query` except on PostgreSQL and SQLite, and queries in `get_server_dashboard` and parts of `search_query_history`.
 
@@ -71,6 +71,8 @@ You can't `disconnect` while something's running, a transaction is open or there
 
 `switch_database` and `switch_schema` change what the person sees. To run just one statement somewhere else, use `database` or `schema` in that tool.
 
+The tools that take SQL refuse `schema` on SQL Server, Spanner, Cloudflare R2 SQL, Neo4j and databases without schemas. Write the schema into the statement there, such as `sales.orders`.
+
 `list_connections` also has what people use to tell connections apart:
 
 | Field | What it is |
@@ -81,7 +83,7 @@ You can't `disconnect` while something's running, a transaction is open or there
 
 ### List connections for a launcher
 
-With `purpose: "display"`, you also get connections whose AI policy is **Never**, and each one's `username`. You can show and open them, with [`tablepro://connect/<id>`](/developers/url-scheme#open-a-connection), but not query them. Don't give this list to a model.
+With `purpose: "display"`, you also get connections whose AI policy is **Never**, and each one's `username`. `ai_policy`, `external_access` and `safe_mode` aren't there. You can show and open them, with [`tablepro://connect/<id>`](/developers/url-scheme#open-a-connection), but not query them. Don't give this list to a model.
 
 You need the scope [`connections:display`](/developers/pairing#scopes), and **Allow apps to list connections hidden from AI** has to be on in **Settings > AI**.
 
@@ -159,7 +161,8 @@ Send the query without `EXPLAIN`. `available_variants` lists the kinds of plans 
 
 `format` is `csv`, `json` or `sql`. Send either `query` or `tables`.
 
-- With `output_path`, TablePro writes a file in Downloads. It never replaces one, and adds `-1` to the name instead.
+- With `output_path`, TablePro writes a file in Downloads. The name has to end in the format, such as `.csv`, and can't start with a dot. It never replaces a file, and adds `-1` to the name instead.
+- You get 500 rows of each table. For more, set `max_rows`, and check `is_truncated`.
 - Without it, you get the text.
 - For `sql` with a `query`, say in `sql_table` which table the rows are for.
 - Names of tables can only have letters, digits, `_` and `.`. For others, use `query`.
@@ -231,9 +234,9 @@ If a database can't do something, you get `is_supported: false`, an empty list o
 
 31 tools have `readOnlyHint`. `confirm_destructive_operation`, `drop_database_object` and `stop_server_session` have `destructiveHint`. 14 have `openWorldHint`, because they can do something on the server. `idempotentHint` means you can repeat a call.
 
-## TablePro for Linux
+## TablePro for Windows and Linux
 
-The Linux app has 11 tools of its own:
+These apps have 11 tools of their own:
 
 | Tool | Arguments | Result |
 |---|---|---|
@@ -250,7 +253,7 @@ The Linux app has 11 tools of its own:
 | `export_data` | `connection_id`, `format`, `tables`, `database?`, `schema?`, `max_rows?` | CSV, JSON or SQL `INSERT` text for each table, with row counts and truncation flags |
 
 - Call `connect` first if a connection is closed. `connecting` means that someone may have to answer a question. Call it again until it says `open`.
-- You can only use another `database` if it's open in the app, with **Database > Switch Database…**.
+- You can only use another `database` if it's open in the app, with **Open Database…**.
 - `execute_query` has no `schema`, so write it into your SQL.
 - `export_data` returns text and doesn't write a file.
 - For another project, the error starts with `out_of_scope`.
