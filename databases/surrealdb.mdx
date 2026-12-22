@@ -32,7 +32,7 @@ Click **New Connection…**, select **SurrealDB**, enter the host and port, pick
 surrealdb://user:pass@host:8000
 ```
 
-The scheme is registered with macOS, so a link like that opens the connection form pre-filled. See [Connection URL Reference](/connections/urls). For a remote server, connect through an [SSH tunnel](/connections/ssh-tunneling).
+The scheme is registered with macOS, so a link like that opens the connection form pre-filled. See [Connection URL Reference](/databases/connection-urls). For a remote server, connect through an [SSH tunnel](/mac/ssh).
 
 ## Authentication
 
@@ -50,7 +50,7 @@ Only a root user lists every namespace; other levels browse the scope the user i
 
 Namespaces sit at the top of the sidebar, databases inside them, tables inside a database. Neither switch reconnects. The namespace and database ride on each request, and a tab bound to a second database keeps the same connection.
 
-Right-click a namespace for **Drop Namespace…** (`REMOVE NAMESPACE`) or a database for **Drop Database…** (`REMOVE DATABASE`). Select several with Shift-click or Cmd-click and one confirmation covers all of them. See [Work on Several Databases at Once](/features/table-operations#databases-and-schemas).
+Right-click a namespace for **Drop Namespace…** (`REMOVE NAMESPACE`) or a database for **Drop Database…** (`REMOVE DATABASE`). Select several with Shift-click or Cmd-click and one confirmation covers all of them. See [Work on Several Databases at Once](/mac/drop-table#databases-and-schemas).
 
 ## Records in the grid
 
@@ -105,7 +105,7 @@ RELATE person:alice->wrote->article:one SET time = time::now();
 - Multi-request transactions are not available over HTTP. Send `BEGIN TRANSACTION; … COMMIT TRANSACTION;` as one editor query instead.
 - Live queries (`LIVE SELECT`) are not supported. Rerun the query to see new records.
 - A CA certificate file set under **SSL/TLS** on the **Network** tab is ignored; verification goes through the system trust store, so install a private CA there.
-- Import is not available. Export works, see [Import and Export](/features/import-export).
+- Import is not available. Export works, see [Import and Export](/mac/export).
 - Range values display but cannot be edited.
 - The editor treats SurrealQL as plain text, with no syntax coloring.
 - SurrealDB 1.x is not supported.

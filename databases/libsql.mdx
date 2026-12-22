@@ -48,7 +48,7 @@ libsql://your-db-name.turso.io
 https://your-db-name.turso.io
 ```
 
-Importing either creates a Remote connection. See [Connection URL Reference](/connections/urls).
+Importing either creates a Remote connection. See [Connection URL Reference](/databases/connection-urls).
 
 ## Getting a token
 
@@ -65,11 +65,11 @@ A self-hosted sqld answers on `http://localhost:8080` by default. With JWT authe
 
 libSQL takes SQLite syntax, so browsing, `EXPLAIN QUERY PLAN`, data editing and export behave as they do on [SQLite](/databases/sqlite). The structure editor creates tables, adds and drops columns, and adds and drops indexes; **Triggers** in the Structure tab creates, edits and drops those.
 
-To copy a BLOB from a remote database, select its cell and press `Cmd+C`. The [data grid](/features/data-grid) copies the bytes as `0x` followed by their hex digits.
+To copy a BLOB from a remote database, select its cell and press `Cmd+C`. The [data grid](/mac/browse) copies the bytes as `0x` followed by their hex digits.
 
 ## SSL/TLS
 
-There is no **SSL Mode**. A Remote connection is encrypted when its **Database URL** starts with `https://` and is not when it starts with `http://`, and a local file is not networked at all. See [SSL/TLS](/connections/ssl).
+There is no **SSL Mode**. A Remote connection is encrypted when its **Database URL** starts with `https://` and is not when it starts with `http://`, and a local file is not networked at all. See [SSL/TLS](/mac/encryption).
 
 ## Limitations
 
@@ -99,4 +99,4 @@ The full message is `Authentication failed. Check your auth token.` The server a
 ## Related
 
 - [SQLite](/databases/sqlite)
-- [Import & Export](/features/import-export)
+- [Import & Export](/mac/export)

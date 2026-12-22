@@ -87,7 +87,7 @@ Quote a key that holds a space, a quote or an invisible character. Inside quotes
 
 ## SSL/TLS
 
-TLS here is set by **TLS Mode** on the **Advanced** tab, not by the connection's SSL mode, and it starts **Disabled**. **Required (skip verify)** encrypts without checking the certificate, **Verify CA** checks it against the **CA Certificate** you name, and **Verify Identity** adds the hostname check. **Client Certificate** and **Client Key** cover mutual TLS under either verifying mode. See [SSL/TLS](/connections/ssl) for the concepts.
+TLS here is set by **TLS Mode** on the **Advanced** tab, not by the connection's SSL mode, and it starts **Disabled**. **Required (skip verify)** encrypts without checking the certificate, **Verify CA** checks it against the **CA Certificate** you name, and **Verify Identity** adds the hostname check. **Client Certificate** and **Client Key** cover mutual TLS under either verifying mode. See [SSL/TLS](/mac/encryption) for the concepts.
 
 The **CA Certificate** may be PEM or DER. **Verify CA** needs one, since it checks no hostname, and a connection without it is refused. **Verify Identity** with no **CA Certificate** checks the system trust store. A file that cannot be read fails the connection rather than falling back to the system trust store.
 
@@ -126,5 +126,5 @@ The credentials were accepted and the user's roles do not cover that key or comm
 
 ## Related
 
-- [SSH Tunneling](/connections/ssh-tunneling), for reaching a cluster through a bastion host
-- [Import & Export](/features/import-export)
+- [SSH Tunneling](/mac/ssh), for reaching a cluster through a bastion host
+- [Import & Export](/mac/export)

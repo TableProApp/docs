@@ -38,7 +38,7 @@ trino://user@host:8080/catalog/schema
 presto://user@host:8080/catalog/schema
 ```
 
-The path names the catalog and then the schema, and the schema is optional. **Import from URL…** accepts both schemes and their `jdbc:` forms; macOS does not route `trino://` or `presto://` links. See [Connection URL Reference](/connections/urls).
+The path names the catalog and then the schema, and the schema is optional. **Import from URL…** accepts both schemes and their `jdbc:` forms; macOS does not route `trino://` or `presto://` links. See [Connection URL Reference](/databases/connection-urls).
 
 ## Authentication
 
@@ -105,7 +105,7 @@ Choose one from **Query > Explain With**. **Query > Explain Query** runs **Expla
 
 ## SSL/TLS
 
-**Disabled** is the default and speaks plain HTTP. There is no plaintext fallback, so every other mode forces TLS. Port `443` turns on **Verify Identity**. See [Ports that mean TLS](/connections/ssl#ports-that-mean-tls).
+**Disabled** is the default and speaks plain HTTP. There is no plaintext fallback, so every other mode forces TLS. Port `443` turns on **Verify Identity**. See [Ports that mean TLS](/mac/encryption#ports-that-mean-tls).
 
 | Mode | Certificate check |
 | --- | --- |
@@ -117,10 +117,10 @@ Choose one from **Query > Explain With**. **Query > Explain Query** runs **Expla
 ## Limitations
 
 - No primary keys, indexes, or foreign keys are reported. The Structure tab's Indexes section is always empty.
-- Import is not available. Export works; see [Import and Export](/features/import-export).
+- Import is not available. Export works; see [Import and Export](/mac/export).
 - Kerberos and OAuth 2.0 authentication are not supported.
 - Neither a connection's **Query Timeout** override nor the inherited [global
-  setting](/customization/connection-settings#query-timeout) reaches Trino. A long query runs until you
+  setting](/mac/settings#query-timeout) reaches Trino. A long query runs until you
   cancel it or the cluster ends it.
 
 ## Troubleshooting

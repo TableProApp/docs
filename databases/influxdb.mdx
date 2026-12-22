@@ -13,7 +13,7 @@ Databases (buckets on 2.x) are the containers, measurements are tables, and each
 
 Click **New Connection…**, select **InfluxDB**, enter host, port and token, then click **Connect**.
 
-For a server on a private network, open the **Network** tab and set **Connect Via** to **SSH Tunnel**, then set **Host** to the address InfluxDB listens on as the SSH server sees it, usually `localhost`. See [SSH Tunneling](/connections/ssh-tunneling).
+For a server on a private network, open the **Network** tab and set **Connect Via** to **SSH Tunnel**, then set **Host** to the address InfluxDB listens on as the SSH server sees it, usually `localhost`. See [SSH Tunneling](/mac/ssh).
 
 ## Connection settings
 
@@ -81,7 +81,7 @@ A Flux script reads when every package it imports only reads, such as `strings`,
 
 ## SSL/TLS
 
-New connections start on **Disabled**, plain HTTP. Every other mode goes over HTTPS. **Preferred** and **Required (skip verify)** accept a self-signed certificate. See [SSL/TLS](/connections/ssl).
+New connections start on **Disabled**, plain HTTP. Every other mode goes over HTTPS. **Preferred** and **Required (skip verify)** accept a self-signed certificate. See [SSL/TLS](/mac/encryption).
 
 ## Limitations
 
@@ -107,5 +107,5 @@ The server is 3.x, which has no Flux. Write the query in SQL or InfluxQL.
 
 ## Related
 
-- [Import & Export](/features/import-export)
-- [Filtering](/features/filtering)
+- [Import & Export](/mac/export)
+- [Filtering](/mac/filter)

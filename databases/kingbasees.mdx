@@ -43,7 +43,7 @@ kingbase://user:password@host:54321/database
 kingbase8://user:password@host:54321/database
 ```
 
-See [Connection URL Reference](/connections/urls) for opening a connection URL.
+See [Connection URL Reference](/databases/connection-urls) for opening a connection URL.
 
 ## Authentication
 
@@ -67,11 +67,11 @@ In Oracle mode, anonymous blocks, procedure bodies, `q'[...]'` strings and `/` l
 
 ## Copying and comparing
 
-Copy tables between KingbaseES in PostgreSQL mode and PostgreSQL, or generate a Compare & Sync structure script between them. A server in Oracle mode spells its column types its own way, so it copies and syncs structure only with another Oracle-mode server. See [Copy objects](/features/copy-objects) and [Compare & Sync](/features/compare-sync).
+Copy tables between KingbaseES in PostgreSQL mode and PostgreSQL, or generate a Compare & Sync structure script between them. A server in Oracle mode spells its column types its own way, so it copies and syncs structure only with another Oracle-mode server. See [Copy objects](/mac/copy) and [Compare & Sync](/mac/compare).
 
 ## SSL/TLS
 
-The default **Preferred** mode falls back to plain text when the server refuses TLS. Select **Verify Identity** to validate the server certificate and its hostname against the roots this Mac trusts, or a CA certificate you choose. See [SSL/TLS](/connections/ssl#certificate-fields) for the certificate settings.
+The default **Preferred** mode falls back to plain text when the server refuses TLS. Select **Verify Identity** to validate the server certificate and its hostname against the roots this Mac trusts, or a CA certificate you choose. See [SSL/TLS](/mac/encryption#certificate-fields) for the certificate settings.
 
 ## Limitations
 
@@ -82,5 +82,5 @@ The default **Preferred** mode falls back to plain text when the server refuses 
 
 ## Related
 
-- [Connections](/connections)
-- [Plugins](/features/plugins)
+- [Connections](/mac/connections)
+- [Plugins](/databases/drivers)

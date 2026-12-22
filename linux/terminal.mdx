@@ -23,7 +23,7 @@ These need a release after 0.1.0 in the Flatpak too:
 - Prompt jumps, copies and notifications from a program, and a new tab in the same folder.
 
 <Info>
-The macOS app has the terminal too: see [Terminal](/features/terminal). The Windows app gets it later.
+The macOS app has the terminal too: see [Terminal](/mac/terminal). The Windows app gets it later.
 </Info>
 
 ## Turn it on
@@ -53,7 +53,7 @@ The tab is named after the client until the client sets a title. The colors come
 
 ### What stops it
 
-**Open in Command-Line Client** is dimmed when the session in front has no client to offer: at **Read-Only** [Safe Mode](/linux/connect#options), since a client can run any statement; through an SSH tunnel, on ClickHouse, since the tunnel carries the HTTP port alone, and on MongoDB with a replica set, several hosts or a seed list, since it reaches one server; and when every client refuses one of the connection's settings. Use the SQL editor on those connections.
+**Open in Command-Line Client** is dimmed when the session in front has no client to offer: at **Read-Only** [Safe Mode](/linux/connections#options), since a client can run any statement; through an SSH tunnel, on ClickHouse, since the tunnel carries the HTTP port alone, and on MongoDB with a replica set, several hosts or a seed list, since it reaches one server; and when every client refuses one of the connection's settings. Use the SQL editor on those connections.
 
 | Setting | Refused by | What to change |
 |---|---|---|

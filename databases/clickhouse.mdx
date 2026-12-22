@@ -18,7 +18,7 @@ Click **New Connection…**, select **ClickHouse**, fill in host, port, and cred
 | **Username** | `default` | Left empty, `default` is sent. Set a password in production |
 | **Database** | `default` | Optional. Leave empty and the server uses `default` |
 
-Switching database happens in place, with no reconnect, and the sidebar's choice only affects new tabs: an open tab stays on its own database. See [Tabs](/features/tabs#where-a-tab-points). For unencrypted HTTP to a remote server, use [SSH tunneling](/connections/ssh-tunneling).
+Switching database happens in place, with no reconnect, and the sidebar's choice only affects new tabs: an open tab stays on its own database. See [Tabs](/mac/tabs#where-a-tab-points). For unencrypted HTTP to a remote server, use [SSH tunneling](/mac/ssh).
 
 ## Connection URL
 
@@ -26,7 +26,7 @@ Switching database happens in place, with no reconnect, and the sidebar's choice
 clickhouse://user:password@host:8123/database
 ```
 
-See [Connection URL Reference](/connections/urls) for all parameters.
+See [Connection URL Reference](/databases/connection-urls) for all parameters.
 
 ## Browsing
 
@@ -44,7 +44,7 @@ The sidebar lists the current database's tables, views, and materialized views. 
   <img className="hidden dark:block" src="/images/clickhouse-parts-tab-dark.png" alt="Parts of page_views by month with rows, size and an active flag, under Optimize, Drop Partition and Detach Partition" />
 </Frame>
 
-The [Server Dashboard](/features/server-dashboard) covers ClickHouse with active sessions, server metrics, and slow queries.
+The [Server Dashboard](/mac/dashboard) covers ClickHouse with active sessions, server metrics, and slow queries.
 
 ## EXPLAIN variants
 
@@ -60,7 +60,7 @@ Choose one from **Query > Explain With**. **Query > Explain Query** runs **Plan*
 
 ## Running queries
 
-Each request carries a query id and asks for progress in the HTTP headers, so a long query reports rows read as it goes. Cancelling sends `KILL QUERY` for that id, stopping the query on the server rather than only dropping the connection. The [query timeout](/customization/connection-settings#query-timeout) bounds each request at the timeout plus 30 seconds.
+Each request carries a query id and asks for progress in the HTTP headers, so a long query reports rows read as it goes. Cancelling sends `KILL QUERY` for that id, stopping the query on the server rather than only dropping the connection. The [query timeout](/mac/settings#query-timeout) bounds each request at the timeout plus 30 seconds.
 
 Grid edits go out as INSERT, `ALTER TABLE … UPDATE`, and `ALTER TABLE … DELETE`, each with `SETTINGS mutations_sync = 1`, so a save returns once the rows have changed. A large table can take a long time.
 
@@ -77,13 +77,13 @@ Values too long for the URL travel inside the statement in the request body, so 
 
 ## Updating rows outside the grid
 
-An [import](/features/import-export#update-existing-rows) as **Update** or **Insert or Update** and a [data compare](/features/compare-sync) sync change rows with `ALTER TABLE … UPDATE`, and the sync removes them with `ALTER TABLE … DELETE`. **Copy as > UPDATE Statement(s)** writes the same form. Each statement carries `SETTINGS mutations_sync = 1`, so it returns once the rows have changed, and a failure stops the run instead of waiting in `system.mutations`. Where your settings profile does not let you change `mutations_sync`, the plain `UPDATE` and `DELETE` go out instead. They finish before they return, and ClickHouse takes that `UPDATE` only on a table with lightweight updates turned on. **Delete existing rows** before an import or a copy writes `TRUNCATE TABLE`.
+An [import](/mac/export#update-existing-rows) as **Update** or **Insert or Update** and a [data compare](/mac/compare) sync change rows with `ALTER TABLE … UPDATE`, and the sync removes them with `ALTER TABLE … DELETE`. **Copy as > UPDATE Statement(s)** writes the same form. Each statement carries `SETTINGS mutations_sync = 1`, so it returns once the rows have changed, and a failure stops the run instead of waiting in `system.mutations`. Where your settings profile does not let you change `mutations_sync`, the plain `UPDATE` and `DELETE` go out instead. They finish before they return, and ClickHouse takes that `UPDATE` only on a table with lightweight updates turned on. **Delete existing rows** before an import or a copy writes `TRUNCATE TABLE`.
 
 ClickHouse refuses to update a column of the sorting, primary or partition key, with `Cannot UPDATE key column`, even to the value it holds. An import leaves such a column out of its updates, and a sync leaves it out unless its value differs, in which case the statement fails with that error.
 
 ## SSL/TLS
 
-The default is **Disabled**, which sends plain HTTP. Any other mode switches the URL scheme to `https`. Port `443` or `8443` turns on **Verify Identity**; see [Ports that mean TLS](/connections/ssl#ports-that-mean-tls).
+The default is **Disabled**, which sends plain HTTP. Any other mode switches the URL scheme to `https`. Port `443` or `8443` turns on **Verify Identity**; see [Ports that mean TLS](/mac/encryption#ports-that-mean-tls).
 
 | Mode | Verifies | Pick it for |
 |------|----------|-------------|
@@ -91,7 +91,7 @@ The default is **Disabled**, which sends plain HTTP. Any other mode switches the
 | **Verify CA** | The chain, against the CA file | Private PKI |
 | **Verify Identity** | The chain and the hostname, against the CA file or, with none set, the system trust store | ClickHouse Cloud, on port 8443 |
 
-The CA file may be PEM or DER. **Verify CA** needs one, since it checks no hostname, and a connection without it is refused. If **Verify CA** or **Verify Identity** cannot read the file, the connection fails rather than falling back to the public root store. An imported URL with `ssl=true` opens as Verify Identity, and `sslmode=none` as Required. See [SSL/TLS](/connections/ssl).
+The CA file may be PEM or DER. **Verify CA** needs one, since it checks no hostname, and a connection without it is refused. If **Verify CA** or **Verify Identity** cannot read the file, the connection fails rather than falling back to the public root store. An imported URL with `ssl=true` opens as Verify Identity, and `sslmode=none` as Required. See [SSL/TLS](/mac/encryption).
 
 ## On iPhone and iPad
 

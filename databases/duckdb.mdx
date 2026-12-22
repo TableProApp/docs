@@ -58,7 +58,7 @@ Quack is DuckDB's client-server protocol, served by `quack_serve`. Set **Connect
 
 **Connect** attaches the remote to an in-memory DuckDB. Reach it through the alias: `SELECT * FROM remotedb.main.orders`. **Token**, **SSL Mode** and the certificate fields are all the connection uses: a remote session reads no secret saved with `CREATE PERSISTENT SECRET` in `~/.duckdb/stored_secrets`, so a token or pin stored there for the server has no effect.
 
-For a server this Mac cannot reach directly, Remote mode adds a **Network** tab with [SSH Tunnel](/connections/ssh-tunneling), [Cloudflare Tunnel](/connections/cloudflare-tunnel), [SOCKS Proxy](/connections/socks-proxy) and [Tunnel Command](/connections/tunnel-command). **Host** and **Port** stay the server's own, named as the far end of the tunnel reaches it: `localhost` for a server on the SSH server itself. Then pick the SSL Mode from [Through a tunnel](#through-a-tunnel).
+For a server this Mac cannot reach directly, Remote mode adds a **Network** tab with [SSH Tunnel](/mac/ssh), [Cloudflare Tunnel](/mac/cloudflare), [SOCKS Proxy](/mac/socks) and [Tunnel Command](/mac/tunnel-command). **Host** and **Port** stay the server's own, named as the far end of the tunnel reaches it: `localhost` for a server on the SSH server itself. Then pick the SSL Mode from [Through a tunnel](#through-a-tunnel).
 
 <Info>
 The macOS build links neither the `quack` extension nor `httpfs`, which carries HTTPS under every SSL Mode but Verify Fingerprint. DuckDB downloads each from `extensions.duckdb.org` the first time a connection needs it and caches it under `~/.duckdb`, so that connect needs to reach that host.
@@ -88,7 +88,7 @@ quack+ssh://deploy@bastion.example.com/localhost:9494/alias
 md:my_db
 ```
 
-`sslmode` sets **SSL Mode**, `ssl_fingerprint` sets Verify Fingerprint and its pin, and a connection behind an SSH tunnel copies as `quack+ssh://`. [DuckDB remote](/connections/urls#duckdb-remote) has every value. A MotherDuck connection copies as `md:` and its database, without the token, and that string fills the form back in.
+`sslmode` sets **SSL Mode**, `ssl_fingerprint` sets Verify Fingerprint and its pin, and a connection behind an SSH tunnel copies as `quack+ssh://`. [DuckDB remote](/databases/connection-urls#duckdb-remote) has every value. A MotherDuck connection copies as `md:` and its database, without the token, and that string fills the form back in.
 
 ## Databases and schemas
 
@@ -145,7 +145,7 @@ Releasing hands the file to whoever wants it next, which may not be you. A query
 
 ## Back up and restore
 
-**File > Back Up Database…** runs over the open connection. It copies the whole database into a `.duckdb` file, or exports it as a folder of Parquet files. **File > Restore Database…** takes the `.duckdb` file. For the folder, and what each format carries, see [Backup & Restore](/features/backup-restore#what-a-dump-carries).
+**File > Back Up Database…** runs over the open connection. It copies the whole database into a `.duckdb` file, or exports it as a folder of Parquet files. **File > Restore Database…** takes the `.duckdb` file. For the folder, and what each format carries, see [Backup & Restore](/mac/backup#what-a-dump-carries).
 
 ## SSL/TLS
 
@@ -277,7 +277,7 @@ The loaded DuckDB driver predates MotherDuck, so the connect is refused rather t
 
 ### This connection sets SSL Mode, which the installed DuckDB driver does not support yet
 
-The loaded DuckDB driver is older than **SSL Mode**, and this connection sets a mode other than Automatic, so it is refused before anything is dialed. After an app update the new driver downloads in the background and loads at the next launch. Check the driver's row in **Settings > Plugins**, relaunch once it reads "Updates when TablePro relaunches", then connect again. [Updates](/features/plugins#updates) has the details.
+The loaded DuckDB driver is older than **SSL Mode**, and this connection sets a mode other than Automatic, so it is refused before anything is dialed. After an app update the new driver downloads in the background and loads at the next launch. Check the driver's row in **Settings > Plugins**, relaunch once it reads "Updates when TablePro relaunches", then connect again. [Updates](/databases/drivers#updates) has the details.
 
 ### DuckDB could not install its … extension
 
@@ -325,6 +325,6 @@ The file under **CA Certificate** starts like PEM, and DuckDB still rejected it.
 
 ## Related
 
-- [SSH Tunneling](/connections/ssh-tunneling), for a remote server behind a bastion host
+- [SSH Tunneling](/mac/ssh), for a remote server behind a bastion host
 - [TablePro for iPhone and iPad](/ios), where DuckDB opens a file picked through the Files app
-- [Import & Export](/features/import-export)
+- [Import & Export](/mac/export)

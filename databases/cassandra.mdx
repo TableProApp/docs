@@ -22,7 +22,7 @@ Click **New Connection…**, select **Cassandra** or **ScyllaDB**, enter host, p
 | **Username** | - | Only if the cluster has an authenticator configured |
 | **Password** | - | |
 
-There is no Keyspace field. Pick one in the sidebar after connecting, or put it in the URL path and import that URL. Later switches happen in place, with no reconnect, and the system keyspaces are filtered out of the list. Tabs already open are bound to their own keyspace and do not follow. See [Tabs](/features/tabs#where-a-tab-points).
+There is no Keyspace field. Pick one in the sidebar after connecting, or put it in the URL path and import that URL. Later switches happen in place, with no reconnect, and the system keyspaces are filtered out of the list. Tabs already open are bound to their own keyspace and do not follow. See [Tabs](/mac/tabs#where-a-tab-points).
 
 ## Consistency
 
@@ -52,7 +52,7 @@ cassandra://user:password@host:9042/keyspace
 scylladb://user:password@host:9042/keyspace
 ```
 
-`cql://` and `scylla://` work too. See [Connection URL Reference](/connections/urls).
+`cql://` and `scylla://` work too. See [Connection URL Reference](/databases/connection-urls).
 
 ## Amazon Keyspaces
 
@@ -66,7 +66,7 @@ Keyspaces authenticates with SigV4, not a password, so set **Method** under **Au
     Access Key, Profile, or SSO. Profiles resolve from `~/.aws/config` and `~/.aws/credentials`, including `credential_process` and assumed roles.
   </Step>
   <Step title="Turn TLS on">
-    Keyspaces refuses a plaintext connection. See [AWS IAM Authentication](/connections/aws-iam).
+    Keyspaces refuses a plaintext connection. See [AWS IAM Authentication](/mac/aws).
   </Step>
 </Steps>
 
@@ -117,13 +117,13 @@ The default is **Disabled**, and there is no opportunistic TLS here, so **Prefer
 | **Verify CA** | The chain, against the PEM file you supply |
 | **Verify Identity** | The chain and the hostname |
 
-Both verifying modes need a **CA Certificate** path, and refuse to connect without one rather than falling back to the system roots. For mutual TLS set the client certificate and key paths, with the key's passphrase in **Key Passphrase**. See [SSL/TLS](/connections/ssl).
+Both verifying modes need a **CA Certificate** path, and refuse to connect without one rather than falling back to the system roots. For mutual TLS set the client certificate and key paths, with the key's passphrase in **Key Passphrase**. See [SSL/TLS](/mac/encryption).
 
 ## Limitations
 
 - A page far into a large table is slow, because every row before it is read first. Filter the table down, or query it in the CQL editor with a `WHERE` on the partition key.
 - Counter columns cannot be set with a plain `UPDATE`. The grid will edit one and the server rejects the statement it generates. Use `UPDATE … SET c = c + 1` in the CQL editor.
-- Materialized views do not appear in the sidebar. Query `system_schema.views` in the CQL editor to see them. UDFs and UDAs are listed under Functions; see [Procedures, functions, and triggers](/features/routines-triggers). User-defined types are listed under Types; see [User-Defined Types](/features/user-defined-types).
+- Materialized views do not appear in the sidebar. Query `system_schema.views` in the CQL editor to see them. UDFs and UDAs are listed under Functions; see [Procedures, functions, and triggers](/mac/routines). User-defined types are listed under Types; see [User-Defined Types](/mac/views).
 - The DDL tab reconstructs `CREATE TABLE` from the column list, so table options (compaction, compression, `gc_grace_seconds`), clustering order, and the split between partition and clustering key are all missing from it. Read the real definition with `DESCRIBE TABLE` in `cqlsh`.
 - DataStax Astra DB does not connect. The Secure Connect Bundle it requires cannot be loaded, and there is no way around it.
 - The connect timeout comes from the connection's **Advanced** tab. The CQL request timeout

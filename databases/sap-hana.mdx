@@ -41,7 +41,7 @@ On premises, each database has its own SQL port, built from the two-digit instan
 
 `SELECT DATABASE_NAME, SQL_PORT FROM SYS_DATABASES.M_SERVICES WHERE SQL_PORT <> 0`, run on the system database, lists every tenant's port.
 
-One connection reaches one database. A tenant and the system database are two connections, so there is no database to switch between; the schema picker switches schema instead, on the same session and without reconnecting. `SYS`, `SYS_DATABASES` and HANA's own `_SYS_` schemas are system schemas: the schema picker lists them last, and the sidebar shows them only with [**Show system databases and schemas**](/customization/general-settings#sidebar) on, or when one is the schema in use. An open tab stays on the schema it started with. See [Tabs](/features/tabs#where-a-tab-points).
+One connection reaches one database. A tenant and the system database are two connections, so there is no database to switch between; the schema picker switches schema instead, on the same session and without reconnecting. `SYS`, `SYS_DATABASES` and HANA's own `_SYS_` schemas are system schemas: the schema picker lists them last, and the sidebar shows them only with [**Show system databases and schemas**](/mac/settings#sidebar) on, or when one is the schema in use. An open tab stays on the schema it started with. See [Tabs](/mac/tabs#where-a-tab-points).
 
 ## Connection URL
 
@@ -49,7 +49,7 @@ One connection reaches one database. A tenant and the system database are two co
 hdb://user:password@host:443/SCHEMA
 ```
 
-The path is the starting schema. See [Connection URL Reference](/connections/urls).
+The path is the starting schema. See [Connection URL Reference](/databases/connection-urls).
 
 ## Authentication
 
@@ -63,11 +63,11 @@ Username and password, over HANA's SCRAM-PBKDF2-SHA256 exchange, so the password
 
 The connection closes instead when the server refuses that statement or takes more than 10 seconds to answer it, and when the statement is still running 30 seconds after **Stop**. If the driver itself has not answered 40 seconds after **Stop**, it is shut down. Each case reconnects on the schema you were using, without your temporary tables and session variables. [Troubleshooting](#stop-reconnects-instead-of-cancelling) says what to change.
 
-The [query timeout](/customization/connection-settings#query-timeout) sends the same cancel and closes the connection in the same cases, short of shutting the driver down. When the cancel works, the error says the timeout was reached.
+The [query timeout](/mac/settings#query-timeout) sends the same cancel and closes the connection in the same cases, short of shutting the driver down. When the cancel works, the error says the timeout was reached.
 
 ### Explain
 
-**Query > Explain Query** runs `EXPLAIN PLAN` for the statement, reads the operators HANA stored in `SYS.EXPLAIN_PLAN_TABLE`, and deletes them again. The statement itself does not run. Each line of the plan is one operator, indented under its parent, with its table, estimated output rows and subtree cost. On HANA Cloud and HANA 2.0 SPS07 or later, the user needs the `OPTIMIZER ADMIN` privilege. See [EXPLAIN Visualization](/features/explain-visualization).
+**Query > Explain Query** runs `EXPLAIN PLAN` for the statement, reads the operators HANA stored in `SYS.EXPLAIN_PLAN_TABLE`, and deletes them again. The statement itself does not run. Each line of the plan is one operator, indented under its parent, with its table, estimated output rows and subtree cost. On HANA Cloud and HANA 2.0 SPS07 or later, the user needs the `OPTIMIZER ADMIN` privilege. See [EXPLAIN Visualization](/mac/explain).
 
 ## Values
 
@@ -115,8 +115,8 @@ Keep **Verify Identity** for HANA Cloud, whose certificates chain to DigiCert ro
 - Procedures, functions and triggers are not in the sidebar. Read one with `SELECT DEFINITION FROM SYS.PROCEDURES WHERE SCHEMA_NAME = 'APP' AND PROCEDURE_NAME = 'P'`, or from `SYS.FUNCTIONS` and `SYS.TRIGGERS` by their own name columns.
 - Every statement commits as it runs. A batch or a grid save that fails partway keeps the statements before the failure, so check what landed before running it again. A statement that binds a `BLOB`, `CLOB` or `NCLOB` value runs in a transaction of its own, which resets the session's `SET TRANSACTION` isolation level and access mode.
 - **matches pattern (regex)** in the filter bar runs as a plain contains match. For a pattern, write `WHERE col LIKE_REGEXPR 'pattern'` in the SQL editor.
-- Export and [Copy and duplicate](/features/copy-objects) fetch rows from the server 1,000 at a time rather than the whole result first, with no row cap. A query that runs in the editor with no row limit reads its whole result first, stops at 5,000,000 rows, and fails with "The SAP HANA driver failed unexpectedly." past 2 GiB; export such a result instead.
-- [Compare & Sync](/features/compare-sync) is not available.
+- Export and [Copy and duplicate](/mac/copy) fetch rows from the server 1,000 at a time rather than the whole result first, with no row cap. A query that runs in the editor with no row limit reads its whole result first, stops at 5,000,000 rows, and fails with "The SAP HANA driver failed unexpectedly." past 2 GiB; export such a result instead.
+- [Compare & Sync](/mac/compare) is not available.
 - A `CALL` with query parameters runs, but its result sets are not shown, and a procedure with `OUT` parameters is refused. Write the arguments into the statement to see the result sets.
 
 ## Troubleshooting
@@ -162,7 +162,7 @@ The `SYS` catalog views show only the objects your user holds a privilege on. `C
 
 ## Related
 
-- [SSL/TLS](/connections/ssl)
-- [EXPLAIN Visualization](/features/explain-visualization)
-- [Query Parameters](/features/query-parameters)
-- [Plugins](/features/plugins)
+- [SSL/TLS](/mac/encryption)
+- [EXPLAIN Visualization](/mac/explain)
+- [Query Parameters](/mac/parameters)
+- [Plugins](/databases/drivers)

@@ -6,7 +6,7 @@ description: What the Enterprise Self-Hosted preview runs, what it needs from yo
 One OCI image serves your teams, their Team Library and each person's [TablePro Sync](/self-hosted/sync) to the Macs, from your own PostgreSQL. People sign in through your identity provider. The server sends no telemetry. Its only outbound calls go to an OIDC identity provider, to your SMTP relay when you [set one](/self-hosted/settings#email) for passkey notices, and, when you turn on [license renewal](/self-hosted/operations#renew), to tablepro.app for the license's next file.
 
 <Info>
-This is a preview. It serves TablePro for macOS. The other apps follow. To try it, write to [hello@tablepro.app](mailto:hello@tablepro.app) with the subject "TablePro Enterprise Self-Hosted"; plans and prices are under [Enterprise Self-Hosted](/features/licensing#enterprise-self-hosted).
+This is a preview. It serves TablePro for macOS. The other apps follow. To try it, write to [hello@tablepro.app](mailto:hello@tablepro.app) with the subject "TablePro Enterprise Self-Hosted"; plans and prices are under [Enterprise Self-Hosted](/account/plans#enterprise-self-hosted).
 </Info>
 
 ## Requirements
@@ -26,7 +26,7 @@ These pages use two example hostnames:
 | Host | Example | Who reaches it |
 |---|---|---|
 | Account portal, `ACCOUNT_HOST` | `tablepro-account.example.com` | Browsers: sign-in, teams, members, the Team Library page |
-| API, `API_HOST` | `tablepro.example.com` | The Macs. People type this address in [Use a Company Server](/features/company-server) |
+| API, `API_HOST` | `tablepro.example.com` | The Macs. People type this address in [Use a Company Server](/account/company-server) |
 
 The license file names the API address as `https://` plus `API_HOST`, and the server refuses a file issued for another address. Settle the API hostname before you ask for the file.
 
@@ -52,7 +52,7 @@ The license file names the API address as `https://` plus `API_HOST`, and the se
     `bootstrap "<first team's name>"` prints a link that works for one hour. Open it and sign in through your IdP: that account becomes the server's owner and the owner of the first team.
   </Step>
   <Step title="Point the Macs at it">
-    Each person signs in with **Use a Company Server…**, or an MDM profile sets the address for every Mac. See [Company server](/features/company-server).
+    Each person signs in with **Use a Company Server…**, or an MDM profile sets the address for every Mac. See [Company server](/account/company-server).
   </Step>
 </Steps>
 
@@ -63,7 +63,7 @@ The license file names the API address as `https://` plus `API_HOST`, and the se
 ## Preview limits
 
 - **macOS only.** The other TablePro apps cannot sign in to a self-hosted server yet.
-- **Team Library and TablePro Sync are what sync.** Shared links, billing and plan purchases are tablepro.app services and are not on a self-hosted server; [Company server](/features/company-server#what-is-different-on-a-company-server) lists what the Mac hides.
+- **Team Library and TablePro Sync are what sync.** Shared links, billing and plan purchases are tablepro.app services and are not on a self-hosted server; [Company server](/account/company-server#what-is-different-on-a-company-server) lists what the Mac hides.
 - **Passkey notices are the only email.** An invitation is a link to copy and send yourself. Every other email the server would send is dropped and logged as `email not sent`.
 - **One IdP, one protocol.** Moving to another IdP or protocol later gives every person a new identity, and nothing links the old accounts to the new ones.
 - **SAML is SP-initiated only.** A Response the IdP sends unasked is refused, and the server reads no encrypted assertion and sends no Single Logout.

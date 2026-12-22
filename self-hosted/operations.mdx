@@ -40,7 +40,7 @@ A file with an end date has a grace after it, written into the file: 21 days for
 |---|---|---|
 | `active` | Until the end date | Everything |
 | `grace` | The end date, until the grace ends | Everything. The Mac shows the grace under **License** in **Settings > Account** |
-| `lapsed` | The end of the grace | Pulls, administration, and key changes such as Sign Out, approving and removing devices, recovery and resets. The server refuses data uploads with `license_expired`, Team Library publishes included, and changes wait on each Mac; see [Company server](/features/company-server#what-is-different-on-a-company-server) |
+| `lapsed` | The end of the grace | Pulls, administration, and key changes such as Sign Out, approving and removing devices, recovery and resets. The server refuses data uploads with `license_expired`, Team Library publishes included, and changes wait on each Mac; see [Company server](/account/company-server#what-is-different-on-a-company-server) |
 
 A perpetual file has no end date. It covers every release dated up to its end of maintenance, and keeps them running for good. `migrate up`, `serve` and `license install` refuse a later release and name the last date the file covers; `migrate up` refuses before it changes the schema. Extending maintenance is a new file with a later date.
 
@@ -139,7 +139,7 @@ Everything written to the server after the restore point is lost there. Only wha
 
 Keys come back the same way: each Mac sends back the keys its own account made that the restore lost. Two cases need a person:
 
-- A Mac whose account keys cannot go back shows **Your keys could not be restored**. The person signs out, then uses their recovery key or resets their keys; see [Sync](/features/sync#lost-the-recovery-key).
+- A Mac whose account keys cannot go back shows **Your keys could not be restored**. The person signs out, then uses their recovery key or resets their keys; see [Sync](/account/sync#lost-the-recovery-key).
 - A team key that someone else made waits on each teammate's Mac until that person's device sends it back, then sync carries on by itself. A team key that cannot go back ends the team's keys: an owner creates a new team and shares its connections again.
 
 ### The restore check

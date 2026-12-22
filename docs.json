@@ -45,108 +45,176 @@
   },
   "redirects": [
     {
-      "source": "/features/agent-mode",
-      "destination": "/features/ai-assistant"
+      "source": "/beta-updates",
+      "destination": "/mac/update"
     },
     {
-      "source": "/linux",
-      "destination": "/linux/install"
+      "source": "/connections",
+      "destination": "/mac/connections"
     },
     {
-      "source": "/development/setup",
-      "destination": "/development/overview"
+      "source": "/connections/aws-iam",
+      "destination": "/mac/aws"
     },
     {
-      "source": "/development/architecture",
-      "destination": "/development/overview"
+      "source": "/connections/cloud-sql-proxy",
+      "destination": "/mac/google-cloud"
     },
     {
-      "source": "/development/building",
-      "destination": "/development/overview"
+      "source": "/connections/cloudflare-tunnel",
+      "destination": "/mac/cloudflare"
     },
     {
-      "source": "/development/releasing",
-      "destination": "/development/overview"
+      "source": "/connections/connection-form",
+      "destination": "/mac/connection-form"
     },
     {
-      "source": "/development/code-style",
-      "destination": "/development/overview"
+      "source": "/connections/credential-profiles",
+      "destination": "/mac/saved-sign-ins"
     },
     {
-      "source": "/features/csv-inspector",
-      "destination": "/features/data-files"
+      "source": "/connections/projects",
+      "destination": "/mac/projects"
     },
     {
-      "source": "/features/php-viewer",
-      "destination": "/features/json-viewer"
+      "source": "/connections/remote-database-files",
+      "destination": "/mac/remote-files"
+    },
+    {
+      "source": "/connections/socks-proxy",
+      "destination": "/mac/socks"
+    },
+    {
+      "source": "/connections/ssh-profiles",
+      "destination": "/mac/saved-sign-ins"
+    },
+    {
+      "source": "/connections/ssh-tunneling",
+      "destination": "/mac/ssh"
+    },
+    {
+      "source": "/connections/ssl",
+      "destination": "/mac/encryption"
+    },
+    {
+      "source": "/connections/tunnel-command",
+      "destination": "/mac/tunnel-command"
+    },
+    {
+      "source": "/connections/urls",
+      "destination": "/databases/connection-urls"
+    },
+    {
+      "source": "/customization/appearance",
+      "destination": "/mac/themes"
+    },
+    {
+      "source": "/customization/connection-settings",
+      "destination": "/mac/settings"
+    },
+    {
+      "source": "/customization/data-settings",
+      "destination": "/mac/settings"
+    },
+    {
+      "source": "/customization/editor-settings",
+      "destination": "/mac/settings"
+    },
+    {
+      "source": "/customization/general-settings",
+      "destination": "/mac/settings"
+    },
+    {
+      "source": "/customization/notifications",
+      "destination": "/mac/notifications"
     },
     {
       "source": "/customization/overview",
-      "destination": "/customization/settings"
+      "destination": "/mac/settings"
+    },
+    {
+      "source": "/customization/settings",
+      "destination": "/mac/settings"
     },
     {
       "source": "/customization/sidebar-and-tabs",
-      "destination": "/customization/general-settings"
-    },
-    {
-      "source": "/features/quick-switcher",
-      "destination": "/features/open-quickly"
-    },
-    {
-      "source": "/features/export",
-      "destination": "/features/import-export"
-    },
-    {
-      "source": "/features/import",
-      "destination": "/features/import-export"
-    },
-    {
-      "source": "/databases/connection-urls",
-      "destination": "/connections/urls"
-    },
-    {
-      "source": "/databases/ssh-tunneling",
-      "destination": "/connections/ssh-tunneling"
-    },
-    {
-      "source": "/databases/cloudflare-tunnel",
-      "destination": "/connections/cloudflare-tunnel"
-    },
-    {
-      "source": "/databases/cloud-sql-proxy",
-      "destination": "/connections/cloud-sql-proxy"
-    },
-    {
-      "source": "/databases/socks-proxy",
-      "destination": "/connections/socks-proxy"
+      "destination": "/mac/settings"
     },
     {
       "source": "/databases/aws-iam",
-      "destination": "/connections/aws-iam"
+      "destination": "/mac/aws"
+    },
+    {
+      "source": "/databases/cloud-sql-proxy",
+      "destination": "/mac/google-cloud"
+    },
+    {
+      "source": "/databases/cloudflare-tunnel",
+      "destination": "/mac/cloudflare"
+    },
+    {
+      "source": "/databases/firebase",
+      "destination": "/databases/firestore"
+    },
+    {
+      "source": "/databases/mariadb",
+      "destination": "/databases/mysql"
     },
     {
       "source": "/databases/overview",
-      "destination": "/connections"
+      "destination": "/mac/connections"
     },
     {
-      "source": "/features/ssh-profiles",
-      "destination": "/connections/ssh-profiles"
+      "source": "/databases/socks-proxy",
+      "destination": "/mac/socks"
     },
     {
-      "source": "/features/ssl",
-      "destination": "/connections/ssl"
+      "source": "/databases/ssh-tunneling",
+      "destination": "/mac/ssh"
+    },
+    {
+      "source": "/developers/review",
+      "destination": "/developers/listing-policy"
+    },
+    {
+      "source": "/development/architecture",
+      "destination": "/developers/build"
+    },
+    {
+      "source": "/development/building",
+      "destination": "/developers/build"
+    },
+    {
+      "source": "/development/code-style",
+      "destination": "/developers/build"
+    },
+    {
+      "source": "/development/overview",
+      "destination": "/developers/build"
+    },
+    {
+      "source": "/development/plugin-development",
+      "destination": "/developers/driver-plugin"
+    },
+    {
+      "source": "/development/plugin-registry",
+      "destination": "/developers/driver-plugin"
+    },
+    {
+      "source": "/development/releasing",
+      "destination": "/developers/build"
+    },
+    {
+      "source": "/development/setup",
+      "destination": "/developers/build"
+    },
+    {
+      "source": "/development/testing-plugins",
+      "destination": "/developers/test-plugin"
     },
     {
       "source": "/external-api",
       "destination": "/developers"
-    },
-    {
-      "source": "/external-api/versioning",
-      "destination": "/developers/versioning"
-    },
-    {
-      "source": "/external-api/url-scheme",
-      "destination": "/developers/url-scheme"
     },
     {
       "source": "/external-api/applescript",
@@ -157,413 +225,403 @@
       "destination": "/developers/connection-import"
     },
     {
-      "source": "/external-api/mcp-protocol",
-      "destination": "/developers/mcp-protocol"
+      "source": "/external-api/ios-shortcuts",
+      "destination": "/mac/apple-shortcuts"
     },
     {
-      "source": "/external-api/mcp-tools",
-      "destination": "/developers/mcp-tools"
-    },
-    {
-      "source": "/external-api/mcp-resources",
-      "destination": "/developers/mcp-resources"
+      "source": "/external-api/mcp-clients",
+      "destination": "/mac/ai-clients"
     },
     {
       "source": "/external-api/mcp-prompts",
       "destination": "/developers/mcp-prompts"
     },
     {
+      "source": "/external-api/mcp-protocol",
+      "destination": "/developers/mcp-protocol"
+    },
+    {
+      "source": "/external-api/mcp-resources",
+      "destination": "/developers/mcp-resources"
+    },
+    {
       "source": "/external-api/mcp-subscriptions",
       "destination": "/developers/mcp-subscriptions"
+    },
+    {
+      "source": "/external-api/mcp-tools",
+      "destination": "/developers/mcp-tools"
     },
     {
       "source": "/external-api/pairing",
       "destination": "/developers/pairing"
     },
     {
+      "source": "/external-api/raycast",
+      "destination": "/mac/raycast"
+    },
+    {
+      "source": "/external-api/terminal",
+      "destination": "/mac/command-line"
+    },
+    {
       "source": "/external-api/tokens",
       "destination": "/developers/tokens"
     },
     {
-      "source": "/external-api/raycast",
-      "destination": "/integrations/raycast"
+      "source": "/external-api/url-scheme",
+      "destination": "/developers/url-scheme"
     },
     {
-      "source": "/external-api/terminal",
-      "destination": "/integrations/terminal"
+      "source": "/external-api/versioning",
+      "destination": "/developers/versioning"
     },
     {
-      "source": "/external-api/ios-shortcuts",
-      "destination": "/integrations/shortcuts"
+      "source": "/features/acknowledgements",
+      "destination": "/mac/licenses"
+    },
+    {
+      "source": "/features/agent-mode",
+      "destination": "/mac/ai"
+    },
+    {
+      "source": "/features/ai-assistant",
+      "destination": "/mac/ai"
+    },
+    {
+      "source": "/features/autocomplete",
+      "destination": "/mac/autocomplete"
+    },
+    {
+      "source": "/features/backup-restore",
+      "destination": "/mac/backup"
+    },
+    {
+      "source": "/features/change-tracking",
+      "destination": "/mac/edit"
+    },
+    {
+      "source": "/features/code-folding",
+      "destination": "/mac/query"
+    },
+    {
+      "source": "/features/company-server",
+      "destination": "/account/company-server"
+    },
+    {
+      "source": "/features/compare-sync",
+      "destination": "/mac/compare"
+    },
+    {
+      "source": "/features/connection-sharing",
+      "destination": "/account/share-connections"
+    },
+    {
+      "source": "/features/connection-window",
+      "destination": "/mac/window"
+    },
+    {
+      "source": "/features/copy-objects",
+      "destination": "/mac/copy"
+    },
+    {
+      "source": "/features/csv-inspector",
+      "destination": "/mac/data-files"
+    },
+    {
+      "source": "/features/data-files",
+      "destination": "/mac/data-files"
+    },
+    {
+      "source": "/features/data-grid",
+      "destination": "/mac/browse"
+    },
+    {
+      "source": "/features/data-masking",
+      "destination": "/mac/data-masking"
+    },
+    {
+      "source": "/features/emacs-mode",
+      "destination": "/mac/emacs"
+    },
+    {
+      "source": "/features/er-diagram",
+      "destination": "/mac/er-diagram"
+    },
+    {
+      "source": "/features/explain-visualization",
+      "destination": "/mac/explain"
+    },
+    {
+      "source": "/features/export",
+      "destination": "/mac/export"
+    },
+    {
+      "source": "/features/favorites",
+      "destination": "/mac/saved-queries"
+    },
+    {
+      "source": "/features/filtering",
+      "destination": "/mac/filter"
+    },
+    {
+      "source": "/features/handoff",
+      "destination": "/account/sync"
+    },
+    {
+      "source": "/features/icloud-sync",
+      "destination": "/account/sync"
+    },
+    {
+      "source": "/features/import",
+      "destination": "/mac/export"
+    },
+    {
+      "source": "/features/import-export",
+      "destination": "/mac/export"
+    },
+    {
+      "source": "/features/join-builder",
+      "destination": "/mac/join-builder"
+    },
+    {
+      "source": "/features/json-viewer",
+      "destination": "/mac/values"
+    },
+    {
+      "source": "/features/keyboard-shortcuts",
+      "destination": "/mac/keyboard-shortcuts"
+    },
+    {
+      "source": "/features/licensing",
+      "destination": "/account/plans"
+    },
+    {
+      "source": "/features/live-messages",
+      "destination": "/mac/live-messages"
+    },
+    {
+      "source": "/features/mcp",
+      "destination": "/mac/ai-clients"
+    },
+    {
+      "source": "/features/mcp-outside-servers",
+      "destination": "/mac/ai-tools"
+    },
+    {
+      "source": "/features/open-quickly",
+      "destination": "/mac/open-quickly"
+    },
+    {
+      "source": "/features/overview",
+      "destination": "/"
+    },
+    {
+      "source": "/features/php-viewer",
+      "destination": "/mac/values"
+    },
+    {
+      "source": "/features/plugins",
+      "destination": "/databases/drivers"
+    },
+    {
+      "source": "/features/project-folder-import",
+      "destination": "/mac/project-folder"
+    },
+    {
+      "source": "/features/query-history",
+      "destination": "/mac/history"
+    },
+    {
+      "source": "/features/query-insights",
+      "destination": "/mac/insights"
+    },
+    {
+      "source": "/features/query-parameters",
+      "destination": "/mac/parameters"
+    },
+    {
+      "source": "/features/query-results",
+      "destination": "/mac/results"
+    },
+    {
+      "source": "/features/quick-switcher",
+      "destination": "/mac/open-quickly"
+    },
+    {
+      "source": "/features/routine-debugger",
+      "destination": "/mac/debugger"
+    },
+    {
+      "source": "/features/routines-triggers",
+      "destination": "/mac/routines"
+    },
+    {
+      "source": "/features/safe-mode",
+      "destination": "/mac/safe-mode"
+    },
+    {
+      "source": "/features/search-database",
+      "destination": "/mac/search"
+    },
+    {
+      "source": "/features/server-dashboard",
+      "destination": "/mac/dashboard"
+    },
+    {
+      "source": "/features/shared-links",
+      "destination": "/account/share-results"
+    },
+    {
+      "source": "/features/sql-editor",
+      "destination": "/mac/query"
+    },
+    {
+      "source": "/features/sql-files",
+      "destination": "/mac/sql-files"
+    },
+    {
+      "source": "/features/ssh-profiles",
+      "destination": "/mac/saved-sign-ins"
+    },
+    {
+      "source": "/features/ssl",
+      "destination": "/mac/encryption"
+    },
+    {
+      "source": "/features/sync",
+      "destination": "/account/sync"
+    },
+    {
+      "source": "/features/table-health",
+      "destination": "/mac/table-health"
+    },
+    {
+      "source": "/features/table-operations",
+      "destination": "/mac/drop-table"
+    },
+    {
+      "source": "/features/table-structure",
+      "destination": "/mac/change-table"
+    },
+    {
+      "source": "/features/tabs",
+      "destination": "/mac/tabs"
+    },
+    {
+      "source": "/features/team",
+      "destination": "/account/team"
+    },
+    {
+      "source": "/features/terminal",
+      "destination": "/mac/terminal"
+    },
+    {
+      "source": "/features/user-defined-types",
+      "destination": "/mac/views"
+    },
+    {
+      "source": "/features/users-roles",
+      "destination": "/mac/users"
+    },
+    {
+      "source": "/features/vim-mode",
+      "destination": "/mac/vim"
+    },
+    {
+      "source": "/features/workspace-rail",
+      "destination": "/mac/tabs"
+    },
+    {
+      "source": "/installation",
+      "destination": "/mac/install"
+    },
+    {
+      "source": "/integrations",
+      "destination": "/"
+    },
+    {
+      "source": "/integrations/ddev",
+      "destination": "/mac/ddev"
     },
     {
       "source": "/integrations/ios-shortcuts",
-      "destination": "/integrations/shortcuts"
+      "destination": "/mac/apple-shortcuts"
     },
     {
-      "source": "/external-api/mcp-clients",
-      "destination": "/integrations/mcp-clients"
+      "source": "/integrations/mcp-clients",
+      "destination": "/mac/ai-clients"
+    },
+    {
+      "source": "/integrations/raycast",
+      "destination": "/mac/raycast"
+    },
+    {
+      "source": "/integrations/shortcuts",
+      "destination": "/mac/apple-shortcuts"
+    },
+    {
+      "source": "/integrations/terminal",
+      "destination": "/mac/command-line"
+    },
+    {
+      "source": "/linux",
+      "destination": "/linux/install"
+    },
+    {
+      "source": "/linux/company-server",
+      "destination": "/account/manage-computers"
+    },
+    {
+      "source": "/linux/connect",
+      "destination": "/linux/connections"
+    },
+    {
+      "source": "/linux/data-grid",
+      "destination": "/linux/browse"
+    },
+    {
+      "source": "/linux/sql-editor",
+      "destination": "/linux/query"
+    },
+    {
+      "source": "/quickstart",
+      "destination": "/mac/quickstart"
+    },
+    {
+      "source": "/security/managed-updates",
+      "destination": "/account/manage-computers"
+    },
+    {
+      "source": "/security/privacy",
+      "destination": "/account/privacy"
+    },
+    {
+      "source": "/switching",
+      "destination": "/mac/switch"
+    },
+    {
+      "source": "/troubleshooting",
+      "destination": "/mac/troubleshooting"
+    },
+    {
+      "source": "/windows/account",
+      "destination": "/account/sign-in"
+    },
+    {
+      "source": "/windows/browsing",
+      "destination": "/windows/browse"
+    },
+    {
+      "source": "/windows/data-grid",
+      "destination": "/windows/edit"
+    },
+    {
+      "source": "/windows/projects",
+      "destination": "/windows/connections"
     }
   ],
   "navigation": {
-    "tabs": [
-      {
-        "tab": "Overview",
-        "icon": "house",
-        "groups": [
-          {
-            "group": "Start here",
-            "pages": [
-              "index",
-              "faq",
-              "changelog"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "macOS",
-        "groups": [
-          {
-            "group": "Start here",
-            "pages": [
-              "installation",
-              "beta-updates",
-              "quickstart",
-              "database-basics",
-              "switching",
-              "troubleshooting"
-            ]
-          },
-          {
-            "group": "Connections",
-            "icon": "plug",
-            "pages": [
-              "connections/index",
-              "connections/projects",
-              "connections/connection-form",
-              "connections/urls",
-              "connections/ssh-tunneling",
-              "connections/credential-profiles",
-              "connections/ssh-profiles",
-              "connections/remote-database-files",
-              "connections/cloudflare-tunnel",
-              "connections/cloud-sql-proxy",
-              "connections/socks-proxy",
-              "connections/tunnel-command",
-              "connections/aws-iam",
-              "connections/ssl",
-              "features/connection-sharing",
-              "features/project-folder-import"
-            ]
-          },
-          {
-            "group": "Databases",
-            "icon": "database",
-            "pages": [
-              "databases/index",
-              "features/plugins",
-              "databases/dynamodb",
-              "databases/redshift",
-              "databases/beancount",
-              "databases/cassandra",
-              "databases/clickhouse",
-              "databases/cloudflare-d1",
-              "databases/cloudflare-r2-sql",
-              "databases/cockroachdb",
-              "databases/dameng",
-              "databases/databend",
-              "databases/duckdb",
-              "databases/elasticsearch",
-              "databases/etcd",
-              "databases/firebase",
-              "databases/bigquery",
-              "databases/bigtable",
-              "databases/influxdb",
-              "databases/kafka",
-              "databases/kingbasees",
-              "databases/libsql",
-              "databases/mariadb",
-              "databases/memcached",
-              "databases/mssql",
-              "databases/mongodb",
-              "databases/mysql",
-              "databases/neo4j",
-              "databases/oceanbase",
-              "databases/oracle",
-              "databases/pglite",
-              "databases/postgresql",
-              "databases/qdrant",
-              "databases/redis",
-              "databases/sap-hana",
-              "databases/snowflake",
-              "databases/spanner",
-              "databases/starrocks",
-              "databases/sqlite",
-              "databases/surrealdb",
-              "databases/teradata",
-              "databases/tidb",
-              "databases/trino",
-              "databases/typesense",
-              "databases/weaviate"
-            ]
-          },
-          {
-            "group": "Write SQL",
-            "icon": "code",
-            "pages": [
-              "features/sql-editor",
-              "features/code-folding",
-              "features/sql-files",
-              "features/autocomplete",
-              "features/query-parameters",
-              "features/vim-mode",
-              "features/emacs-mode",
-              "features/query-history",
-              "features/query-insights"
-            ]
-          },
-          {
-            "group": "Browse and edit data",
-            "icon": "table",
-            "pages": [
-              "features/data-grid",
-              "features/query-results",
-              "features/filtering",
-              "features/search-database",
-              "features/change-tracking",
-              "features/json-viewer",
-              "features/data-files"
-            ]
-          },
-          {
-            "group": "Schema and server",
-            "icon": "sitemap",
-            "pages": [
-              "features/table-structure",
-              "features/routines-triggers",
-              "features/routine-debugger",
-              "features/live-messages",
-              "features/terminal",
-              "features/user-defined-types",
-              "features/table-operations",
-              "features/er-diagram",
-              "features/join-builder",
-              "features/explain-visualization",
-              "features/server-dashboard",
-              "features/table-health",
-              "features/users-roles"
-            ]
-          },
-          {
-            "group": "Import and export",
-            "icon": "arrow-right-arrow-left",
-            "pages": [
-              "features/import-export",
-              "features/copy-objects",
-              "features/backup-restore",
-              "features/compare-sync"
-            ]
-          },
-          {
-            "group": "AI",
-            "icon": "sparkles",
-            "pages": [
-              "features/ai-assistant",
-              "features/mcp",
-              "features/mcp-outside-servers"
-            ]
-          },
-          {
-            "group": "Integrations",
-            "icon": "puzzle-piece",
-            "pages": [
-              "integrations/index",
-              "integrations/mcp-clients",
-              "integrations/raycast",
-              "integrations/terminal",
-              "integrations/ddev",
-              "integrations/shortcuts"
-            ]
-          },
-          {
-            "group": "Around the app",
-            "icon": "window-maximize",
-            "pages": [
-              "features/overview",
-              "features/connection-window",
-              "features/tabs",
-              "features/workspace-rail",
-              "features/open-quickly",
-              "features/favorites",
-              "features/keyboard-shortcuts"
-            ]
-          },
-          {
-            "group": "Sync and licensing",
-            "icon": "arrows-rotate",
-            "pages": [
-              "features/sync",
-              "features/icloud-sync",
-              "features/handoff",
-              "features/licensing",
-              "features/company-server",
-              "features/team",
-              "features/shared-links"
-            ]
-          },
-          {
-            "group": "Self-hosted server",
-            "icon": "server",
-            "pages": [
-              "self-hosted/index",
-              "self-hosted/image",
-              "self-hosted/settings",
-              "self-hosted/docker-compose",
-              "self-hosted/aws",
-              "self-hosted/sign-in",
-              "self-hosted/roles",
-              "self-hosted/sync",
-              "self-hosted/operations",
-              "self-hosted/releases"
-            ]
-          },
-          {
-            "group": "Customization",
-            "pages": [
-              "customization/settings",
-              "customization/general-settings",
-              "customization/appearance",
-              "customization/notifications",
-              "customization/connection-settings",
-              "customization/editor-settings",
-              "customization/data-settings"
-            ]
-          },
-          {
-            "group": "Security and privacy",
-            "icon": "shield",
-            "pages": [
-              "security/privacy",
-              "security/managed-updates",
-              "features/safe-mode",
-              "features/data-masking",
-              "features/acknowledgements"
-            ]
-          }
-        ],
-        "icon": "apple"
-      },
-      {
-        "tab": "iPhone and iPad",
-        "icon": "mobile",
-        "groups": [
-          {
-            "group": "iPhone and iPad",
-            "icon": "mobile",
-            "pages": [
-              "ios/index"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Linux",
-        "icon": "linux",
-        "groups": [
-          {
-            "group": "TablePro for Linux",
-            "pages": [
-              "linux/install",
-              "linux/connect",
-              "linux/sql-editor",
-              "linux/data-grid",
-              "linux/terminal",
-              "linux/company-server",
-              "linux/command-line",
-              "linux/keyboard-shortcuts",
-              "linux/troubleshooting"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Windows preview",
-        "icon": "windows",
-        "groups": [
-          {
-            "group": "TablePro for Windows",
-            "pages": [
-              "windows/data-grid",
-              "windows/browsing",
-              "windows/projects",
-              "windows/account"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Developers",
-        "icon": "code",
-        "groups": [
-          {
-            "group": "Overview",
-            "pages": [
-              "developers/index"
-            ]
-          },
-          {
-            "group": "API reference",
-            "pages": [
-              "developers/url-scheme",
-              "developers/applescript",
-              "developers/connection-import",
-              {
-                "group": "MCP",
-                "pages": [
-                  "developers/mcp-protocol",
-                  "developers/mcp-tools",
-                  "developers/mcp-resources",
-                  "developers/mcp-prompts",
-                  "developers/mcp-subscriptions"
-                ]
-              },
-              "developers/pairing",
-              "developers/tokens",
-              "developers/versioning"
-            ]
-          },
-          {
-            "group": "Publish",
-            "pages": [
-              "developers/submit",
-              "developers/listing-policy",
-              "developers/review"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Contributing",
-        "icon": "code-branch",
-        "groups": [
-          {
-            "group": "Build TablePro",
-            "pages": [
-              "development/overview"
-            ]
-          },
-          {
-            "group": "Plugins",
-            "pages": [
-              "development/plugin-development",
-              "development/plugin-registry",
-              "development/testing-plugins"
-            ]
-          }
-        ]
-      }
-    ],
     "global": {
       "anchors": [
         {
@@ -587,7 +645,349 @@
           "icon": "telegram"
         }
       ]
-    }
+    },
+    "tabs": [
+      {
+        "tab": "Home",
+        "groups": [
+          {
+            "group": "Start here",
+            "pages": [
+              "index",
+              "database-basics",
+              "faq",
+              "changelog"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Mac",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "mac/install",
+              "mac/quickstart",
+              "mac/switch",
+              "mac/update",
+              "mac/troubleshooting"
+            ]
+          },
+          {
+            "group": "Connect",
+            "pages": [
+              "mac/connections",
+              "mac/projects",
+              "mac/ssh",
+              "mac/cloudflare",
+              "mac/socks",
+              "mac/tunnel-command",
+              "mac/google-cloud",
+              "mac/aws",
+              "mac/encryption",
+              "mac/saved-sign-ins",
+              "mac/remote-files",
+              "mac/project-folder"
+            ]
+          },
+          {
+            "group": "Protect your data",
+            "pages": [
+              "mac/safe-mode",
+              "mac/data-masking"
+            ]
+          },
+          {
+            "group": "Browse and edit data",
+            "pages": [
+              "mac/browse",
+              "mac/filter",
+              "mac/search",
+              "mac/edit",
+              "mac/values",
+              "mac/tabs",
+              "mac/open-quickly",
+              "mac/data-files"
+            ]
+          },
+          {
+            "group": "Write and run SQL",
+            "pages": [
+              "mac/query",
+              "mac/autocomplete",
+              "mac/parameters",
+              "mac/results",
+              "mac/saved-queries",
+              "mac/sql-files",
+              "mac/history",
+              "mac/insights",
+              "mac/explain"
+            ]
+          },
+          {
+            "group": "Change the schema",
+            "pages": [
+              "mac/change-table",
+              "mac/drop-table",
+              "mac/views",
+              "mac/routines",
+              "mac/er-diagram",
+              "mac/join-builder"
+            ]
+          },
+          {
+            "group": "Move data",
+            "pages": [
+              "mac/export",
+              "mac/copy",
+              "mac/backup",
+              "mac/compare"
+            ]
+          },
+          {
+            "group": "Run a server",
+            "pages": [
+              "mac/dashboard",
+              "mac/table-health",
+              "mac/users",
+              "mac/live-messages",
+              "mac/debugger",
+              "mac/terminal"
+            ]
+          },
+          {
+            "group": "AI and automation",
+            "pages": [
+              "mac/ai",
+              "mac/ai-clients",
+              "mac/ai-tools",
+              "mac/command-line",
+              "mac/apple-shortcuts",
+              "mac/raycast",
+              "mac/ddev"
+            ]
+          },
+          {
+            "group": "Look something up",
+            "pages": [
+              "mac/keyboard-shortcuts",
+              "mac/vim",
+              "mac/emacs",
+              "mac/window",
+              "mac/connection-form",
+              "mac/settings",
+              "mac/notifications",
+              "mac/themes",
+              "mac/licenses"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Windows",
+        "groups": [
+          {
+            "group": "Everyday work",
+            "pages": [
+              "windows/connections",
+              "windows/browse",
+              "windows/edit"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Linux",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "linux/install",
+              "linux/troubleshooting"
+            ]
+          },
+          {
+            "group": "Everyday work",
+            "pages": [
+              "linux/connections",
+              "linux/browse",
+              "linux/query",
+              "linux/terminal",
+              "linux/command-line"
+            ]
+          },
+          {
+            "group": "Look something up",
+            "pages": [
+              "linux/keyboard-shortcuts"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "iPhone and iPad",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "ios/index"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Databases",
+        "groups": [
+          {
+            "group": "Start here",
+            "pages": [
+              "databases/index",
+              "databases/drivers"
+            ]
+          },
+          {
+            "group": "A to Z",
+            "pages": [
+              "databases/dynamodb",
+              "databases/redshift",
+              "databases/beancount",
+              "databases/cassandra",
+              "databases/clickhouse",
+              "databases/cloudflare-d1",
+              "databases/cloudflare-r2-sql",
+              "databases/cockroachdb",
+              "databases/dameng",
+              "databases/databend",
+              "databases/duckdb",
+              "databases/elasticsearch",
+              "databases/etcd",
+              "databases/firestore",
+              "databases/bigquery",
+              "databases/bigtable",
+              "databases/spanner",
+              "databases/influxdb",
+              "databases/kafka",
+              "databases/kingbasees",
+              "databases/libsql",
+              "databases/memcached",
+              "databases/mssql",
+              "databases/mongodb",
+              "databases/mysql",
+              "databases/neo4j",
+              "databases/oceanbase",
+              "databases/oracle",
+              "databases/pglite",
+              "databases/postgresql",
+              "databases/qdrant",
+              "databases/redis",
+              "databases/sap-hana",
+              "databases/snowflake",
+              "databases/sqlite",
+              "databases/starrocks",
+              "databases/surrealdb",
+              "databases/teradata",
+              "databases/tidb",
+              "databases/trino",
+              "databases/typesense",
+              "databases/weaviate"
+            ]
+          },
+          {
+            "group": "In depth",
+            "pages": [
+              "databases/connection-urls"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Account and teams",
+        "groups": [
+          {
+            "group": "Your account",
+            "pages": [
+              "account/plans",
+              "account/sign-in",
+              "account/sync"
+            ]
+          },
+          {
+            "group": "Share",
+            "pages": [
+              "account/share-connections",
+              "account/share-results",
+              "account/team"
+            ]
+          },
+          {
+            "group": "Privacy",
+            "pages": [
+              "account/privacy"
+            ]
+          },
+          {
+            "group": "For administrators",
+            "pages": [
+              "account/manage-computers",
+              "account/company-server"
+            ]
+          },
+          {
+            "group": "Self-hosted server",
+            "pages": [
+              "self-hosted/aws",
+              "self-hosted/docker-compose",
+              "self-hosted/image",
+              "self-hosted/index",
+              "self-hosted/operations",
+              "self-hosted/releases",
+              "self-hosted/roles",
+              "self-hosted/settings",
+              "self-hosted/sign-in",
+              "self-hosted/sync"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Developers",
+        "groups": [
+          {
+            "group": "Build on TablePro",
+            "pages": [
+              "developers/index",
+              "developers/url-scheme",
+              "developers/applescript",
+              "developers/connection-import"
+            ]
+          },
+          {
+            "group": "MCP",
+            "pages": [
+              "developers/mcp-protocol",
+              "developers/mcp-tools",
+              "developers/mcp-resources",
+              "developers/mcp-prompts",
+              "developers/mcp-subscriptions",
+              "developers/pairing",
+              "developers/tokens",
+              "developers/versioning"
+            ]
+          },
+          {
+            "group": "Publish and contribute",
+            "pages": [
+              "developers/submit",
+              "developers/listing-policy",
+              "developers/build",
+              "developers/driver-plugin",
+              "developers/test-plugin"
+            ]
+          }
+        ]
+      }
+    ]
   },
   "navbar": {
     "links": [

@@ -27,7 +27,7 @@ For a node started with `cockroach start-single-node --insecure`, set SSL Mode t
 cockroachdb://user:password@host:26257/defaultdb
 ```
 
-`cockroach://` also works. See [Connection URL Reference](/connections/urls).
+`cockroach://` also works. See [Connection URL Reference](/databases/connection-urls).
 
 ## CockroachDB Cloud
 
@@ -43,7 +43,7 @@ Set SSL Mode to **Verify Identity** for Cloud. With no CA certificate chosen, th
 
 Table and view DDL comes from CockroachDB's own `SHOW CREATE`, so the DDL tab shows the statement the cluster itself would emit rather than a reconstruction.
 
-`EXPLAIN` and `EXPLAIN ANALYZE` render as a visual plan tree. CockroachDB returns text plans rather than JSON, and the text is parsed into the tree. See [EXPLAIN Visualization](/features/explain-visualization).
+`EXPLAIN` and `EXPLAIN ANALYZE` render as a visual plan tree. CockroachDB returns text plans rather than JSON, and the text is parsed into the tree. See [EXPLAIN Visualization](/mac/explain).
 
 As on PostgreSQL, each database browsed from the connections strip keeps a connection of its own, so moving between databases does not reconnect, and a tab runs on its database's connection. See [Cross-database tabs](/databases/postgresql#cross-database-tabs).
 

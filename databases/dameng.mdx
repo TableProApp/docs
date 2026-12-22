@@ -28,7 +28,7 @@ Click **New Connection…**, choose **Dameng DM8**, fill in host, port, and cred
 | **Username** | - | DM username, such as `SYSDBA` |
 | **Password** | - | Stored in the macOS Keychain |
 
-One DM8 instance holds one database, so there is nothing to switch between; use the schema picker instead, which switches without reconnecting. `SYS`, `SYSAUDITOR`, `SYSSSO`, `CTISYS`, `SYSJOB`, and `SYSGEO2` are system schemas: the schema picker lists them last, and the sidebar shows them only with [**Show system databases and schemas**](/customization/general-settings#sidebar) on, or when one is the schema in use. `SYSDBA`, the administrator's own schema, lists with your schemas, and like the system schemas it cannot be dropped. An open tab stays on the schema it started with. See [Tabs](/features/tabs#where-a-tab-points).
+One DM8 instance holds one database, so there is nothing to switch between; use the schema picker instead, which switches without reconnecting. `SYS`, `SYSAUDITOR`, `SYSSSO`, `CTISYS`, `SYSJOB`, and `SYSGEO2` are system schemas: the schema picker lists them last, and the sidebar shows them only with [**Show system databases and schemas**](/mac/settings#sidebar) on, or when one is the schema in use. `SYSDBA`, the administrator's own schema, lists with your schemas, and like the system schemas it cannot be dropped. An open tab stays on the schema it started with. See [Tabs](/mac/tabs#where-a-tab-points).
 
 ## Connection URL
 
@@ -36,11 +36,11 @@ One DM8 instance holds one database, so there is nothing to switch between; use 
 dm://user:password@host:5236/schema
 ```
 
-The path is a schema, not a database. See [Connection URL Reference](/connections/urls).
+The path is a schema, not a database. See [Connection URL Reference](/databases/connection-urls).
 
 ## SSL/TLS
 
-New connections default to **Preferred**, which follows the server's `ENABLE_ENCRYPT` setting: TLS for the whole session at `1`, plain TCP at `0`, and at `2` a TLS handshake for the login and plain TCP after it. **Required** refuses a server at `0` or `2`, and **Disabled** refuses one at `1` or `2`. **Verify CA** checks the server's certificate against the file in **CA Certificate** and skips the hostname, so it needs a CA certificate. **Verify Identity** checks the hostname as well, against the system trust store when **CA Certificate** is empty. A client certificate and key are sent when the server asks for one. Through an [SSH tunnel](/connections/ssh-tunneling), Verify Identity checks the certificate against the server's host, not the tunnel's local address. See [SSL/TLS](/connections/ssl).
+New connections default to **Preferred**, which follows the server's `ENABLE_ENCRYPT` setting: TLS for the whole session at `1`, plain TCP at `0`, and at `2` a TLS handshake for the login and plain TCP after it. **Required** refuses a server at `0` or `2`, and **Disabled** refuses one at `1` or `2`. **Verify CA** checks the server's certificate against the file in **CA Certificate** and skips the hostname, so it needs a CA certificate. **Verify Identity** checks the hostname as well, against the system trust store when **CA Certificate** is empty. A client certificate and key are sent when the server asks for one. Through an [SSH tunnel](/mac/ssh), Verify Identity checks the certificate against the server's host, not the tunnel's local address. See [SSL/TLS](/mac/encryption).
 
 The sample certificates in DM8's `bin/server_ssl` folder are signed with SHA-1 and name no host, so macOS rejects them under both Verify modes. Issue the server a SHA-256 certificate whose subject alternative name holds the host you connect to.
 
@@ -54,11 +54,11 @@ The driver reads the database's character set when it connects (GB18030, UTF-8 o
 
 DM8 stops a statement only for an account with the `DBA` role. For one, **Stop** ends the statement on the server within a few seconds, and the connection and its open transaction stay. For any other account, Stop closes the connection: the statement may still finish on the server, and the open transaction is rolled back. A query timeout stops a query the same way. In a script, Stop also skips the statements after the one it stopped; a statement that finished before Stop reached it keeps its result.
 
-After a lost connection the driver reconnects on your next query, back on the schema you were using. A read reruns by itself only when nothing but reads ran on that connection and it reaches no function or view of your own, no other schema and no database link. A write, or anything after one, is reported instead: check whether it landed before running it again. Once anything but reads ran on the old connection, each query reports the closed connection until the [health check](/connections/connection-form#connection-health) finds it and TablePro reconnects, as in [When a connection drops](/connections#when-a-connection-drops). The same goes for a commit when the connection closes while it runs: the commit may have landed, and the error says so. A commit or rollback the server refuses closes the connection, which rolls the transaction back.
+After a lost connection the driver reconnects on your next query, back on the schema you were using. A read reruns by itself only when nothing but reads ran on that connection and it reaches no function or view of your own, no other schema and no database link. A write, or anything after one, is reported instead: check whether it landed before running it again. Once anything but reads ran on the old connection, each query reports the closed connection until the [health check](/mac/connection-form#connection-health) finds it and TablePro reconnects, as in [When a connection drops](/mac/connections#when-a-connection-drops). The same goes for a commit when the connection closes while it runs: the commit may have landed, and the error says so. A commit or rollback the server refuses closes the connection, which rolls the transaction back.
 
 ## Limitations
 
-- DM8 commits `CREATE`, `ALTER` and `DROP` as they run, including the work of an open transaction before them, so [Manual Commit](/features/sql-editor#manual-commit) is not offered.
+- DM8 commits `CREATE`, `ALTER` and `DROP` as they run, including the work of an open transaction before them, so [Manual Commit](/mac/query#manual-commit) is not offered.
 - A view definition longer than 8188 bytes is refused. The DDL tab reports the length instead of showing truncated text you could save back. Read the full definition on the server.
 - Authentication is a username and password, plus a client certificate over TLS.
 - A table split into subpartitions shows its partitions without them when the account owning its schema owns another schema with a table of the same name. DM8 lists subpartitions by account, not by schema.

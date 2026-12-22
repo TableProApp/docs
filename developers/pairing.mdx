@@ -174,7 +174,7 @@ redirect. Pairing again creates a separate token. Retire an old token through
 ## Revoking a token
 
 Revoke a client's token in **Settings > AI > Tokens**. For the bundled macOS command,
-use [`tablepro unpair`](/integrations/terminal#status-and-pairing).
+use [`tablepro unpair`](/mac/command-line#status-and-pairing).
 
 The command sends `POST /v1/integrations/revoke` over the private Unix socket, with a form-encoded
 `token` field. The route does not exist on the TCP listener and is outside the
@@ -203,7 +203,7 @@ Approving can still fail before the client gets a code, such as when the token c
 Keychain. TablePro shows **Pairing Failed** with the reason and opens the redirect with the
 [`server_error` answer](#response-modes). Start a new pair request once the cause is fixed. The bundled
 `tablepro pair` reports this as a failure and exits 1; see
-[Status and pairing](/integrations/terminal#status-and-pairing).
+[Status and pairing](/mac/command-line#status-and-pairing).
 
 A failed verification burns the code, so retrying with a guessed verifier is not an option: start a
 new pair request.

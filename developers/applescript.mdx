@@ -4,7 +4,7 @@ description: Scripting dictionary for connections, tabs, results and queries, wi
 ---
 
 A script is an external client with no token, so what it may do is decided by the connection's
-**External Clients** level and by [Safe Mode](/features/safe-mode). The first time a script targets
+**External Clients** level and by [Safe Mode](/mac/safe-mode). The first time a script targets
 TablePro, macOS asks the sending app for Automation permission.
 
 Script Editor lists TablePro under Open Dictionary in its File menu.
@@ -51,7 +51,7 @@ application
 ```
 
 `connections` lists every saved connection whose **External Clients** level is not Blocked, sorted
-by name. With a [project](/connections/projects) active, it lists that project's connections only.
+by name. With a [project](/mac/projects) active, it lists that project's connections only.
 Reach one by name or by id. An id also reaches a connection of another project.
 
 ```applescript
@@ -235,4 +235,4 @@ end try
 
 - [URL scheme](/developers/url-scheme) drives the GUI and returns nothing
 - [MCP tools](/developers/mcp-tools) cover schema, export and server work a script cannot reach
-- [Safe Mode](/features/safe-mode) is the gate in front of every write
+- [Safe Mode](/mac/safe-mode) is the gate in front of every write

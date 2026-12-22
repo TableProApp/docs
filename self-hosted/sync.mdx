@@ -17,11 +17,11 @@ Team Library is shared by a team; TablePro Sync is each person's own. Both go th
 
 End-to-end encrypted means the Mac seals the value before it sends it: a person's own data with that person's keys, which only their approved devices open, and Team Library passwords with the team's key, which only members an owner or admin confirmed open. The server, its database and its backups hold ciphertext. Team Library's readable records are protected by TLS and by your database's own access controls: anyone who reads the database or a dump reads them.
 
-For a person's own data, the server still sees each item's kind, padded size and when it changed, and the account's devices; [What the server sees](/features/sync#what-the-server-sees) has the full list. It sees no host, user, database name or SQL, and it cannot change a field: a Mac refuses a copy that does not open.
+For a person's own data, the server still sees each item's kind, padded size and when it changed, and the account's devices; [What the server sees](/account/sync#what-the-server-sees) has the full list. It sees no host, user, database name or SQL, and it cannot change a field: a Mac refuses a copy that does not open.
 
-Changes from a person's own devices apply on their other devices with no approval. A teammate's change to where a Team Library connection goes or how it signs in, a lower Safe Mode, a looser AI policy, and a Team Library connection new to the Mac [wait for each member's approval](/features/sync#team-library-changes-that-wait-for-your-approval) on each Mac.
+Changes from a person's own devices apply on their other devices with no approval. A teammate's change to where a Team Library connection goes or how it signs in, a lower Safe Mode, a looser AI policy, and a Team Library connection new to the Mac [wait for each member's approval](/account/sync#team-library-changes-that-wait-for-your-approval) on each Mac.
 
-Connections a person marks **Local only**, and the sample connections, stay on their Mac. [Sync](/features/sync) covers the Mac's side.
+Connections a person marks **Local only**, and the sample connections, stay on their Mac. [Sync](/account/sync) covers the Mac's side.
 
 ## Before you roll it out
 
@@ -29,9 +29,9 @@ Connections a person marks **Local only**, and the sample connections, stay on t
 - **The apps.** Personal sync needs TablePro 0.89.0 (beta.6) or later, and server 0.6.0 or later. Earlier apps stop syncing personal data and keep their own on the Mac. With an earlier server, the newer apps sync no personal data and say the server needs an update. Team Library is unaffected.
 - **Upgrading to 0.6.0.** The upgrade deletes each person's synced items and saved passwords that earlier releases kept. Query history, keys and Team Library stay. Each Mac on 0.89.0 (beta.6) or later uploads its own again, end-to-end encrypted.
 - **The switches.** Decide what the server keeps under **Server > Sync**; see [Sync switches](#sync-switches). Every switch starts on.
-- **Team passwords.** A member's Macs open a team's passwords only once an owner or admin of the team confirms that member's keys in the Mac app; see [Passwords in Team Library](/features/team#passwords-in-team-library).
+- **Team passwords.** A member's Macs open a team's passwords only once an owner or admin of the team confirms that member's keys in the Mac app; see [Passwords in Team Library](/account/team#passwords-in-team-library).
 - **Passkeys.** Removing a lost device, and a key reset that starts empty, ask the person for a passkey in the browser. Someone without one adds their first then, after the IdP signs them in again; see [Step-up](/self-hosted/sign-in#step-up).
-- **The provider, for every Mac.** `PersonalSyncProvider` set to `tablepro-sync` in a configuration profile picks TablePro Sync and locks the choice; see [Company server](/features/company-server#set-the-server-for-every-mac). Nothing uploads before the person reviews it: the Mac shows **Your Organization Uses TablePro Sync** with **Review Upload…**.
+- **The provider, for every Mac.** `PersonalSyncProvider` set to `tablepro-sync` in a configuration profile picks TablePro Sync and locks the choice; see [Company server](/account/company-server#set-the-server-for-every-mac). Nothing uploads before the person reviews it: the Mac shows **Your Organization Uses TablePro Sync** with **Review Upload…**.
 
 ## Sync switches
 
@@ -59,17 +59,17 @@ With **Personal sync** off, **TablePro Sync** is no longer offered to a Mac that
 
 ## Keys
 
-Each person's keys are their own. The server stores public keys and ciphertext, never a key that opens them, so nobody who runs it can read a person's own data, passwords and history included. These are the four things to tell people. [End-to-end encryption](/features/sync#end-to-end-encryption) has the steps.
+Each person's keys are their own. The server stores public keys and ciphertext, never a key that opens them, so nobody who runs it can read a person's own data, passwords and history included. These are the four things to tell people. [End-to-end encryption](/account/sync#end-to-end-encryption) has the steps.
 
 ### The recovery key
 
 The first Mac a person moves to TablePro Sync sets up a recovery key before it uploads anything. The Mac shows it once, with **Copy** and **Print…**, and asks for part of it back before it goes on. It belongs in a password manager or on paper.
 
-The recovery key removes a lost device and approves a Mac when no other device is at hand. **Replace…** under **Settings > Account > End-to-End Encryption** swaps it for a new one, given the current one. Someone who loses it while a Mac still holds the keys resets them from that Mac with **Reset Keys…**: after a wait in which any of their devices can cancel it, **Finish Reset…** on that Mac signs their other devices out to join again from it. Passwords and query history stay. Someone with no device and no recovery key starts over with **Reset and Start Empty…**, which needs their passkey and the same wait; **Finish Reset…** then deletes everything they synced, passwords and query history included. Team libraries stay. [Lost the recovery key](/features/sync#lost-the-recovery-key) has the wait and the steps.
+The recovery key removes a lost device and approves a Mac when no other device is at hand. **Replace…** under **Settings > Account > End-to-End Encryption** swaps it for a new one, given the current one. Someone who loses it while a Mac still holds the keys resets them from that Mac with **Reset Keys…**: after a wait in which any of their devices can cancel it, **Finish Reset…** on that Mac signs their other devices out to join again from it. Passwords and query history stay. Someone with no device and no recovery key starts over with **Reset and Start Empty…**, which needs their passkey and the same wait; **Finish Reset…** then deletes everything they synced, passwords and query history included. Team libraries stay. [Lost the recovery key](/account/sync#lost-the-recovery-key) has the wait and the steps.
 
 ### A new Mac
 
-A Mac signed in to an account that already has keys gets nothing personal until another device or the recovery key approves it. On the new Mac, **Ask Another Device…**. On a Mac that has the keys, **Approve…** under **Waiting for Approval**, then **Approve**. Both show the same five words. When they match in the same order, **The Words Match** on each Mac finishes it; see [Approve another device](/features/sync#approve-another-device).
+A Mac signed in to an account that already has keys gets nothing personal until another device or the recovery key approves it. On the new Mac, **Ask Another Device…**. On a Mac that has the keys, **Approve…** under **Waiting for Approval**, then **Approve**. Both show the same five words. When they match in the same order, **The Words Match** on each Mac finishes it; see [Approve another device](/account/sync#approve-another-device).
 
 Words that differ mean someone else may be asking for the keys: **They Don't Match** approves nothing. Tell people to approve only a device they are signing in to right now.
 

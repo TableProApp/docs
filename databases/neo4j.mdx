@@ -29,7 +29,7 @@ neo4j://neo4j:password@localhost:7687/neo4j
 neo4j+s://neo4j:password@xxxxxxxx.databases.neo4j.io
 ```
 
-`neo4j`, `neo4j+s`, `neo4j+ssc`, `bolt`, `bolt+s` and `bolt+ssc` all open a Neo4j connection. `+s` sets SSL to **Verify Identity**, `+ssc` to **Required**, which accepts a self-signed certificate. See [Connection URL Reference](/connections/urls).
+`neo4j`, `neo4j+s`, `neo4j+ssc`, `bolt`, `bolt+s` and `bolt+ssc` all open a Neo4j connection. `+s` sets SSL to **Verify Identity**, `+ssc` to **Required**, which accepts a self-signed certificate. See [Connection URL Reference](/databases/connection-urls).
 
 A `neo4j://` URL connects to the host it names. TablePro does not follow a cluster's routing table, so on a cluster it talks to the member you point it at.
 
@@ -71,7 +71,7 @@ LIMIT 25
 
 - The grid and structure are read-only. Change data with Cypher in the editor.
 - Cluster routing is not followed. Connect to the member that should run your queries.
-- Import is not available. Export works, see [Import and Export](/features/import-export).
+- Import is not available. Export works, see [Import and Export](/mac/export).
 - Explain and Profile plans are not shown.
 - The editor treats Cypher as plain text, with no syntax coloring.
 

@@ -15,11 +15,11 @@ Redshift speaks the PostgreSQL wire protocol and uses the same bundled libpq dri
 
 Fill in the form and click **Connect**. New connections default to SSL mode **Preferred**, and there is no version gate: any cluster AWS still runs will connect.
 
-For a cluster that is not publicly reachable, put it behind an [SSH tunnel](/connections/ssh-tunneling) on a bastion in the VPC.
+For a cluster that is not publicly reachable, put it behind an [SSH tunnel](/mac/ssh) on a bastion in the VPC.
 
 ## AWS IAM sign-in
 
-Set **Method** under **Authentication** to **AWS IAM (Profile)**, **AWS IAM (SSO)** or **AWS IAM (Access Key)**, and every connect asks AWS for a user and a temporary password instead of reading a saved one. Profiles resolve as described in [AWS IAM Authentication](/connections/aws-iam#profiles), IAM Identity Center sign-in included.
+Set **Method** under **Authentication** to **AWS IAM (Profile)**, **AWS IAM (SSO)** or **AWS IAM (Access Key)**, and every connect asks AWS for a user and a temporary password instead of reading a saved one. Profiles resolve as described in [AWS IAM Authentication](/mac/aws#profiles), IAM Identity Center sign-in included.
 
 | Endpoint | AWS call | Signs in as |
 |---|---|---|
@@ -39,7 +39,7 @@ The policy needs the call above on the cluster or workgroup, and access to the `
 redshift://user:password@my-cluster.abc123xyz.us-east-1.redshift.amazonaws.com:5439/dev
 ```
 
-See [Connection URL Reference](/connections/urls).
+See [Connection URL Reference](/databases/connection-urls).
 
 ## Schemas and metadata
 
@@ -60,7 +60,7 @@ Their tables are read-only: Redshift takes no `UPDATE` or `DELETE` on them and t
 
 ## Backup
 
-**Back Up Database** and **Restore Database** run `pg_dump` and `pg_restore` against Redshift, the only engine besides PostgreSQL where they are offered. See [Backup & Restore](/features/backup-restore).
+**Back Up Database** and **Restore Database** run `pg_dump` and `pg_restore` against Redshift, the only engine besides PostgreSQL where they are offered. See [Backup & Restore](/mac/backup).
 
 ## Limitations
 

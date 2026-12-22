@@ -41,7 +41,7 @@ Those databases are also often locked by the app that owns them. Quit it first.
 sqlite:///path/to/database.db
 ```
 
-See [Connection URL Reference](/connections/urls) for all parameters.
+See [Connection URL Reference](/databases/connection-urls) for all parameters.
 
 ## Browsing
 
@@ -110,7 +110,7 @@ A release built for the other processor fails with `mach-o file, but is an incom
 
 On the **Network** tab, **Location** set to **Remote Server over SSH** points the connection at a database on an SSH server, and the **Open** menu under the path decides how it is reached. **On the Server** runs your statements on the server against the live file, so reads and writes land on the database the server's own programs are using. **As a Read-Only Copy** fetches a snapshot over SFTP and opens it on this Mac, and the original is never touched.
 
-On the Server needs `python3` on the host, which every mainstream cloud image already carries, and nothing is installed. The read-only copy needs only SFTP, and it runs at Safe Mode [**Read-Only**](/features/safe-mode#connections-that-are-always-read-only). See [Remote Database Files](/connections/remote-database-files).
+On the Server needs `python3` on the host, which every mainstream cloud image already carries, and nothing is installed. The read-only copy needs only SFTP, and it runs at Safe Mode [**Read-Only**](/mac/safe-mode#connections-that-are-always-read-only). See [Remote Database Files](/mac/remote-files).
 
 ## Edits that recreate the table
 
@@ -139,7 +139,7 @@ A virtual table, such as an FTS5 table, cannot be recreated from what SQLite sto
 
 ### database is locked
 
-Another process holds a write lock. Quit the app that owns the file, or look for `-wal` and `-shm` files a crashed process left behind. The wait runs until the [query timeout](/customization/connection-settings#query-timeout); **Query > Stop** ends it sooner.
+Another process holds a write lock. Quit the app that owns the file, or look for `-wal` and `-shm` files a crashed process left behind. The wait runs until the [query timeout](/mac/settings#query-timeout); **Query > Stop** ends it sooner.
 
 A copy, compare or export holds the file only while it reads the table, not while the destination catches up. Rows the destination has not taken yet wait in a temporary file on this Mac that only your user can open, deleted when the run ends or TablePro quits. Runs going at once share at most half the free space on the startup disk; past that, the read waits for the destination and holds the file until it catches up.
 

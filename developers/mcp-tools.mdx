@@ -15,7 +15,7 @@ In the tables below, required arguments come first and optional ones follow in p
 - The result comes back twice: as JSON text in `content[0]`, and as a typed object in `structuredContent`. Read `structuredContent`.
 - Timestamps are ISO 8601, error text is redacted, and "a result set" means `columns[]`, `rows[][]`, `row_count`, `rows_affected`, `execution_time_ms`, `is_truncated`, plus `status_message`, `notes`, `database` and `schema` when they apply.
 
-A column a [masking rule](/features/data-masking) matches comes back masked in every tool that returns rows, `browse_table`, `execute_query` and `export_data` included. The mask replaces the value in `rows[][]`; `columns[]` and `row_count` are unchanged. A filter or sort in the request still runs on the stored values. A connection with rules also changes errors, plans and some text fields: see [Masking rules](#masking-rules).
+A column a [masking rule](/mac/data-masking) matches comes back masked in every tool that returns rows, `browse_table`, `execute_query` and `export_data` included. The mask replaces the value in `rows[][]`; `columns[]` and `row_count` are unchanged. A filter or sort in the request still runs on the stored values. A connection with rules also changes errors, plans and some text fields: see [Masking rules](#masking-rules).
 
 Row limits default to the server's **Default row limit** setting (500) and are capped by **Maximum row limit** (10,000). Timeouts default to **Query timeout** (30 seconds) and are capped at 300. Both live in **Settings > AI**. Whatever the row limit, rows also stop at the [answer size limit](#answer-size).
 
@@ -43,26 +43,26 @@ Past the scope, a call clears three more gates:
 
 ### The active project
 
-When the user has a [project](/connections/projects) active in TablePro, `list_connections` and the [`tablepro://connections`](/developers/mcp-resources) resource hold that project's connections only. A tool that names a connection of another project by id is refused with `-33007` and the text "This connection is in another project. Switch to that project or to All Connections in TablePro to reach it."
+When the user has a [project](/mac/projects) active in TablePro, `list_connections` and the [`tablepro://connections`](/developers/mcp-resources) resource hold that project's connections only. A tool that names a connection of another project by id is refused with `-33007` and the text "This connection is in another project. Switch to that project or to All Connections in TablePro to reach it."
 
 - The user switches project in the app, so the answer can change between two calls of one client.
 - With **All Connections** chosen, nothing is narrowed.
 - The scope only narrows. The token, the allowlist, the connection policy and Safe Mode are checked as before.
-- TablePro for Linux and Windows return a tool error with the code `out_of_scope` instead. See [Linux tools](/integrations/mcp-clients#linux-tools).
+- TablePro for Linux and Windows return a tool error with the code `out_of_scope` instead. See [Linux tools](/mac/ai-clients#linux-tools).
 
 `completion/complete` clears the same connection policy without asking: on a connection this client is not approved for, it completes nothing. See [Context matters](/developers/mcp-prompts#context-matters).
 
-A call that opens a connection may also need approval on the Mac for a pre-connect script, environment variables, or [local sign-in credentials](/connections/connection-form#sign-ins-from-this-mac). A refusal returns `denied`; an unanswered prompt returns `timeout`.
+A call that opens a connection may also need approval on the Mac for a pre-connect script, environment variables, or [local sign-in credentials](/mac/connection-form#sign-ins-from-this-mac). A refusal returns `denied`; an unanswered prompt returns `timeout`.
 
 `confirm_destructive_operation` needs `admin` as well, so it takes a Full Access token, and **Read Only** refuses it outright whatever the token carries. No token skips the user's approval.
 
 **Read Only** refuses a statement classified as a write with `denied`. Reads also use the driver's read-only mode where supported. [What Read Only allows](/developers#what-read-only-allows) lists engine limits and the statements refused at every access level. Multiple statements return `invalid_argument`, except for SQL Server scripts sent to [`execute_query`](#execute_query) or [`confirm_destructive_operation`](#writing-data). On SQL Server, an `IF`, `WHILE` or `BEGIN ... END` block holding one statement counts as one statement; a block holding more is multiple statements.
 
-At Safe Mode **Read-Only**, a read that calls a function TablePro cannot tell from a write is refused with `denied` on the engines [Safe Mode](/features/safe-mode#what-counts-as-a-read) names, whatever the token carries and whoever approved the call.
+At Safe Mode **Read-Only**, a read that calls a function TablePro cannot tell from a write is refused with `denied` on the engines [Safe Mode](/mac/safe-mode#what-counts-as-a-read) names, whatever the token carries and whoever approved the call.
 
 ## Masking rules
 
-On a connection with [masking rules](/features/data-masking#masking-for-ai-and-scripts), PostgreSQL, MySQL, MariaDB and local SQLite mask a cell by the table column it reads, so an alias is masked too. A column that reads no column of a user table comes back masked whole, whatever its name, and `status_message` names it. On engines that cannot trace a column, that is every column of a query. Schema tools such as `describe_table` return the structure as usual.
+On a connection with [masking rules](/mac/data-masking#masking-for-ai-and-scripts), PostgreSQL, MySQL, MariaDB and local SQLite mask a cell by the table column it reads, so an alias is masked too. A column that reads no column of a user table comes back masked whole, whatever its name, and `status_message` names it. On engines that cannot trace a column, that is every column of a query. Schema tools such as `describe_table` return the structure as usual.
 
 The rules also withhold text that can repeat a stored value:
 
@@ -197,7 +197,7 @@ Without filters this returns the engine's fast estimate unless `exact` is set. W
 
 ### `execute_query`
 
-One statement, 100 KB at most. Destructive statements are refused here; use [`confirm_destructive_operation`](#writing-data). With `read_only: true`, a statement that is not a read fails with `denied` before the user is asked anything, even on a connection set to **Read & Write** and with a token that carries `tools:write`. On MongoDB, a statement is a read only when it is one call with literal arguments, as [Safe Mode](/features/safe-mode#what-counts-as-a-read) describes; any other JavaScript is a write and needs `tools:write`. When the request carries a `progressToken`, the tool emits progress at 0.0 (resolving), 0.3 (executing) and 1.0 (done).
+One statement, 100 KB at most. Destructive statements are refused here; use [`confirm_destructive_operation`](#writing-data). With `read_only: true`, a statement that is not a read fails with `denied` before the user is asked anything, even on a connection set to **Read & Write** and with a token that carries `tools:write`. On MongoDB, a statement is a read only when it is one call with literal arguments, as [Safe Mode](/mac/safe-mode#what-counts-as-a-read) describes; any other JavaScript is a write and needs `tools:write`. When the request carries a `progressToken`, the tool emits progress at 0.0 (resolving), 0.3 (executing) and 1.0 (done).
 
 On SQL Server, send the whole script instead. A variable exists only in the batch that declares it, so a `DECLARE` and the `SELECT`s that read it belong in one call. The script is cut into batches at its `GO` lines, as the query editor cuts it, and `GO 5` runs a batch five times. The gates judge the script by its worst statement: one write anywhere needs `tools:write` and Safe Mode, and any destructive statement refuses the call. `DECLARE` and `EXEC` of a procedure count as writes, `sp_help` included. `EXEC` of a string and `sp_executesql` run server-side code and are refused.
 
@@ -207,7 +207,7 @@ A statement runs on the user's own session, inside any transaction it holds. `ex
 
 - A statement that starts a transaction while one is open is refused, with or without Manual Commit.
 - While a transaction is open on PostgreSQL or CockroachDB, the statement runs inside `SAVEPOINT tablepro_agent`. A failure rolls back to the savepoint and leaves the user's transaction usable. On Redshift, DuckDB and Teradata, where a failure would abort it, the statement is refused.
-- With [Manual Commit](/features/sql-editor#manual-commit) on, a write stays pending until the user commits it in TablePro. It opens a transaction, or joins the one already open, and `status_message` says the change is pending. A write the connection cannot hold is refused.
+- With [Manual Commit](/mac/query#manual-commit) on, a write stays pending until the user commits it in TablePro. It opens a transaction, or joins the one already open, and `status_message` says the change is pending. A write the connection cannot hold is refused.
 - With Manual Commit on, a statement that starts, ends or could hide transaction control is refused: `BEGIN`, `COMMIT`, `ROLLBACK`, `SAVEPOINT`, `RELEASE`, a procedure call, dynamic SQL, `BT` and `ET` on Teradata, and on SQL Server a transaction keyword anywhere in the batch.
 - When the open transaction ended while the statement ran, `status_message` says so.
 - On Teradata, a write that leaves a transaction open, as every change in an ANSI session does, gets a `status_message` saying so. The statements after it are refused until it is committed or rolled back.
@@ -217,7 +217,7 @@ A batch that raises an error fails the call with the server's message and line n
 
 ### `explain_query`
 
-Pass the query with no `EXPLAIN` prefix. Without `variant` the engine's first variant runs, and every result lists them in `available_variants[]`. `analyze: true` picks the variant that runs the statement, so an analyzed write needs `tools:write` and Safe Mode approval, and it is refused when the engine has no such variant or the `variant` you pass only estimates. Under **Manual Commit** an analyzed write stays in the connection's open transaction until the user commits it, and `status_message` says so. An analyzed write goes into query history the way an `execute_query` write does. An engine missing from the [support table](/features/explain-visualization#database-support) is refused.
+Pass the query with no `EXPLAIN` prefix. Without `variant` the engine's first variant runs, and every result lists them in `available_variants[]`. `analyze: true` picks the variant that runs the statement, so an analyzed write needs `tools:write` and Safe Mode approval, and it is refused when the engine has no such variant or the `variant` you pass only estimates. Under **Manual Commit** an analyzed write stays in the connection's open transaction until the user commits it, and `status_message` says so. An analyzed write goes into query history the way an `execute_query` write does. An engine missing from the [support table](/mac/explain#database-support) is refused.
 
 `plan_text` and the plan rows share one answer, `plan_text` first. `is_truncated` appears, set to true, only when the [size limit](#answer-size) left plan rows out.
 
@@ -243,7 +243,7 @@ Every table in one call shares one 4 MB [answer](#answer-size), with or without 
 
 `transaction_control` takes `action` as `begin`, `commit` or `rollback`. The transaction stays open across calls until it is committed or rolled back, and it runs on the same session as the user's own tabs, so their editor runs and their grid saves land inside it while it is open. TablePro shows it above the connection's tabs and on its connections strip entry, with **Roll Back** and **Commit**, until it ends. Leave nothing open.
 
-`begin` is refused while a transaction is already open on the session, or while the session cannot say whether one is: commit or roll that one back first. On a connection with [Manual Commit](/features/sql-editor#manual-commit) on, all three actions are refused, because the user commits there.
+`begin` is refused while a transaction is already open on the session, or while the session cannot say whether one is: commit or roll that one back first. On a connection with [Manual Commit](/mac/query#manual-commit) on, all three actions are refused, because the user commits there.
 
 On Redis the three actions are `MULTI`, `EXEC` and `DISCARD`. Every command between `begin` and `commit` answers `QUEUED` and does nothing until `commit` runs them, and `commit` fails naming each command the server then refused. `rollback` drops the block whole.
 
@@ -276,9 +276,9 @@ On Redis the three actions are `MULTI`, `EXEC` and `DISCARD`. Every command betw
 | `list_grants` | `connection_id`, `principal` (`host`) | `principal`, `grants[]` (`privilege`, `scope`, `is_grantable`). `scope` is a dotted path, `*` for a server-wide grant |
 | `list_session_contexts` | `connection_id` | `is_supported`, `contexts[]` (`id`, `label`, `value`, `options[]`) |
 
-`get_server_dashboard` reads the live panels TablePro shows, and runs on every engine with a [Server Dashboard](/features/server-dashboard#what-each-engine-reports). Name the panels in `panels[]` or omit it for all three. A session carries `id` (the process id `stop_server_session` takes), `user`, `database`, `state`, `duration_seconds`, `query`, `can_kill` and `can_cancel`; a metric carries `id`, `label`, `value`, `unit`; a slow query carries `duration`, `query`, `user`, `database`. A panel the server could not answer is left out, and `errors` names it: one fixed sentence per panel, keyed by panel name. The server's own message is not sent to the client; it goes to the app's log, where the user can read it. When every requested panel fails, the call fails.
+`get_server_dashboard` reads the live panels TablePro shows, and runs on every engine with a [Server Dashboard](/mac/dashboard#what-each-engine-reports). Name the panels in `panels[]` or omit it for all three. A session carries `id` (the process id `stop_server_session` takes), `user`, `database`, `state`, `duration_seconds`, `query`, `can_kill` and `can_cancel`; a metric carries `id`, `label`, `value`, `unit`; a slow query carries `duration`, `query`, `user`, `database`. A panel the server could not answer is left out, and `errors` names it: one fixed sentence per panel, keyed by panel name. The server's own message is not sent to the client; it goes to the app's log, where the user can read it. When every requested panel fails, the call fails.
 
-`get_table_health` runs the [Table Health](/features/table-health#what-each-engine-checks) checks on one database, in every schema, on PostgreSQL, MySQL and MariaDB. It is read-only: it runs no fix and records nothing in the tab's history. `outcome` is `completed`, `skipped` or `failed`. A skipped check's `reason` says why; a failed check's is one fixed sentence, and the server's own message goes to the app's log. `findings[]` holds every finding of each completed check, ignored ones included. A metric carries `id`, `label`, `type` (`count`, `bytes`, `percent` as a fraction, `date`, `text` or `flag`) and `value`; a count past the 64-bit signed range comes as a string. On PostgreSQL `size_bytes` is the catalog's estimate as of the last `VACUUM`, `ANALYZE` or index build. A redundant index whose covering index another finding drops comes without `fix_sql`, and `fix_withheld_reason` names that covering index, so applying every fix never removes both. `status` comes from the history the Table Health tab records: `ignored` when the user ignored the finding, `new` when the tab has run that check and did not report the finding the last time, `none` otherwise. The checks run under the **Query timeout**, and the call fails when they take longer.
+`get_table_health` runs the [Table Health](/mac/table-health#what-each-engine-checks) checks on one database, in every schema, on PostgreSQL, MySQL and MariaDB. It is read-only: it runs no fix and records nothing in the tab's history. `outcome` is `completed`, `skipped` or `failed`. A skipped check's `reason` says why; a failed check's is one fixed sentence, and the server's own message goes to the app's log. `findings[]` holds every finding of each completed check, ignored ones included. A metric carries `id`, `label`, `type` (`count`, `bytes`, `percent` as a fraction, `date`, `text` or `flag`) and `value`; a count past the 64-bit signed range comes as a string. On PostgreSQL `size_bytes` is the catalog's estimate as of the last `VACUUM`, `ANALYZE` or index build. A redundant index whose covering index another finding drops comes without `fix_sql`, and `fix_withheld_reason` names that covering index, so applying every fix never removes both. `status` comes from the history the Table Health tab records: `ignored` when the user ignored the finding, `new` when the tab has run that check and did not report the finding the last time, `none` otherwise. The checks run under the **Query timeout**, and the call fails when they take longer.
 
 `stop_server_session` takes `mode` as `cancel` (default) to stop the running query or `kill` to end the session. SQL Server, ClickHouse, MySQL before 5.0 and Oracle before 18c take only `kill`: their sessions report `can_cancel` false, and `cancel` fails with `invalid_argument`. MongoDB takes only `cancel`, and `kill` fails the same way. The user always approves this one, whatever Safe Mode says.
 
@@ -298,7 +298,7 @@ These read and drive the TablePro app itself, and none of them bypasses the conn
 | `open_table_tab` | `connection_id`, `table_name` (`database_name`, `schema_name`) | `status` (`opened`), `connection_id`, `table_name`, `tab_id`, `window_id` |
 | `search_query_history` | `query` (`connection_id`, `limit`, `since`, `until`) | `entries[]` carrying `id`, `query`, the connection and database it ran on, `source`, `statement_type`, `executed_at`, `execution_time_ms`, `row_count`, `was_successful` and `error_message`, newest first, and `is_truncated` |
 
-`list_recent_tabs` and `search_query_history` without `connection_id` never ask the user. They cover only the connections this client reaches without a question, which depends on the [Approval](/features/mcp#connection-access) setting. With `connection_id`, the user is asked about that connection once, as for any call that names one. `focus_query_tab` asks about the tab's connection before it raises the tab.
+`list_recent_tabs` and `search_query_history` without `connection_id` never ask the user. They cover only the connections this client reaches without a question, which depends on the [Approval](/mac/ai-clients#connection-access) setting. With `connection_id`, the user is asked about that connection once, as for any call that names one. `focus_query_tab` asks about the tab's connection before it raises the tab.
 
 Starred tables are a good hint at what matters in a database. `list_recent_tabs` takes `limit` from 1 to 500, default 20, and its `tab_type` is one of `query`, `table`, `createTable`, `erDiagram`, `serverDashboard`, `insights`, `tableHealth`, `usersRoles`, `objectSource`, `versionHistory`, `tableListing`.
 

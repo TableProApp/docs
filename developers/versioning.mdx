@@ -29,7 +29,7 @@ has the version list and the per-era differences.
 
 For stdio clients this is somebody else's problem: the bundled `tablepro-mcp` bridge answers the
 client's `initialize` locally and speaks the newest version upstream. See
-[MCP Clients](/integrations/mcp-clients).
+[MCP Clients](/mac/ai-clients).
 
 ## Stability rules
 
@@ -42,7 +42,7 @@ Within a major TablePro version every covered surface is additive only. Per surf
   opening the same pane, whatever the pane is called.
 - On iPhone and iPad, `connect/<uuid>` and `connect/<uuid>/table/<name>` keep working. Any other
   path under a connection opens the connection alone.
-- A scheme on [Connection URLs](/connections/urls) keeps opening the same database type, and a
+- A scheme on [Connection URLs](/databases/connection-urls) keeps opening the same database type, and a
   documented query parameter keeps its meaning.
 - A database URL's parameter names match in any case. An unknown one is ignored, except on MongoDB,
   where it is passed to the driver. `tablepro://` parameter names are case-sensitive.
@@ -83,12 +83,12 @@ Treat the port as a setting that defaults to `23508`; the pane's **Status** row 
 
 ### The tablepro command and the app's identity
 
-The documented commands, options and [exit statuses](/integrations/terminal#exit-status) keep their
+The documented commands, options and [exit statuses](/mac/command-line#exit-status) keep their
 names and meanings within a major version. New commands and options may appear. Use the reference
-for your platform: [macOS](/integrations/terminal) or [Linux](/linux/command-line).
+for your platform: [macOS](/mac/command-line) or [Linux](/linux/command-line).
 
 On macOS, the command ships at `Contents/SharedSupport/bin/tablepro` inside the app bundle.
-The [install command](/integrations/terminal#install) links it into `/usr/local/bin`. Opening files
+The [install command](/mac/command-line#install) links it into `/usr/local/bin`. Opening files
 or URLs targets that app, or a copy already running. No arguments opens the app.
 
 The bundle ID stays `com.TablePro`, and the MCP bridge stays at `Contents/MacOS/tablepro-mcp`.

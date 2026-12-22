@@ -13,18 +13,18 @@ rows back needs AppleScript, Shortcuts or a token.
 | Job | Surface | Data back | What the user approves |
 | --- | --- | --- | --- |
 | Open a saved connection, table or query | [`tablepro://` links](/developers/url-scheme) | No | The SQL of a query link, and a connection's pre-connect script |
-| Open a database nobody saved | [Database URLs](/connections/urls), opened by bundle ID | No | **Connect to “host” from a Link?**, with **Always allow links to this server** for a database on this Mac |
+| Open a database nobody saved | [Database URLs](/databases/connection-urls), opened by bundle ID | No | **Connect to “host” from a Link?**, with **Always allow links to this server** for a database on this Mac |
 | Hand over a connection to keep | [Connection import](/developers/connection-import) | No | A review sheet before the connection is saved |
 | List connections or run a query from a script | [AppleScript](/developers/applescript) | Yes | Automation permission, once per sending app |
-| Run a query or add rows from a shortcut | [Shortcuts](/integrations/shortcuts) | Yes | None; the connection's **External Clients** level and Safe Mode apply |
+| Run a query or add rows from a shortcut | [Shortcuts](/mac/apple-shortcuts) | Yes | None; the connection's **External Clients** level and Safe Mode apply |
 | Give an AI client or a long-running tool schema and rows | [MCP](/developers/mcp-protocol) | Yes | A token or the bundled bridge, then each connection on first use |
 | Get a token for your own extension | [Pairing](/developers/pairing) | A token | The pairing sheet |
-| Add a database engine or a file format | [A plugin](/development/plugin-development) | Runs inside the app | Trust in the developer who signed it |
+| Add a database engine or a file format | [A plugin](/developers/driver-plugin) | Runs inside the app | Trust in the developer who signed it |
 
 A launcher needs two of these: AppleScript or MCP to list connections, and a
 `tablepro://connect/<uuid>` link to open one. On iPhone and iPad, an integration has
 [two connection links](/developers/url-scheme#on-iphone-and-ipad) and the
-[Shortcuts actions](/integrations/shortcuts).
+[Shortcuts actions](/mac/apple-shortcuts).
 
 ## Find the app
 
@@ -80,7 +80,7 @@ The MCP server accepts local HTTP and Unix socket clients. Every request carries
 allowed only where the token's scope, the token's connection allowlist, and the connection's own
 **External Clients** level all permit it; the effective permission is the lowest of them.
 [Tokens](/developers/tokens) has the full model. On top of that, an AI policy of **Never** refuses
-the connection outright, and [Safe Mode](/features/safe-mode) still holds destructive statements
+the connection outright, and [Safe Mode](/mac/safe-mode) still holds destructive statements
 behind a confirmation.
 
 AppleScript has no token. macOS asks the sending app for Automation permission instead, and the
@@ -100,7 +100,7 @@ read it.
 ### What Read Only allows
 
 A statement from MCP, AppleScript or Shortcuts is
-[classified as a read or write](/features/safe-mode#what-counts-as-a-read) before it reaches the driver.
+[classified as a read or write](/mac/safe-mode#what-counts-as-a-read) before it reaches the driver.
 **Read Only** refuses anything classified as a write. A token or connection with write access does
 not turn an approved read into a write: the driver receives it as read-only.
 
@@ -125,7 +125,7 @@ These requests fail at every external access level, including **Read & Write**:
 
 The AI assistant follows the same statement rules. Its access comes from the connection's AI
 policy and Safe Mode, rather than **External Clients**. See
-[Tool calling](/features/ai-assistant#tool-calling).
+[Tool calling](/mac/ai#tool-calling).
 
 A write goes through Safe Mode with its connection, database, schema and parameter values fixed.
 Only the approved statements run in that scope. Destructive statements always need approval,
@@ -138,4 +138,4 @@ Listed integrations appear at [tablepro.app/integrations](https://tablepro.app/i
 each one is a folder in [TableProApp/integrations](https://github.com/TableProApp/integrations).
 [Submit to the directory](/developers/submit) walks through the pull request, the
 [listing policy](/developers/listing-policy) is what review holds the entry to, and
-[Review process](/developers/review) covers the time from pull request to listing.
+[Review process](/developers/listing-policy) covers the time from pull request to listing.

@@ -21,7 +21,7 @@ With no saved connections, the first launch opens on **Welcome to TablePro**, th
 | **Add Connection** | Opens a new connection's form |
 | **Open Sample Database** | Opens the [sample database](#the-sample-database) |
 
-Connections saved in another database app come over through the Mac: [import them there](/switching), then turn on iCloud Sync on both. The page shows once per device, and **More > Welcome Tour** on the connection list opens it again, as does **Welcome Tour** in the **Help** menu of the iPad menu bar. A first launch that asks about iCloud or usage data stays up until you answer each question.
+Connections saved in another database app come over through the Mac: [import them there](/mac/switch), then turn on iCloud Sync on both. The page shows once per device, and **More > Welcome Tour** on the connection list opens it again, as does **Welcome Tour** in the **Help** menu of the iPad menu bar. A first launch that asks about iCloud or usage data stays up until you answer each question.
 
 After it come at most two questions, each asked once:
 
@@ -165,7 +165,7 @@ First launch skips a question a key answers. A change the MDM pushes applies whi
 
 ## IAM sign-in
 
-Short-lived tokens replace the password for [AWS IAM](/connections/aws-iam) on Amazon RDS and Aurora (MySQL, MariaDB, PostgreSQL) and ElastiCache (Redis), and for [Google Cloud IAM](/connections/cloud-sql-proxy#iam-sign-in-without-the-proxy) on Cloud SQL (MySQL, PostgreSQL). Pick the method under **Authentication** in the connection's form, and the **Password** field goes away. Each connect signs a fresh token and never saves it.
+Short-lived tokens replace the password for [AWS IAM](/mac/aws) on Amazon RDS and Aurora (MySQL, MariaDB, PostgreSQL) and ElastiCache (Redis), and for [Google Cloud IAM](/mac/google-cloud#iam-sign-in-without-the-proxy) on Cloud SQL (MySQL, PostgreSQL). Pick the method under **Authentication** in the connection's form, and the **Password** field goes away. Each connect signs a fresh token and never saves it.
 
 The methods match the Mac's, but two of them read files that only the Mac has:
 
@@ -236,7 +236,7 @@ A MongoDB document is found by its `_id`: a save sets the fields you changed, a 
 
 A new row starts with every column on **DEFAULT**, which leaves that column out of the `INSERT` so the database fills it in. The badge beside a field switches it between **DEFAULT**, **NULL** and a typed value, and **NULL** is offered on nullable columns only. Typing `NULL` in a field whose type cannot hold the word inserts NULL, which a NOT NULL column refuses. Generated columns are never written, and an auto-increment key stays on **DEFAULT** until you type one.
 
-A save, insert, delete, truncate or drop runs inside a read-write transaction, except on ClickHouse and MongoDB, which have none. MySQL, MariaDB, TiDB, PostgreSQL, Redshift, Oracle and SQLite report what their session is already holding, and a write there runs inside that rather than under a transaction of its own, so the rows wait for whoever opened it. A server that starts its sessions read-only is a different problem: see [Server read-only is not Safe Mode](/features/safe-mode#server-read-only-is-not-safe-mode). SQL typed into the Query section is yours and goes out as written.
+A save, insert, delete, truncate or drop runs inside a read-write transaction, except on ClickHouse and MongoDB, which have none. MySQL, MariaDB, TiDB, PostgreSQL, Redshift, Oracle and SQLite report what their session is already holding, and a write there runs inside that rather than under a transaction of its own, so the rows wait for whoever opened it. A server that starts its sessions read-only is a different problem: see [Server read-only is not Safe Mode](/mac/safe-mode#server-read-only-is-not-safe-mode). SQL typed into the Query section is yours and goes out as written.
 
 ### JSON values
 
@@ -301,7 +301,7 @@ A running query appears in a Live Activity on the lock screen and Dynamic Island
 
 Pick **Queries** at the top of the connection's list. It holds this connection's queries and the global ones, in their folders, and search matches names, keywords and SQL. Tap a query to open the editor with its SQL, the way a **History** entry goes in: it fills an empty editor, otherwise it follows your text and **Undo** takes it back. Nothing runs until you tap **Run**.
 
-**Save Query…** in the editor's **More** menu (•••) keeps the editor's text, with the first line of the SQL filled in as its name. Turn on **Global** to list the query on every connection. Keywords and the size limit follow the [Mac's rules](/features/favorites#keywords), and a keyword expands in the Mac's editor only.
+**Save Query…** in the editor's **More** menu (•••) keeps the editor's text, with the first line of the SQL filled in as its name. Turn on **Global** to list the query on every connection. Keywords and the size limit follow the [Mac's rules](/mac/saved-queries#keywords), and a keyword expands in the Mac's editor only.
 
 <Frame caption="A globe marks a global query">
   <img className="block dark:hidden" src="/images/ios-saved-queries.png" alt="Query menu with Saved Queries and Save Query above History, beside the Saved Queries sheet with a Reports folder and two queries carrying keyword badges" />
@@ -326,7 +326,7 @@ After `BEGIN` in **Query**, a bar sits at the bottom of every section until the 
   <img className="hidden dark:block" src="/images/ios-transaction-bar-dark.png" alt="Orders table with a Transaction Open bar for Shop at the bottom, holding Roll Back and Commit, beside the connection list with an hourglass on the Shop connection" />
 </Frame>
 
-**Roll Back** asks first at every [safe mode](/features/safe-mode) level. **Commit** follows the level:
+**Roll Back** asks first at every [safe mode](/mac/safe-mode) level. **Commit** follows the level:
 
 | Safe Mode | Commit |
 | --- | --- |
@@ -351,7 +351,7 @@ The **Status** row in **Connection Info**, in the menu under the connection's na
 
 ## Export and import
 
-The formats and their options are the Mac's, and [Import & Export](/features/import-export) explains each one. Export works on every engine and at every [safe mode](/features/safe-mode) level, and never asks, even at a level that asks for every statement. Import writes: **Read-Only** hides it, either Ask choice asks once before each file, and **Ask with Face ID or Passcode** then checks it's you. MongoDB and Redis import nothing. An import, rows or a SQL file, has its connection to itself: it starts only when nothing else runs there, and until it ends, a query, an edit, a page load or a database switch on that connection stops with "An import is running on this connection."
+The formats and their options are the Mac's, and [Import & Export](/mac/export) explains each one. Export works on every engine and at every [safe mode](/mac/safe-mode) level, and never asks, even at a level that asks for every statement. Import writes: **Read-Only** hides it, either Ask choice asks once before each file, and **Ask with Face ID or Passcode** then checks it's you. MongoDB and Redis import nothing. An import, rows or a SQL file, has its connection to itself: it starts only when nothing else runs there, and until it ends, a query, an edit, a page load or a database switch on that connection stops with "An import is running on this connection."
 
 ### Export to a file
 
@@ -379,7 +379,7 @@ Rows from a CSV, TSV, JSON or XLSX file go into an existing table or a new one. 
 
 <Steps>
   <Step title="Pick the file">
-    Choose it in the file picker. The parsing options are the Mac's [CSV](/features/import-export#import-csv) and [XLSX](/features/import-export#import-xlsx) ones, and changing one reads the file again.
+    Choose it in the file picker. The parsing options are the Mac's [CSV](/mac/export#import-csv) and [XLSX](/mac/export#import-xlsx) ones, and changing one reads the file again.
   </Step>
   <Step title="Choose the destination">
     **Existing table** imports into the table under **Import into**, which lists tables and leaves views out. **New table** proposes a name from the file and a column per field.
@@ -392,13 +392,13 @@ Rows from a CSV, TSV, JSON or XLSX file go into an existing table or a new one. 
   </Step>
 </Steps>
 
-**Import as** decides what happens to a row whose key the table already holds: **Insert**, the default, **Update**, **Insert or Update**, or **Insert, Skip Existing**, as [Update existing rows](/features/import-export#update-existing-rows) lays out. The last three match on the key picked under **Match on** and leave columns you did not map as they were. **Delete existing rows first** comes with **Insert** only, and always asks before it empties the table. Starting an import saves the mapping for that table on this device, and the next file into it starts from it.
+**Import as** decides what happens to a row whose key the table already holds: **Insert**, the default, **Update**, **Insert or Update**, or **Insert, Skip Existing**, as [Update existing rows](/mac/export#update-existing-rows) lays out. The last three match on the key picked under **Match on** and leave columns you did not map as they were. **Delete existing rows first** comes with **Insert** only, and always asks before it empties the table. Starting an import saves the mapping for that table on this device, and the next file into it starts from it.
 
-**On error** and **Wrap in transaction** behave as the Mac's [options](/features/import-export#options). **Stop** asks what to keep: **Stop and Rollback** or **Stop and Commit** while the import holds its own transaction, otherwise **Stop Import**, and the rows written so far stay. With a transaction already open on the connection, the rows go into it; commit or roll it back when the import ends.
+**On error** and **Wrap in transaction** behave as the Mac's [options](/mac/export#options). **Stop** asks what to keep: **Stop and Rollback** or **Stop and Commit** while the import holds its own transaction, otherwise **Stop Import**, and the rows written so far stay. With a transaction already open on the connection, the rows go into it; commit or roll it back when the import ends.
 
 ### Run a SQL file
 
-**More > Run SQL File…** on the table list runs a `.sql` or `.sql.gz` file on the connection, and a SQL file picked under **Import…** opens the same sheet. It counts the statements and reads the file as UTF-8, falling back to the encoding the file declares or matches; when the sheet says part of the file does not read, choose its **Encoding**. **On error**, **Wrap in transaction (BEGIN/COMMIT)** and **Disable foreign key checks** are the Mac's [options](/features/import-export#options), and on PostgreSQL the rows of a `COPY … FROM STDIN` block load through the copy protocol. Tap **Run**.
+**More > Run SQL File…** on the table list runs a `.sql` or `.sql.gz` file on the connection, and a SQL file picked under **Import…** opens the same sheet. It counts the statements and reads the file as UTF-8, falling back to the encoding the file declares or matches; when the sheet says part of the file does not read, choose its **Encoding**. **On error**, **Wrap in transaction (BEGIN/COMMIT)** and **Disable foreign key checks** are the Mac's [options](/mac/export#options), and on PostgreSQL the rows of a `COPY … FROM STDIN` block load through the copy protocol. Tap **Run**.
 
 ### Files from other apps
 
@@ -422,7 +422,7 @@ An export or import keeps running when you switch away. From iOS 26 the system s
 
 Turn on Face ID, Touch ID, or Optic ID under **Settings > Security**. A cold launch always asks, and the connection from your last session waits behind that question: no connecting screen, no host key prompt, nothing dialed until you authenticate. After that **Auto-Lock** relocks immediately or after 1, 5, 15, or 60 minutes idle, starting at 5. The lock covers open sheets and connections, and the app switcher shows a locked card instead of your data; a connection open underneath stays connected. Turning the lock off asks you to authenticate first.
 
-Each connection carries its own [safe mode](/features/safe-mode) level, synced from the Mac. Set it with **Safe Mode** in the connection's form. It offers the Mac's four choices and the **Ask for every statement, not only changes** switch, so all six of the Mac's levels arrive and go back unchanged. The third choice is named for the device, such as **Ask with Face ID or Passcode**, **Ask with Touch ID or Passcode**, or **Ask with Passcode** with no Face ID or Touch ID set up. That choice asks first, then checks it's you before the statement runs. On a device with no passcode, nothing runs at that level until you set one: the statement stops with **Passcode Required**. With the switch on, a statement in **Query** asks even when it only reads, and opening a table asks **Run Query?** before its first page; until you tap **Run**, the table shows **Rows Not Loaded** with a **Load Rows** button. Paging, sorting, filters and search after that first page read without asking, and so do a foreign key preview and export. **Read-Only** refuses writes outright. A read can still call a function that writes, such as `SELECT purge_orders()`. At Read-Only on PostgreSQL, MySQL 5.6.5 and later, and MariaDB 10.0 and later, **Query** runs each statement in the server's read-only transaction and then rolls it back. The server refuses a write the function makes in that transaction. On PostgreSQL, a setting it changes, as with `set_config`, is undone. What a function does outside the transaction still happens: `dblink_exec` writes over a connection of its own, and `pg_terminate_backend` and `GET_LOCK` act on the server. Some sessions cannot take the read-only transaction: OceanBase, Oracle, MySQL before 5.6.5, MariaDB before 10.0, and a session with a transaction or a `LOCK TABLES` open. A MySQL or MariaDB session with autocommit off has a transaction open after any statement. There, Read-Only refuses a query that calls a function outside TablePro's list of built-ins; switch to **Ask First** to run it. **Default Safe Mode** under **Settings > Connections** sets the level a new connection starts at.
+Each connection carries its own [safe mode](/mac/safe-mode) level, synced from the Mac. Set it with **Safe Mode** in the connection's form. It offers the Mac's four choices and the **Ask for every statement, not only changes** switch, so all six of the Mac's levels arrive and go back unchanged. The third choice is named for the device, such as **Ask with Face ID or Passcode**, **Ask with Touch ID or Passcode**, or **Ask with Passcode** with no Face ID or Touch ID set up. That choice asks first, then checks it's you before the statement runs. On a device with no passcode, nothing runs at that level until you set one: the statement stops with **Passcode Required**. With the switch on, a statement in **Query** asks even when it only reads, and opening a table asks **Run Query?** before its first page; until you tap **Run**, the table shows **Rows Not Loaded** with a **Load Rows** button. Paging, sorting, filters and search after that first page read without asking, and so do a foreign key preview and export. **Read-Only** refuses writes outright. A read can still call a function that writes, such as `SELECT purge_orders()`. At Read-Only on PostgreSQL, MySQL 5.6.5 and later, and MariaDB 10.0 and later, **Query** runs each statement in the server's read-only transaction and then rolls it back. The server refuses a write the function makes in that transaction. On PostgreSQL, a setting it changes, as with `set_config`, is undone. What a function does outside the transaction still happens: `dblink_exec` writes over a connection of its own, and `pg_terminate_backend` and `GET_LOCK` act on the server. Some sessions cannot take the read-only transaction: OceanBase, Oracle, MySQL before 5.6.5, MariaDB before 10.0, and a session with a transaction or a `LOCK TABLES` open. A MySQL or MariaDB session with autocommit off has a transaction open after any statement. There, Read-Only refuses a query that calls a function outside TablePro's list of built-ins; switch to **Ask First** to run it. **Default Safe Mode** under **Settings > Connections** sets the level a new connection starts at.
 
 SSH tunnels authenticate with a password, a private key or **Keyboard Interactive**. A tunnel set to **SSH Agent** on the Mac signs in here with a private key on this device and stays **SSH Agent** on the Mac. When the server asks for more, after the password or key or through keyboard-interactive, a password prompt gets the SSH password and a code prompt gets the code from **Two-Factor Authentication**. Any other question, or a code in **Prompt at Connect** mode, appears over the connection for you to answer. **Auto Generate** takes the Base32 secret from your authenticator setup with its algorithm, digits and period, and shares them with the Mac; a tunnel that follows a Mac SSH profile uses the profile's. A private key on a security key does not work here, and the **SSH Sign-In Unavailable** alert says so. An unknown host key, the SSH server's or a jump host's, prompts with its fingerprint first, over the connection. The question waits until you answer it, and **Disconnect** or opening another connection ends that attempt. A key pasted under **Paste Key**, or picked as a text file, is kept in the Keychain beside the connection's passwords, never in the saved connection list. A key file that is not text is copied into the app and read from there. Setting **Auth Method** to **Password**, choosing **Import File**, or turning **SSH Tunnel** off deletes the saved key when you tap **Save**. A tunnel the Mac forwards to a unix socket on the server forwards to the same socket here. Turning the tunnel off keeps its other settings, here and on the Mac, for when you turn it back on. A tunnel that drops while the connection is open reconnects it, as returning to the app does; see [When the connection drops](#when-the-connection-drops).
 
@@ -443,7 +443,7 @@ A tunnel whose SSH host is an alias in the Mac's `~/.ssh/config`, or that the Ma
 
 ### SSH profiles
 
-A connection that uses an [SSH profile](/connections/ssh-profiles) on the Mac arrives with the profile's server, sign-in method and jump hosts, read only in the form: change them in the profile on the Mac. It signs in with the profile's password once the Mac syncs passwords to iCloud Keychain; until then the password field works as it does for any tunnel. A key passphrase saved here wins over the profile's, since it goes with the key on this device. Turning **SSH Tunnel** off unlinks the profile from that connection on every device.
+A connection that uses an [SSH profile](/mac/saved-sign-ins) on the Mac arrives with the profile's server, sign-in method and jump hosts, read only in the form: change them in the profile on the Mac. It signs in with the profile's password once the Mac syncs passwords to iCloud Keychain; until then the password field works as it does for any tunnel. A key passphrase saved here wins over the profile's, since it goes with the key on this device. Turning **SSH Tunnel** off unlinks the profile from that connection on every device.
 
 ## Privacy
 
@@ -464,6 +464,6 @@ Earlier versions sent one report a day to TablePro's server instead. If you had 
 
 ## Shortcuts and widgets
 
-Three App Intents put the app in Shortcuts, the Share Sheet, and Siri: **Open Connection**, **Add Row to Table**, **Add Rows to Table**. See [Shortcuts](/integrations/shortcuts) for pickers, data formats, and limits.
+Three App Intents put the app in Shortcuts, the Share Sheet, and Siri: **Open Connection**, **Add Row to Table**, **Add Rows to Table**. See [Shortcuts](/mac/apple-shortcuts) for pickers, data formats, and limits.
 
 A **Quick Connect** home screen widget opens a saved connection directly and leaves out the ones that open on the Mac only. Handoff carries an open connection between devices. A `tablepro://connect/<uuid>` link opens a connection and `tablepro://connect/<uuid>/table/<name>` opens a table; the Mac's other links do less or nothing here, as [URL scheme](/developers/url-scheme#on-iphone-and-ipad) lists. A `.tablepro` file from Files or AirDrop imports its connections and saved queries.

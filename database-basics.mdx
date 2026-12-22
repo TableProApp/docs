@@ -9,11 +9,11 @@ To follow along, choose **Help > Open Sample Database**. It opens **Music Store 
 
 ## Connection
 
-A connection is a saved way in: where the database lives and how to sign in to it. A server needs a host, a port, a username and a password. A SQLite file needs only the file. The welcome window lists your connections; double-click one to open its window. [Quickstart](/quickstart) makes your first one, and [Connection form](/connections/connection-form) covers every field.
+A connection is a saved way in: where the database lives and how to sign in to it. A server needs a host, a port, a username and a password. A SQLite file needs only the file. The welcome window lists your connections; double-click one to open its window. [Quickstart](/mac/quickstart) makes your first one, and [Connection form](/mac/connection-form) covers every field.
 
 ## Database and schema
 
-One server holds several databases. On PostgreSQL and some other engines a database also holds schemas, folders of tables such as `public`. The middle of the toolbar names the database you are in, and on such an engine the schema after it. Click the name, or press `Cmd+K` for **Switch Database…**, to move to another. A SQLite or DuckDB file is one database, so the toolbar names none there. See [The activity area](/features/connection-window#the-activity-area).
+One server holds several databases. On PostgreSQL and some other engines a database also holds schemas, folders of tables such as `public`. The middle of the toolbar names the database you are in, and on such an engine the schema after it. Click the name, or press `Cmd+K` for **Switch Database…**, to move to another. A SQLite or DuckDB file is one database, so the toolbar names none there. See [The activity area](/mac/window#the-activity-area).
 
 ## Tables, rows and columns
 
@@ -39,11 +39,11 @@ WHERE Country = 'Brazil';
   <img className="hidden dark:block" src="/images/database-basics-query-dark.png" alt="A Query 1 tab beside the Customer tab, holding a SELECT from Customer where Country is Brazil, with five rows of first name, last name and city under it" />
 </Frame>
 
-Browsing, filtering and editing a table need no SQL. **Filter** in the toolbar builds the condition from menus, such as City **contains** `paulo`. See [Filtering](/features/filtering).
+Browsing, filtering and editing a table need no SQL. **Filter** in the toolbar builds the condition from menus, such as City **contains** `paulo`. See [Filtering](/mac/filter).
 
 ## No value (NULL)
 
-A cell that reads NULL in italics holds no value at all. That is not the same as empty text, which the grid marks **Empty**, or as `0`. In the sample, most customers have NULL under **Company**: nobody entered one. **Allow NULL** in a table's Structure says which columns may hold it. To clear a cell to NULL, right-click it and choose **Set Value > No Value (NULL)**. To find the rows with no value in a column, filter it with **has no value (NULL)**. [Data settings](/customization/data-settings) change the word the grid shows.
+A cell that reads NULL in italics holds no value at all. That is not the same as empty text, which the grid marks **Empty**, or as `0`. In the sample, most customers have NULL under **Company**: nobody entered one. **Allow NULL** in a table's Structure says which columns may hold it. To clear a cell to NULL, right-click it and choose **Set Value > No Value (NULL)**. To find the rows with no value in a column, filter it with **has no value (NULL)**. [Data settings](/mac/settings) change the word the grid shows.
 
 ## Primary key
 
@@ -63,8 +63,8 @@ Edits in the grid wait on the tab until you save them. Double-click a cell, type
   <img className="hidden dark:block" src="/images/database-basics-unsaved-dark.png" alt="The Customer grid with Leonie Köhler's Company changed from NULL to Musikhaus Stuttgart and underlined, Save 1 Change in the toolbar, and a bar reading 1 unsaved change with Review, Discard and Save" />
 </Frame>
 
-A query that changes rows, run in a query tab, has no Save step: it writes as soon as it runs, unless the connection has [Manual Commit](/features/sql-editor#manual-commit) on. [Change Tracking](/features/change-tracking) covers adding and deleting rows and what Save runs.
+A query that changes rows, run in a query tab, has no Save step: it writes as soon as it runs, unless the connection has [Manual Commit](/mac/query#manual-commit) on. [Change Tracking](/mac/edit) covers adding and deleting rows and what Save runs.
 
 ## Safe Mode
 
-[Safe Mode](/features/safe-mode) decides, per connection, whether the app asks before a change reaches the database; set **Ask First** or **Read-Only** on any connection to data you cannot lose.
+[Safe Mode](/mac/safe-mode) decides, per connection, whether the app asks before a change reaches the database; set **Ask First** or **Read-Only** on any connection to data you cannot lose.

@@ -15,7 +15,7 @@ Click **New Connection…**, select **Weaviate**, enter host and port, pick an *
 
 There is no Database field. One connection reaches one Weaviate instance, and its collections are the objects.
 
-For a node on a private server, open the **Network** tab and set **Connect Via** to **SSH Tunnel**, then set **Host** to the address Weaviate listens on as the SSH server sees it, usually `localhost`. See [SSH Tunneling](/connections/ssh-tunneling).
+For a node on a private server, open the **Network** tab and set **Connect Via** to **SSH Tunnel**, then set **Host** to the address Weaviate listens on as the SSH server sees it, usually `localhost`. See [SSH Tunneling](/mac/ssh).
 
 ## Connection settings
 
@@ -102,7 +102,7 @@ A path without `/v1` gets it, so `GET /nodes` reaches `/v1/nodes`. A body goes o
 
 ## SSL/TLS
 
-New connections start on **Disabled**, plain HTTP. Every other mode goes over HTTPS. **Preferred** and **Required (skip verify)** accept a self-signed certificate. See [SSL/TLS](/connections/ssl).
+New connections start on **Disabled**, plain HTTP. Every other mode goes over HTTPS. **Preferred** and **Required (skip verify)** accept a self-signed certificate. See [SSL/TLS](/mac/encryption).
 
 ## Limitations
 
@@ -129,5 +129,5 @@ A TLS or network failure. For a self-signed certificate set **SSL Mode** to **Re
 
 ## Related
 
-- [Import & Export](/features/import-export)
-- [Filtering](/features/filtering)
+- [Import & Export](/mac/export)
+- [Filtering](/mac/filter)

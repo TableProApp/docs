@@ -34,7 +34,7 @@ sqlserver://user:password@host:1433/database
 mssql://user:password@host:1433/database
 ```
 
-See [Connection URL Reference](/connections/urls) for all parameters.
+See [Connection URL Reference](/databases/connection-urls) for all parameters.
 
 ## Windows Authentication (Kerberos)
 
@@ -86,7 +86,7 @@ A sign-in that succeeds and is then refused by the database means no database us
 
 ## Databases and schemas
 
-The sidebar nests tables under their schema, hides the built-in role schemas (`db_owner`, `guest`, and the rest), and lists `master`, `tempdb`, `model` and `msdb` only with [**Show system databases and schemas**](/customization/general-settings#sidebar) on. Press `Cmd+K` to change database, system databases included: the switch happens in place, with no reconnect. Opening a table queries it in the schema it is listed under, so a table outside `dbo` needs no switch first. A schema switch leaves unqualified names in a query tab resolving in your default schema, so with a query tab in front a schema pick moves the window, not the tab; a database pick moves the tab.
+The sidebar nests tables under their schema, hides the built-in role schemas (`db_owner`, `guest`, and the rest), and lists `master`, `tempdb`, `model` and `msdb` only with [**Show system databases and schemas**](/mac/settings#sidebar) on. Press `Cmd+K` to change database, system databases included: the switch happens in place, with no reconnect. Opening a table queries it in the schema it is listed under, so a table outside `dbo` needs no switch first. A schema switch leaves unqualified names in a query tab resolving in your default schema, so with a query tab in front a schema pick moves the window, not the tab; a database pick moves the tab.
 
 INSERTs from the data grid leave IDENTITY columns out, so the server assigns them, and `TEXTSIZE` is raised at connect, so `nvarchar(max)` and `text` values arrive whole rather than cut to FreeTDS's 2048-byte default.
 
@@ -131,7 +131,7 @@ Every result set a batch returns opens in its own result tab, up to 100 per batc
 
 ## Users & Roles
 
-**Database > Server > Users & Roles** manages logins, users, server and database roles, and permissions. Changes are staged and shown as SQL before they run. See [Users & Roles](/features/users-roles).
+**Database > Server > Users & Roles** manages logins, users, server and database roles, and permissions. Changes are staged and shown as SQL before they run. See [Users & Roles](/mac/users).
 
 ## SSL/TLS
 
@@ -145,9 +145,9 @@ New connections start on **Preferred**, which encrypts the login and leaves quer
 | **Verify CA** | TLS throughout, certificate chained to a trusted authority. The host name is not checked |
 | **Verify Identity** | TLS throughout, chain checked, and the certificate names the host you dialled |
 
-**Verify CA** needs the server's CA certificate in **Certificate**, under **CA Certificate** on the **Network** tab. **Verify Identity** checks against that certificate when you choose one, and against the macOS system roots at `/etc/ssl/cert.pem` when you don't, which covers Azure SQL and anything else publicly trusted. See [SSL/TLS](/connections/ssl).
+**Verify CA** needs the server's CA certificate in **Certificate**, under **CA Certificate** on the **Network** tab. **Verify Identity** checks against that certificate when you choose one, and against the macOS system roots at `/etc/ssl/cert.pem` when you don't, which covers Azure SQL and anything else publicly trusted. See [SSL/TLS](/mac/encryption).
 
-SQL Server connections can also run through the [Cloud SQL Auth Proxy](/connections/cloud-sql-proxy), which TablePro starts and stops for you.
+SQL Server connections can also run through the [Cloud SQL Auth Proxy](/mac/google-cloud), which TablePro starts and stops for you.
 
 ## Limitations
 
@@ -156,7 +156,7 @@ SQL Server connections can also run through the [Cloud SQL Auth Proxy](/connecti
 - NTLM is not supported: Windows Authentication on macOS is Kerberos only.
 - Entra ID connections are created on the Mac only, through the device code flow only. iPhone and iPad take them over sync and prompt to sign in when you open one.
 - The **SSL/TLS** section takes no client certificate here, and your own `freetds.conf` is not read.
-- A result set from a batch offers **Fetch All Rows**, and sorts on the server, only when its query can run again on its own. One that reads a variable, or comes from a procedure call or a loop, stays at the row limit and sorts the rows already shown: raise **Row cap** in [Settings](/customization/settings), or run the query by itself.
+- A result set from a batch offers **Fetch All Rows**, and sorts on the server, only when its query can run again on its own. One that reads a variable, or comes from a procedure call or a loop, stays at the row limit and sorts the rows already shown: raise **Row cap** in [Settings](/mac/settings), or run the query by itself.
 - A batch keeps its first 100 result sets. The statements behind the rest still run, and the status bar says how many result sets were not kept.
 - With a transaction open under `SET XACT_ABORT ON`, a query cut at the row limit reads its whole result before any rows appear. Stop ends it, and SQL Server then rolls the transaction back.
 - Imported from a file with no `GO` line, a procedure, function or trigger whose body is not wrapped in `BEGIN...END` keeps only the first statement of its body, and the statements after it run on their own. Wrap the body in `BEGIN` and `END`, or give every statement of the file a `GO` line after it.
@@ -197,6 +197,6 @@ The app registration does not allow public client flows, which the device code f
 
 ## Related
 
-- [SSL/TLS](/connections/ssl)
-- [SSH Tunneling](/connections/ssh-tunneling)
-- [Work on Several Databases at Once](/features/table-operations#databases-and-schemas)
+- [SSL/TLS](/mac/encryption)
+- [SSH Tunneling](/mac/ssh)
+- [Work on Several Databases at Once](/mac/drop-table#databases-and-schemas)

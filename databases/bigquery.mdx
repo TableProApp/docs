@@ -25,7 +25,7 @@ Click **New Connection…**, select **BigQuery**, pick an auth method, enter you
 | **Location** | No | Processing location (`US`, `EU`, `us-central1`), sent with every query |
 | **Max Bytes Billed** | No | **Advanced** tab. A query over the cap fails instead of billing |
 
-There is no Database field and no URL scheme. Datasets stand in for databases: the sidebar lists them as expandable nodes, `Cmd+K` and **Database > Switch Database…** move between them, and **Database > New > New Database…** runs `CREATE SCHEMA`. Switching does not move tabs you already have open; each stays on its own dataset. See [Tabs](/features/tabs#where-a-tab-points).
+There is no Database field and no URL scheme. Datasets stand in for databases: the sidebar lists them as expandable nodes, `Cmd+K` and **Database > Switch Database…** move between them, and **Database > New > New Database…** runs `CREATE SCHEMA`. Switching does not move tabs you already have open; each stays on its own dataset. See [Tabs](/mac/tabs#where-a-tab-points).
 
 ## Authentication
 
@@ -84,7 +84,7 @@ Minimum IAM roles: `roles/bigquery.user` to run queries, `roles/bigquery.dataVie
 - A partitioned table needs a partition filter for UPDATE and DELETE, or the statement is rejected. Write it in the editor.
 - No transactions, no streaming inserts, no SSH tunnel.
 - Deep pagination rescans from the start of the table. Filter rather than paging far in.
-- A statement that finishes within two seconds returns in one request, and BigQuery may run it without a job. A longer one runs as a job, polled until the [query timeout](/customization/connection-settings#query-timeout), then cancelled. With **No limit**, it is polled until it finishes.
+- A statement that finishes within two seconds returns in one request, and BigQuery may run it without a job. A longer one runs as a job, polled until the [query timeout](/mac/settings#query-timeout), then cancelled. With **No limit**, it is polled until it finishes.
 - **Stop** cancels a statement BigQuery has not received yet. Once BigQuery has it, Stop cancels its job if it is still running. A statement that already finished, an `UPDATE` included, stays applied.
 
 ## Troubleshooting

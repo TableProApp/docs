@@ -13,7 +13,7 @@ Every row comes back in ascending key order, with its key in `_key` and one colu
 
 Click **New Connection…**, select **Google Cloud Bigtable**, pick an **Auth Method**, then click **Connect**.
 
-The instance name in the toolbar moves between the project's instances without reconnecting, and an open tab stays on the instance it opened on. See [Tabs](/features/tabs#where-a-tab-points).
+The instance name in the toolbar moves between the project's instances without reconnecting, and an open tab stays on the instance it opened on. See [Tabs](/mac/tabs#where-a-tab-points).
 
 ## Connection settings
 
@@ -25,7 +25,7 @@ The instance name in the toolbar moves between the project's instances without r
 | **Instance ID** | The Bigtable instance. Empty opens the instance whose ID sorts first |
 | **App Profile ID** | **Advanced** tab. Routes reads and writes through that app profile. The instance's default profile when empty |
 
-**Project ID** and **Instance ID** stand in for a host, a port and the Database field. Any instance connects, no connection URL opens one, and [SSH Tunnel](/connections/ssh-tunneling) is not offered.
+**Project ID** and **Instance ID** stand in for a host, a port and the Database field. Any instance connects, no connection URL opens one, and [SSH Tunnel](/mac/ssh) is not offered.
 
 ## Authentication
 
@@ -38,13 +38,13 @@ Reading needs the Bigtable Reader role and editing the Bigtable User role, grant
 
 ## Browsing tables
 
-The sidebar lists the instance's tables. A grid page has a column for each `family:qualifier` its rows hold, so two pages can show different columns; the **Structure** tab lists the columns of the first 50 rows. In a column where the row has no cell, the grid reads **No Field** ([Editing a cell](/features/change-tracking#editing-a-cell)). Each cell shows its newest version.
+The sidebar lists the instance's tables. A grid page has a column for each `family:qualifier` its rows hold, so two pages can show different columns; the **Structure** tab lists the columns of the first 50 rows. In a column where the row has no cell, the grid reads **No Field** ([Editing a cell](/mac/edit#editing-a-cell)). Each cell shows its newest version.
 
 Keys, qualifiers and values are bytes. UTF-8 text with no control characters other than tab and newline shows as itself. A key or qualifier that is anything else, or text that starts with `b64:`, shows as `b64:` and its base64, and that form reads back to the same bytes: type it that way in a filter, a request line or a new row's `_key`. A value of that kind shows as hex. To filter on it, type it as `b64:` and its base64.
 
 A table's grid keeps key order: clicking a column header does not sort it. A request's results in the editor sort on screen when you click a header. A later page starts after the last key of the page before, and a page jumped to directly skips the rows before it by reading their keys alone.
 
-The status bar's total stays blank until **Count Rows Exactly** reads the key of every row the filters admit. See [Pages and row counts](/features/data-grid#pages-and-row-counts).
+The status bar's total stays blank until **Count Rows Exactly** reads the key of every row the filters admit. See [Pages and row counts](/mac/browse#pages-and-row-counts).
 
 ## Filtering
 
@@ -102,13 +102,13 @@ An existing row's key cannot change. The save is refused, so duplicate the row, 
 
 The table goes before the first slash, and the key is everything after it up to a space or a `?`. A key holding either goes in JSON quotes, `GET events/"a b?c"`, and a binary key as `b64:<base64>`. A column after `DELETE` runs to the end of the line, so it may hold spaces.
 
-A request does not get **Query result limit** from [Settings > Data](/customization/data-settings#query-result-limit): a `READ` without `rowsLimit` returns up to 5,000,000 rows, so give it one.
+A request does not get **Query result limit** from [Settings > Data](/mac/settings#query-result-limit): a `READ` without `rowsLimit` returns up to 5,000,000 rows, so give it one.
 
-For [Safe Mode](/features/safe-mode), `GET`, `SCAN` and `READ` are reads and every other request is a write. Each request names one row, so a `DELETE` or a `PUT` that sets a cell to `null` is a write like any other.
+For [Safe Mode](/mac/safe-mode), `GET`, `SCAN` and `READ` are reads and every other request is a write. Each request names one row, so a `DELETE` or a `PUT` that sets a cell to `null` is a write like any other.
 
 ## SSL/TLS
 
-Rows go to `bigtable.googleapis.com` and instances and tables to `bigtableadmin.googleapis.com`, both over HTTPS only. [Per-driver defaults](/connections/ssl#per-driver-defaults) lists Bigtable among the drivers with no **SSL Mode**.
+Rows go to `bigtable.googleapis.com` and instances and tables to `bigtableadmin.googleapis.com`, both over HTTPS only. [Per-driver defaults](/mac/encryption#per-driver-defaults) lists Bigtable among the drivers with no **SSL Mode**.
 
 ## Limitations
 
@@ -136,6 +136,6 @@ A new, duplicated or pasted row, or an `INSERT` line, names a key another row al
 
 ## Related
 
-- [Filtering](/features/filtering)
-- [Safe Mode](/features/safe-mode)
-- [Import & Export](/features/import-export)
+- [Filtering](/mac/filter)
+- [Safe Mode](/mac/safe-mode)
+- [Import & Export](/mac/export)

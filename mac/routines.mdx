@@ -1,0 +1,86 @@
+---
+title: Procedures, Functions, and Triggers
+description: Browse stored procedures, functions, triggers, MySQL events and PostgreSQL extensions, and read their source
+---
+
+Expand a schema and **Procedures**, **Functions**, and **Triggers** sit beside **Tables**. Select one, press Return, and its source opens in a read-only tab. Named types have a section of their own; see [User-Defined Types](/mac/views).
+
+<Frame caption="Sections under a PostgreSQL schema, with one overloaded function open">
+  <img className="block dark:hidden" src="/images/routines-triggers-sidebar.png" alt="Sidebar tree with Procedures, Functions, and Triggers expanded, and a function's source in a tab beside it" />
+  <img className="hidden dark:block" src="/images/routines-triggers-sidebar-dark.png" alt="Sidebar tree with Procedures, Functions, and Triggers expanded, and a function's source in a tab beside it" />
+</Frame>
+
+## Engine support
+
+| Engine | Procedures | Functions | Triggers |
+|---|---|---|---|
+| PostgreSQL | Yes | Yes | Yes |
+| MySQL, MariaDB | Yes | Yes | Yes |
+| MSSQL | Yes | Yes | Yes |
+| Oracle | Yes | Yes | Yes |
+| Dameng | Yes | Yes | Yes |
+| Teradata | Yes | Yes | Yes |
+| Snowflake | Yes | Yes | No |
+| BigQuery | Yes | Yes | No |
+| Cassandra, ScyllaDB | No | Yes, and aggregates | Yes |
+| ClickHouse | No | Yes | No |
+| DuckDB | No | Macros | No |
+| SQLite, LibSQL, Cloudflare D1 | No | No | Yes |
+| Redshift, CockroachDB, PGlite, SAP HANA | No | No | No |
+| MongoDB, Redis, Elasticsearch, Typesense, DynamoDB, etcd, SurrealDB, Trino, Beancount, Spanner, Firestore, Firebase Realtime Database, Bigtable | No | No | No |
+
+A section appears only when the schema holds at least one object of that kind, so a database with no tables still lists its procedures and functions, and one with no triggers shows no Triggers section. A schema that holds nothing shows **No items**, or **Loading…** while its lists are on their way. A list the server refused keeps its section and shows the error in place of its rows.
+
+## Events and extensions
+
+The engines in this table list one more kind of object in each database:
+
+| Engine | Section | Where it sits with **Show All Databases** on | Server version | Beside the name |
+|---|---|---|---|---|
+| MySQL, MariaDB | **Events** | After **Triggers** | 5.1.6 and later | **Recurring** or **One Time** |
+| PostgreSQL, PGlite | **Extensions** | After the database's schemas | 9.1 and later | The installed version |
+
+With **Show All Databases** off both are sections after the others. The same rules apply as to the rest: a section shows only when it has a row, and a list the server refused shows its error. Point at a row for an event's schedule, status and definer, or an extension's version, schema and owner.
+
+Both are read-only here. Return, a double-click or **Show DDL** opens the definition in the same viewer as a routine's source, and **Copy Name** is on the menu. An event opens as the server's `CREATE EVENT`, an extension as `CREATE EXTENSION IF NOT EXISTS … WITH SCHEMA …` with its comment. To enable, disable, create or drop one, run `ALTER EVENT`, `CREATE EXTENSION` or `DROP …` in a query tab.
+
+## Finding a routine or trigger
+
+A trigger row carries the table it fires for beside its name. The sidebar filter matches a trigger by its own name or by that table; type-select matches the name only. Triggers also appear on their table's **Structure** tab.
+
+**Navigate > Open Quickly…** (`Cmd+Shift+O`) indexes all three kinds alongside tables and views. Choosing one opens its source.
+
+### Overloaded names
+
+PostgreSQL lets several functions share a name with different argument lists. Where a name repeats inside a section, every row in that group gains its arguments: `transform(geometry, integer)` and `transform(geometry, text)`. A unique name stays bare. Each row opens its own definition.
+
+## Reading the source
+
+Return or a double-click opens the selected row. Right-click offers **Show DDL** for the same thing, plus **Copy Name** and **Copy with Signature**. With the [Routine Debugger](/mac/debugger) turned on, a PL/pgSQL or PL/SQL routine also offers **Debug…**.
+
+The definition fills the tab, read-only, with line numbers and folding. It has no toolbar of its own; the menus carry what it offers:
+
+| Command | What it does |
+|---|---|
+| **Edit > Copy** | Copies the selection; `Cmd+A` first to copy the whole definition |
+| **Edit > Find** | Finds text in the definition |
+| **File > Save As…** | Saves it as a `.sql` file named after the object |
+| **File > Open in New Query Tab** | Opens the same text in a query tab, editable and runnable |
+| **Data > Refresh** | Fetches the current definition from the server |
+| **View > Zoom In**, **Zoom Out** | Change the size of every read-only definition |
+
+The inspector shows the object: its name (a routine with its arguments), kind, schema and database, then the properties the engine reports, such as language, return type, volatility, security and owner for a routine, or timing, events and enabled state for a trigger. The labels are the engine's own, so they differ between engines.
+
+A viewer tab survives a relaunch and refetches when it reopens.
+
+<Note>
+A DuckDB macro shows the expression DuckDB stored, not the `CREATE MACRO` text as typed.
+</Note>
+
+## When the source is missing
+
+| Message | What it means | What to do |
+|---|---|---|
+| Your account is not allowed to read the source of … | MySQL without `SHOW_ROUTINE`, MSSQL with `WITH ENCRYPTION` or without `VIEW DEFINITION`, Oracle without `SELECT_CATALOG_ROLE`, or a Teradata procedure created without SPL retention | Grant the privilege, or ask an account that holds it |
+| … no longer exists | The object was dropped after the section was listed | Right-click the section and choose **Refresh** |
+| This database cannot show the source of … | A Cassandra trigger is a Java class name with no body | Read the class name from the properties beside the empty source |

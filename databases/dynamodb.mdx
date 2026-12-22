@@ -38,7 +38,7 @@ The endpoint follows the region's partition, so `cn-north-1` reaches `dynamodb.c
 | **AWS SSO** | **Profile Name** | The IAM Identity Center session for that profile. An expired session opens the sign-in prompt |
 | **DynamoDB Local (no credentials)** | None | Fixed placeholder keys that DynamoDB Local accepts |
 
-Pick **AWS Profile** if the AWS CLI already works on this Mac. Static keys, `credential_process` helpers and `role_arn` chains all resolve; the rules are on [AWS IAM Authentication](/connections/aws-iam#profiles). Expired temporary credentials are fetched again and the request retried once.
+Pick **AWS Profile** if the AWS CLI already works on this Mac. Static keys, `credential_process` helpers and `role_arn` chains all resolve; the rules are on [AWS IAM Authentication](/mac/aws#profiles). Expired temporary credentials are fetched again and the request retried once.
 
 ## DynamoDB Local
 
@@ -137,9 +137,9 @@ Any other action name is refused. Autocomplete inserts a template for the common
   <img className="hidden dark:block" src="/images/dynamodb-create-table-dark.png" alt="Create Table form with Primary Key, Capacity, Settings and secondary index sections" />
 </Frame>
 
-In [Table Structure](/features/table-structure), **Indexes** lists the key and every index. Add a global secondary index there with its partition key as the first column and an optional sort key as the second, or drop one; either is an `UpdateTable` request, and DynamoDB builds or removes the index in the background. The key's type comes from the table's items; when no item read so far holds that attribute, the index is refused, so create it from the editor with an `UpdateTable` request that declares `AttributeDefinitions`. An index cannot be edited in place: delete it, save, and add the replacement once the old one is gone. Save one index change at a time. DynamoDB takes one index create or delete per `UpdateTable` request and refuses another while the table is updating, so a second index change in the same save fails after the first has run. The primary key and a local secondary index go only with the table. **DDL** shows the `CreateTable` request that recreates the table, plus the Time to Live and point-in-time recovery settings it carries.
+In [Table Structure](/mac/change-table), **Indexes** lists the key and every index. Add a global secondary index there with its partition key as the first column and an optional sort key as the second, or drop one; either is an `UpdateTable` request, and DynamoDB builds or removes the index in the background. The key's type comes from the table's items; when no item read so far holds that attribute, the index is refused, so create it from the editor with an `UpdateTable` request that declares `AttributeDefinitions`. An index cannot be edited in place: delete it, save, and add the replacement once the old one is gone. Save one index change at a time. DynamoDB takes one index create or delete per `UpdateTable` request and refuses another while the table is updating, so a second index change in the same save fails after the first has run. The primary key and a local secondary index go only with the table. **DDL** shows the `CreateTable` request that recreates the table, plus the Time to Live and point-in-time recovery settings it carries.
 
-Right-click a table and choose **Maintenance** for point-in-time recovery, deletion protection, the stream, the table class, switching to on-demand capacity and turning Time to Live off. [Table Operations](/features/table-operations#maintenance) covers the sheet.
+Right-click a table and choose **Maintenance** for point-in-time recovery, deletion protection, the stream, the table class, switching to on-demand capacity and turning Time to Live off. [Table Operations](/mac/drop-table#maintenance) covers the sheet.
 
 Dropping a table from the sidebar sends `DeleteTable`. It fails while deletion protection is on.
 
@@ -219,7 +219,7 @@ Someone changed the item between loading it and saving it, and the save was refu
 
 ## Related
 
-- [AWS IAM Authentication](/connections/aws-iam)
-- [Filtering](/features/filtering)
-- [Table Operations](/features/table-operations)
-- [Import & Export](/features/import-export)
+- [AWS IAM Authentication](/mac/aws)
+- [Filtering](/mac/filter)
+- [Table Operations](/mac/drop-table)
+- [Import & Export](/mac/export)

@@ -15,7 +15,7 @@ Click **New Connection…**, select **Qdrant**, enter host and port, paste an **
 
 There is no Database field. One connection reaches one Qdrant instance, and its collections are the objects.
 
-For a node on a private server, open the **Network** tab and set **Connect Via** to **SSH Tunnel**, then set **Host** to the address Qdrant listens on as the SSH server sees it, usually `localhost`. See [SSH Tunneling](/connections/ssh-tunneling).
+For a node on a private server, open the **Network** tab and set **Connect Via** to **SSH Tunnel**, then set **Host** to the address Qdrant listens on as the SSH server sees it, usually `localhost`. See [SSH Tunneling](/mac/ssh).
 
 ## Connection settings
 
@@ -99,7 +99,7 @@ New connections start on **Disabled**, plain HTTP. Every other mode goes over HT
 | Verify CA | The certificate chains to the CA certificate you choose and is issued for a server. The hostname is not checked |
 | Verify Identity | The certificate chains to the CA certificate, or to the system trust store when none is chosen, and names the host |
 
-For a node that enforces mutual TLS, choose a **Client Certificate** and its **Client Key**. See [SSL/TLS](/connections/ssl).
+For a node that enforces mutual TLS, choose a **Client Certificate** and its **Client Key**. See [SSL/TLS](/mac/encryption).
 
 ## Limitations
 
@@ -130,5 +130,5 @@ A new row's `id` is already taken. Clear the `id` cell to get a new UUID, or edi
 
 ## Related
 
-- [Import & Export](/features/import-export)
-- [Filtering](/features/filtering)
+- [Import & Export](/mac/export)
+- [Filtering](/mac/filter)

@@ -14,7 +14,7 @@ The tenant goes in the user name: `root@test` on an observer's port 2881, `root@
 | **Database** | empty | Optional. Leave it empty and open one in the tenant with `Cmd+K` |
 | **SSL Mode** | Preferred | TLS first, plain text if the server refuses |
 
-**Release the Server Connection After** is on the **Advanced** tab. AWS IAM, Cloud SQL Auth Proxy and Unix socket are not offered; reach a private cluster through an [SSH tunnel](/connections/ssh-tunneling).
+**Release the Server Connection After** is on the **Advanced** tab. AWS IAM, Cloud SQL Auth Proxy and Unix socket are not offered; reach a private cluster through an [SSH tunnel](/mac/ssh).
 
 ## Connection URL
 
@@ -23,13 +23,13 @@ oceanbase://root%40test:password@host:2881/database
 oceanbase://root%40test%23obcluster:password@proxy-host:2883/database
 ```
 
-Write the `@` in the user name as `%40` and the `#` as `%23`. `oceanbase+ssh://` opens it through an SSH tunnel. See [Connection URL Reference](/connections/urls).
+Write the `@` in the user name as `%40` and the `#` as `%23`. `oceanbase+ssh://` opens it through an SSH tunnel. See [Connection URL Reference](/databases/connection-urls).
 
 ## What differs from MySQL
 
 - Connecting reads `@@version_comment`. A server that does not answer with `OceanBase` and a version number there is refused, so a wrong host or port fails at connect.
 - The sidebar hides `information_schema`, `mysql`, `oceanbase`, `SYS`, `LBACSYS` and `ORAAUDITOR`. A tenant's `test` database stays listed.
-- The [query timeout](/customization/connection-settings#query-timeout) replaces OceanBase's own 10 second statement limit, and **No limit** removes it.
+- The [query timeout](/mac/settings#query-timeout) replaces OceanBase's own 10 second statement limit, and **No limit** removes it.
 - CHECK constraints appear in the Structure tab on OceanBase 4.0 and later. Adding one from the Structure tab is not offered.
 - Triggers appear in the Structure tab. Adding one from there is not offered.
 - `EXPLAIN` shows the plan as text. `EXPLAIN FORMAT=JSON` and `EXPLAIN ANALYZE` are not offered.
@@ -40,17 +40,17 @@ A connection saved as **MySQL** that reaches an OceanBase server gets none of th
 
 ## Tables without a primary key
 
-An OceanBase table declared without a primary key is edited as it is on MySQL: the `UPDATE` or `DELETE` matches every column of the row, and a save that would change more than one row, or none, stops and reports it. See [Change tracking](/features/change-tracking).
+An OceanBase table declared without a primary key is edited as it is on MySQL: the `UPDATE` or `DELETE` matches every column of the row, and a save that would change more than one row, or none, stops and reports it. See [Change tracking](/mac/edit).
 
 ## Limitations
 
 - Oracle-mode tenants do not connect. Point the connection at a MySQL-mode tenant.
 - No Server Dashboard, and **File > Back Up Database…** stays dimmed.
-- [Compare & Sync](/features/compare-sync) writes no structure script between OceanBase and MySQL or MariaDB. OceanBase against OceanBase works.
+- [Compare & Sync](/mac/compare) writes no structure script between OceanBase and MySQL or MariaDB. OceanBase against OceanBase works.
 - Tenant and cluster administration is not offered. Create tenants with SQL as `root@sys`.
 
 ## Related
 
 - [MySQL](/databases/mysql), for connection fields, SSL/TLS, and troubleshooting
 - [TiDB](/databases/tidb)
-- [SSH Tunneling](/connections/ssh-tunneling)
+- [SSH Tunneling](/mac/ssh)

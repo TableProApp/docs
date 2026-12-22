@@ -3,7 +3,7 @@ title: MySQL
 description: Connect to MySQL 4.1 and later with the bundled MariaDB Connector/C driver
 ---
 
-MySQL 8 accounts on `caching_sha2_password` connect on the first try, with no auth plugin to switch over. The same bundled driver covers every release from 4.1 (see [Older servers](#older-servers)), plus [MariaDB](/databases/mariadb), [TiDB](/databases/tidb), [Databend](/databases/databend), and [OceanBase](/databases/oceanbase).
+MySQL 8 accounts on `caching_sha2_password` connect on the first try, with no auth plugin to switch over. The same bundled driver covers every release from 4.1 (see [Older servers](#older-servers)), plus [MariaDB](/databases/mysql), [TiDB](/databases/tidb), [Databend](/databases/databend), and [OceanBase](/databases/oceanbase).
 
 ## Quick setup
 
@@ -59,7 +59,7 @@ mysql://user:password@host:3306/database
 mysql://user:password@localhost/database?socket=%2Ftmp%2Fmysql.sock
 ```
 
-`socket` replaces host and port. It needs host `localhost` or no host. Opening a URL connects directly. See [Connection URL Reference](/connections/urls#unix-socket).
+`socket` replaces host and port. It needs host `localhost` or no host. Opening a URL connects directly. See [Connection URL Reference](/databases/connection-urls#unix-socket).
 
 ## Common setups
 
@@ -68,17 +68,17 @@ mysql://user:password@localhost/database?socket=%2Ftmp%2Fmysql.sock
 | Homebrew | `localhost:3306` |
 | Docker | `localhost` with the mapped port, password from `MYSQL_ROOT_PASSWORD` |
 | MAMP Pro | `localhost:8889`, user and password `root` |
-| AWS RDS / Aurora | Endpoint hostname, password or [AWS IAM](/connections/aws-iam), which signs a fresh 15-minute token on each connect |
-| Google Cloud SQL | **Connect Via** set to **Cloud SQL Auth Proxy** and the instance name, or the instance IP with a Google Cloud IAM option as the **Authentication** method. See [Cloud SQL Auth Proxy](/connections/cloud-sql-proxy) |
-| Remote production | [SSH tunnel](/connections/ssh-tunneling) |
+| AWS RDS / Aurora | Endpoint hostname, password or [AWS IAM](/mac/aws), which signs a fresh 15-minute token on each connect |
+| Google Cloud SQL | **Connect Via** set to **Cloud SQL Auth Proxy** and the instance name, or the instance IP with a Google Cloud IAM option as the **Authentication** method. See [Cloud SQL Auth Proxy](/mac/google-cloud) |
+| Remote production | [SSH tunnel](/mac/ssh) |
 
 ## Users & Roles
 
-**Database > Server > Users & Roles** manages users, roles, and privileges. Changes are staged and shown as SQL before they run. See [Users & Roles](/features/users-roles).
+**Database > Server > Users & Roles** manages users, roles, and privileges. Changes are staged and shown as SQL before they run. See [Users & Roles](/mac/users).
 
 ## Query plans
 
-`EXPLAIN FORMAT=JSON`, `EXPLAIN FORMAT=TREE`, and `EXPLAIN ANALYZE` render as a plan diagram or tree; plain multi-column `EXPLAIN` stays in the results grid. See [EXPLAIN Visualization](/features/explain-visualization).
+`EXPLAIN FORMAT=JSON`, `EXPLAIN FORMAT=TREE`, and `EXPLAIN ANALYZE` render as a plan diagram or tree; plain multi-column `EXPLAIN` stays in the results grid. See [EXPLAIN Visualization](/mac/explain).
 
 <Frame caption="EXPLAIN rendered as a visual plan">
   <img className="block dark:hidden" src="/images/explain-diagram.png" alt="Visual EXPLAIN plan diagram" />
@@ -107,7 +107,7 @@ A release is refused, with the reason, while the session holds anything a reconn
 
 ## Rows affected
 
-An `UPDATE` counts every row it matched, a row that already held the new value included: `UPDATE t SET a = 1` over two rows that both hold `1` reports 2 rows affected, and `ROW_COUNT()` returns 2. `INSERT ... ON DUPLICATE KEY UPDATE` onto a row that already holds the values reports 1, and 2 when it changes the row. The session is opened with `CLIENT_FOUND_ROWS`, which is how a [save](/features/change-tracking#saving) tells a row that held the value from a row that is gone. MariaDB, TiDB and OceanBase count the same way.
+An `UPDATE` counts every row it matched, a row that already held the new value included: `UPDATE t SET a = 1` over two rows that both hold `1` reports 2 rows affected, and `ROW_COUNT()` returns 2. `INSERT ... ON DUPLICATE KEY UPDATE` onto a row that already holds the values reports 1, and 2 when it changes the row. The session is opened with `CLIENT_FOUND_ROWS`, which is how a [save](/mac/edit#saving) tells a row that held the value from a row that is gone. MariaDB, TiDB and OceanBase count the same way.
 
 ## When the server drops the connection
 
@@ -117,7 +117,7 @@ The second run is inside a read-only transaction, so a function the read calls c
 
 A connection with startup commands that run `SET` is holding a changed session setting from the moment it opens, so it reports the error rather than retrying. **Database > Reconnect** takes a new connection and puts back the database and the startup commands.
 
-Waiting has its own limit, and reaching it is a different case. The socket gives the server the [query timeout](/customization/connection-settings#query-timeout) plus 30 seconds, and a statement that outlasts that is never sent again: the first copy is almost certainly still running there. It is stopped with `KILL QUERY` from a second connection, and the error comes back after that. MySQL 4.1 has no `KILL QUERY`; see [Older servers](#older-servers).
+Waiting has its own limit, and reaching it is a different case. The socket gives the server the [query timeout](/mac/settings#query-timeout) plus 30 seconds, and a statement that outlasts that is never sent again: the first copy is almost certainly still running there. It is stopped with `KILL QUERY` from a second connection, and the error comes back after that. MySQL 4.1 has no `KILL QUERY`; see [Older servers](#older-servers).
 
 ## Older servers
 
@@ -182,9 +182,9 @@ Two fields are unavailable on that path, because only `information_schema` carri
 
 ## SSL/TLS
 
-New connections default to **Preferred**: TLS first, dropping to plain text only after an SSL handshake error. Pick **Verify CA** with the provider's certificate for strict validation. See [SSL/TLS](/connections/ssl).
+New connections default to **Preferred**: TLS first, dropping to plain text only after an SSL handshake error. Pick **Verify CA** with the provider's certificate for strict validation. See [SSL/TLS](/mac/encryption).
 
-A server that asks for the password as typed, through `mysql_clear_password` (LDAP, some PAM setups) or PAM's `dialog`, gets it only over TLS. **Preferred** asks for TLS outright and drops to plain text only when the server has none; such a server, or one on **Disabled**, fails with "The server asked for the password in plain text". Set **SSL Mode** to **Required** or stricter for such a login. A [Unix socket](#unix-socket) never leaves the Mac, and the [Cloud SQL Auth Proxy](/connections/cloud-sql-proxy) and an SSH tunnel to the server's socket encrypt the way there, so they send it as before.
+A server that asks for the password as typed, through `mysql_clear_password` (LDAP, some PAM setups) or PAM's `dialog`, gets it only over TLS. **Preferred** asks for TLS outright and drops to plain text only when the server has none; such a server, or one on **Disabled**, fails with "The server asked for the password in plain text". Set **SSL Mode** to **Required** or stricter for such a login. A [Unix socket](#unix-socket) never leaves the Mac, and the [Cloud SQL Auth Proxy](/mac/google-cloud) and an SSH tunnel to the server's socket encrypt the way there, so they send it as before.
 
 ## Limitations
 

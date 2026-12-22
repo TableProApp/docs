@@ -18,7 +18,7 @@ Unlike MySQL, PostgreSQL will not connect without a **Database**, and a connecti
 | **Username** | - | Not pre-filled; most servers use `postgres`. Empty signs in as your macOS login name |
 | **Database** | - | **Required** |
 
-Fill in the form and click **Connect**. For remote servers use [SSH tunneling](/connections/ssh-tunneling); Google Cloud SQL instances can connect through the [Cloud SQL Auth Proxy](/connections/cloud-sql-proxy).
+Fill in the form and click **Connect**. For remote servers use [SSH tunneling](/mac/ssh); Google Cloud SQL instances can connect through the [Cloud SQL Auth Proxy](/mac/google-cloud).
 
 Any server from 9.1 on works. A feature the server predates stays out of the sidebar and the structure editor:
 
@@ -63,17 +63,17 @@ postgresql://user@localhost:5433/database?host=/var/run/postgresql
 postgresql://user@%2Ftmp/database
 ```
 
-`postgres://` also works. A host starting with `/`, in `host=` or percent-encoded in place of the host, is the socket folder. Opening a URL connects directly. See [Connection URL Reference](/connections/urls#postgresql-socket).
+`postgres://` also works. A host starting with `/`, in `host=` or percent-encoded in place of the host, is the socket folder. Opening a URL connects directly. See [Connection URL Reference](/databases/connection-urls#postgresql-socket).
 
 ## Authentication
 
 ### AWS IAM
 
-Set **Method** under **Authentication** to an AWS IAM option and set **Username** to a database role granted `rds_iam`. See [AWS IAM Authentication](/connections/aws-iam).
+Set **Method** under **Authentication** to an AWS IAM option and set **Username** to a database role granted `rds_iam`. See [AWS IAM Authentication](/mac/aws).
 
 ### Google Cloud IAM
 
-For a Cloud SQL instance you reach directly, set **Method** under **Authentication** to a Google Cloud IAM option and set **Username** to the IAM database user. See [IAM sign-in without the proxy](/connections/cloud-sql-proxy#iam-sign-in-without-the-proxy).
+For a Cloud SQL instance you reach directly, set **Method** under **Authentication** to a Google Cloud IAM option and set **Username** to the IAM database user. See [IAM sign-in without the proxy](/mac/google-cloud#iam-sign-in-without-the-proxy).
 
 ### Kerberos
 
@@ -87,17 +87,17 @@ Connect by hostname, never an IP address: the ticket is for the service principa
 
 **Use ~/.pgpass** starts off. Turn it on to read the password from `~/.pgpass` instead of typing one. With it off, an empty password does not trigger a file lookup, including during backup and restore. Entries are `hostname:port:database:username:password`, `*` matches any field, first match wins. An empty **Username** matches your macOS login name, and a socket connection matches as described in [Unix socket](#unix-socket). The form reports what it found, including `~/.pgpass has incorrect permissions (needs chmod 0600)`, the one that silently blocks a connect.
 
-Imported or synced password-file settings need [approval on this Mac](/connections/connection-form#sign-ins-from-this-mac) before use.
+Imported or synced password-file settings need [approval on this Mac](/mac/connection-form#sign-ins-from-this-mac) before use.
 
 ## Databases and schemas
 
-Every database on the server is listed, `postgres` included; `template0` and `template1` are not. The sidebar shows every schema you have access to, and in each one the tables, views, materialized views and foreign tables you own or hold any privilege on, a column privilege included. To list fewer schemas, choose **View > Filter Schemas**; see [Filtering schemas](/features/connection-window#filtering-schemas). The toolbar's [activity area](/features/connection-window#the-activity-area) names the active database and schema: click either for its list, or press `Cmd+K` for the database switcher. With a query tab in front they name that tab's own, and a pick moves the tab. After a database pick the tab does not rerun on its own: run it when you are ready. The active schema also has a picker at the foot of the object list in the flat layout, and **Database > Schema** everywhere.
+Every database on the server is listed, `postgres` included; `template0` and `template1` are not. The sidebar shows every schema you have access to, and in each one the tables, views, materialized views and foreign tables you own or hold any privilege on, a column privilege included. To list fewer schemas, choose **View > Filter Schemas**; see [Filtering schemas](/mac/window#filtering-schemas). The toolbar's [activity area](/mac/window#the-activity-area) names the active database and schema: click either for its list, or press `Cmd+K` for the database switcher. With a query tab in front they name that tab's own, and a pick moves the tab. After a database pick the tab does not rerun on its own: run it when you are ready. The active schema also has a picker at the foot of the object list in the flat layout, and **Database > Schema** everywhere.
 
 Right-click a schema to drop it. The statement is `DROP SCHEMA … CASCADE`, so views and functions in *other* schemas that depend on it go too; the confirmation says so before it runs.
 
 ### Creating and editing a schema
 
-**New Schema…** and **Edit Schema…** on a schema row build `CREATE SCHEMA … AUTHORIZATION`, `ALTER SCHEMA … OWNER TO`, `COMMENT ON SCHEMA`, and the `GRANT` and `REVOKE` for `USAGE` and `CREATE`. The sheet shows them before it runs them. See [Creating and editing a schema](/features/table-operations#creating-and-editing-a-schema).
+**New Schema…** and **Edit Schema…** on a schema row build `CREATE SCHEMA … AUTHORIZATION`, `ALTER SCHEMA … OWNER TO`, `COMMENT ON SCHEMA`, and the `GRANT` and `REVOKE` for `USAGE` and `CREATE`. The sheet shows them before it runs them. See [Creating and editing a schema](/mac/drop-table#creating-and-editing-a-schema).
 
 **Owner** lists the roles on the server; leave it at **Database default** to let the connecting role own it. Changing it needs you to be a member of the new owning role, and the server's own refusal appears under the form.
 
@@ -119,7 +119,7 @@ Tables using the older `INHERITS` inheritance are listed normally, each child on
 
 <DeclaredColumnType />
 
-That is what the [Structure tab](/features/table-structure) shows, what the [MCP tools](/developers/mcp-tools) report as `data_type`, and what the AI context and autocomplete carry. An enum column keeps its value picker, and a domain column keeps the editor, formatting and sorting of the type underneath it.
+That is what the [Structure tab](/mac/change-table) shows, what the [MCP tools](/developers/mcp-tools) report as `data_type`, and what the AI context and autocomplete carry. An enum column keeps its value picker, and a domain column keeps the editor, formatting and sorting of the type underneath it.
 
 `jsonb` renders as formatted JSON, and `uuid`, `inet`, `timestamp with time zone`, `interval` and `bytea` display natively. PostGIS `geometry` and `geography` render as EWKT with the SRID kept, `SRID=4326;POINT(-73 40.7237)`, rather than raw EWKB hex; a value that fails to convert stays hex.
 
@@ -130,7 +130,7 @@ An array column opens one of three editors, decided by its element type:
 | Element type | Editor |
 |---|---|
 | `text[]`, `integer[]`, `numeric[]`, `uuid[]`, `boolean[]`, `timestamptz[]`, enum arrays such as `mood[]` | A list, one row per element |
-| `jsonb[]` and `json[]` | The same list, with the selected element in the [JSON viewer](/features/json-viewer) |
+| `jsonb[]` and `json[]` | The same list, with the selected element in the [JSON viewer](/mac/values) |
 | `bytea[]`, composite arrays, and any multi-dimensional array | The plain text editor over the `{…}` literal |
 
 In the list editor, reorder rows with the arrows, add and remove elements, and set a single element to NULL; an empty array and a NULL column stay distinct. Enum elements pick from the labels the type declares, and a label the type no longer lists stays selectable and is flagged. **Edit as Text** switches to the raw literal at any time.
@@ -143,11 +143,11 @@ A value the list cannot represent opens the text editor instead: a multi-dimensi
 
 ## Sequences
 
-Each schema lists its sequences under **Sequences**, with the owning column on hover. **Set Next Value…** realigns a sequence with the highest value in its column, and **Edit Sequence…** changes its increment, bounds, cache and cycling. See [Sequences](/features/table-operations#sequences).
+Each schema lists its sequences under **Sequences**, with the owning column on hover. **Set Next Value…** realigns a sequence with the highest value in its column, and **Edit Sequence…** changes its increment, bounds, cache and cycling. See [Sequences](/mac/drop-table#sequences).
 
 ## User-defined types
 
-Enums, composites, domains and ranges are listed under **Types** in each schema, where **New Type…** creates one and a type's tab edits it. The structure editor's type picker offers the schema's types under **User-Defined**. See [User-Defined Types](/features/user-defined-types).
+Enums, composites, domains and ranges are listed under **Types** in each schema, where **New Type…** creates one and a type's tab edits it. The structure editor's type picker offers the schema's types under **User-Defined**. See [User-Defined Types](/mac/views).
 
 ## Views and comments
 
@@ -157,31 +157,31 @@ A view's definition is rebuilt to run anywhere. Every table it reads is schema-q
 
 **Edit Comment…** writes `COMMENT ON`, picking `TABLE`, `VIEW`, `MATERIALIZED VIEW` or `FOREIGN TABLE` to match the object. Column comments are written from the Columns section as `COMMENT ON COLUMN`. Clearing the field writes `IS NULL`, which removes the comment. Only the object's owner may comment on it.
 
-An SQL export writes those statements back for tables, views and materialized views, so a dump and a restore keep their comments. See [Import & Export](/features/import-export).
+An SQL export writes those statements back for tables, views and materialized views, so a dump and a restore keep their comments. See [Import & Export](/mac/export).
 
-The Structure tab of a view, a materialized view or a foreign table offers only the edits PostgreSQL takes on that kind of object, which is fewer than a table's and different for each. See [Table Structure](/features/table-structure#what-each-object-accepts).
+The Structure tab of a view, a materialized view or a foreign table offers only the edits PostgreSQL takes on that kind of object, which is fewer than a table's and different for each. See [Table Structure](/mac/change-table#what-each-object-accepts).
 
 PostgreSQL refuses `INSERT`, `UPDATE` and `DELETE` on a materialized view, so its rows open read-only in the data grid. Edit the tables it reads from, then choose **Refresh Materialized View…**.
 
 ## Invalid indexes
 
-A `CREATE INDEX CONCURRENTLY` or `REINDEX CONCURRENTLY` that fails or is cancelled leaves an invalid index on the table. The **Indexes** section names it, and exports leave it out as `pg_dump` does. [Table Structure](/features/table-structure#invalid-indexes) covers dropping or rebuilding it.
+A `CREATE INDEX CONCURRENTLY` or `REINDEX CONCURRENTLY` that fails or is cancelled leaves an invalid index on the table. The **Indexes** section names it, and exports leave it out as `pg_dump` does. [Table Structure](/mac/change-table#invalid-indexes) covers dropping or rebuilding it.
 
 ## Cross-database tabs
 
-PostgreSQL has no in-place `USE`, so every database browsed from the [connections strip](/features/workspace-rail) gets a server connection of its own. Moving between two database entries switches between those connections without reconnecting, and each keeps its open transaction, temp tables, and `SET` values until its entry is closed or the connection ends. Closing the entry or the connection, or disconnecting, asks first when a transaction is open there, and **Commit** commits it before the connection closes. A tab runs on the connection of the database it is bound to.
+PostgreSQL has no in-place `USE`, so every database browsed from the [connections strip](/mac/tabs) gets a server connection of its own. Moving between two database entries switches between those connections without reconnecting, and each keeps its open transaction, temp tables, and `SET` values until its entry is closed or the connection ends. Closing the entry or the connection, or disconnecting, asks first when a transaction is open there, and **Commit** commits it before the connection closes. A tab runs on the connection of the database it is bound to.
 
-A tab bound to a database that has no entry runs on a [metadata connection](/connections/connection-form#connection-health) instead. That one is shared with the Structure tab and closes after 10 minutes idle, so open the database from the strip before starting a transaction or a `CREATE TEMP TABLE` there. A database connection that died while idle is reopened on its next use; if it held a transaction, that statement is refused once with a message saying the server rolled it back. Binding itself is on [Tabs](/features/tabs#where-a-tab-points).
+A tab bound to a database that has no entry runs on a [metadata connection](/mac/connection-form#connection-health) instead. That one is shared with the Structure tab and closes after 10 minutes idle, so open the database from the strip before starting a transaction or a `CREATE TEMP TABLE` there. A database connection that died while idle is reopened on its next use; if it held a transaction, that statement is refused once with a message saying the server rolled it back. Binding itself is on [Tabs](/mac/tabs#where-a-tab-points).
 
 ## Sessions on the server
 
-In `pg_stat_activity`, each database's own connection reports `application_name` as `TablePro`, one per database entry in the strip. The [metadata connections](/connections/connection-form#connection-health) that read the sidebar and the Structure tab, and the ones a tab on a database without an entry runs on, report `TablePro Metadata`. To name them yourself, put `-c application_name=reporting` in **Connection Options**: every connection then uses that name.
+In `pg_stat_activity`, each database's own connection reports `application_name` as `TablePro`, one per database entry in the strip. The [metadata connections](/mac/connection-form#connection-health) that read the sidebar and the Structure tab, and the ones a tab on a database without an entry runs on, report `TablePro Metadata`. To name them yourself, put `-c application_name=reporting` in **Connection Options**: every connection then uses that name.
 
 Each connection turns off `synchronize_seqscans`, so the pages of a table with no sort order all start from the same place and no row is skipped between them. A connection through a pooler such as PgBouncer leaves the setting alone, and `-c synchronize_seqscans=on` in **Connection Options** keeps the server's behavior.
 
 ## Notices
 
-`RAISE NOTICE`, `RAISE WARNING` and the other notices the server sends show with the result of the statement that raised them, as psql prints them. See [Server output](/features/query-results#server-output).
+`RAISE NOTICE`, `RAISE WARNING` and the other notices the server sends show with the result of the statement that raised them, as psql prints them. See [Server output](/mac/results#server-output).
 
 ## Text encoding
 
@@ -189,11 +189,11 @@ Sessions run in `UTF8` whatever encoding the database was created with, and the 
 
 ## Tools
 
-`EXPLAIN` and `EXPLAIN ANALYZE` run with `FORMAT JSON` and render as a plan diagram or tree. See [EXPLAIN Visualization](/features/explain-visualization). **Database > Server > Users & Roles** shows where each privilege comes from before you grant or revoke it. **Back Up Database** and **Restore Database** shell out to your local `pg_dump` and `pg_restore`; see [Backup & Restore](/features/backup-restore). The [Routine Debugger](/features/routine-debugger) steps through PL/pgSQL functions and procedures once the server has the `pldbgapi` extension. A [Live tab](/features/live-messages) runs `LISTEN` on a session of its own and shows each `NOTIFY` as it arrives.
+`EXPLAIN` and `EXPLAIN ANALYZE` run with `FORMAT JSON` and render as a plan diagram or tree. See [EXPLAIN Visualization](/mac/explain). **Database > Server > Users & Roles** shows where each privilege comes from before you grant or revoke it. **Back Up Database** and **Restore Database** shell out to your local `pg_dump` and `pg_restore`; see [Backup & Restore](/mac/backup). The [Routine Debugger](/mac/debugger) steps through PL/pgSQL functions and procedures once the server has the `pldbgapi` extension. A [Live tab](/mac/live-messages) runs `LISTEN` on a session of its own and shows each `NOTIFY` as it arrives.
 
 ## SSL/TLS
 
-New connections default to **Preferred** (libpq `sslmode=prefer`): TLS first, plain text if the server refuses it. Pick **Verify Identity** to validate the server certificate and its hostname; with no CA certificate chosen it checks the roots this Mac trusts. **Verify CA** checks only the chain and needs the server's CA certificate. See [SSL/TLS](/connections/ssl#certificate-fields).
+New connections default to **Preferred** (libpq `sslmode=prefer`): TLS first, plain text if the server refuses it. Pick **Verify Identity** to validate the server certificate and its hostname; with no CA certificate chosen it checks the roots this Mac trusts. **Verify CA** checks only the chain and needs the server's CA certificate. See [SSL/TLS](/mac/encryption#certificate-fields).
 
 Under **Required**, **Verify CA** and **Verify Identity**, once a connection has reached PostgreSQL 17 or later over TLS, the next ones to that server start TLS directly and save a round trip. A server or proxy that refuses is asked the standard way, still over TLS, and is not tried directly again until you quit TablePro.
 

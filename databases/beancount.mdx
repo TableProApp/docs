@@ -82,7 +82,7 @@ installed packages still run.
 beancount:///path/to/main.beancount
 ```
 
-Three slashes: the path is absolute. See [Connection URL Reference](/connections/urls).
+Three slashes: the path is absolute. See [Connection URL Reference](/databases/connection-urls).
 
 ## Tables
 
@@ -164,7 +164,7 @@ BQL values read as Beancount writes them: an amount as `19.43 USD`, a position h
 
 ## Limitations
 
-- No writes. The connection runs at [Safe Mode Read-Only](/features/safe-mode#connections-that-are-always-read-only), and INSERT, UPDATE, DELETE, and every form of schema editing are rejected. Edit the ledger in a text editor; the next query picks the change up.
+- No writes. The connection runs at [Safe Mode Read-Only](/mac/safe-mode#connections-that-are-always-read-only), and INSERT, UPDATE, DELETE, and every form of schema editing are rejected. Edit the ledger in a text editor; the next query picks the change up.
 - No import, SSH, SSL, or ledger switching. One connection is one ledger file.
 - BQL needs `rledger` even when the ledger opened on the Python backend. The query is refused. Install `rledger`, or drop the `BQL:` prefix and query the projected tables.
 - Directives outside those tables are not projected. They stay in the source files.

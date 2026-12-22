@@ -15,7 +15,7 @@ Click **New Connection…**, select **Elasticsearch**, enter a node under **Host
 
 The form shows no Database field: a connection reaches one cluster, and its indices are the objects.
 
-For a node on a private server, open the **Network** tab and set **Connect Via** to **SSH Tunnel**, then enter the address Elasticsearch listens on as the SSH server sees it under **Hosts**, usually `localhost:9200`. See [SSH Tunneling](/connections/ssh-tunneling).
+For a node on a private server, open the **Network** tab and set **Connect Via** to **SSH Tunnel**, then enter the address Elasticsearch listens on as the SSH server sees it under **Hosts**, usually `localhost:9200`. See [SSH Tunneling](/mac/ssh).
 
 ## Clusters
 
@@ -81,7 +81,7 @@ Search responses render as a grid, `GET /_cat/indices?format=json` and other arr
 
 ## SSL/TLS
 
-New connections start on **Disabled**, plain HTTP with no fallback to anything else. Every other mode goes over HTTPS: **Preferred** and **Required (skip verify)** accept a self-signed certificate, **Verify CA** and **Verify Identity** check it. See [SSL/TLS](/connections/ssl).
+New connections start on **Disabled**, plain HTTP with no fallback to anything else. Every other mode goes over HTTPS: **Preferred** and **Required (skip verify)** accept a self-signed certificate, **Verify CA** and **Verify Identity** check it. See [SSL/TLS](/mac/encryption).
 
 ## Limitations
 
@@ -106,5 +106,5 @@ A TLS or network failure. For a self-signed certificate set **SSL Mode** to **Re
 
 ## Related
 
-- [Import & Export](/features/import-export)
-- [Filtering](/features/filtering)
+- [Import & Export](/mac/export)
+- [Filtering](/mac/filter)

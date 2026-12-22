@@ -38,7 +38,7 @@ tablepro --new-window schema.sql
 tablepro "postgresql://ada@db.example.com:5432/shop"
 ```
 
-With no arguments, launch the app. Database files open as [SQLite or DuckDB sessions](/linux/connect#sqlite-and-duckdb-files). A SQL file opens an editor tab without running. `-n` (`--new-window`) requests a new window.
+With no arguments, launch the app. Database files open as [SQLite or DuckDB sessions](/linux/connections#sqlite-and-duckdb-files). A SQL file opens an editor tab without running. `-n` (`--new-window`) requests a new window.
 
 `tablepro open <target>` also opens a file or URL. Use `tablepro open tables` or `tablepro ./tables` for an existing file named like a command. A word that is neither an existing file nor a URL exits 2.
 
@@ -93,7 +93,7 @@ tablepro export -c Staging --schema public --format sql --limit 1000 orders user
 
 `--format` is required: choose `csv`, `json` or `sql`. SQL produces `INSERT` statements in the engine's dialect. Pass table names without SQL quotes; use shell quotes for spaces and `--schema` for the schema. `--database` follows the same rule as `query`.
 
-The [query row limit](#run-a-query) also applies to each exported table. Set `--limit` to change it. A call accepts up to 20 tables, and standard error names any table cut short. For more rows, use [Export Rows…](/linux/data-grid#copy-and-export) in the app.
+The [query row limit](#run-a-query) also applies to each exported table. Set `--limit` to change it. A call accepts up to 20 tables, and standard error names any table cut short. For more rows, use [Export Rows…](/linux/browse#copy-and-export) in the app.
 
 ## Check status
 
@@ -129,7 +129,7 @@ A pipe closed by its reader, such as `| head`, exits 0.
 
 ## What a query may do
 
-A connection's **External Clients** setting applies to every command that uses it. **Blocked** hides the connection; naming it exits 2. So does naming a connection outside the [project](/linux/connect#projects) picked in the app: `connections` lists that project only. **Read Only** is the default and refuses writes.
+A connection's **External Clients** setting applies to every command that uses it. **Blocked** hides the connection; naming it exits 2. So does naming a connection outside the [project](/linux/connections#projects) picked in the app: `connections` lists that project only. **Read Only** is the default and refuses writes.
 
 With **Read & Write**, each write still needs **Run** in the connection's window. Safe Mode also applies; **Read-Only** refuses writes. `--read-only` refuses a write before it asks for approval.
 
