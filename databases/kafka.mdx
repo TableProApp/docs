@@ -152,16 +152,19 @@ the cluster controller, which accepts it and removes the log directories afterwa
 can still appear in the list for a moment. **Delete All Rows…** is not offered: Kafka removes
 records by retention or by an offset per partition, neither of which empties a topic at once.
 
-Paging jumps are unavailable. Page two continues from where page one stopped, so a topic being
-written to while you read it will not repeat or skip a message. A tail browse pages backwards
-through the log, one page older each time. Only opening the topic or refreshing its first page sets
-where later pages read from; a `CONSUME` in a query tab leaves it alone.
+Paging jumps are unavailable. Each tab pages on its own: page two continues from where that tab's
+page one stopped, so a topic being written to while you read it will not repeat or skip a message,
+and a second tab on the same topic does not move the first. A tail browse pages backwards through
+the log, one page older each time. Only opening the topic or refreshing its first page sets where
+later pages read from; a `CONSUME` in a query tab or a read by an MCP client leaves it alone.
 
 Reading back past messages of aborted transactions to fill a page stops after 256 MiB from the
 brokers. On a topic with a long run of them, a page can stop short of the messages it asked for. The grid then
 says reading stopped at the read limit. Refresh to read further: the aborted stretches already read
-are skipped, so each refresh gets further. The next page waits until that page completes, and
-exporting or copying a page cut short fails instead of saving part of it.
+are skipped, so each refresh gets further, on brokers before 2.8 too. Until the page completes, a
+refresh reads back from the same end, so messages written in the meantime appear once it does. The
+next page waits until that page completes, and exporting or copying a page cut short fails instead
+of saving part of it.
 
 Row counts are approximate. The count is the end offset minus the start offset, which overcounts
 where retention has removed messages from the middle of a compacted topic.
