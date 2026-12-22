@@ -1,234 +1,93 @@
 ---
 title: Kafka
-description: Browse Kafka topics and messages in the grid, check consumer group lag, and produce test messages
+description: Read topics, check consumer groups and send messages
 ---
 
 import RegistryPlugin from "/snippets/registry-plugin.mdx";
 
-A log is not a table. Topics are tables here and a message is a row, but the log has no sort, no
-`WHERE`, and no way to change a message once it is written, so the grid drops those affordances
-instead of pretending to honor them. What replaces them is a start position: read the newest
-hundred messages, or the oldest, or everything after an offset or a timestamp.
+<RegistryPlugin name="Kafka" />
 
-## Quick setup
+TablePro works with Kafka 0.11 and later.
 
-Click **New Connection…**, select **Kafka**, enter a broker under **Bootstrap Servers**, and
-connect. Any broker in the cluster works as the bootstrap: the rest are discovered from it. The driver speaks
-Kafka's binary protocol directly and needs Kafka 0.11 or later, the release that introduced the
-record format every message has used since.
+## Connect
 
-<RegistryPlugin name="Kafka" plugin="Kafka Driver" />
+Enter one broker under **Bootstrap Servers**, such as `localhost:9092`. TablePro finds the others.
 
-## Connection settings
+For a cluster with a password, choose the **Security Protocol**. Most hosted ones use `SASL_SSL`:
 
-| Field | Description |
-|-------|-------------|
-| **Bootstrap Servers** | Brokers to bootstrap from, tried in order until one answers. Default port `9092` |
-| **Security Protocol** | `PLAINTEXT`, `SSL`, `SASL_PLAINTEXT`, or `SASL_SSL` |
-| **SASL Mechanism** | `PLAIN`, `SCRAM-SHA-256`, or `SCRAM-SHA-512`, for the two SASL protocols |
-| **Username** / **Password** | The SASL credentials |
-| **Broker Addresses** | Whether to dial the addresses the cluster advertises, or stay on the bootstrap. Leave this on **Use the addresses the cluster advertises** unless those addresses are unreachable from this Mac |
-| **Schema Registry URL** | Optional. The Confluent Schema Registry that **Display As > Schema Registry** fetches schemas from, such as `http://localhost:8081` |
-| **Schema Registry User** / **Schema Registry Password** | Optional. Basic authentication for the registry, such as a Confluent Cloud API key and secret |
+| Service | SASL Mechanism |
+|---|---|
+| Confluent Cloud | `PLAIN`, with the API key as username and the secret as password |
+| Amazon MSK | `SCRAM-SHA-512` |
 
-There is no Database field. A connection is one cluster, and the sidebar shows its topics directly.
-Set the whole attempt's **Connect Timeout** on the **Advanced** tab; an empty field uses 30 seconds.
+A connection string such as `kafka://broker:9092` can't say which protocol to use, so set that yourself.
 
-## Connection URL
+## Read a topic
 
-```text inline
-kafka://user:pass@broker:9092
-```
+Click it in the sidebar. You see the newest messages, and the next page has older ones. `partition` and `offset` together identify a message.
 
-The scheme is registered with macOS, so a link like that opens the connection form pre-filled. See
-[Connection URL Reference](/databases/connection-urls).
-
-## Authentication
-
-Leave **Security Protocol** on `PLAINTEXT` for a broker with no authentication, which is the usual
-local Docker setup. Managed Kafka nearly always wants `SASL_SSL`.
-
-| Mechanism | Use it for |
-|-------|-------------|
-| **PLAIN** | Confluent Cloud, and any broker configured with a username and password |
-| **SCRAM-SHA-256** | Self-hosted brokers with SCRAM credentials, and Amazon MSK |
-| **SCRAM-SHA-512** | The same, where the cluster was set up for SHA-512 |
-
-Pick `SCRAM-SHA-512` when the cluster offers both. If the mechanism is wrong the broker names the
-ones it accepts in the error.
-
-## Reading messages
-
-Opening a topic shows its most recent hundred messages, newest last. Columns are `partition`,
-`offset`, `timestamp`, `key`, `value`, `headers`, `key_size`, and `value_size`.
-
-Messages from different partitions are interleaved by timestamp. Kafka orders messages only within a
-partition, so that ordering is a reading convenience and not a property of the log; `partition` and
-`offset` together are what identify a message. Within a partition, messages stay in offset order even
-when a producer set their timestamps out of order.
-
-A `key` or `value` that is not valid UTF-8 is shown as hex. A null value is a tombstone and renders
-empty but distinct from a zero-length message, which matters on a compacted topic.
-
-To watch new messages as they are produced, follow the topic in a [Live tab](/mac/live-messages).
-
-## KafkaQL
-
-The query editor takes a small command language.
+You can't filter, sort or change messages in the grid. Use a command to read a certain part:
 
 ```text
 CONSUME "orders" FROM NEWEST LIMIT 100
-CONSUME "orders" FROM OLDEST LIMIT 500
 CONSUME "orders" FROM OFFSET 1000 LIMIT 100
 CONSUME "orders" FROM TIME "2026-08-01T00:00:00Z" LIMIT 100
-CONSUME "orders" PARTITION (0,2) FROM NEWEST LIMIT 50
+CONSUME "orders" PARTITION (0, 2) FROM OLDEST LIMIT 50
 ```
 
-`FROM TIME` takes an ISO 8601 instant or milliseconds since the epoch, and resolves to the first
-message at or after it in each partition.
+You can read up to 50,000 at once. Without `LIMIT`, you get 100.
+
+To see messages as they arrive, open a [live tab](/mac/live-messages).
+
+### Avro and Protobuf
+
+If you use a schema registry, enter its address under **Schema Registry URL**. Then right-click the `value` column and choose **Display As > Schema Registry**. TablePro asks the registry directly, not through SSH.
+
+Without one, use **Avro Schema…** or **Protobuf Schema…** and choose your file. See [Look at values](/mac/values).
+
+## See how far a group has read
 
 ```text
-SHOW TOPICS
-SHOW BROKERS
 SHOW GROUPS
-SHOW CLUSTER
-DESCRIBE TOPIC "orders"
 DESCRIBE GROUP "order-processor"
 ```
 
-`DESCRIBE GROUP` is the lag report: committed offset, end offset, and the gap, per partition. A
-partition the group has never committed shows an empty lag rather than a number counted from zero.
-A group the cluster does not hold is reported by name instead of coming back empty.
+For each partition, you see where the group is and how many messages are waiting.
 
-`SHOW GROUPS` asks every broker, because a broker knows only the groups it coordinates. When one
-broker cannot be reached the list is marked truncated rather than presented as the whole cluster's.
-
-In `SHOW BROKERS`, **takes_admin_requests** marks the broker a `DROP TOPIC` goes to. On a KRaft
-cluster any broker forwards an admin request, and the one marked here moves between runs.
-
-## Producing a message
+## Send a message
 
 ```text
-PRODUCE INTO "orders" KEY "order-1" VALUE "{\"id\":1}"
-PRODUCE INTO "orders" VALUE "no key" PARTITION 2
-PRODUCE INTO "orders" KEY "k" VALUE "v" HEADER "source" "tablepro"
+PRODUCE INTO "orders" KEY "order-1" VALUE "{\"id\": 1}"
 ```
 
-Without `PARTITION`, a keyed message is placed by the same hash Kafka's own producer uses, so it
-lands with the rest of that key's messages. A message with no key goes to partition 0.
+<Warning>
+If you leave out `VALUE`, you send an empty message. On a compacted topic, that deletes the key.
+</Warning>
 
-## Compression
+## Things to watch
 
-Messages are decompressed as they are read. gzip, snappy, lz4, and zstd all work, and no setting
-selects them: each batch declares its own codec and brokers hand back whatever the producer stored.
-A batch from an aborted transaction is skipped without being decompressed.
+- **An export only has the newest 100 messages** of a topic. To get more, export the result of a `CONSUME`.
+- **The number of messages is an estimate,** and too high on compacted topics.
+- **You can delete a topic,** but not create one, change its settings or reset a group.
 
-## SSL/TLS
+## If something goes wrong
 
-**Security Protocol** decides whether the connection is encrypted, and the SSL mode decides how
-strictly the certificate is checked. Setting the protocol to `SSL` or `SASL_SSL` with no mode chosen
-verifies the chain and the hostname. A private CA goes in the **CA Certificate** field; mutual TLS
-also needs the client certificate and key.
+### The connection was refused
 
-**Verify CA** checks the chain against the certificate in **CA Certificate** and skips the hostname,
-so it needs that certificate: without one, the connection is refused before any broker is contacted.
+`9092` is the usual port. `9093` is often only for the servers themselves.
 
-Setting the protocol to `PLAINTEXT` or `SASL_PLAINTEXT` turns encryption off whatever the SSL mode
-says, so a mode left over from an earlier edit cannot silently encrypt a plaintext listener.
+### The TLS handshake failed
 
-## Limitations
+This port isn't encrypted. Each protocol has its own port.
 
-Editing a cell, deleting a row, and sorting a column are all unavailable, and the grid dims them
-rather than failing at save time. Kafka has no update primitive, no per-message delete, and no
-server-side sort. To change what a consumer sees, produce a new message.
+### The broker does not offer PLAIN
 
-The filter bar cannot filter a topic. **Apply** reports
-`This database cannot filter rows with these conditions.` and the grid keeps the messages it shows.
-To read less of a topic, `CONSUME` it from an offset, a time or chosen partitions; a
-[Live tab](/mac/live-messages) filters new messages by key and payload.
+Choose one of the mechanisms from the message.
 
-Deleting a topic is available, from the sidebar or with `DROP TOPIC <name>`. The request goes to
-the cluster controller, which accepts it and removes the log directories afterwards, so the topic
-can still appear in the list for a moment. **Delete All Rows…** is not offered: Kafka removes
-records by retention or by an offset per partition, neither of which empties a topic at once.
+### Broker … advertises …, which could not be reached
 
-Paging jumps are unavailable. Each tab pages on its own: page two continues from where that tab's
-page one stopped, so a topic being written to while you read it will not repeat or skip a message,
-and a second tab on the same topic does not move the first. A tail browse pages backwards through
-the log, one page older each time. Only opening the topic or refreshing its first page sets where
-later pages read from; a `CONSUME` in a query tab or a read by an MCP client leaves it alone.
+The cluster told TablePro an address that doesn't work from your Mac, which is common with Docker. Set **Broker Addresses** to only use the bootstrap address. Through SSH, this happens automatically.
 
-Reading back past messages of aborted transactions to fill a page stops after 256 MiB from the
-brokers. On a topic with a long run of them, a page can stop short of the messages it asked for. The grid then
-says reading stopped at the read limit. Refresh to read further: the aborted stretches already read
-are skipped, so each refresh gets further, on brokers before 2.8 too. Until the page completes, a
-refresh reads back from the same end, so messages written in the meantime appear once it does. The
-next page waits until that page completes, and exporting or copying a page cut short fails instead
-of saving part of it.
+### Partition … is led by another broker
 
-Row counts are approximate. The count is the end offset minus the start offset, which overcounts
-where retention has removed messages from the middle of a compacted topic.
-
-With a **Schema Registry URL** on the connection, set **Display As > Schema Registry** on the
-`value` or `key` column. Each value names its schema by the ID in its five-byte Confluent wire-format
-prefix. TablePro fetches that Avro, Protobuf or JSON schema, with any files a Protobuf schema imports,
-and keeps it until you quit. A cell shows the stored bytes until its schema arrives, then redraws. A
-schema that cannot be fetched leaves the cell as hex, and the viewer shows the registry's reason;
-**Refresh** or opening the value asks again. A change to the registry settings applies from the next
-connect. The registry is reached directly from this Mac, not through the connection's SSH tunnel.
-
-Without a registry, a `value` column of Protobuf messages decodes field by field with **Display As >
-Protobuf**, or with field names through **Display As > Protobuf Schema…** and the topic's `.proto`
-file. Avro values decode with **Display As > Avro Schema…** and the topic's `.avsc` file. Each reads
-past the same prefix; see [Binary value viewer](/mac/values#binary-value-viewer).
-
-Creating a topic, editing topic configuration, and resetting consumer group offsets are not
-available. Deleting a topic is, as the paragraph above describes.
-
-## Troubleshooting
-
-### Could not reach the Kafka cluster: the connection was refused
-
-Nothing is listening on that address. Check the port: `9092` is the usual plaintext listener and
-`9093` is often the controller, which does not answer client requests.
-
-### Could not reach the Kafka cluster: the TLS handshake failed
-
-**Security Protocol** is `SSL` or `SASL_SSL` but the port is a plaintext listener. Brokers expose
-one protocol per port, so use the port configured for TLS.
-
-### Kafka authentication failed: the broker does not offer PLAIN, only …
-
-The mechanism does not match the cluster. Set **SASL Mechanism** to one of the names in the message.
-
-### The broker rejected ListOffsets for partition …: this broker no longer leads the partition
-
-The partition moved to another broker while the request was in flight, and it moved again before
-the retry. Run `DESCRIBE TOPIC "…"` to see the current leader of each partition. A cluster that is
-rebalancing settles on its own; one that keeps moving has a broker leaving and rejoining.
-
-### Broker … advertises …, which could not be reached: …
-
-The address in the message is what the cluster told this Mac to use, and nothing is listening there.
-Check that the broker's `advertised.listeners` names an address reachable from here, not a
-container hostname or a private IP. Where it cannot be changed, set **Broker Addresses** to only use
-the bootstrap address.
-
-### Partition … of … is led by another broker
-
-Only the leader of a partition can answer for it, and this connection is pinned to one broker.
-Set **Broker Addresses** back to the advertised addresses, or forward every broker's port through
-the tunnel so the advertised addresses resolve.
-
-### Requests time out, or a topic loads on a tunnel but its messages do not
-
-The cluster is advertising addresses that are not reachable from here. Behind an
-[SSH tunnel](/mac/ssh) this is handled: the driver is pinned to the bootstrap
-address automatically. On a direct connection to brokers behind NAT or inside Docker, set **Broker
-Addresses** to only use the bootstrap address.
-
-## Related
-
-- [SSH Tunneling](/mac/ssh)
-- [SSL/TLS](/mac/encryption)
-- [Plugins](/databases/drivers)
+With only one address, TablePro can't reach partitions on other brokers. Fix the address in `advertised.listeners` on the server, or connect from a place that can reach all of them.

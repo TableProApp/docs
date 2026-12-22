@@ -1,98 +1,82 @@
 ---
 title: Google BigQuery
-description: Connect to Google BigQuery with Service Account, ADC, or OAuth auth
+description: Connect to BigQuery and see what a query costs
 ---
 
+import GoogleSignIn from "/snippets/google-account-sign-in.mdx";
 import RegistryPlugin from "/snippets/registry-plugin.mdx";
 
-Use Application Default Credentials if `gcloud` is already on the machine. The other two methods are for machines where it is not: a service account key file, or a browser sign-in against an OAuth client you create. Everything travels over the REST API, so there is no host, port, or tunnel.
+<RegistryPlugin name="BigQuery" />
 
-<RegistryPlugin name="BigQuery" plugin="BigQuery Driver" />
+## Connect
 
-## Quick setup
+Enter your **Project ID**, such as `my-project-123456`. The project's name or number doesn't work. Then choose how to sign in.
 
-Click **New Connection…**, select **BigQuery**, pick an auth method, enter your Project ID, and click **Connect**.
+### With gcloud
 
-## Connection settings
-
-| Field | Required | Notes |
-|-------|----------|-------|
-| **Auth Method** | Yes | Service Account Key, Application Default Credentials, or Google Account (OAuth) |
-| **Project ID** | Yes | The ID (`my-project-123456`), not the name or number |
-| **Service Account Key** | Service account only | A `.json` key file path, or the raw JSON |
-| **OAuth Client ID**, **OAuth Client Secret** | OAuth only | From GCP Console > APIs & Services > Credentials |
-| **OAuth Refresh Token** | No | OAuth only. Tried before the token saved by sign-in |
-| **Location** | No | Processing location (`US`, `EU`, `us-central1`), sent with every query |
-| **Max Bytes Billed** | No | **Advanced** tab. A query over the cap fails instead of billing |
-
-There is no Database field and no URL scheme. Datasets stand in for databases: the sidebar lists them as expandable nodes, `Cmd+K` and **Database > Switch Database…** move between them, and **Database > New > New Database…** runs `CREATE SCHEMA`. Switching does not move tabs you already have open; each stays on its own dataset. See [Tabs](/mac/tabs#where-a-tab-points).
-
-## Authentication
-
-### Application default credentials
+This is the easiest way if you have Google's command line. Run this, and choose **Application Default Credentials**:
 
 ```bash inline
-gcloud auth application-default login --project=my-project
+gcloud auth application-default login --project=my-project-123456
 ```
 
-The driver reads `~/.config/gcloud/application_default_credentials.json`, accepting the `authorized_user`, `service_account`, and `impersonated_service_account` types. The form then needs only a Project ID.
+### With a service account
 
-### Service account key
+In the Google Cloud Console, create a JSON key for the account. Choose **Service Account Key** and select the file.
 
-Point **Service Account Key** at a `.json` key file from Google Cloud Console (IAM > Service Accounts > Keys), or paste the JSON straight into the field.
+If you use `GOOGLE_APPLICATION_CREDENTIALS` instead, set it with `launchctl setenv`. TablePro doesn't see it if it's only in your shell.
 
-### Google account (OAuth 2.0)
+### With your Google account
 
-<Steps>
-  <Step title="Create a desktop OAuth client">
-    In [Google Cloud Console](https://console.cloud.google.com/), under APIs & Services > Credentials, click Create Credentials > OAuth client ID and pick Desktop app.
-  </Step>
-  <Step title="Copy it into TablePro">
-    Paste the Client ID and Client Secret into the connection form.
-  </Step>
-  <Step title="Sign in">
-    The first connect stops at **Google Sign-In Required**. Click **Sign In** and approve access in the browser; the connection retries when sign-in finishes. The browser step times out after two minutes.
-  </Step>
-</Steps>
+<GoogleSignIn />
 
-The refresh token from that sign-in is kept in the macOS keychain, one per OAuth client, so later connects and reconnects need no browser. A background reconnect never opens one. When Google revokes the token, the next connect asks you to sign in again.
+### Permissions
 
-One OAuth client signs in one Google account, shared by every connection that uses it. To use a second account, create a second OAuth client, or paste that account's refresh token into **OAuth Refresh Token**.
+To run queries, you need **BigQuery User**. To see data, you also need **BigQuery Data Viewer**, and to change it, **BigQuery Data Editor**.
 
-## Cost
+## Keep the cost down
 
-Every query is billed on bytes scanned, so there are three places to control it.
+Google charges for the data a query reads.
 
-- Before running, choose **Query > Explain Query**, which runs **Dry Run (Cost)**. It asks BigQuery what the query would scan without executing it.
-- After running, the status bar shows bytes processed, bytes billed, and an estimate at the on-demand rate of $6.25 per TB: `Processed: 1.5 MB | Billed: 10 MB | ~$0.0001`. A cache hit is marked `(cached)`.
-- As a hard ceiling, set **Max Bytes Billed**: BigQuery rejects a query that would exceed it.
+- **Before you run a query,** choose **Query > Explain Query**. It tells you how much it would read.
+- **Afterwards,** the status bar shows what it read and roughly what it cost.
+- **To set a limit,** enter **Max Bytes Billed** on the **Advanced** tab. A query that needs more fails, and costs nothing.
 
-<Frame caption="Query cost in the status bar after execution">
-  <img className="block dark:hidden" src="/images/bigquery-query-cost.png" alt="Status bar showing bytes processed, bytes billed, and estimated query cost" />
-  <img className="hidden dark:block" src="/images/bigquery-query-cost-dark.png" alt="Status bar showing bytes processed, bytes billed, and estimated query cost" />
+<Frame caption="What a query read and cost">
+  <img className="block dark:hidden" src="/images/bigquery-query-cost.png" alt="The cost of a query in the status bar" />
+  <img className="hidden dark:block" src="/images/bigquery-query-cost-dark.png" alt="The cost of a query in the status bar" />
 </Frame>
 
-## Querying and editing
+A `LIMIT` doesn't make a query cheaper, and neither does going to a later page. Choose fewer columns, or filter by the partition.
 
-Completion, quoting, and formatting follow GoogleSQL: backticks around table names, single quotes around strings. `STRUCT` and `ARRAY` columns display as JSON. Cells, inserts, and deletes go through the grid. The Structure tab is read-only, but DDL runs from the editor: `CREATE SCHEMA`, `ALTER TABLE … ADD COLUMN` and `DROP COLUMN`, `CREATE OR REPLACE VIEW`. The DDL tab reads definitions from `INFORMATION_SCHEMA.TABLES`; clustering and partitioning appear under Indexes.
+## Edit rows
 
-Minimum IAM roles: `roles/bigquery.user` to run queries, `roles/bigquery.dataViewer` to read, `roles/bigquery.dataEditor` to write.
+If a table has no primary key, TablePro looks for rows in which every value matches, so two rows that are the same change together. To avoid that, add a key:
 
-## Limitations
+```sql inline
+ALTER TABLE shop.orders ADD PRIMARY KEY (id) NOT ENFORCED;
+```
 
-- Grid UPDATE and DELETE match a row on its declared primary key. A table without one is matched on every column except `ARRAY`, `JSON` and `GEOGRAPHY` ones (and `STRUCT` columns that contain them), so identical rows change together. A table whose columns are all of those types cannot be edited in the grid. Declare `PRIMARY KEY (…) NOT ENFORCED` to match one row exactly.
-- A partitioned table needs a partition filter for UPDATE and DELETE, or the statement is rejected. Write it in the editor.
-- No transactions, no streaming inserts, no SSH tunnel.
-- Deep pagination rescans from the start of the table. Filter rather than paging far in.
-- A statement that finishes within two seconds returns in one request, and BigQuery may run it without a job. A longer one runs as a job, polled until the [query timeout](/mac/settings#query-timeout), then cancelled. With **No limit**, it is polled until it finishes.
-- **Stop** cancels a statement BigQuery has not received yet. Once BigQuery has it, Stop cancels its job if it is still running. A statement that already finished, an `UPDATE` included, stays applied.
+There are no transactions. You can look at a table in the **Structure** tab, but you need SQL to change it. You can't import files.
 
-## Troubleshooting
+## If something goes wrong
 
-**Application default credentials not found. Run gcloud auth application-default login.**: No ADC file was found. Run the command, set `GOOGLE_APPLICATION_CREDENTIALS` to a key file, or switch the connection to a service account key.
+### Application default credentials not found
 
-**Permission denied**: Authenticated but unauthorized. Grant `roles/bigquery.user` on the project and a data role on the dataset.
+Run the `gcloud` command from above.
 
-**Project not found**: Enter the Project ID, not the display name and not the numeric project number.
+### Permission denied
 
-**No tables after connect**: Tables load when you expand the dataset node. An empty dataset stays empty; open another.
+You need one of the roles above, for the project and for the dataset.
+
+### Project not found
+
+Use the ID, not the name.
+
+### This table requires a partition filter
+
+Add a condition on the partition column to your `WHERE`.
+
+### Google rejected the OAuth client ID or secret
+
+Copy both again. The client has to be of the type **Desktop app**.
