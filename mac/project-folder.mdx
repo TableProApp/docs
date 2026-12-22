@@ -1,70 +1,45 @@
 ---
 title: Connect from a project's .env file
-description: Create a connection from the database settings already in your project's config files
+description: Create a connection from the database settings already in your code
 ---
 
-Point TablePro at a checkout and it reads the database settings out of the config files already in it. Each set of credentials becomes one row, showing the file and key it came from.
+Your project already knows how to reach its database. TablePro can read that from its config files, so you don't have to copy anything.
 
-<Frame caption="The scan result listing each credential found and the file it came from">
-  <img className="block dark:hidden" src="/images/project-folder-scan.png" alt="Open Project Folder sheet listing three connections found in acme-shop, each with its engine, file and key" />
-  <img className="hidden dark:block" src="/images/project-folder-scan-dark.png" alt="Open Project Folder sheet listing three connections found in acme-shop, each with its engine, file and key" />
+1. Choose **File > Import > Open Project Folder…** and pick your project's folder.
+2. Select one of the databases it found and click **Continue**.
+3. Check the form, then click **Connect**.
+
+<Frame caption="Each row shows the file it was found in">
+  <img className="block dark:hidden" src="/images/project-folder-scan.png" alt="The Open Project Folder sheet with three databases, each with the file it came from" />
+  <img className="hidden dark:block" src="/images/project-folder-scan-dark.png" alt="The Open Project Folder sheet with three databases, each with the file it came from" />
 </Frame>
 
-<Steps>
-  <Step title="Open the folder">
-    Choose **File > Import > Open Project Folder…**, or **Open Project Folder…** from the **Import** menu on the welcome window, and pick the folder. **Choose Another Folder…** in the sheet points the scan somewhere else without starting over.
-  </Step>
-  <Step title="Pick one row">
-    Each row shows the database type, host, port, user, and database, plus the file and key behind it. Select one and click **Continue**.
-  </Step>
-  <Step title="Review and save">
-    The connection form opens filled in. Nothing is saved and nothing connects until you click **Connect**, or choose **Save Without Connecting** from the **More** menu.
-  </Step>
-</Steps>
+You see whether a password was found, but never the password itself. It goes into your Keychain when you save.
 
-One pass imports one row. Run it again for the next service, and again after you add a service to a compose file. Nothing is matched against the connections you already have, so importing one row twice gives you two connections.
+If the file or the database has `prod`, `production` or `live` in its name, the connection starts with [Safe Mode](/mac/safe-mode) on **Ask First**.
 
-## What a row can tell you
+## Which files it reads
 
-Passwords are never displayed. A row says **Password found** when the file has one, and the value goes straight to your Keychain when you save.
+- `.env` files, including ones like `.env.local`
+- `docker-compose.yml` and `compose.yaml`
+- `config/database.yml` in Rails, the development section
+- `prisma/schema.prisma`
+- `wp-config.php` in WordPress, also one folder up
+- `application.properties` and `application.yml` in Spring
+- `appsettings.json` in .NET
 
-| Note | Meaning |
-|------|---------|
-| Password found | The file has a password. It is not displayed. |
-| Looks like a placeholder value | The value matches a known template, such as `!ChangeMe!` or `password_here`. |
-| Container service name, may be unreachable | The host is a name like `db` or `postgres`, which usually only resolves inside Docker. |
-| Host and port assumed | The file had credentials but no address, so `127.0.0.1` and the default port were used. |
-| No published port, may be unreachable | A Compose service with no `ports:` mapping, so your Mac may not reach it. |
+It looks four folders deep. It skips examples such as `.env.example`, and folders such as `node_modules` and `vendor`.
 
-A connection starts at the **Ask First** [Safe Mode](/mac/safe-mode) level rather than **Off** when `prod`, `production`, or `live` appears as a whole word in the file path, the host, or the database name.
+## If a database is missing or won't connect
 
-## Files it reads
+### It isn't in the list
 
-| File | What it reads |
-|------|---------------|
-| `.env` and friends | `DATABASE_URL`, `MONGODB_URI`, `REDIS_URL`, `TURSO_DATABASE_URL` and similar URL keys; Laravel `DB_*` keys; Postgres, MySQL, MariaDB, Mongo and SQL Server container variables; `PG*` variables |
-| `wp-config.php` | `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST` |
-| `prisma/schema.prisma` | The `datasource` provider and url, including `env("…")` references |
-| `config/database.yml` | The Rails development section, following anchors and `<<` merge keys, and resolving `ENV["…"]` |
-| `docker-compose.yml`, `compose.yaml` | Database services, using the published host port |
-| `application.properties`, `application.yml` | `spring.datasource.url`, username, and password |
-| `appsettings.json` | The `ConnectionStrings` entries |
+The setting probably points to somewhere else, like a variable in your shell or a secret on a hosting service. TablePro leaves those out instead of guessing. Create the connection by hand.
 
-Template files are skipped, so `.env.example`, `.env.sample`, `.env.template`, and `.env.dist` never appear. `.envrc` is a shell script, so TablePro neither reads nor runs it.
+### The host is a name like db or postgres
 
-## What the scan skips
+That name only works inside Docker. If the container publishes its port, use `localhost` and that port.
 
-The walk goes four levels deep, ignores files over 1 MB, follows no symlinks, and stops after 20,000 entries. It skips `node_modules`, `.git`, `vendor`, `dist`, `build` and around twenty more directories of that kind, and never reads inside `~/.ssh`, `~/.aws`, `~/.gnupg`, `~/.docker`, `~/Library/Keychains`, or `/etc`.
+### The container has no published port
 
-The one file it reads outside the folder you picked is `wp-config.php` one level up, where many WordPress sites keep it. That row shows its path as `../wp-config.php`.
-
-## When a value cannot be read
-
-Some settings point elsewhere instead of holding a value, like `${{Postgres.DATABASE_URL}}` on Railway or a Rails credential lookup. Those are left out rather than guessed at, so a row you expected can be missing. Fill those in by hand, or paste the URL with [Import from URL](/databases/connection-urls).
-
-A `${VAR}` reference is filled from the `.env` files in the folder, never from your shell or TablePro's environment, and Spring config gets only the default in `${VAR:default}`. A value that needs a variable from your shell is not filled in: type it into the form before you save.
-
-## Related
-
-- [Connection Sharing](/account/share-connections) for importing from other database apps
-- [Safe Mode](/mac/safe-mode) for guarding production connections
+Add one under `ports:` in the compose file, then start the container again.

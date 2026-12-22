@@ -1,132 +1,71 @@
 ---
 title: kubectl or your own command
-description: Reach a database through kubectl port-forward, an AWS SSM session, or any command that opens a local port
+description: Let TablePro run kubectl port-forward, an AWS session or any other tunnel for you
 ---
 
-A `kubectl port-forward` running in a terminal is a window you cannot close for as long as you need the database, and a tab you have to notice when it dies. Move it into the connection and it starts on connect, stops on disconnect, and comes back on its own.
+If you usually start `kubectl port-forward` in Terminal before you can reach the database, let the connection do it. TablePro runs the command when you connect, stops it when you disconnect, and starts it again if it dies.
 
-<Frame caption="The kubectl preset, with the argument list it will run underneath it">
-  <img className="block dark:hidden" src="/images/tunnel-command-pane.png" alt="Network pane of a kubectl tunnel with Resource, Namespace and Context, the Executable Path, and a Will Run section holding the kubectl port-forward command" />
-  <img className="hidden dark:block" src="/images/tunnel-command-pane-dark.png" alt="Network pane of a kubectl tunnel with Resource, Namespace and Context, the Executable Path, and a Will Run section holding the kubectl port-forward command" />
+## A database in Kubernetes
+
+Open the connection form, click the **Network** tab and set **Connect Via** to **Tunnel Command**. Leave **Method** on **kubectl port-forward**.
+
+In **Resource**, enter what you'd give to `kubectl`, such as `service/postgres`. Add the namespace, and the context if you use more than one cluster.
+
+<Frame caption="Will Run shows the exact command">
+  <img className="block dark:hidden" src="/images/tunnel-command-pane.png" alt="The Network tab with a Kubernetes resource and namespace, and the finished command under Will Run" />
+  <img className="hidden dark:block" src="/images/tunnel-command-pane-dark.png" alt="The Network tab with a Kubernetes resource and namespace, and the finished command under Will Run" />
 </Frame>
 
-## Setting up
+**Port** on the **General** tab is the database's port in the cluster. TablePro picks a free one on your Mac.
 
-<Steps>
-  <Step title="Choose the transport">
-    On the **Network** tab, set **Connect Via** to **Tunnel Command**. A connection uses one transport, so choosing this one switches off whichever was selected before.
-  </Step>
-  <Step title="Pick a method">
-    Set **Method**. **kubectl port-forward** and **AWS SSM Session** ask for the two or three things that vary. **Custom Command** takes a command line.
-  </Step>
-  <Step title="Read the Will Run section">
-    It shows the exact argument list, with `{port}` standing in for the port that gets allocated on connect.
-  </Step>
-  <Step title="Test it">
-    Click **Test Connection**.
-  </Step>
-</Steps>
+## A database behind AWS Session Manager
 
-The **Host** and **Port** on **General** stay the database's own. They are what the forward points at, so a kubectl forward reads the port from there and an SSM session forwards to that host and port from the target instance.
+Set **Method** to **AWS SSM Session** and enter the ID of the instance to go through. **Host** on the **General** tab is the database's address as seen from that instance.
 
-## Methods
+You need the AWS CLI and the [Session Manager plugin](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html).
 
-| Method | Asks for | Runs |
-|---|---|---|
-| **kubectl port-forward** | Resource, namespace, context | `kubectl port-forward` against the resource, on `127.0.0.1` |
-| **AWS SSM Session** | Target instance ID or tag, profile, region | `aws ssm start-session` with the `AWS-StartPortForwardingSessionToRemoteHost` document |
-| **Custom Command** | A command line | Whatever you wrote |
+If the instance is replaced from time to time, its ID changes. Set **Target** to **Tag** instead, and TablePro looks up an online instance with that tag every time it connects. Your AWS user needs the `ssm:DescribeInstanceInformation` permission for this.
 
-Pick a preset if one fits. A preset takes named values rather than a command line, so nothing typed into it can turn into an extra argument, and the values travel between machines that have the same tools installed.
+## Any other command
 
-### Target an instance by tag
+Set **Method** to **Custom Command** and write the command. TablePro fills in three placeholders:
 
-Set **Target** to **Tag** when the instance behind the session gets replaced, such as a bastion an Auto Scaling group swaps every night. Fill **Tag Key** and **Tag Value**, such as `Name` and `db-bastion`.
-
-Each connect and each reconnect looks the tag up with `aws ssm describe-instance-information`, using the session's profile and region, and starts the session on an EC2 instance whose SSM Agent reports Online. With several, the one that checked in most recently wins. Your AWS identity needs `ssm:DescribeInstanceInformation`, which the AWS CLI policy in AWS's Session Manager quickstart does not grant.
-
-With **Instance ID**, **Target** takes an instance ID (`i-…`), a managed node ID (`mi-…`) or an ECS task (`ecs:<cluster>_<task-id>_<runtime-id>`).
-
-### Where the tool comes from
-
-Both presets look the tool up on your login shell's `PATH`, then in Homebrew's folders and `~/.local/bin`, so they find what Terminal finds even when TablePro was opened from the Dock. **Executable Path** overrides that with a full path.
-
-An SSM session also needs the [Session Manager plugin](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html), which the AWS CLI finds the same way.
-
-### Custom commands
-
-Three placeholders are substituted before the command runs:
-
-| Placeholder | Value |
+| Placeholder | What it becomes |
 |---|---|
-| `{port}` | The loopback port allocated for this connection. Required |
-| `{host}` | The **Host** field on **General** |
-| `{remotePort}` | The **Port** field on **General** |
+| `{port}` | The port on your Mac. Your command has to listen on it |
+| `{host}` | **Host** on the **General** tab |
+| `{remotePort}` | **Port** on the **General** tab |
 
 ```bash inline
 ssh -N -L {port}:{host}:{remotePort} bastion.example.com
 ```
 
-The command is split into arguments the way a shell would split it, quoting included, and then run directly. Nothing is expanded: `$HOME` stays four characters and `*` stays one. For environment variables, start the command with `/usr/bin/env`:
+The command doesn't run in a shell, so `$HOME`, `*` and `|` aren't special. To set an environment variable, start with `/usr/bin/env`:
 
 ```bash inline
-/usr/bin/env KUBECONFIG=~/.kube/staging kubectl port-forward -n prod service/pg {port}:5432
+/usr/bin/env KUBECONFIG=/Users/me/.kube/staging kubectl port-forward service/pg {port}:5432
 ```
 
-Substitution happens after the split, so a value carrying a space stays a single argument.
+## If you share the connection
 
-## While the connection is open
+A command from someone else runs on your Mac, so TablePro is careful with it. Links and iCloud Sync never carry one. When you import a file that has a command, TablePro shows it to you and leaves it out unless you agree.
 
-The process is held for the life of the connection and killed with its whole process group on disconnect, which is what takes an `aws ssm` session's helper down with it. If it exits on its own while the connection is still open, the connection starts it again and [reconnects](/mac/connections#when-a-connection-drops), with its rows still on screen. That covers an SSM session hitting its idle timeout and a `kubectl port-forward` losing its pod.
+In a [Team Library](/account/team), the Kubernetes and AWS settings are shared, but a custom command stays on your Mac.
 
-The local port shares the connection's **Connect Timeout** on the **Advanced** tab, which uses 30 seconds
-when empty. Past that deadline the connect fails, and the error carries the last lines the command
-printed to standard error, which is usually where the real reason is.
-
-[SSL/TLS](/mac/encryption) still applies, with one unavoidable adjustment: the driver dials a loopback port that no server certificate names, so **Verify CA** and **Verify Identity** fall back to **Required** and certificate paths are dropped.
-
-## Sharing a connection that has one
-
-A tunnel command travels under tighter rules than the rest of a connection.
-
-| Route | What happens |
-|---|---|
-| iCloud sync | Never carried. The command names tools on one Mac |
-| `tablepro://` link | Stripped before the connection is offered |
-| [Team Library](/account/team#team-library) | The kubectl and AWS SSM presets travel, and a change to one [waits for your approval](/account/sync#team-library-changes-that-wait-for-your-approval). **Custom Command** and **Executable Path** stay on the Mac that set them |
-| `.tablepro` file | Offered, and importing prints every command and asks. **Import Without Commands** is the default |
-| Duplicating a connection | Copied, like every other setting |
-
-Editing `connections.json` by hand is detected, and a connection whose command arrived that way refuses to run it until you open the connection in TablePro and save it again.
-
-## Troubleshooting
+## It doesn't connect
 
 ### kubectl was not found
 
-The tool is not on the `PATH` an app inherits. Run `which kubectl` in a terminal and put the answer in **Executable path**.
+Run `which kubectl` in Terminal and put the result in **Executable Path**.
 
 ### The tunnel command exited before the port was open
 
-The command failed on its own terms and its output follows the message. A wrong namespace, an expired credential, and a resource that does not exist all land here. Run the same command in a terminal to confirm.
+The command itself failed. Its own message comes after this one. A wrong namespace and an expired sign-in are the usual reasons.
 
 ### The tunnel command did not open its local port in time
 
-The connection's **Connect Timeout** passed with the process still running and nothing listening. An
-SSM session waiting on a target that is not registered with Systems Manager behaves this way, as
-does a `kubectl` context pointing at an unreachable cluster.
+The command is still running but nothing is listening. For Kubernetes, check that you can reach the cluster. For AWS, check that the instance shows up in Systems Manager.
 
-### No instance tagged … = … is registered with Systems Manager in …
+### No instance tagged … is registered with Systems Manager
 
-Systems Manager lists no instance with that tag in the account and region the profile reaches. Check **Tag Key** and **Tag Value**, which are case-sensitive, then **Profile** and **Region**. A replacement instance appears once its SSM Agent registers.
-
-### No EC2 instance tagged … = … is online in Systems Manager, which lists …
-
-Instances carry the tag, but none has an SSM Agent that reports Online. Start the instance, or wait for its agent to reconnect.
-
-### Your AWS identity cannot list Systems Manager instances.
-
-The tag lookup needs `ssm:DescribeInstanceInformation`. Add it to the role or permission set the profile signs in with, or set **Target** to **Instance ID**.
-
-### The connection keeps reconnecting
-
-The command is exiting shortly after it starts. An SSM idle timeout is the common cause: raise it in the session preferences for the account, or expect a reconnect on the first query after a quiet period.
+Tags are case-sensitive, so check **Tag Key** and **Tag Value** first. Then check that **Profile** and **Region** are the ones the instance is in.

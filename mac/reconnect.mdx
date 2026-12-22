@@ -1,0 +1,39 @@
+---
+title: When a connection drops
+description: What TablePro does when it loses the database, and what you may have to do again
+---
+
+Networks drop, laptops sleep, and servers restart. When that happens, your tabs and the rows in them stay where they are while TablePro tries to get back.
+
+It tries 10 times over about 10 minutes, waiting longer each time. If your Mac has no network at all, it waits for the network to come back before it tries again. Click **Cancel** in the bar at the top if you don't want to wait.
+
+If it can't get back, you'll see **Lost connection to …** and the reason. Fix the problem and click **Reconnect**.
+
+If the server refuses your password, TablePro stops right away instead of trying 10 times.
+
+## What you have to do again
+
+A new connection to the database starts from scratch. Anything the old one was holding is gone:
+
+- a transaction you hadn't committed
+- temporary tables
+- values you changed with `SET`
+- locks
+
+The next time you run something, TablePro stops once and tells you what was lost. Set it up again if you need it, then run your statement again.
+
+A query that was running when the connection dropped isn't repeated. If it was changing data, check whether the change went through before you run it again.
+
+If you always need the same settings, put them in **Startup Commands** on the **Advanced** tab of the connection form. They run every time you connect, including after a drop.
+
+## If it keeps dropping
+
+Something between you and the database is closing connections that look idle. It may be a firewall, a load balancer, or the SSH server's own `ClientAliveInterval`. The administrator of that network can raise the limit.
+
+An AWS Session Manager session also ends after a quiet period. TablePro starts a new one when you come back, so you'll see a short reconnect.
+
+## Databases that sleep or charge by the query
+
+TablePro checks every 30 seconds that an open connection still works. On a serverless database, that check can keep it awake or add to your bill.
+
+To stop it, open **Settings > Connections** and set **Check open connections** to **Only when used**.

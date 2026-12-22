@@ -1,0 +1,41 @@
+---
+title: TLS by database
+description: The default SSL mode for each database, and what Preferred does there
+---
+
+This page is for looking things up. To choose a mode or fix a certificate error on the Mac, see [Encrypt the connection](/mac/encryption).
+
+## Defaults
+
+A new connection starts with the mode in this table.
+
+| Database | Default | What **Preferred** does |
+|---|---|---|
+| PostgreSQL, Redshift, CockroachDB | Preferred | Encrypts if the server offers it |
+| MySQL, MariaDB | Preferred | Encrypts if the server offers it. Also connects without encryption if the TLS handshake fails |
+| SQL Server | Preferred | Encrypts only the sign-in, unless the server insists on more |
+| Teradata | Disabled | Tries TLS first, then connects without it |
+| Oracle | Disabled | Doesn't encrypt. Choose **Required** |
+| MongoDB, Redis, Cassandra, ClickHouse, Elasticsearch, Typesense, SurrealDB, Weaviate, Qdrant, Trino, Presto | Disabled | The same as **Required** |
+| SAP HANA | Verify Identity | The same as **Required** |
+
+Cloud services are always encrypted, so there's nothing to choose. That's Snowflake, BigQuery, Bigtable, Spanner, Firestore, Firebase Realtime Database, DynamoDB, Cloudflare D1, Cloudflare R2 SQL, and libSQL or Turso over the network. Databases that are files on your Mac, such as SQLite, don't have a connection to encrypt.
+
+For etcd, use **TLS Mode** on the **Advanced** tab. A remote DuckDB server has its own **SSL Mode** on the **General** tab.
+
+## Verify Identity without a CA certificate
+
+If you leave the CA certificate empty, these check the server against the certificates your Mac already trusts: PostgreSQL, Redshift, CockroachDB, KingbaseES, ClickHouse, Trino, Presto, SQL Server, SAP HANA, Kafka and Qdrant. The others need the file.
+
+For PostgreSQL and its relatives, a `~/.postgresql/root.crt` file is used instead if you have one.
+
+**Verify CA** always needs the file.
+
+## Ports that turn TLS on
+
+Some ports are only used for encrypted connections. If you enter one and haven't chosen a mode yourself, TablePro switches to **Verify Identity**.
+
+| Database | Ports |
+|---|---|
+| Trino, Presto | 443 |
+| ClickHouse | 443, 8443 |

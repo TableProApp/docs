@@ -1,0 +1,127 @@
+---
+title: SSH config and errors
+description: What TablePro for Mac reads from ~/.ssh/config, and what each SSH error means
+---
+
+This page is for looking things up. To set up a tunnel, see [SSH](/mac/ssh).
+
+## What it reads from ~/.ssh/config
+
+Choose a server from **Config Host** and TablePro takes these settings from the file: `HostName`, `User`, `Port`, `IdentityFile`, `IdentitiesOnly`, `IdentityAgent` and `ProxyJump`. It also follows `Include`, `Match`, `CanonicalizeHostname` and the options that go with it.
+
+Anything you type in the form wins over the file.
+
+`Match exec` runs your command with `/bin/sh` and gives it five seconds.
+
+### Too many keys in your agent
+
+A server gives up after a few wrong keys, usually six. If your agent holds more, name the right one for that host. The public key is enough:
+
+```text
+Host db-staging
+  HostName 10.0.2.15
+  IdentityFile ~/.ssh/staging.pub
+  IdentitiesOnly yes
+```
+
+### Tokens
+
+| Keyword | Tokens you can use |
+|---|---|
+| `Hostname` | `%%` `%h` |
+| `ProxyJump` | `%%` `%h` `%n` `%p` `%r` |
+| `IdentityFile`, `IdentityAgent`, `Match exec` | `%%` `%C` `%d` `%h` `%i` `%j` `%k` `%L` `%l` `%n` `%p` `%r` `%u` |
+| `Include` | `%%` `%d` `%i` `%L` `%l` `%u` |
+
+You can use `${VAR}` and `~` in the same places.
+
+## Host keys
+
+TablePro keeps the servers you've trusted in `~/Library/Application Support/TablePro/known_hosts`. It doesn't read the one in `~/.ssh`.
+
+## Errors
+
+### The SSH server could not reach …
+
+The SSH server tried the database's address and was refused. Check **Host** on the **General** tab, which is looked up from the server, not from your Mac.
+
+If it's right, run `ss -lntp` on the server to see whether the database is listening on that address. Then check that `sshd_config` doesn't turn off `AllowTcpForwarding`.
+
+### The SSH server did not open a forwarding channel to …
+
+The database's address never answered, which usually means a firewall. Try it from the server:
+
+```bash inline
+ssh user@server "nc -zv db-host 3306"
+```
+
+### The SSH server would not forward the socket …
+
+The socket file isn't there, or `sshd_config` has `AllowStreamLocalForwarding no`.
+
+### No SSH agent answered on the socket from …
+
+Nothing is running at that address. The message says where the address came from: **Agent Socket** in the form, `IdentityAgent` in your config, or `SSH_AUTH_SOCK`. Change it there.
+
+For a jump host, set `IdentityAgent` in `~/.ssh/config`. The form has no agent field for jump hosts.
+
+### The SSH agent from … holds no keys
+
+The agent is running but it's locked or empty. Unlock 1Password or Secretive. For `ssh-agent`, add a key with `ssh-add`.
+
+### The SSH agent from … holds no key matching the identity file
+
+The agent doesn't have the key you named in **Identity File** or `IdentityFile`. To see which keys it has, use the socket from the message:
+
+```bash inline
+SSH_AUTH_SOCK=/path/from/the/message ssh-add -L
+```
+
+### No public key could be read from the identity file
+
+TablePro found no OpenSSH public key at that path. If you only have the private key, make the public one:
+
+```bash inline
+ssh-keygen -y -f ~/.ssh/id_ed25519 > ~/.ssh/id_ed25519.pub
+```
+
+### SSH agent did not authenticate
+
+The server didn't accept any of the keys. Check that your public key is in `~/.ssh/authorized_keys` on the server, for the username you're signing in with.
+
+### The SSH server closed the connection while the agent's keys were being offered
+
+It ran out of tries before it got to the right key. See [Too many keys in your agent](#too-many-keys-in-your-agent).
+
+### TablePro and the SSH server have no … in common
+
+The server only allows methods that TablePro doesn't have, which happens with very old servers. Ask its administrator to allow one of these in `sshd_config`:
+
+| Setting | Add one of |
+|---|---|
+| `KexAlgorithms` | `curve25519-sha256`, `ecdh-sha2-nistp256`, `diffie-hellman-group14-sha256` |
+| `HostKeyAlgorithms` | `ssh-ed25519`, `rsa-sha2-512`, `rsa-sha2-256` |
+| `Ciphers` | `chacha20-poly1305@openssh.com`, `aes128-gcm@openssh.com`, `aes128-ctr` |
+| `MACs` | `hmac-sha2-256-etm@openssh.com`, `hmac-sha2-256`, `hmac-sha2-512` |
+
+TablePro doesn't offer methods based on SHA-1 or MD5, because they're no longer safe.
+
+### TablePro and the SSH server have no signature algorithm in common for this key
+
+Your key is an RSA key, and the server only accepts the old kind of RSA signature. Use an Ed25519 key, or add `rsa-sha2-256` to `PubkeyAcceptedAlgorithms` on the server.
+
+### The SSH host … contains characters ssh does not allow
+
+There's a stray character in a host or username, such as a quote or a space. Look in the form, in your jump hosts and in the `HostName` lines of your config.
+
+### … was not found in any of the CanonicalDomains
+
+Your config completes short names with `CanonicalDomains`, and none of those domains worked. Add the missing one, or set `CanonicalizeFallbackLocal yes` for that host.
+
+### Jump host … failed
+
+The problem is on that jump host, not on the final server. Check its details under **Jump Hosts**. If the message mentions a channel, the jump host may not be allowed to forward connections.
+
+### Something else
+
+Try the same server in Terminal with `ssh -v user@server`. If that fails too, the problem isn't in TablePro.

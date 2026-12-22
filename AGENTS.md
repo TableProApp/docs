@@ -27,7 +27,7 @@ A wrong number, name or link is the only thing you fix in place.
 - `developers/`: plugins, URL scheme and other ways to build on TablePro.
 - `snippets/`: text that has to be identical on several pages.
 - `images/`: screenshots, as `name.png` and `name-dark.png`.
-- `consent.js`: asks before Google Analytics loads. It's the only custom script, and Mintlify loads every `.js` file here on every page, so don't add another.
+- Visits are counted by PostHog without cookies (`integrations` in `docs.json`). Nothing ever sets the `cookies` key there: it keeps Mintlify's own analytics, which store a visitor ID, from loading. Don't add `.js` files. Mintlify loads them on every page.
 
 If you move or remove a page, add a redirect in `docs.json`. The apps link to these pages.
 

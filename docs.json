@@ -109,11 +109,14 @@
             "pages": [
               "mac/connections",
               "mac/projects",
+              "mac/private-database",
               "mac/ssh",
               "mac/encryption",
               "mac/saved-sign-ins",
+              "mac/secret-manager",
               "mac/remote-files",
               "mac/project-folder",
+              "mac/reconnect",
               {
                 "group": "Cloud and proxies",
                 "pages": [
@@ -297,6 +300,8 @@
             "group": "Reference",
             "pages": [
               "databases/connection-urls",
+              "databases/tls",
+              "databases/ssh",
               "databases/kerberos"
             ]
           },
@@ -423,12 +428,15 @@
     }
   },
   "integrations": {
-    "ga4": {
-      "measurementId": "G-GQYNPKSK83"
+    "posthog": {
+      "apiKey": "phc_zhkUcEPbZgFuPf7spwgkHGse2WPG2D93igRvDn3caHxk",
+      "apiHost": "https://eu.i.posthog.com",
+      "sessionRecording": false,
+      "cookieless": "always"
     },
     "cookies": {
-      "key": "tablepro:analytics-consent",
-      "value": "granted"
+      "key": "tablepro:docs-cookies",
+      "value": "allowed"
     }
   },
   "redirects": [

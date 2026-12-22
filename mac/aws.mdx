@@ -1,156 +1,90 @@
 ---
 title: Amazon RDS and Redshift
-description: Connect to Amazon RDS and Aurora with IAM database authentication instead of a static password
+description: Import your databases from AWS and sign in with IAM instead of a password
 ---
 
-Set up the AWS side first, or **Test Connection** fails against a user the database never created for IAM.
+You can connect to an RDS or Aurora database with a username and password, like any other. This page is about the two things TablePro adds: finding your databases for you, and signing in with IAM.
 
-## On the AWS side
+## Import your databases from AWS
 
-Enable IAM database authentication on the RDS instance or Aurora cluster. MySQL, MariaDB, and PostgreSQL all support it. Then create the database user:
+Choose **File > Import > Import from AWS…**. Pick the profile you use with the AWS CLI and the regions to look in.
+
+<Frame caption="Pick at least one region">
+  <img className="block dark:hidden" src="/images/import-from-aws.png" alt="The Import from AWS sheet with a profile, one region checked and AWS IAM selected" />
+  <img className="hidden dark:block" src="/images/import-from-aws-dark.png" alt="The Import from AWS sheet with a profile, one region checked and AWS IAM selected" />
+</Frame>
+
+Click **Continue**, choose the databases you want and import them. You still have to fill in **Username** on each one, because AWS doesn't say which user you should be.
+
+Your AWS user needs the `rds:DescribeDBInstances` and `rds:DescribeDBClusters` permissions. The `AmazonRDSReadOnlyAccess` policy has both.
+
+## Sign in with IAM
+
+With IAM you don't have a database password at all. Someone who manages the database has to set it up once.
+
+First, turn on IAM database authentication for the instance or cluster in the AWS console. Then make a user that signs in that way:
 
 <Tabs>
-  <Tab title="MySQL / MariaDB">
+  <Tab title="PostgreSQL">
+    ```sql
+    CREATE USER app_user;
+    GRANT rds_iam TO app_user;
+    ```
+  </Tab>
+  <Tab title="MySQL and MariaDB">
     ```sql inline
     CREATE USER 'app_user' IDENTIFIED WITH AWSAuthenticationPlugin AS 'RDS';
     ```
   </Tab>
-  <Tab title="PostgreSQL">
-    ```sql inline
-    GRANT rds_iam TO "app_user";
-    ```
-  </Tab>
 </Tabs>
 
-<Warning>
-A user is either password-authenticated or IAM-authenticated, never both. Connecting as a user that still has only a password fails.
-</Warning>
+From then on that user can't sign in with a password.
 
-## Import from AWS
+In TablePro, open the connection form and set **Method** under **Authentication** to **AWS IAM (Profile)**. Choose your profile and enter the database user in **Username**.
 
-Choose **File > Import > Import from AWS…** and the endpoints come from the AWS API instead of the console. The profile needs `rds:DescribeDBInstances` and `rds:DescribeDBClusters`, both in the `AmazonRDSReadOnlyAccess` policy.
-
-<Frame caption="Regions are searched in parallel, four at a time">
-  <img className="block dark:hidden" src="/images/import-from-aws.png" alt="Import from AWS sheet, profile acme-prod, us-east-1 checked, Authentication set to AWS IAM" />
-  <img className="hidden dark:block" src="/images/import-from-aws-dark.png" alt="Import from AWS sheet, profile acme-prod, us-east-1 checked, Authentication set to AWS IAM" />
+<Frame caption="There's no password field with IAM">
+  <img className="block dark:hidden" src="/images/aws-iam-authentication-fields.png" alt="The General tab with AWS IAM (Profile), a username, a region and a profile name" />
+  <img className="hidden dark:block" src="/images/aws-iam-authentication-fields-dark.png" alt="The General tab with AWS IAM (Profile), a username, a region and a profile name" />
 </Frame>
 
-<Steps>
-  <Step title="Pick a profile">
-    The list holds the profiles in `~/.aws/config` and `~/.aws/credentials`, and the line under it names how that one signs in. An expired IAM Identity Center session offers **Sign In** here.
-  </Step>
-  <Step title="Pick regions">
-    AWS has no default region, so **Continue** stays dimmed until at least one is selected. The profile's own `region` starts selected.
-  </Step>
-  <Step title="Review and import">
-    Every instance and cluster arrives as a row with its endpoint, port, and engine. A cluster brings its writer endpoint, and its reader endpoint as a second row that starts deselected.
-  </Step>
-</Steps>
+TablePro reads `~/.aws/config` and `~/.aws/credentials` the same way the AWS CLI does, so a profile that works there works here. That includes profiles that assume a role, sign in with IAM Identity Center, or get credentials from another program. Profiles with `mfa_serial` or `web_identity_token_file` don't work.
 
-A row matching a saved connection on host and port is marked duplicate and starts deselected. Select it to add it as a copy. **Username** stays empty, because the IAM database user is rarely the master user.
+If you don't use the AWS CLI, choose **AWS IAM (Access Key)** and enter the key.
 
-Imported connections carry the region and the profile, and take IAM authentication on every database that has it enabled. The rest ask for a password on the first connect.
+## IAM through a tunnel
 
-A region that answers with an error keeps its own line and leaves the others running. Engines with no TablePro driver, and databases with no endpoint yet, are named at the top of the list and skipped.
+If TablePro opens the [tunnel](/mac/private-database), there's nothing more to do. Keep the real RDS address in **Host**.
 
-## Setting up
-
-On **General**, set **Method** under **Authentication** to one of the AWS IAM options. The **Password** field gives way to the AWS fields, and **Username** takes the IAM database user.
-
-<Frame caption="AWS IAM options in the connection form">
-  <img className="block dark:hidden" src="/images/aws-iam-authentication-fields.png" alt="Connection form with Authentication set to AWS IAM (Profile)" />
-  <img className="hidden dark:block" src="/images/aws-iam-authentication-fields-dark.png" alt="Connection form with Authentication set to AWS IAM (Profile)" />
-</Frame>
-
-| Option | Credentials come from |
-|--------|----------------------|
-| **AWS IAM (Access Key)** | An access key ID, secret access key, and optional session token typed into the form |
-| **AWS IAM (Profile)** | A named profile in `~/.aws/credentials` and `~/.aws/config` |
-| **AWS IAM (SSO)** | A profile backed by IAM Identity Center, using the token cache in `~/.aws/sso/cache` |
-
-Pick **AWS IAM (Profile)** if you already use the AWS CLI here: it reads the same files the same way.
-
-**AWS Region** is read from the RDS endpoint, including one a CNAME leads to, since a token scoped to any other region is refused. The field applies only to an endpoint that names no region, such as a global database endpoint.
-
-## Token lifetime
-
-Each connect signs a fresh token, valid for 15 minutes and never written to disk; automatic reconnects sign another. Nothing to paste, rotate, or refresh.
-
-IAM also requires encryption in transit, so an [SSL mode](/mac/encryption) of **Disabled** or **Preferred** is raised to **Required** for the connect.
-
-## Profiles
-
-**Profile Name** lists the profiles found in `~/.aws/config` and `~/.aws/credentials` and accepts a typed name. Blank means `default`. A profile resolves by what it declares, the way the AWS CLI resolves it, so **AWS IAM (Profile)** and **AWS IAM (SSO)** reach the same profiles:
-
-- `role_arn` assume-role profiles, resolved through STS. Base credentials come from `source_profile`, chaining up to five deep and resolving that profile by its own kind, or from `credential_source = Environment`. `mfa_serial` is not supported.
-- IAM Identity Center profiles, through `sso_session` or the older inline `sso_start_url`, using the token cache in `~/.aws/sso/cache`.
-- Static `aws_access_key_id` / `aws_secret_access_key` pairs.
-- `credential_process` commands, so a profile can be backed by 1Password or any other credential helper.
-
-`web_identity_token_file` is not supported and says so rather than reporting the profile incomplete.
-
-A token from IAM Identity Center renews itself with its refresh token in its last 15 minutes, as the AWS CLI does, and the renewed token goes back into `~/.aws/sso/cache`. A connect that fails because the session itself ended offers the browser sign-in; `aws sso login --profile <name>` does the same from the shell.
-
-## Custom hostnames
-
-RDS accepts a token only for the endpoint AWS issued. When **Host** is a name of your own, such as `reader.db.example.com`, set up as a CNAME, each connect and reconnect follows the CNAME to the first RDS endpoint it reaches: an instance, a cluster or reader endpoint, or an RDS Proxy. The connection signs in as that endpoint and dials it directly, so the token never goes to a host it was not signed for, and SSL **Verify Identity** checks the endpoint's own certificate.
-
-Point the CNAME at another replica and the next connect or reconnect follows it. **Host** stays as you saved it.
-
-This covers a direct connection. Behind a tunnel the SSH server or proxy resolves the name, so set **RDS Endpoint** as described below.
-
-## Tunnels and port forwards
-
-RDS checks the token against its own hostname and port, so the endpoint it was signed for is what matters, not the address dialed.
-
-A tunnel the app opens needs nothing extra: the token is signed for the **Host** and **Port** in the form, not the loopback address the driver gets.
-
-A forward you run yourself leaves `127.0.0.1` in the form, which names no database. Set **RDS Endpoint** to the real one:
+If you open the tunnel yourself and **Host** is `127.0.0.1`, TablePro can't tell which database it is. Enter the real address in **RDS Endpoint**:
 
 ```text inline
 mydb.abc123.us-east-1.rds.amazonaws.com:5432
 ```
 
-The port is optional, falling back to 5432 for PostgreSQL and 3306 for MySQL and MariaDB. The field also covers a tunnel to a CNAME. On a direct connection it is honored only when it names the endpoint the connection reaches.
+You also need **RDS Endpoint** if **Host** is a name of your own and you go through a tunnel. Without a tunnel, TablePro follows your own name to the RDS address by itself.
 
 ## Redshift
 
-Redshift hands out its own user and temporary password rather than a signed token. The same three options appear on a Redshift connection, and [Redshift](/databases/redshift#aws-iam-sign-in) covers what each endpoint calls.
+The same choices are under **Method** on a Redshift connection. See [Amazon Redshift](/databases/redshift) for the permissions it needs.
 
-## On iPhone and iPad
+## It doesn't connect
 
-Synced connections keep their AWS IAM option. **AWS IAM (Profile)** needs an access key saved on the device, and **AWS IAM (SSO)** signs in to IAM Identity Center from the device itself. [IAM sign-in](/ios#iam-sign-in) covers the setup.
+### PAM authentication failed, or Access denied
 
-## Troubleshooting
+The database user isn't set up for IAM, or the address doesn't match. Check the `GRANT` or `CREATE USER` above, then compare **Host** and the port with the AWS console.
 
-### Could not determine an AWS region for "…"
+### Could not determine an AWS region
 
-**Host** is neither an RDS endpoint nor, as far as this Mac's DNS can tell, a CNAME for one. Set **Host** to the endpoint from the AWS console, or fill in **AWS Region** for a global database endpoint.
+**Host** doesn't look like an RDS address. Copy the endpoint from the AWS console. For a global database, fill in **AWS Region** too.
 
-### TablePro cannot sign an RDS token for "…"
+### TablePro cannot sign an RDS token
 
-The connection points at a port forward the app did not open. Fill in **RDS Endpoint** with the endpoint from the AWS console.
-
-### TablePro could not look up "…" in DNS
-
-The CNAME lookup failed or ran out of time, so the connect stops rather than sign a token RDS would refuse. Check the network and connect again.
-
-### The RDS Endpoint "…" is not the database at "…"
-
-**RDS Endpoint** names another database than the one the connection reaches. Clear it on a direct connection: it is for a port forward or a tunnel.
-
-### PAM authentication failed
-
-PostgreSQL reports this and MySQL reports `Access denied` when the token was signed for the wrong endpoint. Check **RDS Endpoint** against the console, including the port, and that a custom **Host** is a CNAME for the endpoint rather than an address record.
-
-### Profile "…" was not found
-
-The profile declares no credentials at all: no `role_arn`, no `sso_session` or `sso_start_url`, no static keys, and no `credential_process`. Check the name and the contents of `~/.aws/config` and `~/.aws/credentials`.
+You're connecting to a tunnel you opened yourself. Fill in **RDS Endpoint**.
 
 ### AWS SSO Sign-In Required
 
-The cached SSO session expired. The connection window says so and offers **Sign In with Browser…**, which connects again once you finish, or run `aws sso login --profile <name>`.
+Your AWS session has expired. Click **Sign In with Browser…**, or run `aws sso login` in Terminal.
 
-## Other AWS services
+### Profile "…" was not found
 
-The same **Authentication** options reach Amazon ElastiCache ([Redis](/databases/redis)) and Amazon Keyspaces ([Cassandra](/databases/cassandra)), each with fields of its own on those pages.
+The profile isn't in `~/.aws/config` or `~/.aws/credentials`, or it has no credentials in it. Run `aws sts get-caller-identity --profile <name>` to check.

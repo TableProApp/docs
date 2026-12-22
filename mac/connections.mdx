@@ -1,134 +1,73 @@
 ---
 title: Create and organize connections
-description: Create, organize, and switch database connections
+description: Save the databases you use, tell them apart, and switch between them
 ---
 
-Press `Cmd+N` anywhere in the app to start a connection. On the welcome window, **New Connection…** does the same, **Open Sample Database** opens the bundled sample, and **Import Connections…** takes one from a URL, [another client](/account/share-connections), an exported file, or a [project folder](/mac/project-folder). **Window > Welcome to TablePro** (`Cmd+Shift+1`) brings the window back. It resizes down to 640 by 400 points, goes full screen or into half the screen, and remembers its size and place. Narrower than 760 points, it hides the left side, whose commands stay in the **File** and **Help** menus.
+A connection remembers where a database is and how to sign in to it. You fill it in once, then open it with a double-click.
 
-Saved connections fill the right side of that window. Under each name, a row shows the engine and where it lives: the host, or the folder that holds the file. The toolbar holds the [project](/mac/projects) pop-up, a **Tags** menu that filters the list, a **Sort By** menu, and a search field, focused by `Cmd+F`, that matches name, host, database, username, type, tag and group. Until you save a connection, the list reads **Connect to a Database**, with **New Connection…** and **Open Sample Database**, plus **Import from Other App…** when a client TablePro imports from is installed.
+## Create one
 
-Sync, key, license and Team Library notices show in one bar over the list, the most serious first, with the button that deals with it. If TablePro cannot read your saved connections, the list says **Can't Read Your Connections** and why, with **Try Again** and **Show in Finder**, and TablePro saves nothing over the file.
+Press `Cmd+N` and choose the kind of database you have. If its driver isn't installed yet, TablePro installs it when you continue.
 
-<Frame caption="Welcome window">
-  <img className="block dark:hidden" src="/images/welcome-screen.png" alt="Welcome window with the app icon, version, New Connection, Open Sample Database and Import Connections on the left, and Connect to a Database with Open Sample Database and New Connection over Get Started on the right" />
-  <img className="hidden dark:block" src="/images/welcome-screen-dark.png" alt="Welcome window with the app icon, version, New Connection, Open Sample Database and Import Connections on the left, and Connect to a Database with Open Sample Database and New Connection over Get Started on the right" />
+<Frame caption="Type to search the list">
+  <img className="block dark:hidden" src="/images/database-type-chooser.png" alt="The New Connection sheet with a search field and a list of database types" />
+  <img className="hidden dark:block" src="/images/database-type-chooser-dark.png" alt="The New Connection sheet with a search field and a list of database types" />
 </Frame>
 
-## Create a connection
+Fill in the host, port, username and password, then click **Test Connection**. If the test fails, the message tells you which step went wrong, and **Details** shows what the server said.
 
-<Steps>
-  <Step title="Pick a database type">
-    The New Connection sheet opens on the window you are in. It lists drivers under Relational, Files, Cloud, Analytics, Key-Value and Document, and Other, with the ones that work right away first in each, and the search field filters as you type. Select one and click **Continue**. A driver that is not installed yet has an **Install** button in its row, and **Continue** reads **Install and Continue**. See [Plugins](/databases/drivers).
-  </Step>
-  <Step title="Fill in the connection details">
-    The form opens in the same sheet, on **General**, which holds the host, port, and credentials, with the cursor in **Host**. The **Network**, **Safety** and **Advanced** tabs hold the transport, SSL, Safe Mode and the rest; see [Connection form](/mac/connection-form). **Back** returns to the list of types.
-  </Step>
-  <Step title="Click Test Connection">
-    The result shows beside the button, such as **Connected to MySQL 8.4.3 in 38 ms**. A failed test names the step that failed, and its **Details** link opens the driver's own message. For errors the driver recognizes a diagnostic sheet appears instead, with suggested fixes and **Copy Diagnostic Info**.
-  </Step>
-  <Step title="Click Connect">
-    The connection is saved and the window opens on it. **Save Without Connecting**, in the **More** menu beside **Cancel**, keeps it without connecting.
-  </Step>
-</Steps>
+Click **Connect** when it works. The connection is saved and opens. If you're setting up several at once, choose **Save Without Connecting** from the **…** menu instead.
 
-<Frame caption="Database type chooser">
-  <img className="block dark:hidden" src="/images/database-type-chooser.png" alt="New Connection sheet listing database types under Relational, with a search field, Import from URL, Cancel and Continue" />
-  <img className="hidden dark:block" src="/images/database-type-chooser-dark.png" alt="New Connection sheet listing database types under Relational, with a search field, Import from URL, Cancel and Continue" />
+There are more fields on the other tabs, but most connections don't need them. [Connection form](/mac/connection-form) explains each one.
+
+### From a connection URL
+
+If someone gave you a URL such as `postgresql://app@db.example.com:5432/shop`, paste it into the New Connection sheet and click **Use URL**. The form opens filled in.
+
+If the password contains characters such as `@`, `#` or `%`, they have to be encoded in the URL. `p@ssword` becomes `p%40ssword`. [Connection URLs](/databases/connection-urls) lists what each database accepts.
+
+### From somewhere else
+
+You can also bring connections over from [another database app](/mac/switch), [your project's `.env` file](/mac/project-folder), [a teammate](/account/share-connections) or [your AWS account](/mac/aws#import-your-databases-from-aws).
+
+## Mark the one that matters
+
+It's easy to mix up staging and production when both windows look the same. Set **Environment** to **Production** on the real one, and TablePro will ask before it changes anything there. You can make it stricter with [Safe Mode](/mac/safe-mode).
+
+Then give it a color under **Appearance**. The toolbar takes that color whenever the connection is open. You can also pick an icon.
+
+<Frame caption="A color and an icon make production hard to miss">
+  <img className="block dark:hidden" src="/images/connection-customization.png" alt="The Appearance section with a red color, a flame icon, a Production group and a production tag" />
+  <img className="hidden dark:block" src="/images/connection-customization-dark.png" alt="The Appearance section with a red color, a flame icon, a Production group and a production tag" />
 </Frame>
 
-Every driver's default port, and which of SSH tunnel, SSL/TLS, Cloudflare Tunnel, Cloud SQL Proxy, and SOCKS Proxy it accepts, is in the [connection form reference](/mac/connection-form#which-drivers-get-which-transports).
+## Keep a long list tidy
 
-### Import from URL
+Put connections that belong together in a group. Choose **File > New Group…**, then drag connections into it. If you delete a group, its subgroups go too, but the connections inside are kept.
 
-Paste a connection string instead of typing the fields. Paste it into the New Connection sheet's search field, or anywhere in its list, and a bar reads **Detected PostgreSQL URL**, naming the URL's database type, with **Use URL**. Click it, or **Continue** with that type selected, and the form opens filled in, ready to save.
+Tags work across groups. You could tag every connection a client gave you, for example, then filter the list by that tag. Add tags under **Appearance** in the connection form.
 
-**Import from URL…** at the bottom left of the sheet turns it into the **Import from URL** page: paste into **URL**, check what it read under **Found in the URL**, and click **Continue**. **Back** returns to the list of types. **Import from URL…** on the welcome window's **Import Connections…** menu, and **File > Import > Import from URL…**, open this page directly. A URL pasted into **Host** in an open editor fills it the same way; see [Pasting a connection URL](/mac/connection-form#pasting-a-connection-url). Schemes, query parameters, and the `+ssh` form are in the [Connection URL Reference](/databases/connection-urls).
+Right-click a connection you use every day and choose **Add to Favorites** to keep it at the top.
 
-<Frame caption="Import from URL sheet with parsed preview">
-  <img className="block dark:hidden" src="/images/import-from-url.png" alt="Import from URL" />
-  <img className="hidden dark:block" src="/images/import-from-url-dark.png" alt="Import from URL" />
+If you work on several products, give each one a [project](/mac/projects) so you only see its connections.
+
+## Switch to another connection
+
+Press `Ctrl+Cmd+C`, type a few letters of the name and press `Return`. The window moves to that connection. Hold `Cmd` while you click to open it in a new window instead.
+
+Your query tabs stay with the connection they were written for. To take one along, press `Ctrl+Option+Cmd+C`.
+
+## Switch to another database
+
+If the server has more than one database, press `Cmd+K` to choose another. You can also click the database name in the toolbar.
+
+<Frame caption="Click the name to change the database">
+  <img className="block dark:hidden" src="/images/database-switcher-toolbar.png" alt="The menu under the database name in the toolbar, with shop checked" />
+  <img className="hidden dark:block" src="/images/database-switcher-toolbar-dark.png" alt="The menu under the database name in the toolbar, with shop checked" />
 </Frame>
 
-<Note>
-Special characters in passwords (`@`, `#`, `%`) need percent-encoding. `p@ssword` becomes `p%40ssword`.
-</Note>
+## Edit or delete a connection
 
-### Open a URL without saving anything
+Right-click it in the welcome window and choose **Edit…** or **Delete**. If the connection is open, most changes take effect the next time you connect.
 
-```bash inline
-open "postgresql://user:pass@host:5432/dbname"
-```
-
-A confirmation alert names the target first. Matching a saved connection on type, host, port, database, and username reuses it; otherwise the session is temporary and never joins your connection list, and the URL's password stays in memory rather than reaching the Keychain. [Confirmation and trusted links](/databases/connection-urls#confirmation-and-trusted-links) covers **Always Allow** and how to revoke it.
-
-## Organize connections
-
-**Appearance**, at the end of the connection editor's **General** tab, holds **Color**, **Icon**, **Group** and **Tags**. Give two connections to the same engine different icons, such as a flame for production, to tell them apart at a glance. The color tints the toolbar while the connection is open, and the engine symbol in the welcome window, the connection switcher and the connections strip.
-
-<Frame caption="Color, tags and group under Appearance">
-  <img className="block dark:hidden" src="/images/connection-customization.png" alt="Appearance section of the General pane with Color set to Red, an Icon well, Group set to Production and a production tag" />
-  <img className="hidden dark:block" src="/images/connection-customization-dark.png" alt="Appearance section of the General pane with Color set to Red, an Icon well, Group set to Production and a production tag" />
-</Frame>
-
-<Check>
-Red for production, green for development. On production, choose **Read-Only** on the **Safety** tab to block accidental writes. See [Safe Mode](/mac/safe-mode).
-</Check>
-
-| | How it works |
-|---|---|
-| **Groups** | Folders in the connection list, nested up to three levels. Choose **File > New Group…**, or right-click empty space for **New Group…**. Right-click a group for **Rename**, **Edit Group…**, **New Subgroup…**, **Color**, **Move Group To**, and **Delete Group…**. **Edit Group…** changes the name, icon, color and parent group in one sheet. Deleting a group deletes its subgroups too and leaves the connections inside ungrouped rather than deleted |
-| **Tags** | Several per connection, each with a name and color. Choose tags from **Filter by Tag** in the **View Options** menu, or on macOS 15 and later type a tag's name in the search field and pick it. The tags you filter by show in a bar above the list: click one to stop filtering by it. With two or more chosen, **Match** switches between any and all of them, and **Clear Filters** removes them |
-| **Favorites** | Right-click a connection and choose **Add to Favorites**, or drag it onto the **Favorites** header. Favorites gather in a section at the top while the connection keeps its place in its group |
-| **Projects** | One project per product, each holding groups and connections. Choosing one from the pop-up button at the leading edge of the toolbar narrows the list, its search, **Favorites** and **Recent** to it. See [Projects](/mac/projects) |
-| **Recent** | The five connections you opened last, favorites left out. Right-click one for **Remove from Recent**, or the section header for **Clear Recent**. To hide the section, turn off **Show recent connections** in [Connection settings](/mac/settings#recent-connections) |
-
-A connection's icon, group, tags, and favorite sync through iCloud, and so does a group's icon, to the iPhone and iPad app as well, unless it is marked local only. See [iCloud Sync](/account/sync).
-
-### Arrange the list
-
-Drag connections and groups into a group, or onto the **Connections** header to take them out of every group. Choose the order under **View > Sort Connections By** or **Sort By** in the **View Options** menu: **Manual**, **Name**, **Database Type**, or **Last Connected**. Dragging to a spot between rows needs **Manual**; in the other orders a drop files the connection into the group and the sort places it. **Edit > Undo** puts a move back.
-
-To rename a connection or group, select it and choose **File > Rename**. Press `Return` to keep the new name or `Escape` to restore the old one.
-
-The sort order and the Recent section, shown or hidden, stay on this Mac.
-
-## Switch connections and databases
-
-Press `Ctrl+Cmd+C` for **Switch Connection**. Whatever is already open sits at the top, then your favorites and, while **Show recent connections** is on, the connections you opened last. The rest are listed under the group they belong to, a nested group carrying its full path. Arrow keys move, `Return` switches the window to that connection, and `Cmd`-click opens a saved one in a window of its own. Typing searches every group at once and collapses the matches into a single list.
-
-Switching leaves the query tab you were in on its own connection. To take it with you, press `Ctrl+Option+Cmd+C` for **Move Tab to Connection…** instead. See [Moving a query tab to another connection](/mac/tabs#moving-a-query-tab-to-another-connection).
-
-A footer under that list names the server the window's connection reached, such as PostgreSQL 17.2, and the transport it runs on. On an SSH tunnel or a SOCKS proxy it also carries the bytes that have crossed since the transport opened, received and sent, with the current rate beside each direction while something is moving. While the connection is connecting, reconnecting or lost, the footer shows that state in place of the byte counts.
-
-The rest show their name alone. Cloudflare Tunnel, Cloud SQL Auth Proxy and Tunnel Command each run a separate binary that holds the connection end to end, a [remote database file](/mac/remote-files) is fetched once and then read from disk, and a direct connection's socket belongs to the database driver.
-
-**Switch Database…** (`Cmd+K`) moves to another database on the same server. The database name in the toolbar's [activity area](/mac/window#the-activity-area) lists them too, with the current one checked and **Other…** for the full switcher.
-
-<Frame caption="Database switcher in toolbar">
-  <img className="block dark:hidden" src="/images/database-switcher-toolbar.png" alt="Menu under the toolbar's database name, shop checked, with Other… below" />
-  <img className="hidden dark:block" src="/images/database-switcher-toolbar-dark.png" alt="Menu under the toolbar's database name, shop checked, with Other… below" />
-</Frame>
-
-Leaving **Database** empty on MySQL, MariaDB, MongoDB, SQL Server, and ClickHouse browses every database the user can reach. PostgreSQL and Redshift need one to connect at all: use `postgres` (Redshift: `dev`) and switch with `Cmd+K`. System databases such as `mysql`, `information_schema` and `master` sit at the end of the switcher under **System**. To hide the rest, choose **View > Filter Databases** and select the ones you want; the choice is saved per connection and never hides a system database from the switcher. **View > Filter Schemas** does the same for the schemas of the database you are in. See [Filtering schemas](/mac/window#filtering-schemas).
-
-## When a connection drops
-
-A tunnel or proxy that dies under a connection, or a server that stops answering the [health check](/mac/connection-form#connection-health), leaves the tabs and their rows on screen. A notice at the top of the content column reads **Reconnecting to \<name\> (1 of 10)** with the cause underneath, such as **SSH tunnel disconnected.**, and the count goes up with each try.
-
-The first try comes 2 seconds after the drop, then 4 and 8, doubling to 2 minutes between tries: 10 tries in about 10 minutes. **Cancel** on the notice stops the tries at once. When the tries run out, or you cancel, the pane reads **Lost connection to \<name\>** with the reason and a **Reconnect** button, and the tabs come back once it connects. After **Disconnect** it reads **Disconnected from \<name\>** instead.
-
-Waking the Mac from sleep checks the tunnel of every open connection, and each one that died reconnects alongside the others rather than in turn.
-
-A new session starts empty. When the old one held an open transaction, or something your statements set up there, such as a temporary table, a `SET` value, a user variable, a prepared statement, a cursor, a session lock, a `LISTEN` or rows in a Dameng global temporary table kept for the session, the next statement you run on that database is refused once with a message naming what is gone: one you run in a query tab, an Explain, or one an assistant or an MCP client sends. Set it up again, then run your statements. The message names the kinds only, never your statements or their values. Startup commands run again on every reconnect, so they never count. A routine you call counts only on Dameng, when the schema has a global temporary table it may fill. A **Reconnect** you choose yourself reports only a lost transaction. The first change TablePro writes for you there, such as a grid save, an import or a structure change, is refused once with the same message, since it would have run inside the lost transaction; run it again to write it on its own. Neither one uses up the other's message. Work on a temporary table that went with the old session is refused until you create it again in a query tab, so an edit made for it cannot reach the real table it hid.
-
-The connections strip, the welcome window and the connection switcher mark a reconnecting connection with a spinner and a lost one with a crossed-out bolt. [Connection state](/mac/tabs#connection-state) lists every mark. Hover one to read the cause.
-
-On the strip's right-click menu and in the **Database** menu, the connection command follows the state: **Connect**, **Reconnect**, **Stop Connecting** or **Stop Reconnecting**. The welcome window's right-click menu offers **Reconnect** for a lost connection and **Connect** for the rest. **Disconnect** stays on all three menus while a connection reconnects or is lost, and ends it without waiting for the next try.
-
-## Edit, delete, and where it all lives
-
-Right-click a connection to edit or delete it, or select it and press `Delete`. Deleting asks first and removes the saved settings, nothing on the server. Pressing `Delete` on a row under **Favorites** or **Recent** only takes it out of that section. Edits apply on the next connect.
-
-Connections are stored in `~/Library/Application Support/TablePro/connections.json` with their passwords in the macOS Keychain, so copying that file to another Mac restores the connections without the passwords. Each save keeps the file it replaces as `connections.json.backup`. A connection this version cannot read is kept as it is and the others load; it stays in the file, or moves to `connections.json.unreadable-records` when the file changed outside TablePro. A file that no longer reads as a list is restored from the backup, and the damaged copy is kept as `connections.json.unreadable`.
-
-Right-clicking the Dock icon lists saved connections under **Open Connection**: those of the active [project](/mac/projects), or all of them in **All Connections**.
+Deleting a connection only removes it from TablePro. Your database isn't touched.
