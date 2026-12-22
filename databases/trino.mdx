@@ -54,7 +54,7 @@ A password or an access token goes only over TLS, as with the Trino JDBC driver.
 
 A connection opens on a catalog and schema, and every query can still name objects in full as `catalog.schema.table`:
 
-```sql
+```sql inline
 SELECT * FROM hive.web.clicks JOIN postgres.public.users USING (user_id);
 ```
 

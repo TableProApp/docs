@@ -1,5 +1,5 @@
 ---
-title: AWS IAM Authentication
+title: Amazon RDS and Redshift
 description: Connect to Amazon RDS and Aurora with IAM database authentication instead of a static password
 ---
 
@@ -11,12 +11,12 @@ Enable IAM database authentication on the RDS instance or Aurora cluster. MySQL,
 
 <Tabs>
   <Tab title="MySQL / MariaDB">
-    ```sql
+    ```sql inline
     CREATE USER 'app_user' IDENTIFIED WITH AWSAuthenticationPlugin AS 'RDS';
     ```
   </Tab>
   <Tab title="PostgreSQL">
-    ```sql
+    ```sql inline
     GRANT rds_iam TO "app_user";
     ```
   </Tab>
@@ -107,7 +107,7 @@ A tunnel the app opens needs nothing extra: the token is signed for the **Host**
 
 A forward you run yourself leaves `127.0.0.1` in the form, which names no database. Set **RDS Endpoint** to the real one:
 
-```text
+```text inline
 mydb.abc123.us-east-1.rds.amazonaws.com:5432
 ```
 

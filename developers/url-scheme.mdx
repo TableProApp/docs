@@ -1,5 +1,5 @@
 ---
-title: URL Scheme
+title: URL scheme
 description: Every tablepro:// deep link action with parameters and examples
 ---
 
@@ -26,7 +26,7 @@ Raycast extension with `open()` from `@raycast/api`.
 
 Connection paths take the connection's UUID, not its display name.
 
-```text
+```text inline
 tablepro://connect/9f1f0c3e-2e3d-4b14-9c3a-1d2f4ad1f6f1
 ```
 
@@ -38,7 +38,7 @@ definition, which is a different thing.
 
 ## Open a connection
 
-```text
+```text inline
 tablepro://connect/<connection-uuid>
 ```
 
@@ -48,7 +48,7 @@ matches no saved connection shows an error sheet.
 A connection with a pre-connect script shows the script text in a confirmation dialog first, and
 cancelling that dialog cancels the whole link. This applies to every `connect/…` form.
 
-```bash
+```bash inline
 open "tablepro://connect/9f1f0c3e-2e3d-4b14-9c3a-1d2f4ad1f6f1"
 ```
 
@@ -82,7 +82,7 @@ open "tablepro://connect/9f1f0c3e-2e3d-4b14-9c3a-1d2f4ad1f6f1/database/app/schem
 
 ## Run a query
 
-```text
+```text inline
 tablepro://connect/<connection-uuid>/query?sql=<percent-encoded-sql>
 ```
 
@@ -92,7 +92,7 @@ holding exactly this SQL comes to front instead of a second one opening.
 
 `sql` is required and caps at 51,200 UTF-16 units. Longer than that and the link is dropped.
 
-```bash
+```bash inline
 open "tablepro://connect/9f1f0c3e-2e3d-4b14-9c3a-1d2f4ad1f6f1/query?sql=SELECT%20*%20FROM%20users%20LIMIT%2010"
 ```
 
@@ -101,7 +101,7 @@ To run SQL from a script and read rows back, use the MCP
 
 ## Start pairing
 
-```text
+```text inline
 tablepro://integrations/pair?client=<name>&challenge=<base64url>&redirect=<url>&response_mode=<mode>&state=<state>&scopes=<scope>&connection-ids=<csv>
 ```
 
@@ -130,7 +130,7 @@ open "tablepro://integrations/pair?client=My%20Launcher&challenge=E9Melhoa2OwvFr
 
 ## Start the MCP server
 
-```text
+```text inline
 tablepro://integrations/start-mcp
 ```
 
@@ -144,13 +144,13 @@ port when that one is busy. The **Status** row in **Settings > AI** shows the po
 A launch whose only reason is this URL stays in the background: no Dock icon, no app switcher entry,
 until it has a window to show.
 
-```bash
+```bash inline
 open "tablepro://integrations/start-mcp"
 ```
 
 ## Import a connection
 
-```text
+```text inline
 tablepro://import?name=<n>&host=<h>&type=<t>&…
 ```
 
@@ -158,7 +158,7 @@ Shows a review sheet with the parsed connection, then saves it on **Add Connecti
 and `type` are required; the rest of the connection form maps to query parameters listed in
 [Connection Import](/developers/connection-import). Passwords are never accepted in a link.
 
-```bash
+```bash inline
 open "tablepro://import?name=Staging&host=db.example.com&port=5432&type=postgresql&username=admin&database=mydb"
 ```
 

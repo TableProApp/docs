@@ -64,7 +64,7 @@ The two absolute values also rewrite keywords as you type them and set the case 
 
 PostgreSQL and PGlite read an unquoted name as lowercase, Oracle and Snowflake as uppercase. On those engines a table or column stored in any other case, or named after a reserved word, completes quoted and exactly as stored, so the query finds it:
 
-```sql
+```sql inline
 SELECT * FROM mix|  -- "MixedCase"
 ```
 
@@ -104,7 +104,7 @@ SELECT * FROM users WHERE |  -- Ctrl+Space for columns from users
 
 ORDER BY offers the SELECT list's aliases ahead of the table columns:
 
-```sql
+```sql inline
 SELECT price * qty AS line_total FROM items ORDER BY li|  -- line_total
 ```
 
@@ -114,7 +114,7 @@ SELECT price * qty AS line_total FROM items ORDER BY li|  -- line_total
 
 Right after the `ON` of a join, the foreign keys between the joined table and the tables before it come first, each as a whole condition:
 
-```sql
+```sql inline
 SELECT * FROM orders o JOIN customers c ON |  -- o.customer_id = c.id
 ```
 

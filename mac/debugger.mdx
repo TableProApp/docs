@@ -1,5 +1,5 @@
 ---
-title: Routine Debugger
+title: Debug a routine
 description: Step through PostgreSQL PL/pgSQL and Oracle PL/SQL routines with breakpoints, the call stack and variable values
 ---
 
@@ -117,7 +117,7 @@ A crash or a force quit cannot stop the run. A PostgreSQL run then holds its ser
   <Step title="Create the extension in each database">
     As a superuser, in every database whose routines you debug:
 
-    ```sql
+    ```sql inline
     CREATE EXTENSION pldbgapi;
     ```
   </Step>

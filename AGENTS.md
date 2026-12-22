@@ -20,14 +20,14 @@ A wrong number, name or link is the only thing you fix in place.
 
 ## Where things are
 
-- `docs.json`: menu, redirects, theme. Every page belongs in the menu.
+- `docs.json`: menu, redirects, theme. Every page belongs in the menu. Leave out a setting that only repeats Mintlify's default, and use Mintlify's own components instead of custom CSS or React.
 - `mac/`, `windows/`, `linux/`, `ios/`: one guide per app. The same task has the same file name in each, such as `mac/edit.mdx` and `linux/edit.mdx`.
 - `databases/`: one page per database.
-- `account/`: plans, sync, teams, privacy, and the server you run yourself.
+- `account/` and `self-hosted/`: plans, sync, teams, privacy, and the server you run yourself. They're under Home in the menu.
 - `developers/`: plugins, URL scheme and other ways to build on TablePro.
 - `snippets/`: text that has to be identical on several pages.
 - `images/`: screenshots, as `name.png` and `name-dark.png`.
-- `consent.js`: Mintlify loads every `.js` file here on every page, so don't add another.
+- `consent.js`: asks before Google Analytics loads. It's the only custom script, and Mintlify loads every `.js` file here on every page, so don't add another.
 
 If you move or remove a page, add a redirect in `docs.json`. The apps link to these pages.
 

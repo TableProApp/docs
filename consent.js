@@ -136,7 +136,7 @@ html.dark #${BAR_ID} button { border-color: #8f8f8f; }
     }
 
     function addSettingsControl() {
-        const footer = document.getElementById('footer') ?? document.querySelector('footer');
+        const footer = document.querySelector('[data-layout-item="footer"]');
 
         if (!footer || footer.querySelector('[data-cookie-settings]')) {
             return;

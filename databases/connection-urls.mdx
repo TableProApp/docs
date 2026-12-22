@@ -1,5 +1,5 @@
 ---
-title: Connection URL Reference
+title: Connection URLs
 description: Every supported database URL scheme, format, and query parameter for imports and direct connections
 ---
 
@@ -68,7 +68,7 @@ No `+ssh` scheme is registered with macOS, so `open` and browser links cannot ro
 
 ## Standard format
 
-```text
+```text inline
 scheme://[username[:password]@]host[:port][/database][?param=value&…]
 ```
 
@@ -92,7 +92,7 @@ A URL the parser cannot read is reported as `Could not parse database URL: …`,
 
 Both sets of credentials go in one string, SSH first:
 
-```text
+```text inline
 scheme+ssh://[ssh_user@]ssh_host[:ssh_port]/[db_user[:db_pass]@]db_host[:db_port][/database][?params]
 ```
 
@@ -177,7 +177,7 @@ postgresql://user:pass@host/db?tlsmode=2
 
 On PostgreSQL, Redshift, SQL Server, and Oracle, `schema` switches the schema. Everywhere else the value is read as a database name and switches the database.
 
-```text
+```text inline
 postgresql://user:pass@host/mydb?schema=reporting&table=monthly_sales
 ```
 
@@ -206,7 +206,7 @@ postgresql://user:pass@host/mydb?table=orders&condition=total%3E1000
 | `sshNoAuth` | `true` to send no credentials at all, for servers like Tailscale SSH. See [Authentication methods](/mac/ssh#authentication-methods) |
 | `agentSocket` | Path to a non-default agent socket |
 
-```text
+```text inline
 postgresql+ssh://ubuntu@bastion/dbuser@10.0.0.5/mydb?usePrivateKey=true
 ```
 
@@ -273,9 +273,9 @@ d1://account-id/database-name
 libsql://your-database.turso.io
 ```
 
-<Tip>
+<Check>
 When another client also handles the scheme, `open -b com.TablePro "mysql://…"` forces TablePro. See [Terminal](/mac/command-line) for the `tablepro` command and [DDEV](/mac/ddev) for `ddev tablepro`.
-</Tip>
+</Check>
 
 ## Confirmation and trusted links
 

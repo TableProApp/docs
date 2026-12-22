@@ -16,7 +16,7 @@ The Access application is yours to create, in the Cloudflare dashboard. The **Cl
 
 Create a self-hosted application in the [Zero Trust dashboard](https://developers.cloudflare.com/cloudflare-one/applications/non-http/) routed to the database, with a policy that admits you. Its public hostname is the only Cloudflare value the form needs.
 
-```bash
+```bash inline
 brew install cloudflared
 ```
 
@@ -40,7 +40,7 @@ The form looks on your `PATH` and in `/opt/homebrew/bin` and `/usr/local/bin`, a
 
 A free port is picked, `cloudflared` starts listening on it, and the driver gets it once it accepts. Run the same command yourself to see the client's own output:
 
-```bash
+```bash inline
 cloudflared access tcp --hostname db.example.com --url 127.0.0.1:54321
 ```
 

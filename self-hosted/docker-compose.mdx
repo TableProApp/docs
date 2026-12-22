@@ -166,14 +166,14 @@ TABLEPRO_CREDENTIALS=
   <Step title="Add the keys">
     Remove the empty `TABLEPRO_CREDENTIALS=` line, then append the keys from `credentials.sh`, with your SAML IdP's metadata file as its second argument when you use SAML:
 
-    ```bash
+    ```bash inline
     printf "TABLEPRO_CREDENTIALS='%s'\n" "$(./credentials.sh "$TABLEPRO_IMAGE")" >> .env
     ```
 
     Set `TABLEPRO_IMAGE` in the shell to the value in `.env` first. Use `printf`, not `echo`: `echo` in dash turns the JSON's `\n` into line breaks.
   </Step>
   <Step title="Start it">
-    ```bash
+    ```bash inline
     docker compose up -d
     ```
   </Step>
@@ -191,7 +191,7 @@ TABLEPRO_CREDENTIALS=
   <Step title="Claim the server">
     Register `https://tablepro-account.example.com/api/auth/oidc/callback` with an OIDC IdP, or set up the SAML application first; see [Sign-in](/self-hosted/sign-in). Then:
 
-    ```bash
+    ```bash inline
     docker compose run --rm --no-deps app bootstrap "Data Team"
     ```
 

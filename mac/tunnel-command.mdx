@@ -1,5 +1,5 @@
 ---
-title: Tunnel Command
+title: kubectl or your own command
 description: Reach a database through kubectl port-forward, an AWS SSM session, or any command that opens a local port
 ---
 
@@ -63,13 +63,13 @@ Three placeholders are substituted before the command runs:
 | `{host}` | The **Host** field on **General** |
 | `{remotePort}` | The **Port** field on **General** |
 
-```bash
+```bash inline
 ssh -N -L {port}:{host}:{remotePort} bastion.example.com
 ```
 
 The command is split into arguments the way a shell would split it, quoting included, and then run directly. Nothing is expanded: `$HOME` stays four characters and `*` stays one. For environment variables, start the command with `/usr/bin/env`:
 
-```bash
+```bash inline
 /usr/bin/env KUBECONFIG=~/.kube/staging kubectl port-forward -n prod service/pg {port}:5432
 ```
 

@@ -17,7 +17,7 @@ Pull from `ghcr.io/tableproapp/tablepro-cloud`. It is public and built for `linu
 
 Deploy by digest, not by tag. The index digest of `0.6.0` is `sha256:e1e39ac1e13e94c6163d1780301b69912770a3a926ad0b6b75babdcac37f83aa`. Check it, or get another release's, with:
 
-```bash
+```bash inline
 docker buildx imagetools inspect ghcr.io/tableproapp/tablepro-cloud:0.6.0
 ```
 
@@ -57,7 +57,7 @@ cosign verify-attestation --type slsaprovenance1 --certificate-identity "$identi
 
 ### Mirror to a private registry
 
-```bash
+```bash inline
 oras cp -r ghcr.io/tableproapp/tablepro-cloud@sha256:<index digest> registry.example.com/tablepro-cloud:0.6.0
 ```
 

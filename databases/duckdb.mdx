@@ -94,7 +94,7 @@ md:my_db
 
 A connection opens one database named after the file: `analytics.duckdb` becomes `analytics`, schema `main`. `ATTACH` a second file and it joins the sidebar as a sibling database after a refresh:
 
-```sql
+```sql inline
 ATTACH 'warehouse.duckdb' AS warehouse;
 ```
 
@@ -167,7 +167,7 @@ DuckDB never reads the macOS keychain. A CA trusted there, by `mkcert -install` 
   <Step title="Find the CA file">
     Use the PEM certificate of the CA that signed the server's. For mkcert that is `rootCA.pem`, in the folder this prints:
 
-    ```bash
+    ```bash inline
     mkcert -CAROOT
     ```
   </Step>
@@ -184,13 +184,13 @@ The connection then trusts that CA on top of `/etc/ssl/cert.pem` for every HTTPS
 
 Started without a certificate of its own, `quack_serve` generates one that names no host, so no CA check can pass it. Set **SSL Mode** to **Verify Fingerprint** and paste the certificate's SHA-256 fingerprint into **Certificate Fingerprint**. On the server, the `ssl_fingerprint` column holds it:
 
-```sql
+```sql inline
 FROM quack_server_list();
 ```
 
 For a certificate file, `openssl` prints the same value:
 
-```bash
+```bash inline
 openssl x509 -noout -fingerprint -sha256 -in cert.pem
 ```
 

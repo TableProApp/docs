@@ -9,7 +9,7 @@ Point the connection at a frontend's MySQL port, 9030, not the 8030 HTTP port. T
 
 A single-node cluster in Docker:
 
-```bash
+```bash inline
 docker run -d -p 9030:9030 -p 8030:8030 -p 8040:8040 starrocks/allin1-ubuntu
 ```
 
@@ -27,7 +27,7 @@ Host, user, password and SSH tunnels work as on [MySQL](/databases/mysql).
 
 ## Connection URL
 
-```text
+```text inline
 starrocks://root:password@fe.example.com:9030/glue_iceberg.sales
 ```
 

@@ -94,7 +94,7 @@ Back up the database, and keep the `TABLEPRO_CREDENTIALS` value next to the back
 
 With Docker Compose, dump the database, at least before each upgrade:
 
-```bash
+```bash inline
 docker compose exec -T postgres pg_dump -U tablepro -Fc tablepro > tablepro.dump
 ```
 
@@ -160,7 +160,7 @@ The check reads `pg_control_system()`, `pg_current_wal_insert_lsn()` and `pg_wal
 
 Someone who lost every passkey can still use a synced copy at its provider, such as iCloud Keychain or a password manager. Otherwise, run `passkeys reset` with their address, as a one-off command on [Docker Compose](/self-hosted/docker-compose#run-a-command) or [AWS](/self-hosted/aws#run-a-command):
 
-```bash
+```bash inline
 docker compose run --rm --no-deps app passkeys reset ada@example.com
 ```
 
@@ -174,7 +174,7 @@ Moving the portal to another host makes every passkey useless there. After the m
 
 With the `SMTP_*` settings in place, send yourself one message:
 
-```bash
+```bash inline
 docker compose run --rm --no-deps app mail test you@example.com
 ```
 

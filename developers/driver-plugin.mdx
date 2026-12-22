@@ -1,5 +1,5 @@
 ---
-title: Plugin Development
+title: Write a driver plugin
 description: Write a database driver plugin, implement the PluginKit protocols, and package it as a .tableplugin bundle
 ---
 
@@ -104,7 +104,7 @@ Two changes look additive and are not. Both have shipped, and both surface the s
 
 [`.claude/rules/plugin-system.md`](https://github.com/TableProApp/TablePro/blob/main/.claude/rules/plugin-system.md) in the app repository carries the full additive-versus-breaking list and the checklist a breaking bump obliges you to run, including re-releasing every registry plugin before the app ships.
 
-```bash
+```bash inline
 apple/scripts/check-pluginkit-abi.sh [base-ref]
 ```
 

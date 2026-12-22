@@ -1,5 +1,5 @@
 ---
-title: Query Parameters
+title: Query parameters
 description: Use :name placeholders in SQL queries, fill values in a panel, execute with prepared statements
 ---
 
@@ -69,7 +69,7 @@ For a `LIKE`, put the wildcards in the value rather than the SQL. `LIKE '%:term%
 
 For an `IN` list, a single `:ids` binds the whole thing as one value and matches nothing. Write one placeholder per value:
 
-```sql
+```sql inline
 SELECT * FROM orders WHERE status IN (:a, :b, :c);
 ```
 

@@ -42,7 +42,7 @@ Pick **AWS Profile** if the AWS CLI already works on this Mac. Static keys, `cre
 
 ## DynamoDB Local
 
-```bash
+```bash inline
 docker run -p 8000:8000 amazon/dynamodb-local
 ```
 
@@ -100,7 +100,7 @@ An update also checks each attribute it changes against the value the grid loade
 
 The editor runs two kinds of statement. PartiQL takes double quotes around names and single quotes around strings, and Amazon's [PartiQL reference](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ql-reference.html) has the grammar:
 
-```sql
+```sql inline
 SELECT * FROM "Orders" WHERE "pk" = 'customer#42' AND "sk" > 100
 ```
 

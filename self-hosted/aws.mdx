@@ -35,7 +35,7 @@ Six subnets across two Availability Zones: two for the ALB, two for the task and
 
 - **Instance.** RDS for PostgreSQL 18, single-AZ, `db.t4g.small`, gp3 20 GB, encrypted, automated backups kept 7 to 35 days, deletion protection on, in the database subnets. `db.t4g.micro` runs a staging install. Check the class is orderable in your Region first:
 
-  ```bash
+  ```bash inline
   aws rds describe-orderable-db-instance-options --engine postgres --engine-version 18.6 --db-instance-class db.t4g.small
   ```
 
@@ -135,7 +135,7 @@ The server never uses the master user. Create its own role and database once, as
     }
     ```
 
-    ```bash
+    ```bash inline
     aws ecs register-task-definition --cli-input-json file://ecs-db-setup-task-definition.json
     ```
 
@@ -258,7 +258,7 @@ With a monthly license, add `{ "name": "LICENSE_RENEWAL", "value": "on" }` to `a
 
 To email passkey notices, add `SMTP_HOST`, `SMTP_TLS`, `SMTP_FROM` and, for a relay that takes a login, `SMTP_USERNAME` to `app`'s `environment`, and `SMTP_PASSWORD` to its `secrets` from a secret of its own. See [Email](/self-hosted/settings#email).
 
-```bash
+```bash inline
 aws ecs register-task-definition --cli-input-json file://ecs-task-definition.json
 ```
 

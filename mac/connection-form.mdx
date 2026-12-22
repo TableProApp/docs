@@ -189,7 +189,7 @@ A script still running at **Timeout** is stopped and the connect fails. Raise it
 
 **Post-Disconnect Script** undoes what the pre-connect script started. It runs once per session, after the session ends by **Disconnect**, by closing its last window, by quitting TablePro, or by a connect that fails after the pre-connect script succeeded. A connection with no pre-connect script never runs it. It gets the same variables and the same timeout, and a failure goes to the log rather than an alert.
 
-```bash
+```bash inline
 scutil --nc stop "Office VPN"
 ```
 

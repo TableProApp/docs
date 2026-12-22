@@ -1,5 +1,5 @@
 ---
-title: Connection Sharing
+title: Share connections
 description: Export connections and their saved queries to a file, share links, import from other apps, and resolve passwords from secret managers
 ---
 
@@ -109,7 +109,7 @@ Startup SQL and tunnel commands run on every connect, so a file brings them only
 
 **Share > Copy TablePro Link** produces a `tablepro://import?…` URL with the name, host, port, type, username, database, and any SSH or SSL settings. The recipient opens it, reviews the prefilled form, adds a password, and saves.
 
-```text
+```text inline
 tablepro://import?name=Staging&host=db.example.com&port=5432&type=PostgreSQL&username=admin
 ```
 
@@ -180,7 +180,7 @@ Write `$VAR` or `${VAR}` in a `.tablepro` file to read TablePro's process enviro
 
 An app launched from the Dock inherits no shell exports. Set the variable with `launchctl setenv NAME value` or launch TablePro from a terminal.
 
-```json
+```json inline
 { "host": "${DB_HOST}", "username": "$DB_USER" }
 ```
 

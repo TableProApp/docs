@@ -1,5 +1,5 @@
 ---
-title: Credential Profiles
+title: Reuse a sign-in
 description: One username and password, shared by any number of connections
 ---
 
@@ -74,7 +74,7 @@ An OIDC role must allow the redirect URI `http://localhost:8250/oidc/callback`, 
 
 **The output of a command** runs in `bash` for whichever connection is opening. Write `{host}`, `{port}`, `{user}` and `{database}` where the command needs them, and each becomes that connection's value as one quoted word, with or without quotes around the placeholder. The same values arrive as `TABLEPRO_HOST`, `TABLEPRO_PORT`, `TABLEPRO_USER` and `TABLEPRO_DATABASE`, plus `TABLEPRO_CONNECTION_NAME`.
 
-```bash
+```bash inline
 aws rds generate-db-auth-token --hostname {host} --port {port} --username {user}
 ```
 

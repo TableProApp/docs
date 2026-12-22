@@ -17,7 +17,7 @@ TablePro reached the computer, but no database answered on that port. Check that
 
 Nothing answered at all. Usually a firewall is in the way, or you need to be on a VPN. You can check from Terminal, with your own host and port:
 
-```bash
+```bash inline
 nc -zv db.example.com 5432
 ```
 
@@ -80,6 +80,6 @@ Issues are public. The copied details don't include your password, but they do i
 
 If we ask for a log, this command prints the last half hour:
 
-```bash
+```bash inline
 log show --predicate 'subsystem BEGINSWITH "com.TablePro"' --last 30m
 ```

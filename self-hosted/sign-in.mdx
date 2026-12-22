@@ -33,13 +33,13 @@ Identity Center connects an outside application over SAML 2.0 from an organizati
   <Step title="Download the IdP metadata">
     Under **IAM Identity Center metadata**, choose **Download** beside **IAM Identity Center SAML metadata file**, or copy the file's URL shown there and fetch it:
 
-    ```bash
+    ```bash inline
     curl -fsS -o idp-metadata.xml 'https://portal.sso.<region>.amazonaws.com/saml/metadata/<id>'
     ```
 
     Pass this file to `credentials.sh` as its second argument, and set `SAML_IDP_ENTITY_ID` to the `entityID` of its `EntityDescriptor`:
 
-    ```bash
+    ```bash inline
     grep -o 'entityID="[^"]*"' idp-metadata.xml | head -1
     ```
   </Step>

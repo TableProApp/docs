@@ -1,5 +1,5 @@
 ---
-title: Cloud SQL Auth Proxy
+title: Google Cloud SQL
 description: Connect to Google Cloud SQL by letting TablePro manage the Cloud SQL Auth Proxy
 ---
 
@@ -16,13 +16,13 @@ One field carries the whole setup: the instance connection name, `project:region
 
 The transport appears for Cloud SQL instances running MySQL, PostgreSQL, or SQL Server. The account you connect with needs the **Cloud SQL Client** role (`roles/cloudsql.client`) on the project, and for Application Default Credentials, one run of:
 
-```bash
+```bash inline
 gcloud auth application-default login
 ```
 
 Install the binary, or click **Download** beside **Path** on the **Network** tab, which fetches 2.23.0 and checks its SHA-256 against the value pinned for your CPU architecture. A bar reading **Downloading cloud-sql-proxy** shows the download, and **Cancel** stops it. Connecting with no binary installed downloads the same one first, and the connecting card says **Downloading Cloud SQL Auth Proxy** while it does.
 
-```bash
+```bash inline
 brew install cloud-sql-proxy
 ```
 
@@ -83,7 +83,7 @@ The password field disappears. The token TablePro signs in with allows a Cloud S
 
 The principal needs the **Cloud SQL Instance User** role (`roles/cloudsql.instanceUser`), and the instance needs IAM database authentication turned on and a database user for the principal:
 
-```bash
+```bash inline
 gcloud sql users create name@example.com --instance=INSTANCE --type=cloud_iam_user
 ```
 
@@ -105,7 +105,7 @@ Install it with `brew install cloud-sql-proxy`, click **Download** on the **Netw
 
 Run it by hand to see what it says:
 
-```bash
+```bash inline
 cloud-sql-proxy --port 5433 --address 127.0.0.1 project:region:instance
 ```
 

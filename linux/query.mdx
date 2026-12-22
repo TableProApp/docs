@@ -1,5 +1,5 @@
 ---
-title: SQL editor
+title: Run a query
 description: Run statements and scripts, read several result sets, write with completion, snippets, multiple cursors and Vim mode, and share queries as links in TablePro for Linux
 ---
 
@@ -49,7 +49,7 @@ Completion offers tables, views, columns, schemas, functions and keywords, and r
 
 Your own snippets are saved queries with a keyword. In **Saved Queries**, click the menu button on a query's row and choose **Set Keyword…**, then type the keyword in the editor and pick it in the list. A query saved against a connection expands in that connection's editors, and one for all connections in every editor, on any engine. A keyword with a built-in's trigger replaces the built-in.
 
-```sql
+```sql inline
 SELECT COUNT(*) FROM ${1:table_name} WHERE ${2:condition};
 ```
 

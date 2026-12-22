@@ -13,7 +13,7 @@ TablePro reached the computer, but no database answered on that port. Check that
 
 Nothing answered. Usually a firewall is in the way, or you need to be on a VPN. You can check from a terminal, with your own host and port:
 
-```bash
+```bash inline
 nc -zv db.example.com 5432
 ```
 
@@ -21,13 +21,13 @@ nc -zv db.example.com 5432
 
 TablePro uses the same `ssh` as your terminal, along with your `~/.ssh/config`. So try it there first:
 
-```bash
+```bash inline
 ssh -v deploy@bastion.example.com
 ```
 
 If it works in the terminal but not in TablePro, your desktop may be using a different SSH agent. This shows which one your desktop apps get:
 
-```bash
+```bash inline
 systemctl --user show-environment | grep SSH_AUTH_SOCK
 ```
 
@@ -54,7 +54,7 @@ If the error is `KRB5KDC_ERR_S_PRINCIPAL_UNKNOWN`, check the host. It has to be 
 
 TablePro saves passwords in your desktop's keyring. If the password prompt has no **Remember Password** switch, it couldn't find one. Check with:
 
-```bash
+```bash inline
 busctl --user list | grep org.freedesktop.secrets
 ```
 
@@ -68,7 +68,7 @@ The next time you open it, TablePro offers to **Show Report**. The report stays 
 
 If there's no report, look in the system log around the time it happened:
 
-```bash
+```bash inline
 journalctl --since "10 minutes ago" | grep -i tablepro
 ```
 
@@ -80,13 +80,13 @@ Open an issue on [GitHub](https://github.com/TableProApp/TablePro/issues) and pa
 
 If we ask for a detailed log, quit TablePro and start it like this:
 
-```bash
+```bash inline
 RUST_LOG=debug tablepro 2> tablepro.log
 ```
 
 For Flatpak:
 
-```bash
+```bash inline
 flatpak run --env=RUST_LOG=debug app.tablepro.TablePro 2> tablepro.log
 ```
 

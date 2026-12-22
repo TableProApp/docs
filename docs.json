@@ -1,29 +1,411 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "aspen",
+  "version": 2,
   "name": "TablePro",
-  "description": "Database guides for TablePro on macOS, iPhone and iPad, and Linux. Windows is in development.",
+  "description": "Guides for TablePro on Mac, Windows, Linux, iPhone and iPad.",
   "colors": {
     "primary": "#A85A00",
     "light": "#FFBB6B",
     "dark": "#A85A00"
   },
-  "fonts": {
-    "family": "Inter"
-  },
-  "favicon": "/favicon.png",
   "logo": {
     "light": "/logo/light.png",
-    "dark": "/logo/dark.png",
-    "href": "https://tablepro.app"
+    "dark": "/logo/dark.png"
+  },
+  "favicon": "/favicon.png",
+  "navbar": {
+    "links": [
+      {
+        "label": "Website",
+        "href": "https://tablepro.app"
+      },
+      {
+        "type": "github",
+        "href": "https://github.com/TableProApp/TablePro"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Download",
+      "href": "https://tablepro.app/download"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Home",
+        "groups": [
+          {
+            "group": "Start here",
+            "pages": [
+              "index",
+              "database-basics",
+              "faq",
+              "changelog"
+            ]
+          },
+          {
+            "group": "Your account",
+            "pages": [
+              "account/plans",
+              "account/sign-in",
+              "account/sync"
+            ]
+          },
+          {
+            "group": "Share and work together",
+            "pages": [
+              "account/share-connections",
+              "account/share-results",
+              "account/team"
+            ]
+          },
+          {
+            "group": "Privacy",
+            "pages": [
+              "account/privacy"
+            ]
+          },
+          {
+            "group": "Company computers",
+            "pages": [
+              "account/manage-computers",
+              "account/company-server",
+              {
+                "group": "Self-hosted server",
+                "pages": [
+                  "self-hosted/aws",
+                  "self-hosted/docker-compose",
+                  "self-hosted/image",
+                  "self-hosted/index",
+                  "self-hosted/operations",
+                  "self-hosted/releases",
+                  "self-hosted/roles",
+                  "self-hosted/settings",
+                  "self-hosted/sign-in",
+                  "self-hosted/sync"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Mac",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "mac/install",
+              "mac/quickstart",
+              "mac/switch",
+              "mac/update",
+              "mac/troubleshooting"
+            ]
+          },
+          {
+            "group": "Connect",
+            "pages": [
+              "mac/connections",
+              "mac/projects",
+              "mac/ssh",
+              "mac/encryption",
+              "mac/saved-sign-ins",
+              "mac/remote-files",
+              "mac/project-folder",
+              {
+                "group": "Cloud and proxies",
+                "pages": [
+                  "mac/cloudflare",
+                  "mac/socks",
+                  "mac/tunnel-command",
+                  "mac/google-cloud",
+                  "mac/aws"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Protect your data",
+            "pages": [
+              "mac/safe-mode",
+              "mac/data-masking"
+            ]
+          },
+          {
+            "group": "Browse and edit data",
+            "pages": [
+              "mac/browse",
+              "mac/filter",
+              "mac/search",
+              "mac/edit",
+              "mac/values",
+              "mac/tabs",
+              "mac/open-quickly",
+              "mac/data-files"
+            ]
+          },
+          {
+            "group": "Write and run SQL",
+            "pages": [
+              "mac/query",
+              "mac/autocomplete",
+              "mac/parameters",
+              "mac/results",
+              "mac/saved-queries",
+              "mac/sql-files",
+              "mac/history",
+              "mac/insights",
+              "mac/explain"
+            ]
+          },
+          {
+            "group": "Change the schema",
+            "pages": [
+              "mac/change-table",
+              "mac/drop-table",
+              "mac/views",
+              "mac/routines",
+              "mac/er-diagram",
+              "mac/join-builder"
+            ]
+          },
+          {
+            "group": "Move data",
+            "pages": [
+              "mac/export",
+              "mac/copy",
+              "mac/backup",
+              "mac/compare"
+            ]
+          },
+          {
+            "group": "Run a server",
+            "pages": [
+              "mac/dashboard",
+              "mac/table-health",
+              "mac/users",
+              "mac/live-messages",
+              "mac/debugger",
+              "mac/terminal"
+            ]
+          },
+          {
+            "group": "AI and automation",
+            "pages": [
+              "mac/ai",
+              "mac/ai-clients",
+              "mac/ai-tools",
+              "mac/command-line",
+              "mac/apple-shortcuts",
+              "mac/raycast",
+              "mac/ddev"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "mac/keyboard-shortcuts",
+              "mac/vim",
+              "mac/emacs",
+              "mac/window",
+              "mac/connection-form",
+              "mac/settings",
+              "mac/notifications",
+              "mac/themes",
+              "mac/licenses"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Windows",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "windows/install",
+              "windows/quickstart",
+              "windows/troubleshooting"
+            ]
+          },
+          {
+            "group": "Everyday work",
+            "pages": [
+              "windows/connections",
+              "windows/safe-mode",
+              "windows/browse",
+              "windows/edit"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Linux",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "linux/install",
+              "linux/quickstart",
+              "linux/troubleshooting"
+            ]
+          },
+          {
+            "group": "Everyday work",
+            "pages": [
+              "linux/connections",
+              "linux/safe-mode",
+              "linux/browse",
+              "linux/query",
+              "linux/terminal",
+              "linux/command-line"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "linux/keyboard-shortcuts",
+              "linux/files"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "iPhone and iPad",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "ios/index"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Databases",
+        "groups": [
+          {
+            "group": "Start here",
+            "pages": [
+              "databases/index",
+              "databases/drivers"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "databases/connection-urls",
+              "databases/kerberos"
+            ]
+          },
+          {
+            "group": "All databases",
+            "pages": [
+              "databases/dynamodb",
+              "databases/redshift",
+              "databases/beancount",
+              "databases/cassandra",
+              "databases/clickhouse",
+              "databases/cloudflare-d1",
+              "databases/cloudflare-r2-sql",
+              "databases/cockroachdb",
+              "databases/dameng",
+              "databases/databend",
+              "databases/duckdb",
+              "databases/elasticsearch",
+              "databases/etcd",
+              "databases/firestore",
+              "databases/bigquery",
+              "databases/bigtable",
+              "databases/spanner",
+              "databases/influxdb",
+              "databases/kafka",
+              "databases/kingbasees",
+              "databases/libsql",
+              "databases/memcached",
+              "databases/mssql",
+              "databases/mongodb",
+              "databases/mysql",
+              "databases/neo4j",
+              "databases/oceanbase",
+              "databases/oracle",
+              "databases/pglite",
+              "databases/postgresql",
+              "databases/qdrant",
+              "databases/redis",
+              "databases/sap-hana",
+              "databases/snowflake",
+              "databases/sqlite",
+              "databases/starrocks",
+              "databases/surrealdb",
+              "databases/teradata",
+              "databases/tidb",
+              "databases/trino",
+              "databases/typesense",
+              "databases/weaviate"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Developers",
+        "groups": [
+          {
+            "group": "Build on TablePro",
+            "pages": [
+              "developers/index",
+              "developers/url-scheme",
+              "developers/applescript",
+              "developers/connection-import"
+            ]
+          },
+          {
+            "group": "MCP",
+            "pages": [
+              "developers/mcp-protocol",
+              "developers/mcp-tools",
+              "developers/mcp-resources",
+              "developers/mcp-prompts",
+              "developers/mcp-subscriptions",
+              "developers/pairing",
+              "developers/tokens",
+              "developers/versioning"
+            ]
+          },
+          {
+            "group": "Publish and contribute",
+            "pages": [
+              "developers/submit",
+              "developers/listing-policy",
+              "developers/build",
+              "developers/driver-plugin",
+              "developers/test-plugin"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "socials": {
+      "x": "https://x.com/tableproapp",
+      "github": "https://github.com/TableProApp/TablePro",
+      "discord": "https://discord.gg/hCNmUUbnD4",
+      "telegram": "https://t.me/tablepro_app",
+      "facebook": "https://www.facebook.com/tableproapp"
+    }
+  },
+  "contextual": {
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude"
+    ]
   },
   "seo": {
-    "indexing": "navigable",
-    "metatags": {
-      "og:site_name": "TablePro",
-      "og:type": "website",
-      "twitter:card": "summary_large_image"
-    },
     "organization": {
       "id": "https://tablepro.app/#organization",
       "name": "TablePro",
@@ -33,14 +415,20 @@
       ]
     }
   },
-  "search": {
-    "prompt": "Search the docs"
-  },
   "errors": {
     "404": {
       "redirect": false,
       "title": "That page moved or never existed",
       "description": "Try [the docs home](/), or search with `Cmd+K`. If a link here sent you, [open an issue](https://github.com/TableProApp/TablePro/issues)."
+    }
+  },
+  "integrations": {
+    "ga4": {
+      "measurementId": "G-GQYNPKSK83"
+    },
+    "cookies": {
+      "key": "tablepro:analytics-consent",
+      "value": "granted"
     }
   },
   "redirects": [
@@ -620,433 +1008,5 @@
       "source": "/windows/projects",
       "destination": "/windows/connections"
     }
-  ],
-  "navigation": {
-    "global": {
-      "anchors": [
-        {
-          "anchor": "GitHub",
-          "href": "https://github.com/TableProApp/TablePro",
-          "icon": "github"
-        },
-        {
-          "anchor": "Download",
-          "href": "https://tablepro.app/download",
-          "icon": "download"
-        },
-        {
-          "anchor": "Discord",
-          "href": "https://discord.gg/hCNmUUbnD4",
-          "icon": "discord"
-        },
-        {
-          "anchor": "Telegram",
-          "href": "https://t.me/tablepro_app",
-          "icon": "telegram"
-        }
-      ]
-    },
-    "tabs": [
-      {
-        "tab": "Home",
-        "groups": [
-          {
-            "group": "Start here",
-            "pages": [
-              "index",
-              "database-basics",
-              "faq",
-              "changelog"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Mac",
-        "groups": [
-          {
-            "group": "Get started",
-            "pages": [
-              "mac/install",
-              "mac/quickstart",
-              "mac/switch",
-              "mac/update",
-              "mac/troubleshooting"
-            ]
-          },
-          {
-            "group": "Connect",
-            "pages": [
-              "mac/connections",
-              "mac/projects",
-              "mac/ssh",
-              "mac/cloudflare",
-              "mac/socks",
-              "mac/tunnel-command",
-              "mac/google-cloud",
-              "mac/aws",
-              "mac/encryption",
-              "mac/saved-sign-ins",
-              "mac/remote-files",
-              "mac/project-folder"
-            ]
-          },
-          {
-            "group": "Protect your data",
-            "pages": [
-              "mac/safe-mode",
-              "mac/data-masking"
-            ]
-          },
-          {
-            "group": "Browse and edit data",
-            "pages": [
-              "mac/browse",
-              "mac/filter",
-              "mac/search",
-              "mac/edit",
-              "mac/values",
-              "mac/tabs",
-              "mac/open-quickly",
-              "mac/data-files"
-            ]
-          },
-          {
-            "group": "Write and run SQL",
-            "pages": [
-              "mac/query",
-              "mac/autocomplete",
-              "mac/parameters",
-              "mac/results",
-              "mac/saved-queries",
-              "mac/sql-files",
-              "mac/history",
-              "mac/insights",
-              "mac/explain"
-            ]
-          },
-          {
-            "group": "Change the schema",
-            "pages": [
-              "mac/change-table",
-              "mac/drop-table",
-              "mac/views",
-              "mac/routines",
-              "mac/er-diagram",
-              "mac/join-builder"
-            ]
-          },
-          {
-            "group": "Move data",
-            "pages": [
-              "mac/export",
-              "mac/copy",
-              "mac/backup",
-              "mac/compare"
-            ]
-          },
-          {
-            "group": "Run a server",
-            "pages": [
-              "mac/dashboard",
-              "mac/table-health",
-              "mac/users",
-              "mac/live-messages",
-              "mac/debugger",
-              "mac/terminal"
-            ]
-          },
-          {
-            "group": "AI and automation",
-            "pages": [
-              "mac/ai",
-              "mac/ai-clients",
-              "mac/ai-tools",
-              "mac/command-line",
-              "mac/apple-shortcuts",
-              "mac/raycast",
-              "mac/ddev"
-            ]
-          },
-          {
-            "group": "Look something up",
-            "pages": [
-              "mac/keyboard-shortcuts",
-              "mac/vim",
-              "mac/emacs",
-              "mac/window",
-              "mac/connection-form",
-              "mac/settings",
-              "mac/notifications",
-              "mac/themes",
-              "mac/licenses"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Windows",
-        "groups": [
-          {
-            "group": "Get started",
-            "pages": [
-              "windows/install",
-              "windows/quickstart",
-              "windows/troubleshooting"
-            ]
-          },
-          {
-            "group": "Everyday work",
-            "pages": [
-              "windows/connections",
-              "windows/safe-mode",
-              "windows/browse",
-              "windows/edit"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Linux",
-        "groups": [
-          {
-            "group": "Get started",
-            "pages": [
-              "linux/install",
-              "linux/quickstart",
-              "linux/troubleshooting"
-            ]
-          },
-          {
-            "group": "Everyday work",
-            "pages": [
-              "linux/connections",
-              "linux/safe-mode",
-              "linux/browse",
-              "linux/query",
-              "linux/terminal",
-              "linux/command-line"
-            ]
-          },
-          {
-            "group": "Look something up",
-            "pages": [
-              "linux/keyboard-shortcuts",
-              "linux/files"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "iPhone and iPad",
-        "groups": [
-          {
-            "group": "Get started",
-            "pages": [
-              "ios/index"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Databases",
-        "groups": [
-          {
-            "group": "Start here",
-            "pages": [
-              "databases/index",
-              "databases/drivers"
-            ]
-          },
-          {
-            "group": "A to Z",
-            "pages": [
-              "databases/dynamodb",
-              "databases/redshift",
-              "databases/beancount",
-              "databases/cassandra",
-              "databases/clickhouse",
-              "databases/cloudflare-d1",
-              "databases/cloudflare-r2-sql",
-              "databases/cockroachdb",
-              "databases/dameng",
-              "databases/databend",
-              "databases/duckdb",
-              "databases/elasticsearch",
-              "databases/etcd",
-              "databases/firestore",
-              "databases/bigquery",
-              "databases/bigtable",
-              "databases/spanner",
-              "databases/influxdb",
-              "databases/kafka",
-              "databases/kingbasees",
-              "databases/libsql",
-              "databases/memcached",
-              "databases/mssql",
-              "databases/mongodb",
-              "databases/mysql",
-              "databases/neo4j",
-              "databases/oceanbase",
-              "databases/oracle",
-              "databases/pglite",
-              "databases/postgresql",
-              "databases/qdrant",
-              "databases/redis",
-              "databases/sap-hana",
-              "databases/snowflake",
-              "databases/sqlite",
-              "databases/starrocks",
-              "databases/surrealdb",
-              "databases/teradata",
-              "databases/tidb",
-              "databases/trino",
-              "databases/typesense",
-              "databases/weaviate"
-            ]
-          },
-          {
-            "group": "In depth",
-            "pages": [
-              "databases/connection-urls",
-              "databases/kerberos"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Account and teams",
-        "groups": [
-          {
-            "group": "Your account",
-            "pages": [
-              "account/plans",
-              "account/sign-in",
-              "account/sync"
-            ]
-          },
-          {
-            "group": "Share",
-            "pages": [
-              "account/share-connections",
-              "account/share-results",
-              "account/team"
-            ]
-          },
-          {
-            "group": "Privacy",
-            "pages": [
-              "account/privacy"
-            ]
-          },
-          {
-            "group": "For administrators",
-            "pages": [
-              "account/manage-computers",
-              "account/company-server"
-            ]
-          },
-          {
-            "group": "Self-hosted server",
-            "pages": [
-              "self-hosted/aws",
-              "self-hosted/docker-compose",
-              "self-hosted/image",
-              "self-hosted/index",
-              "self-hosted/operations",
-              "self-hosted/releases",
-              "self-hosted/roles",
-              "self-hosted/settings",
-              "self-hosted/sign-in",
-              "self-hosted/sync"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Developers",
-        "groups": [
-          {
-            "group": "Build on TablePro",
-            "pages": [
-              "developers/index",
-              "developers/url-scheme",
-              "developers/applescript",
-              "developers/connection-import"
-            ]
-          },
-          {
-            "group": "MCP",
-            "pages": [
-              "developers/mcp-protocol",
-              "developers/mcp-tools",
-              "developers/mcp-resources",
-              "developers/mcp-prompts",
-              "developers/mcp-subscriptions",
-              "developers/pairing",
-              "developers/tokens",
-              "developers/versioning"
-            ]
-          },
-          {
-            "group": "Publish and contribute",
-            "pages": [
-              "developers/submit",
-              "developers/listing-policy",
-              "developers/build",
-              "developers/driver-plugin",
-              "developers/test-plugin"
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  "navbar": {
-    "links": [
-      {
-        "label": "Website",
-        "href": "https://tablepro.app"
-      },
-      {
-        "type": "github",
-        "href": "https://github.com/TableProApp/TablePro"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Download",
-      "href": "https://tablepro.app/download"
-    }
-  },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "cursor",
-      "vscode"
-    ]
-  },
-  "footer": {
-    "socials": {
-      "website": "https://tablepro.app",
-      "x": "https://x.com/tableproapp",
-      "github": "https://github.com/TableProApp/TablePro",
-      "discord": "https://discord.gg/hCNmUUbnD4",
-      "telegram": "https://t.me/tablepro_app",
-      "facebook": "https://www.facebook.com/tableproapp"
-    }
-  },
-  "integrations": {
-    "ga4": {
-      "measurementId": "G-GQYNPKSK83"
-    },
-    "cookies": {
-      "key": "tablepro:analytics-consent",
-      "value": "granted"
-    }
-  }
+  ]
 }

@@ -1,5 +1,5 @@
 ---
-title: MCP Protocol
+title: Protocol
 description: "Wire contract for TablePro MCP server: protocol versions, required metadata, headers, result envelope, cache hints, and error codes"
 ---
 
@@ -249,7 +249,7 @@ data: {"jsonrpc":"2.0","id":1,"result":{}}
 
 Send `notifications/cancelled` with the `requestId` of a request that is still running:
 
-```json
+```json inline
 { "jsonrpc": "2.0", "method": "notifications/cancelled", "params": { "requestId": 7, "reason": "user aborted" } }
 ```
 

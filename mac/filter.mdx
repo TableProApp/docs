@@ -1,5 +1,5 @@
 ---
-title: Filtering
+title: Filter rows
 description: Build a WHERE clause from conditions or write one by hand, and save it for every table
 ---
 
@@ -93,7 +93,7 @@ On MySQL, MariaDB, SQL Server, SQLite, libSQL, and Cloudflare D1 the column's co
 
 **all** or **any** in the header joins every row with AND or OR. Cassandra, ScyllaDB and the Firebase Realtime Database have no OR, so their header reads **all** with no menu. There is no per-row choice and no grouping, so a mixed expression cannot be built out of rows. Write it in [SQL mode](#sql-mode) instead:
 
-```sql
+```sql inline
 (status = 'open' AND priority > 3) OR escalated
 ```
 
@@ -134,7 +134,7 @@ Rows sharing an array and set to **same element** group together, and **all** or
 
 **SQL** takes one WHERE condition. Type it after the `WHERE` in front of the field:
 
-```sql
+```sql inline
 created_at > NOW() - INTERVAL 7 DAY
 ```
 

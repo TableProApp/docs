@@ -1,5 +1,5 @@
 ---
-title: Command line
+title: Query from the command line
 description: Query, browse and export saved connections from a Linux shell
 ---
 
@@ -97,7 +97,7 @@ The [query row limit](#run-a-query) also applies to each exported table. Set `--
 
 ## Check status
 
-```bash
+```bash inline
 tablepro status --format json
 ```
 
@@ -109,7 +109,7 @@ A ready server exits 0. A stopped or unreachable app exits 1. A disabled server 
 
 The .deb and .rpm packages install bash, zsh and fish completions. Open a new shell after installing. For zsh, enable completion in `~/.zshrc` if it is not already enabled:
 
-```bash
+```bash inline
 autoload -U compinit && compinit
 ```
 

@@ -37,7 +37,7 @@ Those databases are also often locked by the app that owns them. Quit it first.
 
 ## Connection URL
 
-```text
+```text inline
 sqlite:///path/to/database.db
 ```
 
@@ -100,7 +100,7 @@ An extension runs inside TablePro with full access to your Mac. A list that arri
 
 macOS refuses a library that still carries the quarantine flag a browser sets, and the connect fails with `library load disallowed by system policy`. If you trust the file, clear the flag:
 
-```bash
+```bash inline
 xattr -d com.apple.quarantine ~/Downloads/vec0.dylib
 ```
 

@@ -1,5 +1,5 @@
 ---
-title: Managing Connections
+title: Create and organize connections
 description: Create, organize, and switch database connections
 ---
 
@@ -55,7 +55,7 @@ Special characters in passwords (`@`, `#`, `%`) need percent-encoding. `p@ssword
 
 ### Open a URL without saving anything
 
-```bash
+```bash inline
 open "postgresql://user:pass@host:5432/dbname"
 ```
 
@@ -70,9 +70,9 @@ A confirmation alert names the target first. Matching a saved connection on type
   <img className="hidden dark:block" src="/images/connection-customization-dark.png" alt="Appearance section of the General pane with Color set to Red, an Icon well, Group set to Production and a production tag" />
 </Frame>
 
-<Tip>
+<Check>
 Red for production, green for development. On production, choose **Read-Only** on the **Safety** tab to block accidental writes. See [Safe Mode](/mac/safe-mode).
-</Tip>
+</Check>
 
 | | How it works |
 |---|---|

@@ -1,5 +1,5 @@
 ---
-title: SOCKS Proxy
+title: SOCKS proxy
 description: Route a database connection through a SOCKS5 proxy, with remote DNS (socks5h) so the proxy resolves the database hostname
 ---
 
@@ -59,9 +59,9 @@ It is offered for the drivers that support SSH tunneling; the [transport matrix]
 | **Username** | Only for a proxy that requires username and password authentication. | - |
 | **Password** | Stored in the macOS Keychain. Blank connects without authentication. | - |
 
-<Tip>
+<Check>
 An SSH dynamic port forward is a SOCKS5 proxy. Run `ssh -D 1080 user@bastion`, then set the host to `127.0.0.1` and the port to `1080`.
-</Tip>
+</Check>
 
 [SSL/TLS](/mac/encryption) still applies, with one unavoidable adjustment: the driver dials a loopback port that no server certificate names, so **Verify CA** and **Verify Identity** fall back to **Required** and certificate paths are dropped.
 

@@ -46,7 +46,7 @@ If the account enforces MFA, put a current code in **MFA Passcode (TOTP)**; it e
 
 Point **Private Key File** at an RSA private key in PKCS#8 (`.p8`) format, and add **Private Key Passphrase** for an encrypted key. Register the matching public key on the user first:
 
-```sql
+```sql inline
 ALTER USER jane_doe SET RSA_PUBLIC_KEY='MIIBIjANBgkq…';
 ```
 

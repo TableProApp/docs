@@ -1,5 +1,5 @@
 ---
-title: Terminal
+title: Query from the command line
 description: Install and use the macOS tablepro command for queries, schema browsing and exports
 ---
 
@@ -15,7 +15,7 @@ For Linux, see [Command line](/linux/command-line).
 
 With the app in `/Applications`, run this line in Terminal:
 
-```bash
+```bash inline
 sudo mkdir -p '/usr/local/bin' && sudo rm -f '/usr/local/bin/tablepro' && sudo ln -s '/Applications/TablePro.app/Contents/SharedSupport/bin/tablepro' '/usr/local/bin/tablepro'
 ```
 
@@ -30,7 +30,7 @@ A copy on a read-only volume, including a mounted disk image or an App Transloca
 
 App updates also update the command. If you move the app, recreate the link. To remove the link:
 
-```bash
+```bash inline
 sudo rm /usr/local/bin/tablepro
 ```
 
