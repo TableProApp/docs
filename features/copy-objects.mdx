@@ -356,7 +356,8 @@ Identity and auto-increment values are written as they are. SQL Server and Damen
 `SET IDENTITY_INSERT`, which the copy turns on for one table at a time and off again, and a PostgreSQL
 column declared `GENERATED ALWAYS AS IDENTITY` takes them with `OVERRIDING SYSTEM VALUE`. A table the
 copy creates keeps each identity's kind, `ALWAYS` or `BY DEFAULT`, on PostgreSQL 10 and later and on
-Oracle; before PostgreSQL 10, or on a column whose type is not an integer, PostgreSQL gets a `SERIAL`.
+Oracle; before PostgreSQL 10, or on a column whose type is not an integer, PostgreSQL gets a `SERIAL`,
+or a `BIGSERIAL` for a `bigint` or numeric key.
 Where the target has no form for an explicit value, an `ALWAYS` column is created `BY DEFAULT` so the
 rows go in, and Oracle sets it back to `ALWAYS` after them. Into a table that already exists, Oracle,
 SAP HANA and Teradata refuse the value of an `ALWAYS` column, and the sheet warns before you run it.
