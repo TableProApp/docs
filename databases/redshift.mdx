@@ -31,11 +31,6 @@ IAM only works on the Mac.
 
 Open the **Structure** tab. The distribution key and sort keys are under **Indexes**. The distribution style is in the **DDL**.
 
-<Frame caption="Size and statistics of a table">
-  <img className="block dark:hidden" src="/images/redshift-table-info-sortkeys.png" alt="Information about a Redshift table" />
-  <img className="hidden dark:block" src="/images/redshift-table-info-sortkeys-dark.png" alt="Information about a Redshift table" />
-</Frame>
-
 You can't change a table there. Use `ALTER TABLE`.
 
 ## External schemas
@@ -46,6 +41,7 @@ Data in S3 and other databases shows up in the sidebar as **External**. You can 
 
 - Redshift doesn't check primary and foreign keys, so there can be duplicates.
 - Run `VACUUM` and `ANALYZE` in a query. There's no menu for them.
+- Extra options for the connection go into **Connection Options** on the **Advanced** tab.
 - [Back up and restore](/mac/backup) works with `pg_dump`.
 
 ## If you can't connect

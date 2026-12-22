@@ -55,7 +55,7 @@ If you see **Couldn't Save the Revocation** or **Couldn't Save the Deletion**, t
 
 `tablepro-mcp`, which most apps use, gets a token called `__stdio_bridge__` from TablePro. It has **Read & Write**, changes every 45 minutes, and isn't in your list. It's gone when the server stops.
 
-If you want an app to have less, or more, give it its own token and connect it [over HTTP](/mac/ai-clients#connect-an-app-that-isnt-in-the-list).
+If you want an app to have less, or more, give it its own token and connect it [over HTTP](/mac/ai-clients#connect-another-app).
 
 ## Limits
 
@@ -85,4 +85,4 @@ A token is `tp_` and 32 random bytes in base64url. TablePro only keeps a salted 
 | Connection | The connection it was about |
 | Outcome | `success`, `denied`, `error` or `rateLimited` |
 
-Tools of [other servers](/mac/ai-mcp-servers) that the assistant uses are there as `mcp.outbound.<tool>`. Queries aren't stored, only their SHA-256, as `sqlDigest`. Each entry has a hash of the one before, so you'd notice if something was removed.
+Tools of [other servers](/mac/ai-tools) that the assistant uses are there as `mcp.outbound.<tool>`. Queries aren't stored, only their SHA-256, as `sqlDigest`. Each entry has a hash of the one before, so you'd notice if something was removed.

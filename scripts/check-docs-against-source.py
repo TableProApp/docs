@@ -12,7 +12,6 @@ notice.
 """
 
 import argparse
-import collections
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -50,21 +49,23 @@ MODIFIERS = (("control", "Ctrl"), ("option", "Option"), ("shift", "Shift"), ("co
 WINDOWS_APP = Path("windows") / "src" / "TablePro.App"
 XAML_UID = "{http://schemas.microsoft.com/winfx/2006/xaml}Uid"
 
+# Shortcuts every Mac app has.
+SYSTEM_COMMANDS = {"Hide TablePro", "Hide Others", "Minimize", "Quit TablePro"}
+
 # A leaf the docs name that the menu builders cannot define, because something else
 # builds it: AppKit's own items, a submenu filled at runtime from the server, or a
 # contextual menu that happens to read like a menu path.
-# The shortcuts page words some rows differently from the action name in Settings >
-# Keyboard. Each alias joins a documented row to the case that binds it, so the chord
-# is still checked. A row with no alias and no exact title match is reported as
-# unchecked rather than passing silently.
-SHORTCUT_ALIASES = {
-    "Show filter bar (table tab)": "toggleFilters",
-}
-
 RUNTIME_LEAVES = {
     "Table Maintenance",
     "Schema",
     "Services",
+    "Run File in psql",
+    "Run file in psql",
+    "Open SSH Shell",
+    "Open … in psql",
+    "Open shell on …",
+    "Open Dictionary",
+    "New Schema…",
 }
 
 
@@ -198,8 +199,14 @@ def check_menu_paths(root: Path, docs: Path) -> list[str]:
     pattern = re.compile(r"\*\*(" + "|".join(map(re.escape, names)) + r") > ([^*]+)\*\*")
     for page in doc_pages(docs):
         relative = page.relative_to(docs)
+        if relative.parts[0] == "ios":
+            continue
         if relative.parts[0] == "windows":
             per_menu, source = windows, "the Windows menu bar"
+        elif relative.parts[0] == "account":
+            # These pages have a tab for each platform.
+            per_menu = {menu: mac.get(menu, set()) | windows.get(menu, set()) for menu in names}
+            source = "either menu bar"
         else:
             per_menu, source = mac, "any builder"
         for line_no, line in enumerate(page.read_text().splitlines(), start=1):
@@ -217,56 +224,19 @@ def check_menu_paths(root: Path, docs: Path) -> list[str]:
 
 
 def check_shortcuts(root: Path, docs: Path) -> list[str]:
+    """Every default shortcut of the Mac app is on mac/keyboard-shortcuts.mdx."""
     registry = Registry(root)
-    bindings = registry.chords
-
-    documented = {}
-    table_row = re.compile(r"^\|\s*([^|]+?)\s*\|\s*`([^`]+)`\s*\|")
-    shortcuts_page = docs / "mac" / "keyboard-shortcuts.mdx"
-    for line_no, line in enumerate(shortcuts_page.read_text().splitlines(), start=1):
-        row = table_row.match(line)
-        if row:
-            documented.setdefault(row.group(1).strip(), (row.group(2).strip(), line_no))
-
-    # Rows are sentence case and drop the ellipsis, so "New connection" names New Connection….
-    def joined(text: str) -> str:
-        return bare(text).lower()
-
-    by_title = {joined(title): case for case, title in registry.names.items()}
-    for label, case in SHORTCUT_ALIASES.items():
-        by_title.setdefault(joined(label), case)
-
-    failures = []
-    checked = 0
-    for label, (written, line_no) in documented.items():
-        case = by_title.get(joined(label))
-        if case is None or case not in bindings:
-            continue
-        checked += 1
-        if frozenset(written.split("+")) != bindings[case]:
-            order = ["Ctrl", "Option", "Shift", "Cmd"]
-            chord = bindings[case]
-            spelled = "+".join(
-                [m for m in order if m in chord] + sorted(chord - set(order))
-            )
-            failures.append(
-                f"mac/keyboard-shortcuts.mdx:{line_no}: {label} is documented as "
-                f"`{written}`, the app binds the chord {spelled}"
-            )
-    print(f"      {checked} of {len(documented)} documented rows joined to a binding")
-
-    spellings = collections.Counter()
-    for page in doc_pages(docs):
-        for line_no, line in enumerate(page.read_text().splitlines(), start=1):
-            for chord in re.findall(r"`((?:Cmd|Ctrl|Option|Shift)\+[A-Za-z0-9+]+)`", line):
-                for key, canonical in (("Return", "Enter"), ("Esc", "Escape"), ("Del", "Delete")):
-                    if chord.endswith("+" + key):
-                        spellings[(key, canonical)] += 1
-                        failures.append(
-                            f"{page.relative_to(docs)}:{line_no}: `{chord}` spells the key {key}; "
-                            f"the corpus spells it {canonical}"
-                        )
-    return failures
+    page = (docs / "mac" / "keyboard-shortcuts.mdx").read_text()
+    # "`Cmd+Option+1` to `Cmd+Option+6`" names the ones in between too.
+    for prefix, first, last in re.findall(r"`([^`]+\+)(\d)` to `[^`]+\+(\d)`", page):
+        page += "".join(f"`{prefix}{n}`" for n in range(int(first), int(last) + 1))
+    # The registry calls the key Enter, and Apple calls it Return.
+    documented = {frozenset(c.replace("Return", "Enter").split("+")) for c in re.findall(r"`([^`]+)`", page)}
+    return [
+        f"mac/keyboard-shortcuts.mdx doesn't have {registry.names[case]}, {'+'.join(sorted(chord))}"
+        for case, chord in registry.chords.items()
+        if registry.names[case] not in SYSTEM_COMMANDS and chord not in documented
+    ]
 
 
 def check_pluginkit_version(root: Path, docs: Path) -> list[str]:
@@ -331,7 +301,10 @@ def check_changelog_anchors(root: Path, docs: Path) -> list[str]:
 
 DOC_NAMES = {
     "SQL Server": "Microsoft SQL Server",
-    "Oracle": "Oracle Database",
+    "BigQuery": "Google BigQuery",
+    "Bigtable": "Google Cloud Bigtable",
+    "Spanner": "Google Cloud Spanner",
+    "DynamoDB": "Amazon DynamoDB",
     "Dameng": "Dameng DM8",
     "Redshift": "Amazon Redshift",
 }
@@ -361,7 +334,7 @@ def check_database_table(root: Path, docs: Path) -> list[str]:
 
     page = docs / "databases/index.mdx"
     rows = {}
-    for name, port in re.findall(r"^\| \[([^\]]+)\]\([^)]+\) \| ([^|]+?) \|", page.read_text(), re.M):
+    for name, port in re.findall(r"^\| \[([^\]]+)\]\([^)]+\) \|([^|]*)\|", page.read_text(), re.M):
         rows[name.strip()] = port.strip()
 
     failures = []

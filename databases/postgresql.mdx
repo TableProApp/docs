@@ -49,9 +49,11 @@ If your server only accepts socket connections, set **Address** to **Unix Socket
 
 ## Other ways to sign in
 
-If you keep your passwords in `~/.pgpass`, turn on **Use ~/.pgpass** and you won't have to type one here.
+If you keep your passwords in `~/.pgpass`, turn on **Use ~/.pgpass** and you won't have to type one here. Nobody else may be able to read the file, so run `chmod 0600 ~/.pgpass` once.
 
-TablePro can also sign you in with [AWS IAM](/mac/aws), [Google Cloud IAM](/mac/google-cloud) or [Kerberos](/databases/kerberos). Pick one from **Method** under **Authentication**.
+TablePro can also sign you in with [AWS IAM](/mac/aws), [Google Cloud IAM](/mac/google-cloud) or [Kerberos](/databases/kerberos). Pick one from **Method** under **Authentication**. With Kerberos, you can also have it encrypt the connection, under **GSS Encryption**.
+
+If your provider asks for an extra option, such as `--cluster=my-cluster`, enter it under **Connection Options** on the **Advanced** tab.
 
 ## If you can't connect
 

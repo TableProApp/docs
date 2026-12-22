@@ -24,6 +24,8 @@ Or paste a connection string. The `jdbc:oracle:thin:@…` form doesn't work.
 oracle://user:password@db.example.com:1521/XEPDB1
 ```
 
+Leave **Schema** empty. It doesn't choose a schema, and only counts as the service name if you haven't entered one.
+
 Not sure about the service name? Run `lsnrctl services` on the server. In Oracle XE it's `XEPDB1`. If you connect to `XE` instead, you won't find your tables.
 
 Each user has a schema with the same name. To look at another one, press `Cmd+K`.

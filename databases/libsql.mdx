@@ -40,6 +40,7 @@ Most of it works as with [SQLite](/databases/sqlite). On a server:
 
 - **There are no transactions.** Each statement is final right away, and `BEGIN` fails.
 - **Some changes to a table need a script.** TablePro writes it, and you run it yourself. Read it first, because the table is deleted and created again.
+- **Rename a column with SQL.** Use `ALTER TABLE t RENAME COLUMN a TO b`. The **Structure** view can't do it.
 - **One connection is one database.** Add another connection for the next one.
 - **You can't import a file.** Use the Turso CLI.
 

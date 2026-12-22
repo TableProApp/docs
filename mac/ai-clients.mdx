@@ -23,7 +23,7 @@ The first time an app wants to use a connection, TablePro asks you. If you click
 
 This works with Claude Desktop, Claude Code, ChatGPT, Codex CLI, Cursor, Visual Studio Code, Devin Desktop, Zed, Gemini CLI, GitHub Copilot CLI, opencode, Cline, Goose, LM Studio, Kiro, Warp, Junie, JetBrains AI Assistant and Raycast. ChatGPT Classic can't use it, because it only reaches servers on the internet.
 
-## Connect an app that isn't in the list
+## Connect another app
 
 If the app can start a program for its MCP servers, add this to its settings:
 
@@ -61,6 +61,11 @@ If a [project](/mac/projects) is open, apps only see the connections in it.
 ### How often you're asked
 
 Under **Approval** in **Settings > AI**:
+
+<Frame caption="The settings for other apps">
+  <img className="block dark:hidden" src="/images/mcp-settings.png" alt="The MCP Server and Access sections of the AI settings" />
+  <img className="hidden dark:block" src="/images/mcp-settings-dark.png" alt="The MCP Server and Access sections of the AI settings" />
+</Frame>
 
 - **Ask Every Time** asks for every request.
 - **Ask Once for Each Connection** remembers your answer for each app. To take one back, click **Approved connections** and then **Forget**.

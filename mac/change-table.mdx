@@ -87,6 +87,11 @@ SQLite can't add a foreign key to an existing table, so TablePro builds the tabl
 
 A check is a rule that every row has to follow, such as `Total >= 0`. Under **Checks**, click **+** and write the rule. The database looks at every existing row, and refuses the rule if one breaks it.
 
+<Frame caption="Two rules for a table of products">
+  <img className="block dark:hidden" src="/images/structure-constraints.png" alt="The Checks tab with two rules for the price and stock of a product" />
+  <img className="hidden dark:block" src="/images/structure-constraints-dark.png" alt="The Checks tab with two rules for the price and stock of a product" />
+</Frame>
+
 If you don't see **Checks**, your server is probably too old. MySQL has them from 8.0.16 and MariaDB from 10.2.1. SQLite needs 3.53 before you can change them.
 
 ## Triggers

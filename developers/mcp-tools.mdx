@@ -13,7 +13,7 @@ Use the tool that's made for the job before you write SQL. It quotes names corre
 | [Writing data](#writing-data) | `insert_rows` `confirm_destructive_operation` `transaction_control` |
 | [Databases and objects](#databases-and-objects) | `describe_create_database_options` `create_database` `drop_database_object` `list_maintenance_operations` `run_maintenance` |
 | [Server administration](#server-administration) | `get_server_dashboard` `get_table_health` `stop_server_session` `list_principals` `list_grants` `list_session_contexts` |
-| [The user's workspace](#the-users-workspace) | `list_favorite_tables` `list_recent_tables` `list_recent_tabs` `focus_query_tab` `open_connection_window` `open_table_tab` `search_query_history` |
+| [The app](#the-app) | `list_favorite_tables` `list_recent_tables` `list_recent_tabs` `focus_query_tab` `open_connection_window` `open_table_tab` `search_query_history` |
 
 ## Good to know
 
@@ -125,7 +125,7 @@ Without `schema`, it looks for tables everywhere, but for columns only in the cu
 | `browse_table` | `connection_id`, `table` (`columns`, `filters`, `logic`, `sort`, `limit`, `offset`, `timeout_seconds`, `database`, `schema`) | A result set |
 | `count_rows` | `connection_id`, `table` (`exact`, `filters`, `logic`, `database`, `schema`) | `table`, `row_count`, `is_approximate`, `filter_count` |
 | `execute_query` | `connection_id`, `query` (`max_rows`, `timeout_seconds`, `database`, `schema`, `read_only`) | A result set, plus `result_sets[]` when a SQL Server script returns more than one |
-| `explain_query` | `connection_id`, `query` (`analyze`, `variant`, `timeout_seconds`, `database`, `schema`) | `statement` as actually sent, `execution_time_ms`, `columns[]`, `rows[][]`, and where available `plan_text`, `plan` and `available_variants[]` (`id`, `label`, `sql_prefix`, `runs_statement`), plus `is_truncated` and `notes` when the [size limit](#answer-size) applied. On Oracle and SQL Server the driver builds the plan from several statements, so `statement` is the query alone and `sql_prefix` is empty |
+| `explain_query` | `connection_id`, `query` (`analyze`, `variant`, `timeout_seconds`, `database`, `schema`) | `statement` as actually sent, `execution_time_ms`, `columns[]`, `rows[][]`, and where available `plan_text`, `plan` and `available_variants[]` (`id`, `label`, `sql_prefix`, `runs_statement`), plus `is_truncated` and `notes` when the [size limit](#large-answers) applied. On Oracle and SQL Server the driver builds the plan from several statements, so `statement` is the query alone and `sql_prefix` is empty |
 | `export_data` | `connection_id`, `format` (`query` **or** `tables`, `sql_table`, `output_path`, `max_rows`, `database`, `schema`) | `format`, `rows_exported`, `is_truncated`, `path` when a file was written, `exports[]` (`label`, `row_count`, `is_truncated`, `data`), `notes` when the size limit left rows out, and `warnings` when values hold SQL Server text the server sent unreadable |
 | `quote_identifiers` | `connection_id` and at least one of `identifiers`, `literals` (`database`, `schema`) | `identifiers[]` as `{ input, quoted }` and `literals[]` as `{ input, escaped }`, in the order supplied |
 
@@ -149,7 +149,7 @@ One statement of up to 100 KB. With `read_only: true`, it's refused if it could 
 
 - On PostgreSQL and CockroachDB, it runs in a savepoint, so an error doesn't ruin the transaction. On Redshift, DuckDB and Teradata, that isn't possible, and it's refused.
 - You can't start another one.
-- With [Manual Commit](/mac/query#manual-commit), your change waits until the person commits it. `status_message` says so. You can't use `BEGIN`, `COMMIT`, `ROLLBACK` or procedures then.
+- With [Manual Commit](/mac/transactions#always-decide-yourself), your change waits until the person commits it. `status_message` says so. You can't use `BEGIN`, `COMMIT`, `ROLLBACK` or procedures then.
 
 ### `explain_query`
 
@@ -210,7 +210,7 @@ If a database can't do something, you get `is_supported: false`, an empty list o
 - **`stop_server_session`** takes `cancel`, which stops the query, or `kill`, which ends the session. MongoDB only has `cancel`. SQL Server, ClickHouse and older versions of MySQL and Oracle only have `kill`. The person always has to approve it.
 - **`list_session_contexts`** is for things like the warehouse and role in Snowflake.
 
-## The user's workspace
+## The app
 
 | Tool | Arguments | Returns |
 |------|-----------|---------|

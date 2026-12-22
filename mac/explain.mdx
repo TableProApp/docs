@@ -26,7 +26,7 @@ Each step has a sign for its share of the work:
 Click the worst one and read its details on the right. These are common causes:
 
 - **It reads a whole table to find a few rows.** You'll see something like `Seq Scan` or `Table Scan`. An [index](/mac/change-table#indexes) on the column in your `WHERE` or `JOIN` usually fixes that. SQL Server tells you which one, under **Missing Indexes**.
-- **It expected 10 rows and got 100,000.** The database's statistics are out of date. Run [`ANALYZE`](/mac/table-health#run-maintenance) on the table.
+- **It expected 10 rows and got 100,000.** The database's statistics are out of date. Run [`ANALYZE`](/mac/table-health#run-maintenance-on-a-table) on the table.
 - **It sorts a lot of rows.** An index in the right order can save it the work.
 
 **Tree** shows the same steps as a list, with a bar for the metric you choose. **Raw** shows the text from the database.
