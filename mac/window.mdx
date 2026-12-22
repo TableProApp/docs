@@ -1,243 +1,89 @@
 ---
-title: The connection window
-description: The toolbar and its activity area, the sidebar's navigators, filters, folders and temporary tables, and the trailing pane
+title: Find your way around
+description: What's in a window, and how to keep a long list of tables short
 ---
 
-The toolbar carries the commands for the tab you are on. Everything else is in the menu bar.
+A window has the tables on the left, your tabs in the middle and the details on the right. You can hide the left side with `Cmd+0` and the right side with `Cmd+Option+I`.
 
 ## The toolbar
 
-Laid out by pane: the sidebar toggle and Back and Forward over the sidebar, the activity area in the centre, the tab's own commands after it, and the trailing pane's toggle at the end.
+In the middle, you see which database you're in, whether it's connected, and its [Safe Mode](/mac/safe-mode). Click any of them to change it. If the connection is lost, click there to connect again.
 
-The controls are symbols. Hover one for a tag that says what a click does now and its shortcut, such as **Show the filter bar** followed by `Cmd+Shift+F`, which reads **Hide the filter bar** while the bar is open. The **View** segments and the sidebar's navigator bar work the same way: **Show the rows as JSON**, **Show tables and views**.
-
-| Control | What it does |
-|---|---|
-| Sidebar | Shows and hides the sidebar (`Cmd+0`) |
-| Navigation | Back and Forward, as one pair (`Ctrl+Cmd+[` and `Ctrl+Cmd+]`) |
-| Activity | The database, the schema, the connection's status and the Safe Mode level. See [The activity area](#the-activity-area) |
-| New Tab | Opens a query tab (`Cmd+T`). It stays with any number of tabs, since the [tab strip](/mac/tabs) and its **+** show only from the second tab |
-| Filter | Shows and hides a table tab's [filter bar](/mac/filter) (`Cmd+Shift+F`). Its icon fills while a filter applies |
-| Add Row | Adds a row at the end of a table tab's grid (`Cmd+Shift+N`). See [Adding and deleting rows](/mac/edit#adding-and-deleting-rows) |
-| View | Switches the tab's result between the views it offers, such as Data, Structure, JSON and Chart (`Cmd+Option+1` through `Cmd+Option+6`) |
-| Save Changes | Commits the tab's staged changes (`Cmd+S`) |
-| Stop | Stops the running query (`Cmd+.`) |
-| Run | Runs the query (`Cmd+Enter`) |
-| Inspector | Opens and closes the [trailing pane](#the-trailing-pane) (`Cmd+Option+I`) |
-
-**View** dims its segments until the tab has a result: Data, Structure, JSON and Chart on a table tab, Data, JSON and Chart on a query tab. Map joins when the result holds a spatial column, and Output when the server sent output with it. **View > View As** is the same choice from the menu bar.
-
-**Run** is the prominent control on a query tab. Once a change is staged, the commit control is the prominent one, and **Save Changes** counts what it will save, as in **Save 3 Changes**. Unsaved text in a query file leaves Run in front. The commit control follows the tab: **Create Table** on a new table's tab, where it stays prominent, **Apply Changes** on [Users & Roles](/mac/users), **Save Changes** everywhere else.
-
-With the [Routine Debugger](/mac/debugger) on, **Continue** and **Stop** sit before **View**.
-
-### What each context leaves out
-
-A control the tab cannot use leaves the toolbar rather than standing there dimmed.
-
-| Where you are | Not there |
-|---|---|
-| Any tab but a query tab | Run and Stop |
-| Any tab but a table tab | Filter |
-| Any tab but a table tab that takes new rows | Add Row |
-| Any tab but a table or query tab | View |
-| Any tab but a debug tab | The debugger's controls |
-| Nothing staged | The commit control, except on a new table's tab |
-| Server Dashboard, Query Insights, Table Health, Live Messages, a debug tab, a history tab, a DDL tab you are only reading | The commit control, even with a change staged. None of them stages an edit of its own |
-
-A table tab takes no new rows when it shows a view the server won't insert through, a temporary table, a [masked column](/mac/data-masking#editing-and-reveal), or a connection at **Read-Only** [Safe Mode](/mac/safe-mode).
-
-That needs macOS 15. On macOS 13 and 14 the same controls stand in every context and dim where they cannot act.
-
-The shape changes on a tab switch, a mode switch and a connection switch, and when the first change is staged or the last one leaves. A running query or a dropped connection dims a control; it never moves one. So does a table still loading or saving, or the Structure, JSON or Chart view, for **Add Row**.
-
-Finish or close the current dialog before opening another in the same window. Commands such as **Restore Previous Values** and **Export Tables** stay dimmed in the menu bar and the toolbar while a dialog is attached.
-
-### The activity area
-
-The centre of the toolbar names what the window is browsing and the state of its connection: **Connected** while it is up, on every engine.
-
-| Part | Shows |
-|---|---|
-| Database | The database this window is browsing, or the one a query tab in front runs in. Click for the list with the current one checked, and **Other…** for the full [switcher](/mac/connections#switch-connections-and-databases) (`Cmd+K`) |
-| Schema | The schema in use, after a chevron, on an engine that switches schemas. Click for the list, and **Other…** for the schema switcher |
-| Status | **Connected** while the connection is up. **Connecting**, **Reconnecting (2 of 10)** with the attempt, or **Switching to** and the database on an engine that reconnects to change database, each with a spinner. A query that runs past half a second shows a spinner in place of **Connected**; the seconds so far are in the status bar and in the spinner's tooltip. **Connection lost**, **Couldn't connect** and **Not Connected** are a button that runs **Database > Reconnect** or **Connect**; hover it for the error |
-| Safe Mode | The current [Safe Mode](/mac/safe-mode) level's icon, with the connection's [Environment](/mac/connection-form#general) beside it when one is set. Click it to change the level |
-
-Each part's tooltip uses the engine's own word, such as **Switch Catalog** on [Trino](/databases/trino) and **Switch Keyspace** on [Cassandra](/databases/cassandra). The database part is not there on [SQLite](/databases/sqlite) and [DuckDB](/databases/duckdb), where the file is the database, or on an engine that cannot switch databases. On [Oracle](/databases/oracle) the schema part does the switching. The parts dim while the connection is connecting or down.
-
-With a query tab in front, the database and schema parts name that tab's own, where its SQL runs, and a pick moves the tab; the window follows the tab's database. On [SQL Server](/databases/mssql) a schema switch leaves unqualified names in the user's default schema, so there the schema part stays the window's and a schema pick moves the window. Any other tab in front moves the window.
-
-A move asks before discarding the tab's unsaved changes. The tab then reruns when it was showing rows, asking first when the statement writes. After a database pick on an engine whose schema decides how unqualified names resolve, such as [PostgreSQL](/databases/postgresql), it waits for you to run it instead. While the tab runs, a part that would move it is dimmed, with the tooltip **Stop the query in this tab to switch Database** in the engine's own word, and so are the matching items in the **Database** menu.
-
-The window's title names the tab in front, and its subtitle names the connection. Where the activity area has no database part, on SQLite, DuckDB and engines that cannot switch databases, the subtitle names the database too. It does the same while the toolbar is hidden or the activity area is out of it. With no tab open, the title names the connection. **Database > Switch Connection…** (`Ctrl+Cmd+C`) opens the [connection switcher](/mac/connections#switch-connections-and-databases).
-
-## Add a control back
-
-The toolbar is still yours to arrange. Choose **View > Customize Toolbar…**, or right-click the toolbar, and drag in any of these.
-
-| Tile | Runs |
-|---|---|
-| **Refresh** | Reloads what the tab is showing (`Cmd+R`) |
-| **Open Quickly** | The object and query search (`Cmd+Shift+O`) |
-| **Restore Previous Values** | The [rewind](/mac/edit#restoring-a-save) of the last save |
-| **Preview** | The SQL behind the staged changes (`Cmd+Shift+P`) |
-| **Results** | The query editor's results pane (`Cmd+Option+R`) |
-| **Export** | Export Tables (`Cmd+Shift+E`) |
-| **Import** | The import format list (`Cmd+Shift+I`) |
-
-With the Routine Debugger on, the palette adds **Step Over**, **Step Into** and **Step Out**.
-
-A toolbar you arranged before **New Tab** and **Add Row** joined the defaults gains them in their default places. Drag either out to remove it.
-
-A control you add yourself stays put. It stands in every context and dims when it has nothing to do, rather than leaving the way the default controls do. Your arrangement, and the **Show** setting in the same sheet, survive a relaunch.
-
-<Note>
-The palette offers a tile for a default control the tab you are on has hidden. Drag **Run** in while a table tab is in front and nothing appears until you switch to a query tab.
-</Note>
-
-## The sidebar's navigators
-
-The bar at the top of the sidebar switches between four navigators.
-
-| Navigator | Holds | Shortcut |
-|---|---|---|
-| **Tables and Views** | The database's tables, views and other objects, with starred tables under **Favorites** | `Ctrl+Cmd+1` |
-| **Queries** | Saved queries, linked folders of `.sql` files and the Team Library. See [Favorites](/mac/saved-queries) | `Ctrl+Cmd+2` |
-| **History** | The [query history](/mac/history) | `Ctrl+Cmd+3` |
-| **Search** | A value looked for across every table. See [Search database](/mac/search) | `Ctrl+Cmd+4` |
-
-**View > Navigators** holds the same four, and each reveals a collapsed sidebar on the way.
-
-Tables and Views and Queries share the bar at the foot of the sidebar: **+** for **Add** and the filter field, which reads **Filter Tables** or **Filter Queries**. It narrows the list by name, not the rows of a table: filter rows with the toolbar's [Filter](/mac/filter). On Tables and Views it adds the clock for **Show Only Recent Tables**, which narrows the list to the tables you opened lately, and **View Options**. History and Search carry their own field at the top.
-
-**View Options** shows or hides comments, system objects, partitions and row counts in the object list. On a server with a database tree it adds **Show All Databases**, or **Show All Schemas** on an engine that lists schemas with no database above them, which lists every database beside the one you browse, or every schema beside the browsed one. **View > Show All Databases** is the same switch, and **Show all databases** in [General settings](/mac/settings#sidebar) sets it for a connection you have not changed it on.
-
-## Filtering the sidebar
-
-The filter field matches any part of a name or a comment, so `sheet` finds `timesheet`, and `customer` finds `cust_mst` when its comment reads Customer master. Name matches come first, comment matches after them. Recent tables match by name only. How far the filter reaches depends on **Show All Databases**:
-
-| Show All Databases | Searches |
-|---|---|
-| Off | The browsed schema, then every other schema holding a match, listed after it and opened to show the matches |
-| On | Every schema of every database whose schemas the tree has shown, expanded or not |
-
-Neither reaches a schema the [schema filter](#filtering-schemas) hides.
-
-A schema you have not opened is searched from one listing of the whole database, so only its tables and views match. Open the schema to search its procedures, functions, triggers and types too. Until that listing arrives, those schemas stay in the tree, collapsed. Oracle, Snowflake, BigQuery and the other engines whose sidebar lists schemas with no database above them show that tree while **Show All Schemas** is on, as it starts, and the filter checks the tables of every schema in it.
-
-A refresh, or a change made from TablePro, reads again only the schemas the tree has open. A closed schema is read the next time you open it.
-
-<Frame caption="The object list filtered by timesheet">
-  <img className="block dark:hidden" src="/images/sidebar-filter-other-schemas.png" alt="Sidebar filtered by timesheet: the public table and its sequence at the top, then attendance and payroll opened to their timesheet table and sequence" />
-  <img className="hidden dark:block" src="/images/sidebar-filter-other-schemas-dark.png" alt="Sidebar filtered by timesheet: the public table and its sequence at the top, then attendance and payroll opened to their timesheet table and sequence" />
+<Frame caption="Click the database to switch to another one">
+  <img className="block dark:hidden" src="/images/database-switcher-toolbar.png" alt="The list of databases, opened from the toolbar" />
+  <img className="hidden dark:block" src="/images/database-switcher-toolbar-dark.png" alt="The list of databases, opened from the toolbar" />
 </Frame>
 
-Type a dot to filter by schema. `attendance.time` keeps the objects in `attendance` whose names contain `time`, `attendance.` shows everything in `attendance`, and `shop.attendance.time` names the database too. A table whose own name holds a dot, such as `audit.events`, still matches when you type that name. [Open Quickly](/mac/open-quickly#other-schemas) takes the same form with fuzzy matching.
+If a query tab is open, you see the database this query runs in. Switching only moves that tab.
 
-## Filtering schemas
+The buttons next to it depend on what's open. A table has **Filter** and **Add Row**, a query has **Run** and **Stop**, and **Save Changes** appears when there's something to save. Point at a button to see what it does. On macOS 13 and 14, buttons you can't use are dimmed instead of hidden.
 
-Choose **View > Filter Schemas**, or right-click the empty area below the sidebar's last row, and clear the checkbox of each schema you do not need. A checked schema is shown, so the list starts with every box checked, and **Select All** at the top shows every schema again. The last checked schema stays checked, so the filter never hides them all. The filter applies to the database you are browsing, so switch database to filter another. On an engine without schemas, such as MySQL, the command is dimmed.
+To add more, such as **Refresh** or **Export**, choose **View > Customize Toolbar…** and drag them in.
 
-<Frame caption="Checked schemas and the active one stay in the sidebar">
-  <img className="block dark:hidden" src="/images/sidebar-schema-filter.png" alt="Schema popover at the foot of the sidebar with a Search schemas field and a checkbox per schema, billing and catalog checked, over a tree narrowed under a Showing 2 of 12 schemas banner" />
-  <img className="hidden dark:block" src="/images/sidebar-schema-filter-dark.png" alt="Schema popover at the foot of the sidebar with a Search schemas field and a checkbox per schema, billing and catalog checked, over a tree narrowed under a Showing 2 of 12 schemas banner" />
+## The sidebar
+
+The buttons at the top switch between four lists:
+
+| List | Shortcut |
+|---|---|
+| Tables, views and other objects | `Ctrl+Cmd+1` |
+| [Saved queries](/mac/saved-queries) | `Ctrl+Cmd+2` |
+| [History](/mac/history) | `Ctrl+Cmd+3` |
+| [Search in all tables](/mac/search) | `Ctrl+Cmd+4` |
+
+With the button next to the filter field at the bottom, you decide what's in the list, such as comments, row counts, system databases, or **Show All Databases**.
+
+If you've changed something with another app, press `Cmd+R` to see it.
+
+## Find a table
+
+Type part of its name or comment in the field at the bottom of the sidebar. It also looks in other schemas:
+
+<Frame caption="Tables from other schemas are listed below">
+  <img className="block dark:hidden" src="/images/sidebar-filter-other-schemas.png" alt="The sidebar filtered by timesheet, with matches from three schemas" />
+  <img className="hidden dark:block" src="/images/sidebar-filter-other-schemas-dark.png" alt="The sidebar filtered by timesheet, with matches from three schemas" />
 </Frame>
 
-The filter is kept per connection and per database, on this Mac. The schema you are browsing stays listed whatever the filter says, and so does any schema holding a staged drop or truncate. A renamed schema keeps its place in the filter, and a dropped one leaves it.
+For tables in one schema, type its name and a dot, such as `payroll.`.
 
-The sidebar and its search, [Open Quickly](/mac/open-quickly), **Database > Schema**, the schema switcher, the [export dialog](/mac/export#what-the-tree-lists) and the column type picker all list only the schemas it keeps. The pickers and the switcher still offer every system schema. Typed SQL, autocomplete, MCP clients and the AI assistant reach every schema, filtered or not.
+[Open Quickly](/mac/open-quickly) with `Cmd+Shift+O` is often faster, because you don't need the sidebar.
 
-A hidden schema still shows up in three places. A starred table in it stays in Favorites, the export dialog lists it when you export from it or a saved selection names it, and the type picker offers its types when the table you are editing lives there.
+## Hide schemas you don't need
 
-While the filter hides anything, a line above the schema tree counts the schemas it shows. Click **Show All** there, or choose **View > Clear Schema Filter**, to clear it.
+Choose **View > Filter Schemas** and untick them.
 
-## Folders
-
-A folder groups the tables and views of one database or schema. It exists only in TablePro, so filing a table into one changes nothing on the server.
-
-<Steps>
-  <Step title="Make a folder">
-    Click **+** at the foot of the sidebar and choose **New Folder**, or choose **Database > New > New Folder**. Right-click a table and choose **Move to > New Folder** to file it in the new folder straight away. Type a name and press `Return`.
-  </Step>
-  <Step title="File objects into it">
-    Drag tables and views onto the folder, or right-click one and choose **Move to** and the folder. A selection moves together.
-  </Step>
-</Steps>
-
-A filed object moves out of its **Tables** or **Views** section and into the folder. With **Show All Databases** off the folders sit under **Folders**, before **Tables**. With it on, each database or schema lists its own folders before its object kinds.
-
-<Frame caption="Two folders above the Tables section of the sample database">
-  <img className="block dark:hidden" src="/images/sidebar-table-folders.png" alt="Sidebar with a Folders section holding Music, with Album and Artist, and Sales, with Invoice and InvoiceLine, above the Tables section" />
-  <img className="hidden dark:block" src="/images/sidebar-table-folders-dark.png" alt="Sidebar with a Folders section holding Music, with Album and Artist, and Sales, with Invoice and InvoiceLine, above the Tables section" />
+<Frame caption="Only show the schemas you work with">
+  <img className="block dark:hidden" src="/images/sidebar-schema-filter.png" alt="A list of schemas with a checkbox for each one" />
+  <img className="hidden dark:block" src="/images/sidebar-schema-filter-dark.png" alt="A list of schemas with a checkbox for each one" />
 </Frame>
 
-To take an object out, choose **Remove from Folder**, or drag it onto its **Tables** or **Views** section. Right-click a folder to rename it or choose **Delete Folder**. Deleting puts its objects back in their sections without asking, and `Cmd+Z` restores it.
+They disappear from the sidebar, Open Quickly and the export window. You can still use them in SQL, and so can AI. To see everything again, click **Show All** above the list.
 
-The filter field reaches inside folders. A folder holding a match opens to show it, and a folder without one is hidden until the field is cleared.
+Each database has its own choice, and it stays on this Mac.
 
-Renaming or dropping a table keeps its folder in step, whether you do it from the sidebar or with SQL as [Drop or rename with SQL](/mac/drop-table#drop-or-rename-with-sql) describes. A renamed table stays filed under its new name, and a dropped one leaves the folder.
+## Put tables in folders
+
+If you have hundreds of tables, sort them:
+
+1. Right-click a table and choose **Move to > New Folder**.
+2. Give the folder a name.
+3. Drag more tables into it.
+
+<Frame caption="Folders are listed above the other tables">
+  <img className="block dark:hidden" src="/images/sidebar-table-folders.png" alt="A folder Music with two tables, and a folder Sales with two others" />
+  <img className="hidden dark:block" src="/images/sidebar-table-folders-dark.png" alt="A folder Music with two tables, and a folder Sales with two others" />
+</Frame>
+
+The folders only exist in TablePro. Your database doesn't change. If you delete a folder, its tables go back to the list.
 
 ## Temporary tables
 
-A temporary table belongs to the connection that made it, so the sidebar lists it in its own **Temporary** section, under **Recent**. Run `CREATE TEMPORARY TABLE` in a query tab and the section appears. It goes when you drop the last one or disconnect, since the server drops them with the session.
+When you run `CREATE TEMPORARY TABLE`, the table appears under **Temporary**. You can look at it, but not edit it in the grid. It's gone when you disconnect.
 
-Click a temporary table to browse its rows, or right-click it and choose **Show Structure**. Both read the same connection your query tabs run on, and both are read-only.
+This works on PostgreSQL, MySQL, MariaDB, SQL Server and SQLite.
 
-PostgreSQL, MySQL, MariaDB, SQL Server and SQLite list their temporary tables. On MySQL and MariaDB the section holds the tables your own `CREATE TEMPORARY TABLE` statements made, so one a stored procedure creates is not listed.
+## Close something that's still running
 
-## The trailing pane
+If you close a window or quit during an import, a query or a backup, TablePro shows you what's running and asks first. A restore you stop halfway can leave the database half restored.
 
-One column on the trailing edge, holding one surface at a time. Its header keeps one height across both, so switching surface moves nothing beneath it.
-
-| Surface | Holds |
-|---|---|
-| **Inspector** | The selected row's fields, or the table's own details when nothing is selected. See [Cell and Row Viewers](/mac/values) |
-| **Assistant** | The connection's [chat](/mac/ai#chat) |
-
-The picker at the leading end of the header moves between **Inspector** and **Assistant**, and the segment you pick is remembered for that connection. Where there is nothing to pick the header draws the surface's name instead: with AI features off in **Settings > AI** the pane holds the inspector alone.
-
-The ellipsis at the trailing end holds that surface's own commands: the JSON reader's options on the inspector while it shows **JSON**, and **New Conversation**, **Conversation History**, **Delete Conversation…** and **Clear Recents…** on the assistant.
-
-`Cmd+Option+I` opens and closes the pane, and `Cmd+Option+A` swaps an open inspector for the assistant rather than closing the column. **View > Show Inspector** and **View > Show Assistant** are the same two, each reading **Hide** once its surface is on screen.
-
-## Work still running
-
-Quit, **Install Update**, closing a window, a connection or a tab, and Disconnect each check for work still running there and ask once, in one alert that lists it:
-
-- a query run from an editor tab
-- a restore, backup, import, export, table transfer or object copy
-- an agent reply, including one waiting for your answer
-- a comparison or a sync script in Compare & Sync
-
-**Quit Anyway**, **Relaunch Anyway**, **Close Anyway** or **Disconnect Anyway** stops each item on the list once every question is answered. **Cancel**, or Escape, keeps everything running. Quit and Disconnect ask about unsaved edits first, with **Save**, **Don't Save** and **Cancel**: Quit asks each window that holds edits, or **Review Changes…** first when two or more do, and Disconnect names the running work it also stops on the same alert. When you close a window, unsaved edits get **Do you want to save changes?**
-
-A stopped restore can leave the database partly restored, and a stopped sync script keeps the statements it already ran.
-
-Option-click a window's close button to close every window. When two or more of them hold unsaved edits or running work, one alert asks before any of them closes:
-
-| Button | Result |
-| --- | --- |
-| **Review Changes…**, the default | Asks each window in turn. **Cancel** in one of them stops there and keeps the rest open |
-| **Cancel**, or Escape | Keeps every window open |
-| **Discard Changes** | Closes them all without saving and stops their running work |
-
-A window with nothing to save closes at once.
-
-## Open transactions
-
-Closing a window, a connection or a database entry, Disconnect, Quit and **Install Update** end the session that holds a transaction, so they ask about it last, after running work and unsaved edits, for example **Do you want to commit the open transaction before disconnecting from “name”?**
-
-| Button | Result |
-| --- | --- |
-| **Commit**, the default | Commits each open transaction, then goes on |
-| **Cancel**, or Escape | Keeps everything open |
-| **Roll Back** | Goes on, and the server rolls the transaction back |
-
-**Commit** asks what **Commit** in the **Transaction Open** notice asks at your [Safe Mode](/mac/safe-mode) level. If it fails, the window, connection or app stays open and shows the error. Under Manual Commit, edits saved from **Do you want to save changes?** are part of the transaction. When the transaction can only be rolled back, because a statement in it failed, the connection is **Read-Only**, or a statement is still running in it, the alert offers only **Close**, **Disconnect**, **Quit Anyway** or **Relaunch Anyway**, and **Cancel**.
-
-## Related
-
-- [Query Tabs](/mac/tabs) for the strip under the toolbar and what a tab is bound to
-- [Connections strip](/mac/tabs) for the narrow strip on the leading edge
-- [Keyboard Shortcuts](/mac/keyboard-shortcuts) for every default binding
+It also asks about rows you haven't saved and [transactions](/mac/transactions) you haven't committed.

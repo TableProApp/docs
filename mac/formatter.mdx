@@ -1,0 +1,67 @@
+---
+title: Format your SQL
+description: Choose how formatted SQL looks, and use the same rules in your team
+---
+
+Press `Cmd+Shift+L` to format a query. If you don't like how it looks, go to **Settings > Editor** and click **SQL Formatting**. The preview at the top changes as you try things.
+
+<Frame caption="Try the rules on an example">
+  <img className="block dark:hidden" src="/images/settings-editor-formatter.png" alt="A formatted query as a preview, with the rules below it" />
+  <img className="hidden dark:block" src="/images/settings-editor-formatter-dark.png" alt="A formatted query as a preview, with the rules below it" />
+</Frame>
+
+| Setting | What you can choose |
+|---|---|
+| **Indent with**, **Indent width** | Spaces or tabs, and how many |
+| **Keywords** | `SELECT`, `select`, or as you wrote it |
+| **Functions**, **Data types** | The same, for `count` and `varchar`. ClickHouse always keeps what you wrote |
+| **Line width** | Each column on its own line, or together if they fit in 80, 100 or 120 characters |
+| **Clause items** | Start the list next to `SELECT` or on the line below |
+| **Commas** | At the end of a line or at the start of the next |
+| **AND and OR** | At the start of a line or at the end |
+| **Join condition** | `ON` on its own line or behind the `JOIN` |
+| **Align column aliases** | Puts every `AS` below the one above |
+
+**Restore Defaults** brings back the original rules.
+
+## Use the same rules in your team
+
+1. Click **Export…** next to **Rules file**.
+2. Save the file as `.sql-formatter.json` in the [folder with your queries](/mac/saved-queries#share-a-folder-of-sql-files).
+3. Commit it.
+
+From now on, files in that folder are formatted with these rules, on everyone's Mac. A file in a subfolder has priority over one further up.
+
+The [sql-formatter](https://github.com/sql-formatter-org/sql-formatter) package for Node.js can read the same file. It ignores the options it doesn't know.
+
+```json
+{
+  "useTabs": false,
+  "tabWidth": 2,
+  "keywordCase": "upper",
+  "functionCase": "preserve",
+  "dataTypeCase": "preserve",
+  "logicalOperatorNewline": "before",
+  "commaPlacement": "trailing",
+  "joinCondition": "newLine",
+  "clauseItems": "sameLine",
+  "lineWidth": 0,
+  "alignAliases": false
+}
+```
+
+| Option | Values |
+|---|---|
+| `useTabs`, `alignAliases` | `true`, `false` |
+| `tabWidth` | 1 to 16 |
+| `keywordCase`, `functionCase`, `dataTypeCase` | `upper`, `lower`, `preserve` |
+| `logicalOperatorNewline` | `before`, `after` |
+| `commaPlacement` | `trailing`, `leading` |
+| `joinCondition`, `clauseItems` | `newLine`, `sameLine` |
+| `lineWidth` | 0 to 1000. With 0, each item gets its own line |
+
+`commaPlacement`, `joinCondition`, `clauseItems`, `lineWidth` and `alignAliases` only work in TablePro.
+
+## The value of "indentStyle" is not valid
+
+Your file comes from TablePro 0.83, which used other names. Export it again, or change them yourself: `indentStyle` is now `useTabs` with `true` or `false`, `indentWidth` is `tabWidth`, and `commaPosition` is `commaPlacement`.

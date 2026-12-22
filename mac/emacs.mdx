@@ -1,50 +1,32 @@
 ---
 title: Emacs keys
-description: Emacs movement, kill and yank, and the mark inside the SQL editor
+description: Which Emacs commands work in the SQL editor
 ---
 
-Choose **Emacs** under **Settings > Editor > Key bindings**. Emacs keys apply only in the SQL editor, and a `Cmd` chord passes through, so `Cmd+Enter` still runs the query. Vim and Emacs exclude each other: choosing one turns the other off.
+Go to **Settings > Editor** and choose **Emacs** under **Key bindings**. The keys work in the SQL editor. Shortcuts with `Cmd` stay as they are.
 
-## Move the cursor
-
-| Key | Goes to |
-|-----|---------|
-| `Ctrl+F` `Ctrl+B` | Next, previous character |
-| `Ctrl+N` `Ctrl+P` | Next, previous line |
-| `Ctrl+A` `Ctrl+E` | Start, end of the line |
-| `Option+F` `Option+B` | Next, previous word |
-
-## Kill and yank
-
-| Key | Action |
-|-----|--------|
-| `Ctrl+K` | Kill to the end of the line. At the end of a line, kill the line break |
+| Keys | What it does |
+|---|---|
+| `Ctrl+F` `Ctrl+B` | Next or previous character |
+| `Ctrl+N` `Ctrl+P` | Next or previous line |
+| `Ctrl+A` `Ctrl+E` | Start or end of the line |
+| `Option+F` `Option+B` | Next or previous word |
+| `Ctrl+K` | Kill to the end of the line |
 | `Option+D` | Kill the next word |
 | `Option+Delete` | Kill the previous word |
+| `Ctrl+Space` or `Ctrl+@` | Set the mark |
 | `Ctrl+W` | Kill the region |
-| `Option+W` | Copy the region to the kill ring |
-| `Ctrl+Y` | Yank the last kill |
-| `Option+Y` | Right after a yank, swap it for the kill before it. Press again to go further back |
+| `Option+W` | Copy the region |
+| `Ctrl+Y` | Yank |
+| `Option+Y` | After a yank, take the one before it |
+| `Ctrl+G` | Drop the region |
 
-Kills in a row join into one entry: three `Ctrl+K` presses yank back as three lines. A move or an edit in between starts a new entry. `Delete` and `Forward Delete` never touch the kill ring.
+If you press `Ctrl+K` three times, one `Ctrl+Y` brings back all three lines. What you kill doesn't go to the Mac's clipboard, so `Cmd+C` and `Cmd+V` keep their own text.
 
-The kill ring holds 120 entries and is separate from the clipboard, so `Cmd+C`, `Cmd+X` and `Cmd+V` keep working as usual.
+## See suggestions
 
-## Mark and region
+`Ctrl+Space` sets the mark here. For [autocomplete](/mac/autocomplete), press `Option+Escape`.
 
-| Key | Action |
-|-----|--------|
-| `Ctrl+Space` `Ctrl+@` | Set the mark. Every motion then grows the region from it, the arrow keys too |
-| `Ctrl+G` | Drop the region and close completions |
+## Ctrl+Space switches the keyboard language
 
-The region shows as the selection. A click, `Shift` with an arrow key, or typing drops it, and typing over it replaces it. `Ctrl+K`, `Option+D` and `Ctrl+Y` drop it and act at the cursor.
-
-When more than one input source is enabled, macOS takes `Ctrl+Space` to switch between them. Use `Ctrl+@`, or turn that shortcut off in **System Settings > Keyboard > Keyboard Shortcuts > Input Sources**.
-
-## Completions
-
-`Ctrl+Space` sets the mark in Emacs mode, so open completions with `Escape` or `Option+Escape`.
-
-## Other keys
-
-`Option` types its usual character on every key the tables leave out. `Ctrl+D`, `Ctrl+T`, `Ctrl+O`, `Ctrl+V` and the other text keys every Mac text field answers keep their macOS meaning.
+macOS uses it for that if you have more than one language. Press `Ctrl+@` instead, or turn it off in **System Settings > Keyboard > Keyboard Shortcuts > Input Sources**.
