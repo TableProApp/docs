@@ -1,77 +1,42 @@
 ---
 title: Give the assistant more tools
-description: Let an AI session call tools on an MCP server you run, scoped to the connections you choose
+description: Let TablePro's assistant use another MCP server
 ---
 
-The [MCP server](/mac/ai-clients) is what other apps use to reach TablePro. This is the other direction: a server you run, whose tools the [assistant](/mac/ai) can call while it works on one of your connections.
+If your team has an MCP server for tickets, documentation or deployments, TablePro's assistant can use it. You could ask why a customer's order failed, and it can look at the ticket and the row together.
 
-A session with an outside server allowed can ask it for a ticket, a runbook, a deploy status, whatever that server exposes, and use the answer in the same turn it writes SQL.
+This is about TablePro using another server. To let other apps use TablePro, see [Connect Claude, Cursor and other apps](/mac/ai-clients).
 
-<Frame caption="Outside MCP servers in Settings">
-  <img className="block dark:hidden" src="/images/mcp-outside-servers.png" alt="Outside MCP Servers page listing a server with its address and how many connections it reaches, with the add, remove and actions buttons under the list" />
-  <img className="hidden dark:block" src="/images/mcp-outside-servers-dark.png" alt="Outside MCP Servers page listing a server with its address and how many connections it reaches, with the add, remove and actions buttons under the list" />
+## Add a server
+
+1. Open **Settings > AI** and click **Outside MCP Servers**.
+2. Click **+** and enter a name, the address and the token.
+3. Click **Test** to see whether it answers.
+4. Under **Allowed On**, tick the connections it may be used with.
+5. Click **Add**.
+
+<Frame caption="One server, allowed on two connections">
+  <img className="block dark:hidden" src="/images/mcp-outside-servers.png" alt="The list of outside servers, with one server and its address" />
+  <img className="hidden dark:block" src="/images/mcp-outside-servers-dark.png" alt="The list of outside servers, with one server and its address" />
 </Frame>
 
-## Adding a server
+Start a new conversation to use it.
 
-Open **Settings > AI**, click **Outside MCP Servers** at the bottom of the pane, and click **+**.
+The server needs an HTTP address and a token. If it isn't on your Mac, the address has to start with `https://`. Servers that run as a program on your Mac don't work here.
 
-| Field | What it takes |
-|-------|---------------|
-| Name | What the approval card calls it |
-| Address | The server's HTTP endpoint |
-| Token | The bearer token the server issued you |
+## What it gets to see
 
-**Test** connects once with the token in the field and reports how many tools answered. Nothing is saved until you click **Save**, so an address you got wrong does not leave a server in the list.
-
-Click the info button on a server's row to edit it, or right-click the row for **Edit…** and **Remove…**; **Remove Server…** is also in the sheet. Leave **Token** blank to keep the saved one. A token is saved for its address, so one moved to another scheme, host or port needs the token typed again.
-
-The address has to be HTTPS unless the server runs on this Mac. Plain HTTP to another machine would put the arguments, and anything the assistant copied into them, on the wire in the clear. An address carrying a credential is refused: the token goes in its own field.
-
-A redirect off the address you typed is not followed. A server that answers one gets the redirect reported as an error rather than the token forwarded to wherever it pointed.
-
-The transport is Streamable HTTP. There is no stdio transport, so a server that runs as a child process cannot be added.
-
-## Allowing it on a connection
-
-A server you add reaches nothing until you tick a connection in **Allowed On**. The list is in the same sheet, and a server with none ticked is inert.
-
-The allowlist is checked twice: when the session is told which tools exist, and again when one is called. A model that saw a tool on one connection cannot call it by name from another.
-
-Delete a connection and it comes off every allowlist with it.
-
-## Every call waits for you
-
-A tool from an outside server always shows a card and always waits for **Run** or **Reject**, whatever the server said about it in its own listing. A server calling one of its tools read-only is that server's claim about its own behavior, and the arguments leave this Mac either way.
-
-**Always Allow** does not cover them. It records a standing grant for a TablePro tool on a connection; there is no equivalent for a server on somebody else's machine.
-
-The card names the server, so a turn that proposes a database write and an outside call shows two cards that say which is which.
+Each time the assistant wants to use the server, you see what's going to be sent and choose **Run** or **Reject**. **Always Allow** doesn't change that for outside servers. TablePro can't check what they do.
 
 <Warning>
-What an outside server sends back is text the assistant reads. A result that reads like an instruction is still a result, and nothing in the app acts on it. The tools the assistant can run against your databases are the same ones it could run without the server.
+Whatever the server sends back is read by the AI. A server you don't trust could try to mislead it.
 </Warning>
 
-## What is recorded
+You can see past calls in **TablePro > MCP Activity…**. Servers and tokens stay on this Mac and don't sync.
 
-Every outbound call is written to the activity log before the request leaves, with the server, the session, the connection, the tool name, the payload size and a short hash of the payload. The arguments themselves are not stored: they carry table names and values, and a log that kept them would be a second copy of what it exists to watch.
+## If the tools don't show up
 
-Click **View Activity…** in **Settings > AI** to open it.
-
-## Names
-
-A server's tools are offered to the model under a prefix built from the server's id, so two servers that both expose `search` stay separate. A name a built-in tool already holds is refused.
-
-## What is stored where
-
-| What | Where |
-|------|-------|
-| Name, address, allowlist | This Mac, in TablePro's preferences |
-| Token | This Mac's Keychain, device-only, keyed by the server |
-
-Neither syncs. A server reachable from this Mac may not be reachable from another, and a token that travelled would be a credential you did not choose to copy. Removing a server removes its token with it.
-
-## Related
-
-- [MCP Server](/mac/ai-clients) for the inbound direction
-- [AI Assistant](/mac/ai) for providers and tool calling
+- Start a new conversation.
+- Check that the connection is ticked under **Allowed On**.
+- Double-click the server and click **Test**. If a server doesn't answer, the chat doesn't tell you.
+- **Claude Agent** can't use outside servers. Choose another provider.

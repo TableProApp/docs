@@ -1,79 +1,48 @@
 ---
 title: Raycast
-description: Install and pair the TablePro Raycast extension, and use its commands and AI tools
+description: Find connections, look up tables and run queries from Raycast
 ---
-
-Searching connections, browsing schemas and running SQL happen inside the Raycast window, with no
-switch to the app. Nine commands and twelve AI tools reach TablePro over the `tablepro://` scheme and
-the [MCP server](/developers/mcp-tools), after one pairing step. Needs TablePro 0.37.0 or later.
 
 ## Install
 
-Install from the [Raycast Store](https://www.raycast.com/ngoquocdat/tablepro), or search **TablePro**
-in Raycast's Store command. The source is MIT-licensed in the
-[Raycast extensions monorepo](https://github.com/raycast/extensions/tree/main/extensions/tablepro).
-It talks only to TablePro on localhost; passwords stay in the macOS Keychain and the extension never
-reads them.
+1. Get [TablePro from the Raycast Store](https://www.raycast.com/ngoquocdat/tablepro).
+2. In TablePro, open **Settings > AI** and turn on **MCP server**.
+3. In Raycast, run **Pair with TablePro**.
+4. Choose which connections Raycast can use, and click **Approve**.
 
-One preference, **TablePro App**, points at the app bundle so the extension can find and launch it.
-It defaults to `/Applications/TablePro.app`, so change it only for a build that lives elsewhere.
-
-## Pair
-
-Turn on **MCP server** in **Settings > AI** first; with it off, pairing stops at an error. Then run **Pair with TablePro**. An approval sheet opens in TablePro where you pick the scope (read-only
-to start), the connections the token may reach, and an optional expiry. Approving sends a one-time
-code back to Raycast, which exchanges it for a token over localhost. [Pairing](/developers/pairing)
-documents the protocol.
-
-Re-run the command whenever you want a fresh token. The previous one keeps working until you revoke
-it in **Settings > AI**.
-
-## Commands
-
-| Command | Mode | Description |
-|---------|------|-------------|
-| Search Connections | view | Search saved connections, open one in TablePro, copy a deep link. |
-| Open Connection | no-view | Open a connection by name from the root search, such as `Open Connection prod`. |
-| TablePro Menu Bar | menu-bar | Recent connections and quick actions in the menu bar. Refreshes every 10 minutes. |
-| Search Schema | view | Browse databases and schemas across connections. |
-| Search Tables | view | Pick a connection, list its tables, copy DDL, open a table tab. |
-| Recent Tabs | view | List tabs currently open in TablePro and reopen one. |
-| Run Query | view | Paste SQL, pick a connection, preview up to 50 rows or open the full grid in TablePro. |
-| Search Query History | view | Full-text search across TablePro query history. |
-| Pair with TablePro | view | Issue or refresh the API token. |
+If TablePro isn't in your Applications folder, change **TablePro App** in the extension's settings.
 
 <Frame caption="Search Connections in Raycast">
-  <img className="block dark:hidden" src="/images/raycast-search-connections.png" alt="Raycast window listing TablePro connections" />
-  <img className="hidden dark:block" src="/images/raycast-search-connections-dark.png" alt="Raycast window listing TablePro connections" />
+  <img className="block dark:hidden" src="/images/raycast-search-connections.png" alt="Raycast with a list of TablePro connections" />
+  <img className="hidden dark:block" src="/images/raycast-search-connections-dark.png" alt="Raycast with a list of TablePro connections" />
 </Frame>
 
-## AI tools
+## What you can do
 
-This is also an AI Extension: with Raycast AI, mention `@tablepro` in a chat and Raycast picks tools
-from this catalog. Each one calls the MCP server, so a call cannot exceed the
-[token's scope](/developers/tokens). AI tool calls themselves go through Raycast's AI provider,
-under Raycast's [privacy policy](https://www.raycast.com/privacy).
-
-| Tool | Description |
-|------|-------------|
-| `list-connections` | List all saved TablePro database connections. |
-| `list-databases` | List database names on a connection. |
-| `list-schemas` | List schema names in a database. |
-| `list-tables` | List tables in a connection, optionally scoped. |
-| `describe-table` | Column list with data types, nullability, and primary-key flags. |
-| `get-table-ddl` | The CREATE TABLE statement for a table. |
-| `run-query` | Execute a SQL query against a connection. |
-| `explain-query` | Wrap a query with EXPLAIN and return the execution plan. |
-| `open-connection-window` | Open the TablePro window for a connection. |
-| `search-history` | Full-text search the saved query history. |
-| `get-connection-status` | Live status of a connection. |
-| `list-recent-tabs` | Tabs currently open in TablePro. |
-
-## Troubleshooting
-
-| Symptom | What to do |
+| Command | What it does |
 |---|---|
-| Paired, but the connection list is empty | TablePro omits every connection the token cannot reach. Either the allowlist you approved left it out, or its **External Clients** level is **Blocked**. Re-pair with the connection selected, or raise the level on the connection editor's [Safety tab](/mac/connection-form#external-clients-and-ai). |
-| Commands hang on a running TablePro | The MCP server is stopped. Turn on **MCP server** in **Settings > AI**; the extension retries on its own. |
-| `401` | The token was revoked or has expired. Run **Pair with TablePro** again. |
-| `403` and other MCP errors | See [MCP client troubleshooting](/mac/ai-clients#when-it-does-not-work). |
+| **Search Connections** | Finds a connection and opens it |
+| **Open Connection** | Opens one by name, such as "Open Connection prod" |
+| **TablePro Menu Bar** | Puts your recent connections in the menu bar |
+| **Search Schema** | Looks through databases and schemas |
+| **Search Tables** | Finds a table, opens it or copies its `CREATE TABLE` |
+| **Recent Tabs** | Goes back to an open tab |
+| **Run Query** | Runs SQL and shows up to 50 rows |
+| **Search Query History** | Finds a query you ran before |
+| **Pair with TablePro** | Connects Raycast again |
+
+If you use Raycast AI, type `@tablepro` in a chat to ask about your database. Your question then goes to the AI that Raycast uses.
+
+## If it doesn't work
+
+### There are no connections
+
+You didn't tick them when you paired, or they're **Blocked** under **External Clients**. Run **Pair with TablePro** again, or change the connection's **Safety** tab.
+
+### Commands hang
+
+Turn on **MCP server** in **Settings > AI**.
+
+### You see 401
+
+Raycast's access has ended. Run **Pair with TablePro** again.

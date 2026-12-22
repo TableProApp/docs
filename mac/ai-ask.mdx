@@ -1,0 +1,80 @@
+---
+title: Ask about your database
+description: Chat about your tables, and let AI review or fix a query
+---
+
+Press `Cmd+Option+A` to open the assistant next to your data. If you haven't [set up a provider](/mac/ai) yet, it asks you to.
+
+<Frame caption="A question about two tables">
+  <img className="block dark:hidden" src="/images/ai-chat-panel.png" alt="The assistant next to a table, explaining how orders and order items are connected" />
+  <img className="hidden dark:block" src="/images/ai-chat-panel-dark.png" alt="The assistant next to a table, explaining how orders and order items are connected" />
+</Frame>
+
+Ask the way you'd ask a colleague. For example: "Which customers haven't ordered anything this year?" The assistant looks up your tables and writes the query. Click **Insert** to put it in your query tab.
+
+At first, the assistant can only see your tables and columns. To let it run queries, change the permission at the bottom of the chat. [What AI can see and change](/mac/ai-access) explains the choices.
+
+## Point it to something
+
+Type `@` to add a table, your current query, its results or a saved query to your question. If you don't see your table, type more of its name.
+
+You can also drag in a picture, such as a sketch of a report. This doesn't work with every provider.
+
+## Review or fix a query
+
+Put the cursor in a query and choose one of these in **Query > Assistant**, or right-click:
+
+| Command | What you get |
+|---|---|
+| **Review with AI** (`Cmd+Option+Shift+L`) | Mistakes, slow parts and risks, the worst first |
+| **Explain with AI** (`Cmd+L`) | What the query does, step by step |
+| **Optimize with AI** (`Cmd+Option+L`) | A faster version, or an index to add |
+
+If a query fails, click **Fix with AI** next to the error.
+
+<Frame caption="A review of the query in the editor">
+  <img className="block dark:hidden" src="/images/ai-query-review.png" alt="A query with three joins, and a review of it in the assistant" />
+  <img className="hidden dark:block" src="/images/ai-query-review-dark.png" alt="A query with three joins, and a review of it in the assistant" />
+</Frame>
+
+If you like the suggestion, click **Apply to Editor**. `Cmd+Z` brings the old query back. Nothing runs until you run it.
+
+In the chat you can type `/review`, `/explain`, `/optimize` and `/fix` for the same thing. To make your own, click **Slash Commands** in **Settings > AI**. A command can use `{{query}}`, `{{schema}}`, `{{database}}` and `{{body}}`, which is whatever you type after it.
+
+## Tell it what it can't know
+
+Your tables don't say that deleted orders have a date in `deleted_at`. You can.
+
+Open the connection's form, click **Safety** and write it under **AI Rules**:
+
+```text inline
+Always leave out orders where deleted_at is set.
+```
+
+It's sent along with every question about this connection.
+
+## Go back to an earlier conversation
+
+Click the `...` menu at the top and choose **Conversation History**. You'll also find **New Conversation** and **Delete Conversation…** there.
+
+To change something you've already sent, right-click it and choose **Edit Message**. Everything after it is removed. Add pictures again, since those don't come back.
+
+## If something goes wrong
+
+### The answer stops halfway
+
+After 25 steps the assistant pauses, so it can't go on forever. Click **Continue**. You can raise the limit under **Tool Calls** in **Settings > AI**, but more steps cost more.
+
+If the answer says it was cut off, ask for a shorter one or start a new conversation.
+
+### This conversation is too long to continue
+
+Start a new one. Only the last 200 messages of a conversation are kept.
+
+### The AI commands are dimmed or missing
+
+Dimmed means there's no provider. Missing means that AI is off, or that **Policy** is **Never** for this connection.
+
+### It gets table names wrong
+
+Turn on **Include database schema** in **Settings > AI**. If you have a lot of tables, raise **Maximum tables**, or point to the right one with `@`.

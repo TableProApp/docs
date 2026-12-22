@@ -1,106 +1,74 @@
 ---
 title: Users and roles
-description: "Manage database users, roles, and privileges without writing GRANT statements by hand"
+description: Add users and choose what they can do
 ---
 
-Nothing here touches the server on its own. A privilege you select, a password you set, an account you drop: all of it stages until you open the review sheet, read the exact `GRANT` and `REVOKE` statements, and press **Save Changes**.
+Choose **Database > Server > Users & Roles**. Users are on the left, the database and its tables in the middle, and what the user can do with them on the right.
 
-Available on MySQL, MariaDB, PostgreSQL, PGlite, SQL Server, Oracle, and Dameng. Open it from **Database > Server > Users & Roles**; the command is dimmed on every other connection.
-
-<Frame caption="Users & Roles: accounts on the left, objects in the middle, privileges on the right">
-  <img className="block dark:hidden" src="/images/users-roles.png" alt="Users and Roles tab with the account list, object tree, and privilege checklist" />
-  <img className="hidden dark:block" src="/images/users-roles-dark.png" alt="Users and Roles tab with the account list, object tree, and privilege checklist" />
+<Frame caption="Pick a user, then a table, then what they can do">
+  <img className="block dark:hidden" src="/images/users-roles.png" alt="A list of users, a tree with databases and tables, and a list of privileges" />
+  <img className="hidden dark:block" src="/images/users-roles-dark.png" alt="A list of users, a tree with databases and tables, and a list of privileges" />
 </Frame>
 
-## Create a read-only account
+Nothing changes on the server until you click **Save** and look over the SQL.
 
-<Steps>
-<Step title="Create the account">
-Click **+** under the account list. The sheet asks for a kind (User or Role), a name, a host on MySQL and MariaDB, and a password; **Generate** produces a random 20-character one with the lookalike characters left out and reveals it for copying. On SQL Server a user is a login plus a user of the same name in the current database, and a role is a database role.
-</Step>
-<Step title="Grant the way in">
-Select the account, then the database in the Objects pane, and select **Connect** under Administration. On PostgreSQL, select the schema as well and its **Usage** privilege. A new SQL Server user holds **CONNECT** already, and a new Dameng user **CREATE SESSION**. On Oracle, select **Server** and **CREATE SESSION** instead.
-</Step>
-<Step title="Grant the reads">
-Expand the schema, select its tables (Shift-click for a range, Cmd-click to add one), and select the **Select** privilege under Data. A privilege set against several objects of one kind is granted on all of them.
-</Step>
-<Step title="Apply">
-**Save** in the bar at the bottom lists the statements. **Save Changes** runs them; **Open in Query Editor** hands them to a query tab instead.
-</Step>
-</Steps>
+## Create a user who can only read
 
-## The three panes
+1. Click **+** below the list of users.
+2. Enter a name and a password, or click **Generate** for a random one. Copy it now, because you can't see it again.
+3. Select the user, then the database in the middle, and turn on **Connect**.
+4. On PostgreSQL, select the schema too and turn on **Usage**.
+5. Select the tables. Hold `Shift` to pick a range. Turn on **Select**.
+6. Click **Save**, check the SQL, and click **Save Changes**.
 
-Accounts sit on the left, with a filter field and the **+** / **-** buttons. Objects sit in the middle: the server, its databases, and, as you expand them, schemas, tables, and columns, each row carrying a **Privileges** summary of what the selected account holds there. Privileges sit on the right, listing only what the selected object can be granted, grouped into Data, Structure, Administration, and Dynamic. The last two start collapsed, and the bulk menu offers **Grant All** and **Revoke All**.
+On SQL Server and Dameng, a new user can already connect. On Oracle, select **Server** and turn on **CREATE SESSION** instead.
 
-## Effective privileges
+On MySQL and MariaDB, the host is part of the user. `app@localhost` and `app@%` are two different users.
 
-A selected checkbox says what is granted **directly** on that object. The **Effective** column says where access actually comes from:
+## See where access comes from
 
-- **Inherited from `role`**: the account holds it through a role it belongs to. PostgreSQL roles are followed transitively, and an account marked `NOINHERIT` only gets the privilege after `SET ROLE`, which the column says.
-- **Granted on `object`**: a privilege on a parent object already covers this one. Whether it does is the engine's rule: a MySQL or SQL Server database-level grant covers the tables inside it, a PostgreSQL one does not, and on Oracle only a table's privileges cover its columns.
+A box is only ticked if the user got that privilege directly. Look at **Effective** to see what they get another way, such as from a role or from a privilege on the whole database.
 
-## Granting and revoking
+To give one user the same privileges as another, right-click them and choose **Copy Privileges From**.
 
-Toggling a checkbox stages a change, marked on the account, the object, and the privilege. Toggling the same box twice cancels the pair out instead of generating a redundant `REVOKE`, and a privilege that was grantable to others stays grantable. **Copy Privileges From** in an account's context menu stages the whole set another account holds.
+## Change a password, or stop someone from signing in
 
-## Account attributes
+Right-click the user and choose **Change Password**. The password doesn't show up in your query history.
 
-The **Attributes** tab opens a form for the account itself: whether it can log in, role attributes such as `SUPERUSER` or `CREATEDB` on PostgreSQL, role membership (**Member of**, with **Edit…** for a checklist), and the connection limit. These stage and apply with everything else.
+Under **Attributes** you can turn off **Can log in**, change which roles they belong to, and limit how many connections they can have.
 
-On SQL Server, **Can log in** enables or disables the login; on Oracle it unlocks or locks the account. A role there never logs in, so the switch is off for roles.
+## Remove a user
 
-**Change Password**, in the context menu and on the Attributes form, sets a new one. Statements that carry a password are never written to [query history](/mac/history), which is stored unencrypted on disk. The review sheet lists them with `<password>` in place of what you typed, and so do **Copy All**, **Open in Query Editor** and a server error that quotes the statement.
+Select them and press `Cmd+Delete`, then click **Save**.
 
-`ALTER USER` does not exist on MySQL before 5.7.6 or MariaDB before 10.2. A password and a connection limit go in there as `GRANT USAGE ON *.* … IDENTIFIED BY` and `GRANT USAGE ON *.* … WITH MAX_USER_CONNECTIONS`, which needs `GRANT OPTION` as well as write access to `mysql.*`.
+If a PostgreSQL role owns tables, TablePro asks who should get them, or whether to delete them. This only covers the database you're in. If they own something in another one, do the same there.
 
-## Applying changes
+On Oracle and Dameng, a user who owns tables can only be removed with `DROP USER … CASCADE` in a query tab.
 
-While changes are staged, a bar at the bottom counts them. **Discard** throws the set away; **Save** shows every statement, including the ones that remove access, with **Copy All**, **Open in Query Editor**, and **Save Changes**.
+## If something goes wrong
 
-PostgreSQL and SQL Server run them in one transaction, so a failure rolls the set back. MySQL, Oracle, and Dameng commit user management statements implicitly, so a failure there leaves the earlier ones applied. The failure sheet then lists the statements that ran, the one that failed, and the ones that did not run; a statement whose reply the connection lost is marked as one that may have run. The staged changes and Undo are cleared and the list is read again, so nothing that ran is sent a second time. A successful apply re-reads the server. Changes take the same guards as any other write: a read-only connection blocks them, and [Safe Mode](/mac/safe-mode) asks for confirmation or authentication as configured.
+### Save is refused while a transaction is open
 
-**Save** reads the server before it lists anything. When another admin changed the accounts, the roles, or the grants of an account your changes touch since the list was read, the list is read again and your staged changes are applied to it, with a note above the statements. A change to an account replays only the fields you changed, and a new account someone else has since created under the same name is dropped from your changes with its password and privileges. When nothing of your changes is left, **Save** says so and opens no sheet. **Save Changes** reads the server once more and runs nothing if it changed while the sheet was open; your staged changes stay for the next **Save**.
+Commit or roll back in your query tab first.
 
-The list belongs to the database it was read in: SQL Server lists that database's users, PostgreSQL grants on that database's objects, and an Oracle connection to a pluggable database sees its local roles. When another tab moves the connection to another database or container, **Save**, **Save Changes**, and every read for the list are refused until you switch back. A refresh in the new database reads the list there, clears the changes staged in the old one, and closes a sheet opened for an account of the old one.
+### Only some of the changes went through
 
-While a transaction is open on the connection, **Save** and **Save Changes** are refused until you commit or roll it back: PostgreSQL and SQL Server would run the statements inside it, where a later rollback takes them back, and MySQL, Oracle, and Dameng would commit it before the first statement. When TablePro cannot read whether one is open, or MySQL holds table locks from `LOCK TABLES`, it refuses too. On SQL Server they are also refused while `IMPLICIT_TRANSACTIONS` is on, since the statements would wait in a transaction nothing commits. If the connection closes before the server answers the `COMMIT`, the failure sheet says TablePro cannot tell whether the changes were kept, and the staged changes are cleared.
+MySQL, Oracle and Dameng can't undo these changes. The message lists what ran and what didn't. PostgreSQL and SQL Server undo everything.
 
-<Danger>
-Dropping the account this connection uses, altering it, or revoking every privilege from it is called out in the review sheet before the SQL runs. It is not blocked: revoking your own admin rights can be deliberate.
-</Danger>
+### You locked yourself out
 
-## Dropping an account
+TablePro warns you before you remove your own privileges, but it doesn't stop you. You'll need another administrator to fix it.
 
-Select it and press `Cmd+Delete`, click **-**, or use the context menu. A drop asks first, then is staged and struck through, and `Cmd+Z` undoes it. An account that exists only as a staged create is removed without asking.
+### A name already exists
 
-On PostgreSQL a role that owns objects cannot be dropped outright, so a sheet asks whether to reassign the owned objects to another role or drop them, generating `REASSIGN OWNED` or `DROP OWNED` alongside the `DROP ROLE`.
+TablePro only compares names. If you want `app@localhost` next to `app@%`, create it with SQL.
 
-<Note>
-`REASSIGN OWNED` and `DROP OWNED` reach only the database you are connected to, plus shared objects. A role that owns objects in several databases needs the same step run in each. That is PostgreSQL behavior, not a TablePro limitation.
-</Note>
+## What you'll need SQL for
 
-## SQL Server, Oracle, and Dameng
+- Renaming a user
+- Roles in MySQL 8
+- Passing on a privilege to others (`WITH GRANT OPTION`)
+- Default privileges for tables that don't exist yet
+- `DENY`, Windows logins and `EXECUTE` on SQL Server
 
-SQL Server lists logins, server roles, and the current database's roles and users. A login shows its server permissions under **Server** and the permissions of its user in the current database below that: `sa` holds them as `dbo`. Schemas, tables, and columns open only for the database the connection is on.
-
-- A server permission is granted in `master`, the only database SQL Server takes one in. The statement runs through `sp_executesql`, so the connection stays on its database.
-- Giving a database permission or a database role to a login with no user in the current database creates that user first.
-- Dropping a login drops its user in the current database. Its users in other databases stay, without a login.
-- Dropping a role removes its members first, since SQL Server drops only an empty role.
-
-Oracle lists every account except the ones Oracle maintains, and every role. System privileges sit under **Server**; object privileges sit on the tables and views of each schema. An account without `SELECT_CATALOG_ROLE` reads the `ALL_`, `USER_`, and `ROLE_` views instead of the `DBA_` ones: it sees every account, but only the roles and privileges it holds itself.
-
-Dameng lists every account and role, and marks the ones the server creates, such as `SYSDBA`, `DBA` and `PUBLIC`, as **Built in**: they cannot be dropped or locked, their role memberships stay as the server set them, and of those accounts only the administrators can get a new password. An account without the `DBA` role reads the `USER_` and `ALL_` views, so it sees only the roles and system privileges it holds itself.
-
-## Limitations
-
-- `WITH GRANT OPTION` is displayed, and never silently removed, but it cannot be edited.
-- `ALTER DEFAULT PRIVILEGES` and `GRANT … ON ALL TABLES IN SCHEMA` are out of scope.
-- MySQL 8 roles: MySQL accounts are managed as users.
-- Renaming an account.
-- SQL Server: `DENY` is not shown, a column revoked from a table-wide grant still reads as granted through the table, the permissions a fixed role such as `db_datareader` implies are not listed on it, and `EXECUTE` on a procedure is out of scope. Windows logins, contained users, and the default database and schema are managed in the editor.
-- Oracle: a column privilege cannot be revoked on its own, since Oracle revokes it from the whole table. An object privilege is revoked only by the account that granted it (ORA-01927). A user who owns objects is dropped only with `DROP USER … CASCADE` in the editor. The default tablespace and quota are set there too; **UNLIMITED TABLESPACE** under **Server** lifts the quota.
-- Dameng: a column privilege cannot be revoked on its own. Revoking a table privilege takes it off every column too, so the column grants the account keeps are granted again after the revoke. An object privilege is revoked with `CASCADE`, which also takes it from every account this one passed it on to. A user who owns objects is dropped only with `DROP USER … CASCADE` in the editor.
-- PostgreSQL: revoking a table privilege takes it off every column too, so the column grants the account keeps are granted again after the revoke, with their grant option. A column grant another role made is not taken off, so it stays as it is.
-- PostgreSQL keeps schema, table, and column privileges per database and cannot read them for a database it is not connected to. Those databases still appear, still show their cluster-wide grants, and are marked as not browsable rather than shown as empty. MySQL has no such restriction.
+You can manage users on MySQL 5.0.2 and later, MariaDB, TiDB, OceanBase, PostgreSQL, PGlite, KingbaseES, SQL Server, Oracle, Dameng and Typesense.
