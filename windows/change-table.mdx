@@ -1,0 +1,74 @@
+---
+title: Create and change tables
+description: Add columns, indexes and foreign keys, or make a new table
+---
+
+import WindowsPreview from "/snippets/windows-preview.mdx";
+
+<WindowsPreview />
+
+## Create a table
+
+1. Choose **Database > New Table...**.
+2. Type a name.
+3. Click **Add Column** for each column, and choose its type.
+4. Click **Save**.
+
+You see the SQL while you work. On ClickHouse, MongoDB and SAP HANA there's no form, so write the statement in a [query tab](/windows/query).
+
+## Change a table
+
+1. Open the table and click **Structure**.
+2. Change what you need, for example with **Add Column**, **Add Index** or **Add Foreign Key**.
+3. Click **Save**. TablePro shows you the SQL.
+4. Click **Apply**.
+
+Read the SQL before step 4, especially if you're removing a column or making it shorter. TablePro warns you if data would be lost.
+
+On MySQL, ClickHouse and Cassandra, each statement counts on its own. If the third one fails, the first two stay.
+
+To rename a table, use a query:
+
+```sql inline
+ALTER TABLE Customer RENAME TO Client;
+```
+
+### What your database allows
+
+| Database | What doesn't work in the form |
+|---|---|
+| ClickHouse | New indexes and keys, and changes to columns in the sorting key |
+| Cassandra | Changing the type of a column. You can only rename key columns |
+| DuckDB | Foreign keys on a table you already have |
+| SQL Server | Turning a column into an identity column, or back |
+| SQLite | Comments. For some changes, TablePro builds the table again and copies the rows |
+
+## Empty or delete a table
+
+Right-click the table and choose **Truncate...** to delete all its rows, or **Drop...** to delete the table itself. Nothing happens until you click **Save**, so you can still change your mind.
+
+If other tables point to it, the database may refuse. Remove those foreign keys first.
+
+## Create a schema or a database
+
+Right-click in the tree and choose **New schema...** or **New database...**. Schemas exist on PostgreSQL, SQL Server and DuckDB.
+
+<Warning>
+Dropping a database or a schema doesn't wait for **Save**. When you confirm it, everything in it is deleted.
+</Warning>
+
+## Change a function or a trigger
+
+Click it in the tree, then **Open in editor**. Change the code and run it.
+
+## Clean up a table
+
+Right-click it and choose **Maintenance**. TablePro shows you the statement, and **Run** starts it right away.
+
+| Database | What you can run |
+|---|---|
+| PostgreSQL | **Vacuum...**, **Analyze...**, **Rebuild indexes...**, **Cluster...** |
+| MySQL | **Optimize...**, **Analyze...**, **Check...**, **Repair...** |
+| SQLite | **Vacuum...**, **Analyze...**, **Rebuild indexes...**, **Integrity check...** |
+
+On PostgreSQL, nobody can use the table while **Vacuum...** with **Full** is running.

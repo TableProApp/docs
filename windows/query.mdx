@@ -1,0 +1,95 @@
+---
+title: Run a query
+description: Write SQL, run it, and find it again later
+---
+
+import WindowsPreview from "/snippets/windows-preview.mdx";
+
+<WindowsPreview />
+
+Press `Ctrl+T` for a new query tab. Try this with the sample database:
+
+```sql inline
+SELECT FirstName, LastName, City FROM Customer WHERE Country = 'Brazil';
+```
+
+Press `Ctrl+Enter` to run it.
+
+If you have several statements in the tab, `Ctrl+Enter` runs **all of them**. To run only the one you're in, press `Ctrl+Shift+Enter`, or select it first.
+
+`Shift+F5` stops a query.
+
+The button at the top shows which database the tab uses. Click it to choose another one.
+
+## Write faster
+
+Names of tables and columns are suggested while you type. Press `Tab` to take one, or `Ctrl+Space` to see the list.
+
+| You want to | Press |
+|---|---|
+| Tidy up the query | `Ctrl+Shift+F` |
+| Turn a line into a comment | `Ctrl+/` |
+| Find, replace | `Ctrl+F`, `Ctrl+H` |
+| Select the next same word | `Ctrl+D` |
+| Move a line | `Alt+Up`, `Alt+Down` |
+
+You can turn on **Vim mode** in the settings. There, `:w` runs the query and `:q` closes the tab.
+
+## Several results
+
+A script with several `SELECT`s has a list of results above the rows. If a statement fails, click **Go to Error** to see where.
+
+What happens to the rest of the script depends on your database. You can decide it yourself under **Settings > Queries > When a statement fails**.
+
+`GO` on SQL Server and `DELIMITER` on MySQL work. Commands of `psql`, such as `\copy`, don't. For those, [run the file in psql](/windows/terminal#run-a-script-with-the-databases-own-tool).
+
+## Only the first 10,000 rows
+
+A result stops there, so a forgotten `WHERE` doesn't fill your memory. If you need more, raise **Row limit** in **Settings > Queries**, or [export the table](/windows/export).
+
+## Transactions
+
+```sql
+BEGIN;
+UPDATE Customer SET Country = 'Brasil' WHERE Country = 'Brazil';
+```
+
+A bar appears, and nothing is final until you click **Commit**. If you click **Roll back**, or close the tab, the change is undone.
+
+Each tab has its own connection to the server. A transaction or a temporary table in one tab doesn't exist in another.
+
+## Find out why a query is slow
+
+Choose **Query > Explain Plan**. You'll see the steps the database takes, and which ones cost the most. That's possible on PostgreSQL, MySQL, SQL Server and SQLite.
+
+<Warning>
+An actual plan runs the query. If it's a `DELETE`, the rows are gone.
+</Warning>
+
+To see what else is running, choose **Database > Server processes**. You can cancel a query there. **Server variables and status...** shows how the server is set up. Both work on PostgreSQL, MySQL and SQL Server.
+
+## Save a query
+
+1. Choose **Query > Save query...**.
+2. Give it a name, and a **Keyword** if you like.
+
+It's saved with this connection. **View > Show saved queries** brings up the list. If you gave it a keyword, just type that in the editor. Use `${1:name}` for parts you want to fill in, and `Tab` to go from one to the next.
+
+`Ctrl+S` does something else: it saves the tab as a file on your PC. If another program changes the file, TablePro asks which version to keep.
+
+## Find an old query
+
+Choose **View > Show query history**, and type a few words to search. Double-click a query to open it.
+
+<Frame caption="Queries you ran before">
+  <img className="block dark:hidden" src="/images/windows-query-history.png" alt="The history next to a query tab" />
+  <img className="hidden dark:block" src="/images/windows-query-history-dark.png" alt="The history next to a query tab" />
+</Frame>
+
+TablePro keeps 10,000 queries for 90 days. Right-click one and choose **Pin** to keep it longer. **Clear history** deletes everything for all connections, even what you've pinned.
+
+Only the SQL is kept, not the rows. Queries that may contain a password aren't kept at all.
+
+## Share it
+
+Right-click in the editor and choose **Share query...**, or in the rows for **Share result...**. You get a link. See [Share a result](/account/share-results).

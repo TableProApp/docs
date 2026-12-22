@@ -1,145 +1,104 @@
 ---
 title: Browse and filter a table
-description: Filter a table, read its structure and DDL, open routines and triggers, export or share results, and find past queries in TablePro for Windows
-tag: "Preview"
+description: Find a table, look through its rows, and only see the ones you need
 ---
 
-Every object in the tree opens in a tab. Tables and views open as rows, and functions, procedures, triggers and sequences open as their source, read only.
+import WindowsPreview from "/snippets/windows-preview.mdx";
 
-## Filter rows
+<WindowsPreview />
 
-Click **Filter** in a table tab, or press `Ctrl+Shift+F`, to show the filter bar above the rows.
+Click a table in the tree on the left to see its rows. If the list is long, press `Ctrl+P` and type part of the name.
 
-<Steps>
-  <Step title="Pick a column and an operator">
-    The operators match the column's type: text offers **contains** and **starts with**, numbers and dates offer **greater than** and **between**, and every column offers **is NULL**.
-  </Step>
-  <Step title="Type the value">
-    **between** takes two values. **in list** takes values separated by commas: `3, 7, 12`.
-  </Step>
-  <Step title="Apply">
-    Click **Apply** or press `Enter` in a value box. The tab reads the first page again and counts the rows the filter picks.
-  </Step>
-</Steps>
-
-<Frame caption="GenreId equals 5 picks 12 of the Track table's rows">
-  <img className="block dark:hidden" src="/images/windows-table-filter.png" alt="Track table filtered to 12 rows, with the filter bar showing GenreId, equals and 5" />
-  <img className="hidden dark:block" src="/images/windows-table-filter-dark.png" alt="Track table filtered to 12 rows, with the filter bar showing GenreId, equals and 5" />
+<Frame caption="A table and its rows">
+  <img className="block dark:hidden" src="/images/windows-data-grid.png" alt="A table with its rows, and the tree on the left" />
+  <img className="hidden dark:block" src="/images/windows-data-grid-dark.png" alt="A table with its rows, and the tree on the left" />
 </Frame>
 
-Add a rule with **+**. With two or more rules, choose **Match all** or **Match any**. **Raw SQL** takes one condition as you would write it after `WHERE`, such as `length(name) > 6`. **Clear** reads the whole table again.
+If a folder has more than 500 tables, only the first 500 are listed. Searching finds the others. For Redis, you see up to 5,000 keys.
 
-- A rule missing its value is pointed out before anything runs.
-- A filter the database refuses keeps the filter you had, and the results say why. Refresh reads the rows again.
-- Changing the filter while edits are pending asks before it discards them.
-- The filter stays with the tab when TablePro restarts.
+`Ctrl+Shift+O` opens the command palette, where you'll find tables, saved queries, connections and commands by typing a few letters.
 
-## Read a table's structure
+## Go through the rows
 
-Switch a table tab from **Data** to **Structure**.
+- Click a column header to sort. A second click turns it around, and a third stops it.
+- Use the arrows at the bottom to go to the next page. A page has 1,000 rows, and you can change that right there.
+- `Ctrl+F` finds text on this page.
 
-<Frame caption="Indexes of the Track table">
-  <img className="block dark:hidden" src="/images/windows-table-structure.png" alt="Structure of the Track table on Indexes, listing three foreign key indexes and the primary key" />
-  <img className="hidden dark:block" src="/images/windows-table-structure-dark.png" alt="Structure of the Track table on Indexes, listing three foreign key indexes and the primary key" />
+For very large tables, TablePro shows an estimate such as "about 2,000,000 rows". Click **Count rows** if you need the exact number.
+
+## Filter
+
+1. Press `Ctrl+Shift+F`.
+2. Pick a column and how to compare it, such as **contains** or **greater than**.
+3. Type a value and press `Enter`.
+
+<Frame caption="Tracks with GenreId 5">
+  <img className="block dark:hidden" src="/images/windows-table-filter.png" alt="The filter bar with GenreId equals 5, and 12 rows below" />
+  <img className="hidden dark:block" src="/images/windows-table-filter-dark.png" alt="The filter bar with GenreId equals 5, and 12 rows below" />
 </Frame>
 
-| Section | Shows |
+Click **+** to add another condition, then choose **Match all** or **Match any**. You can also right-click a cell and choose **Filter**.
+
+For anything else, use **Raw SQL** and write what you'd write after `WHERE`, for example `length(name) > 6`. That's also how you find empty text: `name = ''`.
+
+TablePro remembers the filter of each table. If rows seem to be missing, click **Clear**.
+
+Cassandra can't do **Match any**, and MongoDB and Redis don't have **Raw SQL**.
+
+## Look at a value or a row
+
+Right-click a cell and choose **View value...** to see all of it, as text, JSON, bytes or a picture.
+
+**Details** shows the whole row from top to bottom, which is easier if the table has many columns. **JSON** next to **Data** shows all the rows on the page as JSON.
+
+If a column points to another table, right-click the value and choose **Open referenced row**. **Show referencing rows** goes the other way.
+
+Select several numbers to see their sum and average at the bottom.
+
+## Arrange the columns
+
+Drag a header to move a column. Right-click it to hide it or keep it in place while you scroll. **Reset columns** undoes all of that.
+
+To color certain rows, right-click a cell and choose **Highlight**. That only changes what you see.
+
+## Copy rows
+
+`Ctrl+C` copies what you've selected, and `Ctrl+Shift+C` includes the column names. Right-click and choose **Copy as** for CSV, JSON, Markdown, `INSERT` statements or a list for `IN`.
+
+## See how a table is built
+
+Switch from **Data** to **Structure** for the columns, indexes and foreign keys. **DDL** is the `CREATE TABLE` statement. You can also [change the table](/windows/change-table) there.
+
+<Frame caption="The Structure view">
+  <img className="block dark:hidden" src="/images/windows-table-structure.png" alt="The indexes of the Track table" />
+  <img className="hidden dark:block" src="/images/windows-table-structure-dark.png" alt="The indexes of the Track table" />
+</Frame>
+
+Click a function, procedure or trigger in the tree to read its code. **Open in editor** puts it in a query tab, where you can change it.
+
+<Frame caption="The code of a trigger">
+  <img className="block dark:hidden" src="/images/windows-definition.png" alt="The code of a trigger, with a button to open it in the editor" />
+  <img className="hidden dark:block" src="/images/windows-definition-dark.png" alt="The code of a trigger, with a button to open it in the editor" />
+</Frame>
+
+This works for all of them on PostgreSQL, SQL Server and MySQL. On SQLite you see triggers, and on ClickHouse functions.
+
+### Draw a diagram
+
+**Database > ER diagram** shows your tables and the lines between them. Drag them around, and save the picture as PNG or SVG.
+
+## Tabs
+
+| You want to | Do this |
 |---|---|
-| Columns | Name, type, nullable, default, primary key, auto increment, comment |
-| Indexes | Name, columns in order with `DESC` where descending, unique, condition of a partial index |
-| Foreign keys | Columns, the table and columns they reference, on delete and on update actions |
-| DDL | The `CREATE TABLE` statement, with **Copy** |
+| Open a table next to the one you have | Right-click it and choose **Open in new tab** |
+| Close a tab, or bring it back | `Ctrl+W`, `Ctrl+Shift+T` |
+| Go to the next tab | `Ctrl+Tab` |
+| Give it a name | `F2` |
+| Put it in its own window | **File > Move tab to new window** |
 
-The DDL section is empty for a view, whose columns come from its query. Right-click a table in the tree and choose **Show structure** to open it on Structure directly.
+When you start TablePro again, your tabs are back, with everything you hadn't saved.
 
-## Open functions, procedures, triggers and sequences
+## Another database on the same server
 
-Click one in the tree to open its source in a read-only tab. **Reload** reads it again from the database, and **Copy** copies it.
-
-<Frame caption="A trigger's source opens read only">
-  <img className="block dark:hidden" src="/images/windows-definition.png" alt="Trigger track_renamed shown read only with Open in editor, Copy and Reload" />
-  <img className="hidden dark:block" src="/images/windows-definition-dark.png" alt="Trigger track_renamed shown read only with Open in editor, Copy and Reload" />
-</Frame>
-
-**Open in editor** puts the text in a new query tab, where you change it and run it. On MySQL, that tab runs in the database the object belongs to. When running the text would not recreate the object as it is, the button is replaced by a note saying so.
-
-Which objects show their source depends on the database:
-
-| Database | Shows the source of |
-|---|---|
-| PostgreSQL, SQL Server | Functions, procedures, triggers, sequences |
-| MySQL, MariaDB | Functions, procedures, triggers, and MariaDB sequences |
-| SQLite | Triggers |
-| ClickHouse | Functions |
-
-## Keep fewer results from a script
-
-A script whose statements return rows lists each result in the picker above the grid. To keep only the newest, set **Settings > Queries > Results kept per run**.
-
-| Setting | Default | Choices |
-|---|---|---|
-| Results kept per run | No limit | No limit, 10, 20, 50, 100, 200, 500, 1,000 |
-
-Earlier results are dropped as the script runs, and the status line says how many: `Rows: 1 · 12 ms · 990 earlier results were dropped.` A statement that returns no rows never counts toward the limit. A change applies from the next run.
-
-## Export results
-
-Choose **File > Export results** or press `Ctrl+Shift+E`.
-
-<Frame caption="Export results from a query tab">
-  <img className="block dark:hidden" src="/images/windows-export-results.png" alt="Export results dialog with CSV selected among JSON, Excel, Markdown, HTML and XML" />
-  <img className="hidden dark:block" src="/images/windows-export-results-dark.png" alt="Export results dialog with CSV selected among JSON, Excel, Markdown, HTML and XML" />
-</Frame>
-
-<Steps>
-  <Step title="Pick a format">
-    CSV, JSON, Excel, Markdown, HTML or XML. From a table tab, **SQL INSERT** writes one statement per row for that table.
-  </Step>
-  <Step title="Pick the rows, in a table tab">
-    **Current page** writes the rows on screen. **Entire table** reads every row the filter and sort pick, however many pages they span.
-  </Step>
-  <Step title="Choose where to save">
-    The file appears only once every row is written. A failed or cancelled export leaves no file behind.
-  </Step>
-</Steps>
-
-From a query tab, export writes the result shown. Export waits until the run has finished. CSV is the default; pick Excel for a spreadsheet, which holds up to 1,048,575 rows.
-
-## Share a result or query
-
-Sharing needs a signed-in [TablePro account](/account/sign-in); signed out, the share dialog offers **Sign in...**.
-
-| To share | Do this |
-|---|---|
-| The result a query tab shows | Right-click the results grid and choose **Share result...**, or choose **Share result...** in the **File** menu |
-| A table's rows, with its filter and sort | Right-click the table's grid and choose **Share...**, or choose **Share result...** in the **File** menu |
-| The selection, or the whole query when nothing is selected | Right-click in the editor and choose **Share query...**, or choose **Share query...** in the **File** menu |
-
-A result can be shared once its run has finished. A table shares from its first row, whichever page is on screen, and **Share...** is dimmed while edits are pending. When TablePro cannot write the table's query for its database, the link holds the rows without SQL and opens nothing in TablePro.
-
-In the dialog, **Share as** picks **Personal** or a team where you hold a seat, and **Share** creates the link and copies it, with **Open in browser** beside it. For a result, **Columns** sets each column to **Keep**, **Mask** with a mask, or **Remove**, and columns that look sensitive start masked. **Manage shared links...** in the **File** menu opens your links in the browser. The dialog's fields, the Free and Pro limits, and what a link sends are in [Shared Links](/account/share-results#the-share-sheet), and the column choices in [Sensitive data](/account/share-results#sensitive-data).
-
-Opening a `tablepro://share` link puts its SQL in a new query tab without running it. With no connection open, a dialog shows the SQL with **Copy SQL** instead.
-
-## Find a past query
-
-Choose **View > Show query history** to open the history beside the tabs. Every query you run in a query tab is kept with its time, duration and outcome, newest first. Type in the search box to find one by any words it contains.
-
-<Frame caption="The query history beside the tabs">
-  <img className="block dark:hidden" src="/images/windows-query-history.png" alt="Query history pane listing a SELECT COUNT query with its time and duration" />
-  <img className="hidden dark:block" src="/images/windows-query-history-dark.png" alt="Query history pane listing a SELECT COUNT query with its time and duration" />
-</Frame>
-
-- Double-click a query, or select it and press `Enter`, to open it in a new query tab.
-- Right-click a query to copy or delete it.
-- **Clear history** removes the history of every connection, after asking.
-
-A statement that can hold a password, such as one that creates a user, is never kept. Sorting a result and committing or rolling back a transaction are not kept either.
-
-## Keyboard shortcuts
-
-| Action | Shortcut |
-|---|---|
-| Show or hide the filter bar | `Ctrl+Shift+F` |
-| Apply the filter | `Enter` in a value box |
-| Export results | `Ctrl+Shift+E` |
+Press `Ctrl+K` and choose one.

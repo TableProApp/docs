@@ -1,53 +1,57 @@
 ---
 title: Edit rows
-description: Edit a table's rows and save them together in TablePro for Windows
-tag: "Preview"
+description: Change, add and delete rows, and save them when you're ready
 ---
 
-A table opened from the object tree shows one page of rows, 1,000 by default. Edit its cells, add and delete rows, and save the changes together.
+import WindowsPreview from "/snippets/windows-preview.mdx";
 
-<Frame caption="Pending changes stay marked until Save">
-  <img className="block dark:hidden" src="/images/windows-data-grid.png" alt="Artist table with the first name underlined on a yellow fill and row 25 struck through on red" />
-  <img className="hidden dark:block" src="/images/windows-data-grid-dark.png" alt="Artist table with the first name underlined on a yellow fill and row 25 struck through on red" />
+<WindowsPreview />
+
+1. Click a cell and press `F2`, or double-click it.
+2. Type the new value and press `Enter`.
+3. Press `Ctrl+S` to save.
+
+Nothing changes in your database until step 3. What you've changed is yellow, new rows are green, and rows you'll delete are red.
+
+<Frame caption="Changes that aren't saved yet">
+  <img className="block dark:hidden" src="/images/windows-data-grid.png" alt="A table with a changed cell in yellow and a deleted row in red" />
+  <img className="hidden dark:block" src="/images/windows-data-grid-dark.png" alt="A table with a changed cell in yellow and a deleted row in red" />
 </Frame>
 
-## Wrap long values
-
-Choose **Wrap text** in the **View** menu or on a column header's menu to show long values on up to 10 lines. A row grows to fit its tallest cell, and a line break in the value starts a new line. The choice is kept with the tab; **Wrap text in cells** in Settings sets it for new tabs.
-
-## Count a large table
-
-A table counts its rows when it opens, so **Last page** and **Go to page** know where the end is. A table the database estimates at more rows than **Settings > Pagination > Count rows if estimate less than** skips that count: the status reads `1-1,000 of about 2,000,000 rows`, and **Count rows** in the toolbar counts it on request.
-
-| Setting | Default | Choices |
-|---|---|---|
-| Count rows if estimate less than | 100,000 | 1,000; 10,000; 100,000; 1,000,000; Always count |
-
-A table whose database keeps no estimate is always counted.
-
-## Edit rows
-
-Editing works in a table tab on a table with a primary key, on a connection whose Safe Mode is not Read only. A saved row's key, and every column the server fills, stay as they are.
-
-| To | Press |
+| You want to | Do this |
 |---|---|
-| Edit the focused cell | `F2`, `Enter` or a double-click |
-| Keep the edit | `Enter` |
-| Keep it and edit the next or previous cell | `Tab`, `Shift+Tab` |
-| Cancel the edit | `Escape` |
 | Add a row | `Ctrl+Shift+N` |
-| Duplicate the selected rows | `Ctrl+Shift+D` |
-| Mark the selected rows for deletion | `Delete` |
+| Copy a row as a new one | `Ctrl+Shift+D` |
+| Delete rows | Select them and press `Delete` |
+| Go on to the next cell | `Tab` |
+| Enter NULL, or the column's default | Right-click the cell and choose **Set value** |
+| Undo, redo | `Ctrl+Z`, `Ctrl+Y` |
+| See the SQL first | `Ctrl+Shift+P` |
+| Throw all changes away | **File > Discard changes...** |
 
-A value with a line break edits on several lines, and `Ctrl+Enter` keeps it. Right-click a cell and open **Set value** for **Empty**, **NULL** or **Default**, each where the column takes it. Typing `NULL` stores NULL in a number, date, UUID, network or enum cell; a text cell keeps the word as text, and a JSON cell keeps `null` as JSON's own null. A duplicate starts its key, and every column the server fills, the way a new row does. Right-click a row marked for deletion and choose **Undo delete** to keep it.
+You can't undo after you've saved.
 
-An edited cell is underlined on a yellow fill, a new row on green, and a row marked for deletion is struck through on red. Typing a cell back to its stored value drops the edit.
+## When a save fails
 
-## Save or discard
+Usually nothing is saved if one row is refused, for example because a required value is missing. Your changes are still there, so correct the row and save again.
 
-**Save changes** (`Ctrl+S`) writes every change in one batch and reloads the page. **Preview SQL** (`Ctrl+Shift+P`) shows the statements first, each with the values it sends. **Discard changes** drops them all after asking.
+MongoDB, ClickHouse and Cassandra work differently: rows before the refused one are already saved. The message says **Save incomplete**.
 
-- A save that deletes rows asks first.
-- With Safe Mode set to Confirm writes, the save shows its statements and runs after **Execute**.
-- A save the server refuses writes nothing and keeps every change pending, with the row it stopped at selected.
-- Sorting, paging or refreshing asks before it discards pending changes. Closing the tab, disconnecting or quitting offers to save them.
+If you lose the connection during a save, TablePro can't tell whether it went through. Press `F5` and look before you save again.
+
+## Paste from a spreadsheet
+
+Copy the cells there and press `Ctrl+V` here. They become new rows. They don't replace the rows you're on, as they would in Excel.
+
+For more than about a thousand rows, [import a CSV file](/windows/export#import-a-csv-file).
+
+## Edit the result of a query
+
+That works too, if your query is a `SELECT` from one table and includes its primary key. If not, TablePro tells you why.
+
+## If you can't edit
+
+- **The table has no primary key.** TablePro can't tell the rows apart. Use an `UPDATE` instead.
+- **The connection is read only.** Check its [Safe Mode](/windows/safe-mode).
+- **It's SAP HANA or Redis.** Use a query.
+- **The table's columns changed.** Press `F5` to load it again.

@@ -23,13 +23,21 @@ If `TcpTestSucceeded` is `False`, the problem is in the network and not in Table
 
 ## The certificate is not trusted
 
-The server's certificate comes from an authority your PC doesn't know. Ask whoever runs the server for its CA certificate, then choose that file under **SSL/TLS** in the connection form.
+The server's certificate comes from an authority your PC doesn't know. Ask whoever runs the server for its CA certificate, then choose **Required, verify the certificate and host** under **SSL/TLS** in the connection form and select the file as **CA certificate**.
 
 You could pick an option that accepts any certificate, but then TablePro can't tell whether it's talking to the right server. Only do that on a network you trust.
 
+## SSH server identity changed
+
+The SSH server's key is different from last time. Maybe the server was set up again, but someone could also be pretending to be it. Ask whoever runs it. If the change is real, click **Forget saved key** and connect again.
+
+## Another connection has this database open
+
+Only one connection at a time can open a DuckDB file. Disconnect the one named in the message first.
+
 ## TablePro quit unexpectedly
 
-The next time you open it, TablePro tells you that it saved a report. Click **Show Report** to read it. The report stays on your PC unless you send it to us.
+The next time you open it, TablePro tells you that it saved a report. Click **Show Report** to find it in File Explorer. The report stays on your PC unless you send it to us.
 
 ## Report a problem
 
