@@ -1,116 +1,57 @@
 ---
-title: Switching to TablePro
-description: Move your connections and saved queries from TablePlus, Sequel Ace, DBeaver, DataGrip, Beekeeper Studio or Navicat, what comes across, what does not, and how to get your shortcuts back
+title: Switch from another app
+description: Bring your connections, saved queries and keyboard shortcuts with you
 ---
 
-import DriverCounts from "/snippets/driver-counts.mdx";
+TablePro can read the connections you already have in TablePlus, Sequel Ace, DBeaver, DataGrip, Beekeeper Studio and Navicat. Your old app doesn't have to be open, and nothing in it changes.
 
-Most of a migration is one dialog. **File > Import > Import from Other App…** reads the connections and saved queries your current client already has, groups and folders included, and the source app does not need to be running.
+## Bring your connections
 
-This page covers the rest: what does not come across, and what to do about it.
+Choose **File > Import > Import from Other App…**, pick the app you're coming from, and click **Continue**.
 
-## Import your connections
-
-<Steps>
-  <Step title="Open the importer">
-    **File > Import > Import from Other App…**. On a Mac with no connections yet, the [setup guide](/mac/quickstart#the-setup-guide) offers the same import at first launch and takes several apps in one pass, one after another.
-  </Step>
-  <Step title="Pick your current client">
-    TablePlus, Sequel Ace, DBeaver, DataGrip and Beekeeper Studio are read in place. Navicat is the exception: export first with **File > Export Connections** in Navicat, with **Export Password** turned on, then point TablePro at the `.ncx` file. **Include saved queries** starts selected when the app has some. **Include passwords** starts off for apps that keep them in the Keychain; see [About passwords](#about-passwords).
-  </Step>
-  <Step title="Review and import">
-    Deselect any connection or saved query you do not want, resolve duplicates, click **Import**. A connection to an engine TablePro does not support arrives unchecked, with the reason beside it. Where each app's saved queries land is in [Connection Sharing](/account/share-connections#import-from-other-apps). When the import ends, a single imported connection opens, and several are selected in the welcome window. Connections from a file, such as a Navicat `.ncx` export or a TablePro connections file, are only selected: a file can come from someone else, so TablePro never connects to them on its own.
-  </Step>
-  <Step title="Open one before you delete the old app">
-    Connect to a connection that had a password. That is the only check that proves the credential came across, and deleting the source app is the one step you cannot undo.
-  </Step>
-</Steps>
-
-<Frame caption="Pick the client you're coming from">
-  <img className="block dark:hidden" src="/images/import-from-app-picker.png" alt="Import from other app, source picker" />
-  <img className="hidden dark:block" src="/images/import-from-app-picker-dark.png" alt="Import from other app, source picker" />
+<Frame caption="Pick your old app">
+  <img className="block dark:hidden" src="/images/import-from-app-picker.png" alt="The Import from Other App window with TablePlus, DBeaver and Navicat, and DBeaver selected" />
+  <img className="hidden dark:block" src="/images/import-from-app-picker-dark.png" alt="The Import from Other App window with TablePlus, DBeaver and Navicat, and DBeaver selected" />
 </Frame>
 
-<Frame caption="Review before anything is saved">
-  <img className="block dark:hidden" src="/images/connection-import-preview.png" alt="Import preview listing the connections and saved queries found" />
-  <img className="hidden dark:block" src="/images/connection-import-preview-dark.png" alt="Import preview listing the connections and saved queries found" />
+You'll see everything TablePro found. Uncheck what you don't need and click **Import**. Groups, SSH settings and saved queries come along too.
+
+<Frame caption="Nothing is saved until you click Import">
+  <img className="block dark:hidden" src="/images/import-from-app-review.png" alt="Four connections and two saved queries from DBeaver, each with a checkbox" />
+  <img className="hidden dark:block" src="/images/import-from-app-review-dark.png" alt="Four connections and two saved queries from DBeaver, each with a checkbox" />
 </Frame>
 
-SSH tunnel and SSL settings come across with the connection. Which engines each source carries, and the quirks of each one, are in [Connection Sharing](/account/share-connections).
+Navicat works a little differently, because TablePro can't read its connections directly. In Navicat, choose **File > Export Connections** and turn on **Export Password**. Then import the file it gives you.
 
-## About passwords
+Before you delete your old app, open a connection or two and make sure they work.
 
-| Where your old client keeps them | **Include passwords** starts | What the import does |
-|---|---|---|
-| Its own encrypted store: DBeaver, Beekeeper Studio, Navicat | On | Decrypts it and runs start to finish with nothing to click |
-| The macOS Keychain: TablePlus, Sequel Ace, DataGrip | Off | Says how many Keychain items it reads before it starts, then macOS asks permission once per item. Choose **Always Allow** rather than **Allow** and the run stops asking |
+## Bring your passwords
 
-A password the Keychain refuses to store does not stop the import. Its connection arrives without it, the result reads **Import Incomplete** and counts the passwords not kept, and the imported connections are selected rather than opened.
+TablePlus, Sequel Ace and DataGrip keep their passwords in Keychain, so **Include Passwords** is off to begin with. If you turn it on, macOS asks for permission once for every password. Click **Always Allow** each time.
 
-A DataGrip project protected by a master password cannot be read at all. Import those connections and set their passwords in TablePro.
+DBeaver, Beekeeper Studio and Navicat keep passwords in their own files, and macOS won't ask you anything.
 
-TablePlus's password dropdown comes across too. **Ask everytime** arrives as **Ask Every Time** in **Save Password**, and nothing is read from the Keychain for that connection. **Command Line** arrives the same way, since the command itself does not travel: type the password each connect, or set a [password source](/account/share-connections#password-sources) on the connection. The SSH pane has the same dropdown and TablePro has no prompt behind it, so a tunnel set to **Ask everytime** or **No password** imports blank. Fill it in before you connect.
+If a password doesn't make it, the connection is still imported. TablePro asks you for the password when you connect.
 
-## What does not come across
+## Keep your keyboard shortcuts
 
-| Not imported | What to do |
-|--------------|------------|
-| Snippets, and saved queries from Navicat, whose export file has none | Re-save the ones you actually use as [saved queries](/mac/saved-queries#saving-a-query) with `Cmd+D`. To keep a whole folder of `.sql` files in sync instead, including one tracked in git, link it as a [linked SQL folder](/mac/saved-queries#linked-sql-folders) |
-| Query history | Starts fresh. TablePro records history per connection from the first query you run, searchable with `Cmd+Y` |
-| Column widths, sort order and per-table filters | Rebuilt as you browse. TablePro saves these per table on its own |
-| Connections to an engine TablePro does not support, such as Vertica or Greenplum | Check the row anyway to keep its host, user and password, then edit the connection and choose a database type. Greenplum speaks the PostgreSQL protocol, so PostgreSQL is the one to try |
-| Keyboard shortcuts | See the next section |
+Open **Settings > Keyboard** and pick your old app under **Use Shortcuts From**. The keys for running queries, switching tabs, searching and saving will work the way you're used to.
 
-## Getting your shortcuts back
-
-Choose your old app under **Use Shortcuts From** in **Settings > Keyboard** (`Cmd+,`), or under **Shortcuts** in the setup guide's **Appearance and Keys** step. TablePlus, Sequel Ace, DBeaver, DataGrip, Beekeeper Studio, Navicat and DBX each have a preset, and [Shortcuts from another app](/mac/keyboard-shortcuts#shortcuts-from-another-app) lists what one changes and what it leaves alone.
-
-A preset covers running queries, tabs, find, save and a few more. For any other key, record the chord you are used to on its row in **Settings > Keyboard**; a chord another command holds asks before it moves.
-
-<Frame caption="Settings > Keyboard, where every rebindable shortcut lives">
-  <img className="block dark:hidden" src="/images/settings-keyboard.png" alt="Keyboard pane listing Editor & Query actions with their shortcuts, under a Search Shortcuts field" />
-  <img className="hidden dark:block" src="/images/settings-keyboard-dark.png" alt="Keyboard pane listing Editor & Query actions with their shortcuts, under a Search Shortcuts field" />
+<Frame caption="You can change any of these one by one as well">
+  <img className="block dark:hidden" src="/images/settings-keyboard.png" alt="The Keyboard settings with a list of commands and their shortcuts" />
+  <img className="hidden dark:block" src="/images/settings-keyboard-dark.png" alt="The Keyboard settings with a list of commands and their shortcuts" />
 </Frame>
 
-Set these up on your first day:
+If you'd rather learn TablePro's own shortcuts, these three are the ones to start with. `Cmd+Enter` runs the statement you're in, `Cmd+Shift+O` jumps to a table by name, and `Cmd+K` switches to another database.
 
-| Job | TablePro |
-|-----|----------|
-| Run the statement under the cursor | `Cmd+Enter` |
-| Run every statement | `Cmd+Shift+Enter` |
-| Jump to any table, database or saved query by name | `Cmd+Shift+O` |
-| Switch database | `Cmd+K` |
-| Query history | `Cmd+Y` |
-| Cancel the selected tab's query | `Cmd+.` |
-| Format the query | `Cmd+Shift+L` |
-| Explain the query | `Cmd+Option+E` |
-| Save the query | `Cmd+D` |
+## What you'll have to leave behind
 
-A few cannot be reassigned, so learn them rather than fight them: editor built-ins such as `Cmd+/` for comment, `Cmd+[` and `Cmd+]` for indent, tab selection `Cmd+1` through `Cmd+9`, and zoom `Cmd+=` and `Cmd+-`. The recorder tells you when you hit one.
+Your query history doesn't come across, and neither do column widths or filters you set up on a table.
 
-Want `Cmd+F` to open the row filter? Rebind **Show Filter Bar** to `Cmd+F` in **Settings > Keyboard** and choose **Reassign** when it asks. Find gives up `Cmd+F` while the filter bar holds it, and takes it back if you move the filter bar off again.
+If you have connections to a database TablePro doesn't support, they're listed but not checked.
 
-If you use Vim bindings, choose [Vim](/mac/vim) under **Settings > Editor > Key bindings** and most of this section stops mattering.
+## If your app isn't in the list
 
-The full list is in [Keyboard Shortcuts](/mac/keyboard-shortcuts).
+If you have a connection URL, click **New Connection…** and paste it into the search field. TablePro fills in the form for you.
 
-## Coming from a client TablePro cannot import
-
-Two other routes exist.
-
-**A connection URL.** **File > Import > Import from URL…** takes a `postgres://`, `mysql://` or similar URL and fills in the form. Fastest path when you only have a handful of connections.
-
-<Frame caption="Import from URL">
-  <img className="block dark:hidden" src="/images/import-from-url.png" alt="Import a connection from a database URL" />
-  <img className="hidden dark:block" src="/images/import-from-url-dark.png" alt="Import a connection from a database URL" />
-</Frame>
-
-**A project folder.** [Open Project Folder](/mac/project-folder) reads the database settings out of a project's config files, so a repository with a `.env`, `docker-compose.yml` or framework config becomes a connection without you typing a host.
-
-## If your database is not supported yet
-
-<DriverCounts />
-
-A database missing from the connection form may still be a registry driver: the New Connection sheet lists every one, with an **Install** button until it is installed.
-
-If it is genuinely not there, open a request on [GitHub](https://github.com/TableProApp/TablePro/issues). Driver coverage is tracked in the open, and the [supported database list](/mac/connections) is the current answer.
+If the database belongs to a project you're working on, TablePro can often read the settings from [the project's .env file](/mac/project-folder).

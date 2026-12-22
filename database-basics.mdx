@@ -1,32 +1,24 @@
 ---
 title: Database basics
-description: Connections, tables, rows, queries, NULL, keys and saving, for anyone new to databases
+description: What tables, queries, keys and NULL mean, using a small music store as the example
 ---
 
-A table is a grid. Each row is one thing, such as one customer, and each column is one fact about it, such as the city. A database is a set of tables that refer to each other.
+If you've used a spreadsheet, you already know most of this. A table is a grid. Each row is one thing, like a customer, and each column is one fact about it, like the city they live in. A database is a group of tables that belong together.
 
-To follow along, choose **Help > Open Sample Database**. It opens **Music Store (Sample)**, a small SQLite database of a music shop with customers, invoices and tracks, and needs no server. It is a copy on this Mac: **Reset Sample Database…** on its right-click menu in the welcome window puts the original back.
+The examples here use the music store that comes with TablePro. On a Mac, choose **Help > Open Sample Database** to follow along. The [Windows](/windows/quickstart) and [Linux](/linux/quickstart) apps have it too.
 
-## Connection
+## Tables
 
-A connection is a saved way in: where the database lives and how to sign in to it. A server needs a host, a port, a username and a password. A SQLite file needs only the file. The welcome window lists your connections; double-click one to open its window. [Quickstart](/mac/quickstart) makes your first one, and [Connection form](/mac/connection-form) covers every field.
+The store has eleven tables. **Customer** is one of them, and it has a row for each of the store's 59 customers.
 
-## Database and schema
-
-One server holds several databases. On PostgreSQL and some other engines a database also holds schemas, folders of tables such as `public`. The middle of the toolbar names the database you are in, and on such an engine the schema after it. Click the name, or press `Cmd+K` for **Switch Database…**, to move to another. A SQLite or DuckDB file is one database, so the toolbar names none there. See [The activity area](/mac/window#the-activity-area).
-
-## Tables, rows and columns
-
-The **Tables and Views** navigator in the sidebar lists the tables. Click one and its rows fill the grid: one row per record, one column per field, with the column names across the top. The number at the left of each row is its place in the list, not data stored in the table. Click a column name to sort by it; the sort changes what you see, not the table. A view, listed under **Views**, looks like a table but shows the result of a saved query.
-
-<Frame caption="One row per customer, one column per fact">
-  <img className="block dark:hidden" src="/images/database-basics-table.png" alt="Music Store (Sample) open on the Customer table, the sidebar listing its eleven tables, and the grid showing CustomerId, FirstName, LastName, Company and Address, with NULL in most Company cells" />
-  <img className="hidden dark:block" src="/images/database-basics-table-dark.png" alt="Music Store (Sample) open on the Customer table, the sidebar listing its eleven tables, and the grid showing CustomerId, FirstName, LastName, Company and Address, with NULL in most Company cells" />
+<Frame caption="One row for each customer">
+  <img className="block dark:hidden" src="/images/database-basics-table.png" alt="The Customer table, with columns for the first name, last name, company and address" />
+  <img className="hidden dark:block" src="/images/database-basics-table-dark.png" alt="The Customer table, with columns for the first name, last name, company and address" />
 </Frame>
 
-## Query
+## Queries
 
-A query is a request written in SQL, the language most databases share. `SELECT` reads rows. `INSERT`, `UPDATE` and `DELETE` change them. Click **New Tab** in the toolbar or press `Cmd+T`, type a query, and press `Cmd+Enter` to run it. The rows it returns fill the grid under the editor.
+A query is a question you ask the database, written in a language called SQL. This one asks for the customers in Brazil:
 
 ```sql
 SELECT FirstName, LastName, City
@@ -34,37 +26,36 @@ FROM Customer
 WHERE Country = 'Brazil';
 ```
 
-<Frame caption="The editor on top, what the query returned under it">
-  <img className="block dark:hidden" src="/images/database-basics-query.png" alt="A Query 1 tab beside the Customer tab, holding a SELECT from Customer where Country is Brazil, with five rows of first name, last name and city under it" />
-  <img className="hidden dark:block" src="/images/database-basics-query-dark.png" alt="A Query 1 tab beside the Customer tab, holding a SELECT from Customer where Country is Brazil, with five rows of first name, last name and city under it" />
+It reads almost like English: take these three columns from the Customer table, but only the rows where the country is Brazil.
+
+<Frame caption="The answer is five customers">
+  <img className="block dark:hidden" src="/images/database-basics-query.png" alt="A query tab with the SELECT statement above five rows of names and cities" />
+  <img className="hidden dark:block" src="/images/database-basics-query-dark.png" alt="A query tab with the SELECT statement above five rows of names and cities" />
 </Frame>
 
-Browsing, filtering and editing a table need no SQL. **Filter** in the toolbar builds the condition from menus, such as City **contains** `paulo`. See [Filtering](/mac/filter).
+`SELECT` only reads. `INSERT`, `UPDATE` and `DELETE` change what's in the table, so take more care with those.
 
-## No value (NULL)
+You don't have to know SQL to use TablePro. You can sort, filter and edit a table by clicking around in it.
 
-A cell that reads NULL in italics holds no value at all. That is not the same as empty text, which the grid marks **Empty**, or as `0`. In the sample, most customers have NULL under **Company**: nobody entered one. **Allow NULL** in a table's Structure says which columns may hold it. To clear a cell to NULL, right-click it and choose **Set Value > No Value (NULL)**. To find the rows with no value in a column, filter it with **has no value (NULL)**. [Data settings](/mac/settings) change the word the grid shows.
+## NULL
 
-## Primary key
+Some cells say NULL. That means nobody has filled in a value. Most customers in the music store have NULL under Company, because the store never asked where they work.
 
-A primary key is the column, or set of columns, whose value no two rows share, so it names exactly one row: **CustomerId** in **Customer**. Saving an edit or a delete finds the row by its key. A table without one is matched on every value the row held, and the save fails when that matches no row. To see which column is the key, switch the toolbar's **View** to **Structure**: the key's **Primary Key** box is selected.
+NULL isn't the same as zero or an empty piece of text. If you search for customers whose company is empty text, you won't find the ones with NULL.
 
-<Frame caption="CustomerId is the key, and it may never be NULL">
-  <img className="block dark:hidden" src="/images/database-basics-structure.png" alt="Structure of the Customer table: thirteen columns with their types, Allow NULL selected on Company and most others, and Primary Key selected on CustomerId only" />
-  <img className="hidden dark:block" src="/images/database-basics-structure-dark.png" alt="Structure of the Customer table: thirteen columns with their types, Allow NULL selected on Company and most others, and Primary Key selected on CustomerId only" />
+## Primary keys
+
+Two customers could have the same name. To tell them apart, each one has a number that no other customer has, in the **CustomerId** column. That column is the table's primary key.
+
+Other tables use the number to point at a customer. An invoice doesn't repeat the customer's name and address. It just says CustomerId 12, and you look up the rest in Customer. A column that points at another table like this is called a foreign key.
+
+## Saving
+
+When you edit a cell, TablePro holds on to the change until you save it. You can change your mind before that and nothing has happened to the database.
+
+<Frame caption="This change hasn't been saved yet">
+  <img className="block dark:hidden" src="/images/database-basics-unsaved.png" alt="The Customer table with one edited cell underlined and a bar that says 1 unsaved change" />
+  <img className="hidden dark:block" src="/images/database-basics-unsaved-dark.png" alt="The Customer table with one edited cell underlined and a bar that says 1 unsaved change" />
 </Frame>
 
-## Unsaved changes and Save
-
-Edits in the grid wait on the tab until you save them. Double-click a cell, type, and press `Return`: the new value is underlined, the toolbar reads **Save 1 Change**, and a bar over the status bar reads **1 unsaved change** with **Review**, **Discard** and **Save**. Nothing reaches the database until you click **Save** or press `Cmd+S`. **Review** shows the SQL that Save will run, and **Discard** drops the edits. Closing the tab first asks **Do you want to save changes?**
-
-<Frame caption="An edit waits on the tab until Save">
-  <img className="block dark:hidden" src="/images/database-basics-unsaved.png" alt="The Customer grid with Leonie Köhler's Company changed from NULL to Musikhaus Stuttgart and underlined, Save 1 Change in the toolbar, and a bar reading 1 unsaved change with Review, Discard and Save" />
-  <img className="hidden dark:block" src="/images/database-basics-unsaved-dark.png" alt="The Customer grid with Leonie Köhler's Company changed from NULL to Musikhaus Stuttgart and underlined, Save 1 Change in the toolbar, and a bar reading 1 unsaved change with Review, Discard and Save" />
-</Frame>
-
-A query that changes rows, run in a query tab, has no Save step: it writes as soon as it runs, unless the connection has [Manual Commit](/mac/query#manual-commit) on. [Change Tracking](/mac/edit) covers adding and deleting rows and what Save runs.
-
-## Safe Mode
-
-[Safe Mode](/mac/safe-mode) decides, per connection, whether the app asks before a change reaches the database; set **Ask First** or **Read-Only** on any connection to data you cannot lose.
+SQL you run yourself is different. An `UPDATE` or `DELETE` usually takes effect the moment you run it. Before you connect to a database that matters, have a look at Safe Mode for [Mac](/mac/safe-mode), so TablePro asks you first.

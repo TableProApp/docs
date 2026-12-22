@@ -1,37 +1,27 @@
 ---
-title: Beta updates on macOS
-description: "Choose the Mac beta channel or return to stable releases"
+title: Update TablePro
+description: Get new versions, try a beta, or go back to a stable release
 ---
 
-import PlatformGuides from "/snippets/platform-guides.mdx";
+TablePro updates itself. It downloads new versions while you work and installs them the next time you quit. Your connections and settings stay as they are.
 
-Every new minor version ships as one or more betas before its stable release, such as `0.82.0-beta.1` ahead of `0.82.0`. Patch releases skip the beta and go straight to stable.
+If you don't want to wait, choose **TablePro > Check for Updates…**. When a new version is ready, the same menu says **Install Update**.
 
-## Getting betas
+To be asked first, open **Settings > General > Software Update** and turn off **Download and install updates automatically**.
 
-<Steps>
-  <Step title="Switch to the Beta channel">
-    Open **Settings > General > Software Update** and set **Update channel** to **Beta**.
-  </Step>
-  <Step title="Check now">
-    Click **Check Now**, or wait for the next daily check. The newest release wins, beta or stable.
-  </Step>
-</Steps>
+<Frame caption="Software Update is under General">
+  <img className="block dark:hidden" src="/images/settings-general.png" alt="The General settings, with Software Update in the list" />
+  <img className="hidden dark:block" src="/images/settings-general-dark.png" alt="The General settings, with Software Update in the list" />
+</Frame>
 
-**TablePro > About TablePro** shows the version you run, with `-beta.N` in it while you are on a beta.
+## Try a beta
 
-## Going back to stable
+New features usually come out in a beta first. To get them early, set **Update channel** to **Beta** and click **Check Now**.
 
-Set **Update channel** back to **Stable**. The beta stays installed, because an update never moves to a lower version. The first stable release above it replaces it: on `0.82.0-beta.2`, that is `0.82.0`.
+If something breaks, please [tell us on GitHub](https://github.com/TableProApp/TablePro/issues). Include the version number from **TablePro > About TablePro**.
 
-To leave sooner, download the current stable from [Installation](/mac/install) and install it over the beta. A beta never writes connections or settings that the stable release before it cannot read.
+## Go back to stable
 
-## Reporting a problem
+Set **Update channel** back to **Stable**. You'll stay on the beta you have until a newer stable version comes out, and then you'll move to that.
 
-Open an issue on [GitHub](https://github.com/TableProApp/TablePro/issues) with the full version from **TablePro > About TablePro**. A beta with an open regression does not become the stable release.
-
-## For administrators
-
-The channel is the `com.TablePro.updates.receivesBetaUpdates` key, `true` for Beta, which a configuration profile can pin for a fleet. See [Managed updates](/account/manage-computers).
-
-<PlatformGuides />
+If you'd rather leave the beta today, [download the stable version](/mac/install) and install it over the beta. Your connections and settings will still work.

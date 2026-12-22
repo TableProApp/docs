@@ -1,0 +1,43 @@
+---
+title: Quickstart
+description: Open a database and run your first query on Windows
+---
+
+import WindowsPreview from "/snippets/windows-preview.mdx";
+
+<WindowsPreview />
+
+## Open a database
+
+If you just want to look around, choose **Help > Open the sample database**. It's a small music store with customers, invoices and songs.
+
+To connect to your own database, choose **File > New connection...** and pick the kind you have. Fill in where it is and how you sign in, then click **Test**. If you see "Connected. These settings work.", click **Connect**.
+
+If you have a connection URL, click **From connection URL...** and paste it. That fills in the form for you.
+
+Are you coming from another database app? **File > Import from another app...** brings your connections over from TablePlus, DBeaver, DataGrip, Beekeeper Studio, Navicat or DBX.
+
+## Look around
+
+Your tables are in the object tree on the left. Open one to see its rows.
+
+<Frame caption="A table in the Windows app">
+  <img className="block dark:hidden" src="/images/windows-data-grid.png" alt="TablePro on Windows with the object tree on the left and a table open" />
+  <img className="hidden dark:block" src="/images/windows-data-grid-dark.png" alt="TablePro on Windows with the object tree on the left and a table open" />
+</Frame>
+
+To change a value, select a cell and press `F2`. Your change waits until you press `Ctrl+S`, and you can throw it away with **File > Discard changes...**.
+
+## Run a query
+
+Press `Ctrl+T` for a new query tab. If you opened the sample database, try this one:
+
+```sql
+SELECT FirstName, LastName, City
+FROM Customer
+WHERE Country = 'Brazil';
+```
+
+Press `Ctrl+Enter` to run it. You should get five customers.
+
+If you'll be working with a database that matters, set up [Safe Mode](/windows/safe-mode) before you go further.

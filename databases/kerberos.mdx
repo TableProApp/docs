@@ -1,0 +1,47 @@
+---
+title: Sign in with Kerberos
+description: Use your company's Kerberos ticket to sign in to PostgreSQL or SQL Server
+---
+
+If your company uses Active Directory or another Kerberos realm, you may be able to sign in to PostgreSQL and SQL Server without a database password. For SQL Server on a Mac, this is what "Windows Authentication" means.
+
+## Get a ticket
+
+Open Terminal and run `kinit` with your work account. The part after the @ is written in capitals.
+
+```bash
+kinit you@EXAMPLE.COM
+```
+
+Your Mac has to be able to reach the company network for this, so connect to the VPN first if you use one. Run `klist` to see the ticket you got.
+
+## Connect
+
+In the connection form, open **Method** under **Authentication**:
+
+- For PostgreSQL, choose **Kerberos (GSSAPI)** and fill in **Username** with your PostgreSQL role.
+- For SQL Server, choose **Windows Authentication (Kerberos)**.
+
+Leave **Kerberos Principal** and **Password** empty, and TablePro uses the ticket you already have. If you'd rather not run `kinit` every morning, fill them in with your work account and its password, and TablePro gets a ticket each time it connects.
+
+In **Host**, use the server's full name, such as `db.example.com`. An IP address doesn't work, because the ticket is issued for the name. That's also true if you connect through SSH.
+
+## If it doesn't work
+
+### No Kerberos ticket was found
+
+You don't have a ticket, or it has expired. Run `kinit` again.
+
+### The service principal is not registered
+
+Kerberos doesn't know the server under the name you typed. Check **Host** first. If it's right, ask your administrator to register the server: `postgres/db.example.com` for PostgreSQL, or `MSSQLSvc/db.example.com:1433` for SQL Server.
+
+After they've done that, quit TablePro and open it again. macOS remembers the old answer for up to 20 minutes.
+
+### This server signs in with Kerberos
+
+The server only accepts Kerberos for your account. Change **Method** to **Kerberos (GSSAPI)**.
+
+## Back up a PostgreSQL database
+
+Backup and restore only use a ticket from `kinit`. They don't use the account you filled in on the form, so run `kinit` before you start one.

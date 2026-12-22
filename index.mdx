@@ -1,42 +1,30 @@
 ---
-title: Introduction
-description: Database guides for macOS, iPhone and iPad, and Linux
+title: TablePro docs
+description: Install TablePro, connect to your database, and find your way around
 ---
 
-Choose your platform to install the app, connect to a database, and run your first query. Database support and features differ by platform.
+TablePro is an app for working with databases. You can browse tables, edit rows, and write SQL in it. There's a separate app for each platform, so start with the one you use.
 
 <CardGroup cols={2}>
-  <Card title="macOS" icon="apple" href="/mac/install">
-    Stable. Install with Homebrew or a DMG, then follow the Mac quickstart.
+  <Card title="Mac" icon="apple" href="/mac/quickstart">
+    The most complete version, for macOS 13 and later.
+  </Card>
+  <Card title="Linux" icon="linux" href="/linux/quickstart">
+    For Ubuntu, Fedora, and anything that runs Flatpak.
   </Card>
   <Card title="iPhone and iPad" icon="mobile" href="/ios">
-    Stable. Set up connections, browse tables, and run queries. No license required.
+    Check on your data when you're away from your desk.
   </Card>
-  <Card title="Linux" icon="linux" href="/linux/install">
-    Stable. Install from the PPA, COPR, or Flatpak repository.
-  </Card>
-  <Card title="Windows" icon="windows" href="https://github.com/TableProApp/TablePro/tree/main/windows">
-    In development. No release is available. Follow the source repository for progress.
+  <Card title="Windows" icon="windows" href="/windows/install">
+    Still being built. You can't download it yet.
   </Card>
 </CardGroup>
 
-## Start on macOS
-
-<Frame caption="Browse and edit a table on macOS">
-  <img className="block dark:hidden" src="/images/app.png" alt="Mac connection window with a table sidebar and data grid" />
-  <img className="hidden dark:block" src="/images/app-dark.png" alt="Mac connection window with a table sidebar and data grid" />
+<Frame>
+  <img className="block dark:hidden" src="/images/app.png" alt="TablePro on a Mac, with the tables in a sidebar and the customers table open" />
+  <img className="hidden dark:block" src="/images/app-dark.png" alt="TablePro on a Mac, with the tables in a sidebar and the customers table open" />
 </Frame>
 
-[Run your first query](/mac/quickstart), [import existing connections](/mac/switch), or find your engine in [Supported databases](/databases). For other platforms, use the [iPhone and iPad guide](/ios) or the [Linux connection guide](/linux/connections).
+Not sure if TablePro works with your database? Look for it in [Supported databases](/databases). If databases are new to you, read [Database basics](/database-basics) first.
 
-## Free and paid
-
-Connect, query, and edit data without a trial countdown. [Licensing](/account/plans) covers the Mac's Pro and Team features and links to Linux account details.
-
-## Open source
-
-The source, plugins included, is under the [GNU Affero General Public License v3.0 or later](https://www.gnu.org/licenses/agpl-3.0.html). A TablePro plan is separate from the source license: it unlocks the paid features, not the app.
-
-<Card title="GitHub repository" icon="github" href="https://github.com/TableProApp/TablePro">
-  Read the source, report an issue, or contribute a change.
-</Card>
+TablePro is free to use, at work too. A [paid plan](/account/plans) adds things like sync and team sharing. The [source code](https://github.com/TableProApp/TablePro) is open.

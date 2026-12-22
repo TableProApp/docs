@@ -1,0 +1,21 @@
+---
+title: Safe Mode
+description: Make TablePro ask before it changes your data, or stop it from changing anything
+---
+
+It's easy to run an `UPDATE` in the wrong window. Safe Mode is there for the databases where that would hurt. Each connection has its own setting.
+
+## Turn it on
+
+Open the connection and click the padlock in the header. You can also set it under **Options** when you create or edit a connection.
+
+- **Confirm Writes** shows you the SQL before anything changes, and waits for you to agree. It's a good choice for a production database you sometimes need to edit.
+- **Read-Only** refuses every change. Use it for a database you only look things up in.
+
+With Safe Mode off, TablePro still asks before the statements that do the most damage: `DROP`, `TRUNCATE`, and an `UPDATE` or `DELETE` without a `WHERE`.
+
+## Don't rely on it alone
+
+Safe Mode protects you from your own mistakes in TablePro. It doesn't protect the database from anyone else, or from another app using the same login.
+
+Read-Only isn't equally strong everywhere either. PostgreSQL and SQLite, for example, help enforce it. SQL Server can't, so there it's only TablePro that refuses. When it really matters, ask for a login that isn't allowed to write.

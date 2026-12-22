@@ -47,7 +47,7 @@ Redshift, CockroachDB, TiDB, OceanBase and Databend are untested on Linux. Suppo
     Pick the **Driver**, then fill **Host** and **Database**. **Port** starts on the engine's default.
   </Step>
   <Step title="Sign in">
-    Fill **Username** and **Password**. With **Remember Password** on, the password goes to [secret storage](/linux/troubleshooting#passwords); with it off, every connect asks for it.
+    Fill **Username** and **Password**. With **Remember Password** on, the password goes to [secret storage](/linux/troubleshooting#tablepro-keeps-asking-for-passwords); with it off, every connect asks for it.
   </Step>
   <Step title="Test, then connect">
     **Test** connects once to check the settings, then disconnects. **Connect** saves the connection and adds its session to the window.
@@ -165,7 +165,7 @@ Use **SSH agent** by default. Choose **Private key** for a specific key file, or
 
 **Jump hosts** takes what `ssh -J` takes: `user@host:port`, several separated by commas.
 
-An unknown or changed host key shows its SHA256 fingerprint before anything connects, even where `ssh_config` says `StrictHostKeyChecking accept-new` or `no`. [Troubleshooting](/linux/troubleshooting#ssh-tunnels) covers a changed or revoked key.
+An unknown or changed host key shows its SHA256 fingerprint before anything connects, even where `ssh_config` says `StrictHostKeyChecking accept-new` or `no`. [Troubleshooting](/linux/troubleshooting#the-ssh-tunnel-fails) covers a changed or revoked key.
 
 ## SQLite and DuckDB files
 
@@ -197,7 +197,7 @@ The driver asks for `MSSQLSvc/<host>:<port>` from the host and port you typed. N
 
 The bundle runs inside a sandbox. Check these differences before copying a native connection setup:
 
-- Secrets use the Secret portal and an encrypted file inside the sandbox. Follow [keyring recovery](/linux/troubleshooting#passwords) if a password, MCP token or AI key cannot be stored.
+- Secrets use the Secret portal and an encrypted file inside the sandbox. Follow [keyring recovery](/linux/troubleshooting#tablepro-keeps-asking-for-passwords) if a password, MCP token or AI key cannot be stored.
 - Kerberos uses the host's KCM ticket cache. The sandbox selects `/app/etc/krb5.conf`, with DNS realm and KDC lookup, instead of the host's `/etc/krb5.conf`. Obtain a ticket in KCM on the host; a file-backed ticket cache is not enough.
 - SSH reads `~/.ssh/config`, keys and `known_hosts`, but not the host's `/etc/ssh` configuration. `ProxyCommand` and `Match exec` cannot run host-only helpers. Use a setup supported inside the sandbox or install a native package.
 - File-backed FIDO keys cannot sign inside the sandbox. Load the key into the host SSH agent and choose **SSH agent**.

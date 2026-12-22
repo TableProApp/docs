@@ -1,0 +1,36 @@
+---
+title: Troubleshooting
+description: What to check when TablePro for Windows won't connect, or quits
+---
+
+import WindowsPreview from "/snippets/windows-preview.mdx";
+
+<WindowsPreview />
+
+## Connection refused
+
+TablePro reached the computer, but no database answered on that port. Check that the server is running and that the port is right. A database on another computer may also be set up to accept connections only from itself.
+
+## The connection times out
+
+Nothing answered. Usually a firewall is in the way, or you need to be on a VPN. You can check from PowerShell, with your own host and port:
+
+```powershell
+Test-NetConnection db.example.com -Port 5432
+```
+
+If `TcpTestSucceeded` is `False`, the problem is in the network and not in TablePro.
+
+## The certificate is not trusted
+
+The server's certificate comes from an authority your PC doesn't know. Ask whoever runs the server for its CA certificate, then choose that file under **SSL/TLS** in the connection form.
+
+You could pick an option that accepts any certificate, but then TablePro can't tell whether it's talking to the right server. Only do that on a network you trust.
+
+## TablePro quit unexpectedly
+
+The next time you open it, TablePro tells you that it saved a report. Click **Show Report** to read it. The report stays on your PC unless you send it to us.
+
+## Report a problem
+
+Choose **Help > Report an issue**. Tell us which database you use, what you did, and what happened. Issues are public, so take out anything private first.

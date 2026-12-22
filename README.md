@@ -13,21 +13,20 @@ Preview at `http://localhost:3000`.
 
 ## Checks
 
-CI runs these on every pull request and every push to `main`. The scripts read the app source, so they take a checkout of it:
+CI runs these on every pull request and every push to `main`. The last one also reads the app source, so it takes a checkout of it:
 
 ```bash
 npm run validate
 npm run broken-links
 npm run a11y
-bash scripts/check-writing-style.sh ../TablePro
 python3 scripts/check-links.py --app ../TablePro
 ```
 
-`python3 scripts/check-docs-against-source.py --app ../TablePro` runs nightly against the app's `main` instead, and reports a failure as an issue here.
+`python3 scripts/check-docs-against-source.py --app ../TablePro` runs every night against the app's `main` instead.
 
 ## Contributing
 
-Read [STYLE.md](STYLE.md) before writing a page. A page that documents an app change is checked against the app's `main`, so open it alongside the app pull request and merge it after that one merges.
+[AGENTS.md](AGENTS.md) explains how to change a page, for people and coding agents alike, and [STYLE.md](STYLE.md) how the pages should sound. If your change describes something new in the app, link the app's pull request and merge after it.
 
 Report problems with the docs in [TablePro issues](https://github.com/TableProApp/TablePro/issues).
 

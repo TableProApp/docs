@@ -1,121 +1,75 @@
 ---
-title: Quickstart on macOS
-description: Connect to your first database and run a query on macOS
+title: Quickstart
+description: Install TablePro, open a database, and run your first query
 ---
 
-import PlatformGuides from "/snippets/platform-guides.mdx";
+## Install
 
-**Help > Getting Started** opens this page. New to databases? Start with [Database basics](/database-basics). For data to look at before you have a database of your own, choose **Open Sample Database** in the welcome window: a small music store database that needs no server, saved as **Music Store (Sample)**, which drops you at step 4. Reset it any time: right-click the sample connection in the welcome window and choose **Reset Sample Database…**.
+If you use Homebrew:
 
-<Steps>
-  <Step title="Install TablePro">
-    `brew install --cask tablepro`, or the DMG from GitHub Releases. See [Installation](/mac/install). The first launch on a Mac with no saved connections opens the [setup guide](#the-setup-guide); click **Skip** to go straight to the welcome window.
-  </Step>
+```bash
+brew install --cask tablepro
+```
 
-  <Step title="Create a connection">
-    Click **New Connection…** in the welcome window, pick a type in the New Connection sheet, then click **Continue**. In each section the types that work right away come first. For a type whose driver is not installed yet, the button reads **Install and Continue** and downloads the driver first, with no restart.
+If you don't, [download TablePro](/mac/install) and drag it to your Applications folder.
 
-    <Frame caption="Pick a database type">
-      <img
-        className="block dark:hidden"
-        src="/images/database-type-chooser.png"
-        alt="New Connection sheet listing database types under Relational, with a search field, Import from URL, Cancel and Continue"
-      />
-      <img
-        className="hidden dark:block"
-        src="/images/database-type-chooser-dark.png"
-        alt="New Connection sheet listing database types under Relational, with a search field, Import from URL, Cancel and Continue"
-      />
-    </Frame>
+## Open a database
 
-    <Tip>
-    Already have a connection URL, another client's connections, or a repository with a `.env`? The welcome window's **Import Connections…** menu takes all three. A URL pasted into the sheet's search field works too. See [Switching to TablePro](/mac/switch).
-    </Tip>
-  </Step>
+You don't need your own database to try TablePro. Choose **Help > Open Sample Database** and you'll get a small music store with customers, invoices and songs. If that's what you want, skip to [Look around](#look-around).
 
-  <Step title="Fill in the form, test it, save it">
-    The form opens in the same sheet, on **General** with the cursor in **Host**. A line under **Host**, **Port** and **Database** says what each one is for. Leave **Host** empty for a database on this Mac; the port starts at the engine's default. Name and Username are optional: an empty name takes the suggestion shown in the field, and an empty username the database's own default. SQLite asks for a `.sqlite` or `.db` file instead of a host, with no credentials. Press `Esc` before you change anything to close the sheet; once you have, `Esc` ends the edit and a second one asks whether to save the connection.
+To connect to your own, click **New Connection…** and choose the kind of database you have.
 
-    <Frame caption="PostgreSQL connection form">
-      <img
-        className="block dark:hidden"
-        src="/images/connection-form-general.png"
-        alt="New Connection sheet on General for a PostgreSQL connection, with a line under Host, Port and Database, and Test Connection, Cancel, Back and Connect along the bottom"
-      />
-      <img
-        className="hidden dark:block"
-        src="/images/connection-form-general-dark.png"
-        alt="New Connection sheet on General for a PostgreSQL connection, with a line under Host, Port and Database, and Test Connection, Cancel, Back and Connect along the bottom"
-      />
-    </Frame>
+<Frame caption="Choose your database">
+  <img className="block dark:hidden" src="/images/database-type-chooser.png" alt="The New Connection sheet, with a list of databases and a search field" />
+  <img className="hidden dark:block" src="/images/database-type-chooser-dark.png" alt="The New Connection sheet, with a list of databases and a search field" />
+</Frame>
 
-    Click **Test Connection** on the bar along the bottom. A line such as **Connected to PostgreSQL 16.4 in 42 ms** appears beside it. Now click **Connect**.
+If TablePro doesn't have the driver for it yet, the button says **Install and Continue** and downloads it for you.
 
-    <Frame caption="Test Connection succeeded">
-      <img
-        className="block dark:hidden"
-        src="/images/connection-test.png"
-        alt="New Connection sheet for PostgreSQL on 127.0.0.1:55873 with a green check and a shortened Connected to PostgreSQL line beside Test Connection, and Connect at the right"
-      />
-      <img
-        className="hidden dark:block"
-        src="/images/connection-test-dark.png"
-        alt="New Connection sheet for PostgreSQL on 127.0.0.1:55873 with a green check and a shortened Connected to PostgreSQL line beside Test Connection, and Connect at the right"
-      />
-    </Frame>
+Fill in where the database is and how you sign in. If it runs on your Mac, you can leave **Host** empty. The port is already filled in, and you rarely need to change it.
 
-    <Check>
-    The window switches to the main layout: databases and tables in the sidebar, the open tab in the middle, the inspector on the right.
-    </Check>
+Before you go on, click **Test Connection**. If something is wrong, you'll find out here.
 
-    A failed attempt paints the window with the driver's own message, **Try Again** and **Show Connections** instead. A wrong username or password leads with **Edit Connection…**, which opens the form again. [Troubleshooting](/mac/troubleshooting#a-connection-fails) sorts refused from timed out.
-  </Step>
+<Frame caption="The green check mark means it worked">
+  <img className="block dark:hidden" src="/images/connection-test.png" alt="The connection form with a green check mark next to Test Connection" />
+  <img className="hidden dark:block" src="/images/connection-test-dark.png" alt="The connection form with a green check mark next to Test Connection" />
+</Frame>
 
-  <Step title="Run a query">
-    Click a table in the sidebar to browse it. For SQL, click **New Tab** in the toolbar or press `Cmd+T` for a query tab, type, and press `Cmd+Enter` to run the statement under the cursor.
+Click **Connect** to open the database.
 
-    <Frame caption="A table tab showing the data grid">
-      <img
-        className="block dark:hidden"
-        src="/images/app.png"
-        alt="Main interface"
-      />
-      <img
-        className="hidden dark:block"
-        src="/images/app-dark.png"
-        alt="Main interface"
-      />
-    </Frame>
+## Look around
 
-    ```sql
-    SELECT * FROM users LIMIT 10;
-    ```
-  </Step>
-</Steps>
+Your tables are in the sidebar. Click one to see what's in it.
 
-## The setup guide
+<Frame caption="The Customer table in the sample database">
+  <img className="block dark:hidden" src="/images/database-basics-table.png" alt="The sidebar with the store's tables, and the Customer table open next to it" />
+  <img className="hidden dark:block" src="/images/database-basics-table-dark.png" alt="The sidebar with the store's tables, and the Customer table open next to it" />
+</Frame>
 
-It opens at launch while no connection is saved, until you finish, skip or close it once on this Mac. **Help > Set Up TablePro…** opens it again whatever the list holds. Every step has **Skip**. The step count follows the way you pick: the sample or a new connection goes from **Welcome to TablePro** straight to **Appearance and Keys**, then the optional sign-in and usage data steps.
+You can double-click a cell to edit it. Nothing is written to the database until you press `Cmd+S`, so feel free to try things.
 
-| Step | What you do there |
-|---|---|
-| **Welcome to TablePro** | Pick **Sample Database**, a new connection or **Import from Another App**. **Other Ways to Import** lists a connections file, a connection URL, an AWS account and a project folder; picking one closes the guide and opens that import |
-| **Import from Other Apps** | Select the apps to import from. Each one is read and reviewed in turn, before anything is saved. [Switching to TablePro](/mac/switch) covers what comes across |
-| **First Connection** | Choose what opens when you finish: a new connection, the sample database, or what you imported |
-| **Appearance and Keys** | Set the appearance, the editor's **Key bindings**, and **Shortcuts**, which takes the [keys of the app you used before](/mac/keyboard-shortcuts#shortcuts-from-another-app). Changes apply at once |
-| **Sign In to TablePro** | Shown only while this Mac is signed out. **Sign In…** opens the sign-in sheet over the guide, and once you sign in the page says so. The page is optional: **Continue** and **Skip** leave the account as it is |
-| **Share Usage Data?** | Shown unless your organization turns usage data off. **Share Usage Data** or **Don't Share**, starting on the setting in force. It is the same switch as **Share usage data** in **Settings > General > Privacy** |
+<Frame caption="A change waiting to be saved">
+  <img className="block dark:hidden" src="/images/database-basics-unsaved.png" alt="An edited cell, underlined, and a bar with Review, Discard and Save" />
+  <img className="hidden dark:block" src="/images/database-basics-unsaved-dark.png" alt="An edited cell, underlined, and a bar with Review, Discard and Save" />
+</Frame>
 
-When the guide finds another database app's files, **Import from Another App** is already selected and names the apps it found; click **Continue** to pick what to import. Otherwise **Sample Database** is selected. A selection alone opens nothing: **Skip** on this step ends the guide with nothing picked.
+## Run a query
 
-The last step's button finishes the guide, and **Skip** on any step ends it. Either opens what you picked: a new connection or the sample database. With neither picked, one imported connection opens, and several are selected in the welcome window. Connections imported from a file are only selected, never opened. Closing the window ends the guide and opens nothing. **Skip** on the sign-in or usage data step changes neither.
+Press `Cmd+T` for a new query tab and type some SQL. In the sample database, this finds the customers in Brazil:
 
-### Get Started
+```sql
+SELECT FirstName, LastName, City
+FROM Customer
+WHERE Country = 'Brazil';
+```
 
-While the connection list is empty, the welcome window offers **New Connection…** and **Open Sample Database**, plus **Import from Other App…** when another app's connections are found. Under them, **Get Started** lists four things to try: **Open Sample**, **New Connection…**, **Appearance…** for the theme, and **Sign In…**, which opens the sign-in sheet over **Settings > Account**. Signing in ticks its row.
+Press `Cmd+Enter` to run it. The result shows up below the editor.
 
-## What's next
+<Frame caption="Five customers in Brazil">
+  <img className="block dark:hidden" src="/images/database-basics-query.png" alt="The query in the editor, with five rows below it" />
+  <img className="hidden dark:block" src="/images/database-basics-query-dark.png" alt="The query in the editor, with five rows below it" />
+</Frame>
 
-[Database basics](/database-basics), [managing connections](/mac/connections), [SSH tunneling](/mac/ssh), [keyboard shortcuts](/mac/keyboard-shortcuts), and [AI features](/mac/ai). Anything that goes wrong is worth an [issue](https://github.com/TableProApp/TablePro/issues).
+## Where to go from here
 
-<PlatformGuides />
+If you're coming from another database app, you can [bring your connections with you](/mac/switch). If you work with production data, set up [Safe Mode](/mac/safe-mode) first, so TablePro asks before it changes anything.

@@ -788,9 +788,18 @@
         "tab": "Windows",
         "groups": [
           {
+            "group": "Get started",
+            "pages": [
+              "windows/install",
+              "windows/quickstart",
+              "windows/troubleshooting"
+            ]
+          },
+          {
             "group": "Everyday work",
             "pages": [
               "windows/connections",
+              "windows/safe-mode",
               "windows/browse",
               "windows/edit"
             ]
@@ -804,6 +813,7 @@
             "group": "Get started",
             "pages": [
               "linux/install",
+              "linux/quickstart",
               "linux/troubleshooting"
             ]
           },
@@ -811,6 +821,7 @@
             "group": "Everyday work",
             "pages": [
               "linux/connections",
+              "linux/safe-mode",
               "linux/browse",
               "linux/query",
               "linux/terminal",
@@ -820,7 +831,8 @@
           {
             "group": "Look something up",
             "pages": [
-              "linux/keyboard-shortcuts"
+              "linux/keyboard-shortcuts",
+              "linux/files"
             ]
           }
         ]
@@ -896,7 +908,8 @@
           {
             "group": "In depth",
             "pages": [
-              "databases/connection-urls"
+              "databases/connection-urls",
+              "databases/kerberos"
             ]
           }
         ]
