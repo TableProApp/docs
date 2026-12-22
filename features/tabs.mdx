@@ -47,11 +47,23 @@ Both stage cell edits as pending changes. A query tab does it only when its quer
 
 ## Preview tabs
 
-Clicking a table opens it immediately in a preview tab, which the next click reuses. Double-click a table, or select it and press `Return`, to keep its tab: the next table then opens in one of its own, so double-clicking down a list gives you a tab each. Double-clicking a table already open switches to its tab.
+A click on a table in the sidebar opens it in a preview tab, and the next click reuses that tab. Double-click a table, or select it and press `Return`, to open it in a tab that stays: double-clicking down a list gives you a tab each. A table that is already open switches to its tab.
 
-The first time a click replaces a preview tab, a tip over the grid says so. A preview tab's title is italic, which marks the tab the next click takes over. Double-click it in the strip, choose **Keep Open** from its contextual menu, or choose **Window > Keep Tab Open**, to keep it. It holds its place in the strip, and the next table opens in a tab of its own. The Window menu command also works while the strip is hidden, so a lone preview tab can be kept too.
+A preview tab's title is italic. The strip appears once a window holds more than one tab; from there, double-click a preview tab or choose **Keep Open** from its contextual menu to keep it. It holds its place in the strip, and the next table opens in a tab of its own.
 
-A preview tab turns permanent as soon as you sort it, filter it, or edit data, and a tab in any of those states is never replaced by a click. One still open at quit comes back permanent, and a table opened from Favorites is permanent from the start. Turn the behavior off in **Settings > Sidebar & Tabs > Enable preview tabs**.
+A preview tab turns permanent as soon as you sort it, filter it, or edit data, and a tab in any of those states is never replaced by a click. One still open at quit comes back permanent, and a table opened from Favorites is permanent from the start.
+
+## Choose what a click does
+
+**Settings > General > Tabs > Click a table to** decides what a click, or an arrow key, does with a table in the sidebar. Keep the default to browse many tables; pick **Select Only** when opening a table is slow, or when you work from the menus.
+
+| Option | A click on a table |
+|---|---|
+| **Open in Preview Tab** (default) | Opens it in the tab the next click reuses |
+| **Open in New Tab** | Opens it in a tab that stays |
+| **Select Only** | Highlights it and runs no query |
+
+Double-click and `Return` open the table in all three. Commands in the **Database** menu, such as **Show Structure**, act on the selected table without opening its data first.
 
 ## Two tabs on one table
 
