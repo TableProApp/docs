@@ -28,7 +28,13 @@ If TablePro can't write the SQL for your changes, it tells you why instead. Fix 
 
 ### Dates, lists and other types
 
-Dates open a calendar. Columns with fixed choices show a list, and yes-or-no columns a checkbox. A [foreign key](/mac/foreign-keys) lets you search for the row you mean. For JSON and pictures, see [View JSON, images and long text](/mac/values).
+Some cells have two small arrows on the right. Click them, or select the cell and press `Option+Return`, to choose a value instead of typing it:
+
+- **A date or time** has a field for each part, such as the month or the hour.
+- **A column with fixed choices**, or with yes and no, shows them in a menu.
+- **A MySQL or MariaDB `SET`** has a checkbox for every choice. Tick all the ones you want, then click **Done**. A warning sign means the table doesn't list that value as a choice.
+
+A foreign key [lets you search for the row you mean](/mac/foreign-keys#choose-a-row-by-its-name). For JSON and pictures, see [View JSON, images and long text](/mac/values).
 
 <Frame caption="A date with a time zone">
   <img className="block dark:hidden" src="/images/date-picker-editor.png" alt="A date and time field below a cell, with the time zone in its header" />
