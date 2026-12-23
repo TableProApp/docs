@@ -66,7 +66,15 @@ Choose **Query > Explain Plan**. You'll see the steps the database takes, and wh
 An actual plan runs the query. If it's a `DELETE`, the rows are gone.
 </Warning>
 
-To see what else is running, choose **Database > Server processes**. You can cancel a query there. **Server variables and status...** shows how the server is set up. Both work on PostgreSQL, MySQL and SQL Server.
+The query may also be waiting for others. **Database > Server processes** shows what else is running, and lets you cancel it. That works on PostgreSQL, MySQL and SQL Server.
+
+## See how the server is set up
+
+Choose **Database > Server variables and status...** and type part of a name, such as `timeout`. **Variables** has the server's settings, and **Status** has its counters, such as how many transactions it has handled.
+
+Click a row to read a long value in full below the list. `Ctrl+C` copies the value.
+
+You can look at the settings here, but not change them. PostgreSQL, MySQL and SQL Server have them.
 
 ## Save a query
 
