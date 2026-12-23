@@ -29,17 +29,21 @@ On MySQL and MariaDB, you also fill in **Host**: the computer this user signs in
 
 A box is only ticked if the user got that privilege directly. Look at **Effective** to see what they get another way, such as from a role or from a privilege on the whole database.
 
-To give one user the same privileges as another, right-click them and choose **Copy Privileges From**.
+## Give a user the same access as someone else
+
+Right-click the user who needs the access, choose **Copy Privileges From…**, and pick who to copy from. TablePro adds the privileges that are missing. It doesn't take any away.
 
 ## Change a password, or stop someone from signing in
 
-Right-click the user and choose **Change Password**. The password doesn't show up in your query history.
+Right-click the user and choose **Change Password…**. If several users are selected, that command isn't in the menu, so select one first. The password doesn't show up in your query history.
 
-Under **Attributes** you can turn off **Can log in**, change which roles they belong to, and limit how many connections they can have.
+To keep someone out without removing them, select them, open **Attributes** and turn off **Can log in**. To change which roles they belong to, click **Edit…** next to **Member of**. You can't do either on MySQL and MariaDB.
+
+On PostgreSQL, MySQL and MariaDB, **Connection limit** in the same place sets how many connections the user can have at once.
 
 ## Remove a user
 
-Select them and press `Cmd+Delete`, then click **Save**.
+Select one or more users, press `Cmd+Delete` and confirm. They're only removed once you click **Save** and look over the SQL.
 
 If a PostgreSQL role owns tables, TablePro asks who should get them, or whether to delete them. This only covers the database you're in. If they own something in another one, do the same there.
 
