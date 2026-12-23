@@ -5,12 +5,12 @@ description: Add a connection on your iPhone or iPad
 
 1. Tap **+** and choose your database.
 2. Enter the host, username, password and the name of the database.
-3. Tap **Test Connection**.
+3. Tap **Test Connection** at the bottom. The answer appears right above the button.
 4. Tap **Save**.
 
 Then tap the connection to open it.
 
-The host starts as `127.0.0.1`, which is your phone itself. For a database on your computer, enter the computer's address, such as `192.168.1.20`.
+If the database runs on your computer, the host is the computer's address, such as `192.168.1.20`. `127.0.0.1` would be your phone itself.
 
 The first time you connect to something on your own network, iOS asks whether TablePro may do that. Tap **Allow**.
 
@@ -45,9 +45,10 @@ If you were given certificates, choose the files or paste them. For a `.p12` fil
 
 If you can only reach the database from another server:
 
-1. Turn on **SSH Tunnel** and enter that server.
+1. Tap **SSH Tunnel**, turn it on and enter that server.
 2. Choose a password or a private key. You can pick a key file or paste the key.
 3. If the server asks for a code, choose one under **TOTP**. TablePro can make the code for you or ask each time.
+4. Go back and check the database's host. It's now the address as that server sees it, so `127.0.0.1` means the server itself. TablePro fills that in if the host was empty.
 
 The first time, compare the server's fingerprint with the one you were given and tap **Trust**.
 
