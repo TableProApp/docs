@@ -51,4 +51,4 @@ The last one compares menu names, shortcuts, ports and versions with the app. It
 
 - The title is `docs(<folder>): <description>`, or `ci:` and `chore:` for tooling. It becomes the commit.
 - If the page describes an app change, link the app's pull request and merge after it.
-- `changelog.mdx` is written by the app's release skill. Every version in the app's `apple/CHANGELOG.md` has to be on it.
+- `changelog.mdx` has a short summary of every version in the app's `apple/CHANGELOG.md` and a link to its GitHub release, which lists every change. The app's release skill adds each new version.
