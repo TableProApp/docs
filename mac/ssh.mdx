@@ -40,9 +40,11 @@ You can also have it fill in the code. Under **Two-Factor Authentication**, choo
 
 ## Go through more than one server
 
-If you have to jump through a bastion to reach the SSH server, click **Add Jump Host** and enter the bastion's details. Add one for each hop, in the order you pass through them.
+If your `~/.ssh/config` has a `ProxyJump` line for the server, TablePro follows it and there's nothing to set up.
 
-You don't need this if your `~/.ssh/config` already has a `ProxyJump` line for the server. TablePro follows it.
+Otherwise, go to **Jump Hosts** and click **+** below the list. Enter the address of the bastion you go through first, and your username there. Under **Method**, choose your SSH agent or a key file, because a jump host can't use a password.
+
+Add the others the same way. TablePro goes through the list from top to bottom and then on to the SSH server, so drag them into that order. To change one later, select it, and its fields appear below the list.
 
 ## The database only listens on a socket
 
