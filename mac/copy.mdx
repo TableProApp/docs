@@ -40,10 +40,11 @@ TablePro translates each column to the closest type on the other side. For examp
 - A gray arrow means the new type is wider. Every value still fits.
 - An orange triangle means something is lost, such as a time zone or an index. Read these before you go on.
 
-Views, functions and triggers aren't copied to another kind of database, because they're written in SQL that only the first one understands. Neither are check constraints and partitions.
+Anything written in SQL that only the first database understands stays behind: views, functions, triggers, check constraints and partitions. A generated column can't keep its formula either, so it becomes an ordinary column with the values it has now.
 
 A few things to watch for:
 
+- An `EPHEMERAL` column in ClickHouse has no values to copy, so it's left out.
 - A PostgreSQL `numeric` without a size becomes a number with a fixed size. If your values have a lot of digits, give the column a size first.
 - MySQL has a limit on the size of a key and of a row. Long text columns can become shorter or turn into `TEXT`, and the plan says which.
 - `0000-00-00` in MySQL becomes `NULL`.
