@@ -25,7 +25,8 @@ Other databases have no backup in TablePro. [Export as SQL](/mac/export#export-a
 
 1. Choose **File > Back Up Database…**.
 2. Tick the databases you want.
-3. Choose a folder under **Save to** and click **Back Up**.
+3. Under **Save to**, click **Choose…** and pick a folder, or drop one there from Finder.
+4. Click **Back Up**.
 
 <Frame caption="One file for each database you tick">
   <img className="block dark:hidden" src="/images/backup-dump-dialog.png" alt="The backup sheet with one database ticked and a folder to save to" />
@@ -70,6 +71,12 @@ On PostgreSQL, everything you restore belongs to the user you're connected as. P
 ### The tool was not found
 
 Run the command in the message, then try again.
+
+### Couldn't load the databases
+
+TablePro asked the server for its list of databases and got an error, which you see in the sheet. If the connection dropped, click **Try Again**.
+
+Some users aren't allowed to list the databases. You can still back up the one you're using: click **Use Only** with its name.
 
 ### The backup and the server have different versions
 
