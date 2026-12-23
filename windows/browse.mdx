@@ -16,7 +16,15 @@ Click a table in the tree on the left to see its rows. If the list is long, pres
 
 If a folder has more than 500 tables, only the first 500 are listed. Searching finds the others. For Redis, you see up to 5,000 keys.
 
-`Ctrl+Shift+O` opens the command palette, where you'll find tables, saved queries, connections and commands by typing a few letters.
+The tree marks the table of the tab you're in, as long as its folder is open. The line above the tree says where that table is. Click a schema there to jump to it.
+
+`Ctrl+Shift+O` opens the command palette, where you'll find tables, saved queries, connections, commands and settings by typing a few letters.
+
+### Make room
+
+`Ctrl+B`, or the button at the left of the title bar, hides the tree and brings it back. Drag the tree's edge to make it wider.
+
+In a narrow window, the tree opens over your tabs instead of beside them, and closes when you pick a table. The query history, your saved queries and the AI assistant do the same on the right.
 
 ## Go through the rows
 
@@ -89,13 +97,16 @@ This works for all of them on PostgreSQL, SQL Server and MySQL. On SQLite you se
 
 ## Tabs
 
+The tabs of all your open connections are in the title bar. Right-click one to duplicate it, move it to its own window, or close the others.
+
 | You want to | Do this |
 |---|---|
-| Open a table next to the one you have | Right-click it and choose **Open in new tab** |
+| Open a table next to the one you have | Right-click it in the tree and choose **Open in new tab** |
 | Close a tab, or bring it back | `Ctrl+W`, `Ctrl+Shift+T` |
-| Go to the next tab | `Ctrl+Tab` |
-| Give it a name | `F2` |
-| Put it in its own window | **File > Move tab to new window** |
+| Go to the next or previous tab | `Ctrl+Tab`, `Ctrl+Shift+Tab` |
+| Give a query tab a name | `F2` |
+
+A duplicate starts without the changes you haven't saved. They stay in the first tab, and so does its file.
 
 When you start TablePro again, your tabs are back, with everything you hadn't saved.
 
