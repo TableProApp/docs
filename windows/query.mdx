@@ -39,13 +39,13 @@ You can turn on **Vim mode** in the settings. There, `:w` runs the query and `:q
 
 A script with several `SELECT`s has a list of results above the rows. If a statement fails, click **Go to Error** to see where.
 
-What happens to the rest of the script depends on your database. You can decide it yourself under **Settings > Queries > When a statement fails**.
+What happens to the rest of the script depends on your database. You can decide it yourself under **Settings > Data > When a statement fails**.
 
 `GO` on SQL Server and `DELIMITER` on MySQL work. Commands of `psql`, such as `\copy`, don't. For those, [run the file in psql](/windows/terminal#run-a-script-in-psql-or-mysql).
 
 ## Only the first 10,000 rows
 
-A result stops there, so a forgotten `WHERE` doesn't fill your memory. If you need more, raise **Row limit** in **Settings > Queries**, or [export the table](/windows/export).
+A result stops there, so a forgotten `WHERE` doesn't fill your memory. If you need more, raise **Row limit** in **Settings > Data**, or [export the table](/windows/export).
 
 ## Transactions
 
