@@ -36,8 +36,8 @@ In `ANSI` mode, you see **Transaction Open** with **Commit** and **Roll Back**. 
 ## Things to watch
 
 - **A new table can have duplicates.** What you mark as the primary key becomes a primary index, and Teradata doesn't check it. Indexes you add in the form aren't created either, so write them yourself.
-- **Don't rename a column and change its type in one go.** Only the new name is saved. Save after each change.
-- **Changes to a table are saved one by one.** If one fails, those before it stay.
+- **Changes to a table are saved one by one.** A new name and a new type for the same column are two statements, for example. If one fails, those before it stay.
+- **Some changes to a column need SQL.** You can't turn on **Auto Increment** for a column that exists, or remove the default of one that doesn't allow `NULL`.
 - **The query timeout doesn't work here.** Click **Stop**.
 
 ## What doesn't work
