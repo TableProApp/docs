@@ -26,8 +26,7 @@ D1 uses [SQLite](/databases/sqlite), but every statement goes to Cloudflare on i
 
 - **There are no transactions.** Each statement is final right away, and `BEGIN` doesn't help.
 - **`PRAGMA` settings and temporary tables** are gone with the next statement.
-- **Some changes to a table need a script.** If you change a column's type or a foreign key, TablePro writes the script for you, and you run it yourself. Read it first, because the table is deleted and created again.
-- **Rename a column with SQL.** Use `ALTER TABLE t RENAME COLUMN a TO b`. The **Structure** view can't do it.
+- **Some changes to a table need a script.** You can add, rename and remove columns right away. For a column's type or a foreign key, TablePro writes a script, and you run it yourself. Read it first, because the table is deleted and created again.
 - **You can't import a file.** Use `npx wrangler d1 execute <name> --file=dump.sql`.
 - **You can't edit a BLOB.** Write it in a query as `X'…'`.
 
