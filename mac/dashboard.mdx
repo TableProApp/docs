@@ -14,16 +14,21 @@ You can see who's connected, how busy the server is, and which queries have been
 
 ## Stop a query that hangs
 
-1. Find it under **Active Sessions**. The one that's been running the longest is often the culprit. Point at the query to read all of it.
-2. Select the row and click **Cancel Query**.
+1. Find its session under **Active Sessions**. The one that's been running the longest is at the top, and is often the culprit. Point at the query to read all of it.
+2. Select the row and click **Stop Query**, the first of the two buttons above the list.
+3. TablePro names the session and its user, so you can check that it's the right one. Click **Stop Query** again.
 
-If that doesn't help, click **Terminate Session**. It closes the whole connection, and the server undoes whatever that session hadn't committed.
+The session stays connected. If it still hangs, click **Terminate Session** next to it. That closes the whole connection, and the server undoes whatever the session hadn't committed.
 
-TablePro asks before it does either. If [Safe Mode](/mac/safe-mode) is on **Read-Only**, both buttons are dimmed.
+### A button is dimmed
 
-Some servers can only do one of the two. MongoDB can cancel a query but not close a session. MySQL before 5.0, Oracle before 18c, SQL Server and ClickHouse only have **Terminate Session**. On ClickHouse, that stops the query and leaves the connection open.
+Select one session first. If the buttons stay dimmed, [Safe Mode](/mac/safe-mode) is probably on **Read-Only**, which turns both off.
 
-On Redis, you can only cancel a client that's waiting, such as in `BLPOP`.
+Some servers can only do one of the two:
+
+- MongoDB can stop a query, but not close a session.
+- SQL Server, ClickHouse, MySQL before 5.0 and Oracle before 18c can only close a session. On ClickHouse, **Terminate Session** stops the query and leaves the connection open.
+- Redis can close any session, but **Stop Query** only works on a client that's waiting, such as in `BLPOP`.
 
 ## Watch a number of your own
 
