@@ -27,20 +27,27 @@ Conversations are gone when you close TablePro.
 
 ## Agent mode
 
-Turn on **Agent mode** to let the assistant look things up itself. It can list your tables, read rows and run queries.
+Turn on **Agent mode** to let the assistant look things up itself. It can list your tables, read rows and run queries, so it can answer "which customers haven't ordered this year?" and not only write the query for it.
 
-- It reads without asking you.
-- Changes are refused, unless the connection's **External clients** is set to **Read and write**. Then TablePro asks you before each one.
+It reads without asking you each time. Changing data is off at first. To allow it, edit the connection and set **External clients** to **Read and write**. TablePro then shows you each change, with the connection it's for, before it runs.
 
-<Warning>
-In Agent mode, the rows it reads go to your AI provider. It can also use your other saved connections, even ones where **AI assistant** is set to **Never**. To keep it out of a connection, set **External clients** to **Blocked** there.
-</Warning>
+The assistant can also use your other saved connections, for example to compare two databases. What you chose under **AI assistant** there decides:
+
+| Setting of the other connection | In Agent mode |
+|---|---|
+| **Ask each time** | TablePro asks before the assistant uses it. This is how it starts |
+| **Always allow** | The assistant uses it without asking |
+| **Never** | The assistant doesn't know it exists |
+
+A connection where **External clients** is **Blocked** is hidden from it too.
 
 ## What's sent
 
-Without Agent mode, your provider gets your question, the SQL in the editor, and the structure of the tables it needs. It doesn't get any rows.
+Your provider gets your question, the SQL in the editor, and the structure of the tables it needs. In Agent mode it also gets the rows the assistant reads, and the names and addresses of your connections, except the hidden ones.
 
-The first time you ask about a connection, TablePro asks whether that's OK. To always or never allow it, edit the connection and change **AI assistant** under **Options**.
+The first time you ask about a connection, TablePro asks whether that's OK. Your answer counts until you disconnect. To choose for good, edit the connection and change **AI assistant** under **Options** to **Always allow** or **Never**.
+
+**Never** also hides the connection from other AI apps and from the [`tablepro` command](/windows/command-line).
 
 ## Let another AI app use your databases
 
@@ -59,6 +66,8 @@ What they may do depends on **External clients** in each connection's options:
 | **Blocked** | They don't see this connection |
 | **Read only** | They can read, but not change anything. This is how it starts |
 | **Read and write** | They can also change data, and you confirm each change |
+
+They don't see a connection where **AI assistant** is **Never** either. With **Ask each time**, TablePro asks you about its own assistant, but not about these apps.
 
 If you're in a [project](/windows/connections#projects), they only see the connections in it.
 
