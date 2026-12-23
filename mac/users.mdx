@@ -23,7 +23,7 @@ Nothing changes on the server until you click **Save** and look over the SQL.
 
 On SQL Server and Dameng, a new user can already connect. On Oracle, select **Server** and turn on **CREATE SESSION** instead.
 
-On MySQL and MariaDB, the host is part of the user. `app@localhost` and `app@%` are two different users.
+On MySQL and MariaDB, you also fill in **Host**: the computer this user signs in from. Leave it at `%` for any computer. The host is part of the user, so `app@localhost` and `app@%` are two different users and you can have both.
 
 ## See where access comes from
 
@@ -58,10 +58,6 @@ MySQL, Oracle and Dameng can't undo these changes. The message lists what ran an
 ### You locked yourself out
 
 TablePro warns you before you remove your own privileges, but it doesn't stop you. You'll need another administrator to fix it.
-
-### A name already exists
-
-TablePro only compares names. If you want `app@localhost` next to `app@%`, create it with SQL.
 
 ## What you'll need SQL for
 
