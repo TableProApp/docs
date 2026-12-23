@@ -13,10 +13,10 @@ Tap a table under **Objects** to see its rows. The database and the schema are u
 ## Find a row
 
 - **Search** looks in all columns, except those with binary data. Tap the search key on the keyboard to start.
-- **Filter** gives you conditions. Tap **Add Condition**, choose a column, a comparison and a value, then tap **Apply**.
+- **Filter** shows only the rows that meet your conditions. Tap **Add Condition**, choose a column, a comparison and a value, then tap **Apply**.
 - **Sort** by tapping a column's name. With cards, use **More > Sort By**.
 
-With several conditions, choose whether all or any of them have to match. If [Safe Mode](/ios/security#safe-mode) is off, you can also write the condition yourself under **SQL**.
+With several conditions, choose whether all or any of them have to match. Turn off **Use This Condition** to try the filter without one of them, or tap **Remove Condition** to drop it. If [Safe Mode](/ios/security#safe-mode) is off, you can also write the condition yourself under **SQL**.
 
 If you see **No Matching Rows**, the table isn't empty: your filter or your search hides the rows. Tap **Clear Filter** or **Clear Search** to get them back, or **Edit Filter** to change a condition.
 
@@ -41,6 +41,17 @@ If a value points to another table, tap the link below it. **Open Table** takes 
 </Frame>
 
 To copy a value, touch and hold it. **Share** sends the whole row as text, JSON, CSV or SQL.
+
+### With VoiceOver
+
+Choose **More > Grid** to go through a table value by value. Touch a value to hear its column and what's in it, and swipe to go to the next one. Each row starts with its key and its number, such as "id 42, row 3".
+
+Swipe up or down for the actions:
+
+- **On a value:** copy it, or copy the column's name.
+- **On a row:** share or copy it, look at a row it points to, or delete it.
+
+Double-tap either one to open the row.
 
 ## Change a row
 
