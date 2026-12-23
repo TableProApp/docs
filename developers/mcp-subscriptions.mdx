@@ -23,7 +23,7 @@ Send `subscriptions/listen` and keep the request open. TablePro sends you messag
 }
 ```
 
-The request's `id` is also the ID of the subscription. It's in every message, so you can have several. Use a random one, such as a UUID. If another app uses the same ID, it takes over yours.
+The request's `id` is also the ID of the subscription. Every message carries it, so you can tell several subscriptions apart. It only has to be unique within your own app.
 
 ## Check what you get
 
@@ -54,7 +54,7 @@ For a schema, the connection has to be one your token can use, and you need `res
 
 The answer is `text/event-stream`. Each message is a line that starts with `data: `. Every 15 seconds there's a line that starts with `:`, which you can skip. If a message has your request's `id`, it's the last one.
 
-### A connection opened or closed
+### The list of open connections changed
 
 ```json
 {
@@ -64,7 +64,13 @@ The answer is `text/event-stream`. Each message is a line that starts with `data
 }
 ```
 
-If a connection is blocked or its AI policy changes to **Never**, that counts right away, but you only hear about it the next time a connection opens or closes. You only hear about connections your token can see. You don't hear about it when someone switches to another project, so read the list again from time to time.
+Call `resources/list` again. You get this when a connection opens or closes, and when an open one:
+
+- is renamed
+- is blocked or allowed again, also when its AI policy changes to or from **Never**
+- comes into the list or leaves it, because someone switched to another [project](/mac/projects)
+
+The message doesn't say which connection it was. You only hear about connections your token can use, and never about a change to a closed one.
 
 ### The tables changed
 
@@ -79,10 +85,12 @@ If a connection is blocked or its AI policy changes to **Never**, that counts ri
 }
 ```
 
-Read the schema again. This comes after TablePro has loaded the tables. While a connection is closed or blocked, nothing comes, even if you subscribed to it.
+Read the schema again. This comes after TablePro has loaded the tables. Nothing comes while the connection is closed, blocked or in another project, even if you subscribed to it.
 
 ## Stop
 
-Close the connection or send `notifications/cancelled`. There's no time limit, and it doesn't count as one of your 8 requests at the same time.
+Close the connection. If no other app uses your token, you can also send `notifications/cancelled` with the subscription's ID.
+
+A subscription lasts until you stop it or your token expires. It doesn't count as one of your 8 requests at the same time.
 
 [Progress](/developers/mcp-protocol#progress) of a query comes with that query's own answer, not here.
