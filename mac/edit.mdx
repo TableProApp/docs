@@ -16,9 +16,15 @@ You can change data right in the table. Nothing reaches the database until you p
   <img className="hidden dark:block" src="/images/change-tracking-dark.png" alt="A table with two changed cells, a row to delete and a new row" />
 </Frame>
 
-Until you save, a changed value is underlined and a row you're deleting is crossed out. The bar at the bottom counts your changes. Click **Review** there to read the SQL, or press `Cmd+Shift+P`.
+Until you save, a changed value is underlined and a row you're deleting is crossed out. The bar at the bottom counts your changes.
 
-`Cmd+Z` undoes one step at a time. **Discard** drops everything.
+`Cmd+Z` undoes one step at a time. **Discard** in the bar drops everything.
+
+### Check the SQL before you save
+
+Click **Review** in the bar, or choose **Data > Review Changes** (`Cmd+Shift+P`). You see each statement that saving will run, and you can save from there.
+
+If TablePro can't write the SQL for your changes, it tells you why instead. Fix that, then review again.
 
 ### Dates, lists and other types
 

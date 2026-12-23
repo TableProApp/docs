@@ -35,8 +35,8 @@ The first time you ask about a connection, TablePro asks whether that's OK. Your
 
 Apps such as Claude Code, Cursor or VS Code can connect to TablePro through MCP:
 
-1. Turn on **Preferences > MCP > Enable MCP Server**.
-2. Find your app under **Clients** and click **Install**.
+1. Open **Preferences > AI**, scroll down to **MCP Server** and turn on **Enable MCP Server**.
+2. Find your app under **MCP Clients** and click **Install**.
 3. Do what the message says, such as starting a new session.
 
 TablePro has to be open while you use it. Only programs on your own computer can connect.
@@ -47,7 +47,7 @@ Claude Desktop doesn't work on Linux, because it can't connect to an address.
 
 ### Another app, or by hand
 
-Copy the **Address** and the **Authorization header** into the app's settings. For Claude Code in the terminal:
+If your app isn't on the list, look under **MCP Client Setup**. Copy the **Address** and the **Authorization header** from there into the app's settings. For Claude Code in the terminal:
 
 ```bash
 claude mcp add --scope user --transport http tablepro http://127.0.0.1:23508/mcp \
