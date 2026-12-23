@@ -3,7 +3,7 @@ title: Browse and filter a table
 description: Find a table, look through its rows, and only see the ones you need
 ---
 
-Click a table in the sidebar to see its rows. To find one quickly, press `Ctrl+Shift+O` and type part of its name. That also finds saved queries and ones you ran before.
+Click a table in the sidebar to see its rows. To find one quickly, press `Ctrl+Shift+O` and type part of its name. `Enter` opens it, and `Ctrl+Enter` opens its structure instead. The same search also finds saved queries and ones you ran before.
 
 <Frame caption="A table and its rows">
   <img src="/images/linux-data-grid.png" alt="A table with its rows, and the list of tables on the left" />
@@ -13,11 +13,13 @@ If you can't find a table, it may be in a schema that isn't listed. Click **Sche
 
 ## Go through the rows
 
-- Click a column header to sort, and again to turn it around.
-- `Alt+Page Down` and `Alt+Page Up` go to the next and previous page.
-- A page has 1,000 rows. For more or fewer, open **More Actions**, the menu with three dots at the bottom, and choose a size under **Rows per Page**.
+Click a column header to sort by it, and again to turn the order around.
+
+You see 1,000 rows at a time. `Ctrl+Shift+M` takes you to the next page, and `Ctrl+Shift+B` back to the previous one. For more or fewer rows on a page, open **More Actions**, the menu with three dots at the bottom, and choose a size under **Rows per Page**.
 
 Large tables aren't counted by themselves. Click **Count Rows** if you want the number, or if you want to go to the last page.
+
+If a table takes too long to open, click **Stop**. **Try Again** reads it from the start.
 
 ## Filter
 
@@ -55,7 +57,7 @@ Select several rows to see the sum and average of a column at the bottom. **JSON
 
 ## Arrange the columns
 
-Right-click a header to hide a column or make it fit. `Alt+Left` and `Alt+Right` move it.
+Drag a header to move its column, or use `Ctrl+Shift+Left` and `Ctrl+Shift+Right`. Right-click it to hide the column or make it fit.
 
 The rest is in **More Actions** at the bottom:
 
