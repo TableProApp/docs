@@ -7,14 +7,24 @@ import WindowsPreview from "/snippets/windows-preview.mdx";
 
 <WindowsPreview />
 
-Choose **File > Settings**. Everything is on one page.
+Choose **File > Settings** and pick a page from the list. In a narrow window, the list is at the top. What you change counts right away.
+
+To find one setting, press `Ctrl+Shift+O` and type a word such as `font`.
+
+## General
 
 | Setting | At first | What it does |
 |---|---|---|
-| **Account** | | [Sign in](/account/sign-in) and see your plan |
-| **Sync** | Off | [Sync your computers](/account/sync) |
-| **App theme** | Use system setting | Light or dark |
-| **Reopen the previous session** | On | Brings back your tabs |
+| **Reopen the previous session** | On | Brings back your tabs when TablePro starts |
+| **Terminal tabs** | Off | Lets you [open a client or a shell](/windows/terminal) |
+
+## Appearance
+
+**App theme** follows Windows at first. You can also choose light or dark.
+
+## Notifications
+
+If a query, an import or an export takes longer than 20 seconds and you're doing something else, Windows tells you when it's done. Change the time under **Only after**.
 
 ## Editor
 
@@ -28,9 +38,9 @@ Choose **File > Settings**. Everything is on one page.
 | **Light color scheme**, **Dark color scheme** | Default |
 | **Keyboard shortcuts** | See [Keyboard shortcuts](/windows/keyboard-shortcuts#change-a-shortcut) |
 
-## Rows
+## Data
 
-These are under **Data grid** and **Pagination**.
+### Data grid
 
 | Setting | At first | What it does |
 |---|---|---|
@@ -40,37 +50,46 @@ These are under **Data grid** and **Pagination**.
 | **Wrap text in cells** | Off | Shows long text on up to 10 lines |
 | **Date format** | ISO 8601 | Only changes what you see. Copied dates stay ISO 8601 |
 | **NULL display** | `NULL` | What an empty value looks like |
-| **Default page size** | 1,000 | Rows on one page |
-| **Count rows if estimate less than** | 100,000 | Larger tables show an estimate, because counting them is slow |
 
-## Queries
+### Queries
 
 | Setting | At first | What it does |
 |---|---|---|
 | **Row limit** | 10,000 | Where a result stops |
+| **Results kept per run** | No limit | Keeps only the last results of a long script |
 | **When a statement fails** | As the database does | Or always stop, or always go on |
 | **Query timeout** | 0 | Seconds until a query is canceled. 0 means never |
-| **Results kept per run** | No limit | Keeps only the last results of a long script |
 
-## History
+### Pagination
+
+| Setting | At first | What it does |
+|---|---|---|
+| **Default page size** | 1,000 | Rows on one page of a table |
+| **Count rows if estimate less than** | 100,000 | Larger tables show an estimate, because counting them is slow |
+
+### Query history
 
 **Keep runs for** is 90 days at first, and **Maximum runs** 10,000. **Clear history...** deletes everything, even what you've pinned.
 
-## Notifications
+## Assistant and MCP server
 
-If a query, an import or an export takes longer than 20 seconds and you're doing something else, Windows tells you when it's done. Change the time under **Only after**.
+Each has its own page, and both are off at first. See [AI and MCP](/windows/ai).
 
-## Terminal, AI assistant and MCP server
+## Sync
 
-All of them are off at first. See [Open a client or a shell](/windows/terminal) and [AI and MCP](/windows/ai).
+[Sync your computers](/account/sync). It's off at first. The favorites under **What syncs** are the ones you made on a Mac, and you won't find them in the Windows app.
 
-## Software update
+## Account
+
+[Sign in](/account/sign-in) and see your plan and your computers.
+
+## Updates and about
 
 TablePro looks for new versions once a day and asks before it installs one. To get versions earlier, set **Update channel** to **Beta**. If you go back to **Stable**, you keep the beta until a newer version comes out.
 
-## Your files
+### Your files
 
-Under **About**, click **Open the data folder**. Your connections, history and settings are there. Passwords aren't, because they're in Windows Credential Manager.
+Under **About**, open **TablePro** and click **Open the data folder**. Your connections, history and settings are there. Passwords aren't, because they're in Windows Credential Manager.
 
 <Warning>
 If you uninstall TablePro, Windows deletes this folder. Export your connections first, or copy the folder while TablePro is closed.

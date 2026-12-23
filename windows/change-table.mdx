@@ -9,9 +9,9 @@ import WindowsPreview from "/snippets/windows-preview.mdx";
 
 ## Create a table
 
-1. Choose **Database > New Table...**.
+1. Choose **Database > New table...**. In an empty database, **New table** on the left does the same.
 2. Type a name.
-3. Click **Add Column** for each column, and choose its type.
+3. Click **Add column** for each column, and choose its type.
 4. Click **Save**.
 
 You see the SQL while you work. On ClickHouse, MongoDB and SAP HANA there's no form, so write the statement in a [query tab](/windows/query).
@@ -19,7 +19,7 @@ You see the SQL while you work. On ClickHouse, MongoDB and SAP HANA there's no f
 ## Change a table
 
 1. Open the table and click **Structure**.
-2. Change what you need, for example with **Add Column**, **Add Index** or **Add Foreign Key**.
+2. Change what you need, for example with **Add column**, **Add index** or **Add foreign key**.
 3. Click **Save**. TablePro shows you the SQL.
 4. Click **Apply**.
 
@@ -45,16 +45,40 @@ ALTER TABLE Customer RENAME TO Client;
 
 ## Empty or delete a table
 
-Right-click the table and choose **Truncate...** to delete all its rows, or **Drop...** to delete the table itself. Nothing happens until you click **Save**, so you can still change your mind.
+Right-click the table and choose **Truncate...** to delete all its rows, or **Drop...** to delete the table itself. If other tables point to it, the database may refuse. Remove those foreign keys first.
 
-If other tables point to it, the database may refuse. Remove those foreign keys first.
+You confirm it, and then it [waits for **Save**](#save-or-take-back-a-drop).
 
 ## Create a schema or a database
 
-Right-click in the tree and choose **New schema...** or **New database...**. Schemas exist on PostgreSQL, SQL Server and DuckDB.
+1. Right-click in the tree and choose **New schema...** or **New database...**. On Cassandra and ScyllaDB it's **New keyspace...**.
+2. Type a name and change any options you need. TablePro shows you the SQL as you type.
+3. Press `Enter` or click **Create**. It's created right away.
+
+If the name or an option won't work, **Create** is dimmed and a message says why.
+
+**New schema...** is only there on PostgreSQL, SQL Server and DuckDB.
+
+## Delete a schema or a database
+
+Right-click it in the tree and choose **Drop schema**, **Drop database** or **Drop keyspace**. If the database isn't in the tree, click the name of the current one above the tree and look under **Drop database** there. You can't drop the one you're in.
+
+Everything in it goes too. For a schema that isn't empty, tick **Cascade**. On SQL Server that box isn't there, so drop its tables first.
+
+You confirm it, and then it waits for **Save** like a table does.
+
+## Save or take back a drop
+
+Nothing you truncate or drop is gone until you save. The row is marked in the tree, and a bar above your tab lists everything that's waiting.
+
+1. Check the list. To take one thing back, right-click it and choose **Cancel drop** or **Cancel truncate**. **Discard** takes back all of it.
+2. Click **Save** in the bar. TablePro shows you the SQL.
+3. Read it, then click **Save** there too.
+
+If you close the window first, TablePro asks whether to save.
 
 <Warning>
-Dropping a database or a schema doesn't wait for **Save**. When you confirm it, everything in it is deleted.
+You can't undo this once it's saved. Databases go last, so if the server refuses to drop one, the tables and schemas before it are already gone.
 </Warning>
 
 ## Change a function or a trigger

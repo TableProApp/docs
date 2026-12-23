@@ -15,13 +15,19 @@ On ClickHouse, write the statement in a [query tab](/linux/query). MongoDB makes
 ## Change a table
 
 1. Open the table and click **Structure** at the bottom.
-2. Change what you need under **Columns**, **Indexes** or **Foreign Keys**.
-3. Look at **SQL Preview**.
+2. Click a name, a type or a default in the list of columns and change it there. **Indexes** and **Foreign Keys** are at the top.
+3. Click **Changes**, also at the top, to see the SQL that will run.
 4. Press `Ctrl+S`.
 
-If you'd lose data, or the save could stop halfway, TablePro tells you what will happen. Click **Apply** if that's what you want.
+The selected column has more fields below the list, such as **Auto Increment** and **Comment**. On MySQL and MariaDB, you also find its **Character set** and **Collation** there.
 
-On MySQL, MariaDB, ClickHouse, Cassandra and ScyllaDB, each statement counts on its own. If the third one fails, the first two stay.
+Write a default as SQL. Text needs quotes: `'unknown'`, not `unknown`.
+
+With the keyboard, `Tab` goes to the next field, and `Up` and `Down` go to another column.
+
+Most changes are saved right away. If you'd lose data, or the save could stop halfway, TablePro first tells you what will happen. Click **Save 1 Change** if that's what you want. The number is how many changes you've made.
+
+A save can stop halfway on MySQL, MariaDB, ClickHouse, Cassandra and ScyllaDB, because each statement counts on its own there. If the third one fails, the first two stay.
 
 To rename a table, use a query:
 
@@ -41,11 +47,13 @@ An index with a condition or an expression needs a query as well.
 | SQL Server, DuckDB | Turning auto increment on or off for a column you already have |
 | SQLite | Comments. For some changes, TablePro builds the table again and copies the rows |
 
-On MySQL and MariaDB, **Options** lets you change the character set. **Convert existing columns** also rewrites the text you already have, which can take a while.
+On MySQL and MariaDB, **Options** lets you change the character set. **Convert Existing Columns** also rewrites the text you already have, which can take a while.
 
 ## Empty or delete a table
 
-Right-click it and choose **Truncate Table…** to delete all its rows, or **Drop Table…** to delete the table itself. You can't undo either.
+Right-click the table in the sidebar. **Truncate Table…** deletes all its rows, and **Drop Table…** deletes the table itself. You can't undo either.
+
+If you already have its structure open, **Drop Table…** is also in the **⋮** menu at the bottom.
 
 If other tables point to it, the database may refuse. Remove those foreign keys first.
 
@@ -53,6 +61,6 @@ To delete a view or a function, use a query.
 
 ## Create a schema or a database
 
-Right-click the connection in the sidebar and choose **New Schema…** or **New Database…**. On Cassandra and ScyllaDB, that's **New Keyspace…**.
+Right-click the connection in the sidebar. If the database has both, as PostgreSQL does, open **New** and choose **New Schema…** or **New Database…**. Otherwise, the one it has is right there in the menu, such as **New Database…** on MySQL or **New Keyspace…** on Cassandra and ScyllaDB.
 
-**Drop Database…** in the same menu deletes a database with everything in it.
+**Drop Database…**, further down in the same menu, deletes a database with everything in it.

@@ -32,7 +32,7 @@ At first, only tables are compared. To include views, functions and triggers, ch
 3. Read the script and the warnings.
 4. Click **Apply**.
 
-Some changes lose data: dropping a table or column, making a column shorter, deleting rows. TablePro holds those back until you allow each one.
+Some changes lose data: dropping a table or column, making a column shorter, turning a column into a generated one, deleting rows. TablePro holds those back until you allow each one.
 
 <Warning>
 On MySQL, MariaDB and Oracle, changes to tables can't be rolled back. If the script fails halfway, the statements that already ran stay. Back up first.

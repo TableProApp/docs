@@ -16,13 +16,15 @@ Nothing changes in your database until step 3.
 | Delete rows | Select them and press `Delete` |
 | Go on to the next cell | `Tab` |
 | Enter NULL | `Ctrl+Backspace` |
-| Enter empty text or the default | Right-click the cell |
-| Change the same column in many rows | Select them, then right-click a cell |
+| Enter empty text or the default | Right-click the cell and open **Set Value** |
+| Change the same column in many rows | Select them, right-click a cell and open **Set Value** |
 | Edit long text or a date | `Alt+Enter` for **Row Details** |
 | Undo, redo | `Ctrl+Z`, `Ctrl+Shift+Z` |
 | Throw all changes away | Click **Discard** |
 
-You can't undo after you've saved. New rows you delete before saving are gone right away.
+You can't undo a save, and you can't get back changes you threw away. New rows you delete before saving are gone right away.
+
+If you refresh the table while changes are waiting, TablePro asks what to do with them. **Save** writes them first and then reads the table again.
 
 ## When a save fails
 

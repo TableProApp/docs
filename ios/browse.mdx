@@ -3,7 +3,7 @@ title: Browse and edit rows
 description: Look through a table and change what's in it
 ---
 
-Tap a table under **Objects** to see its rows. An iPhone shows each row as a card, and an iPad as a table. You can switch under **More**.
+Tap a table under **Objects** to see its rows. The database and the schema are under its name, so you can tell two copies of a table apart. An iPhone shows each row as a card, and an iPad as a table. You can switch under **More**.
 
 <Frame caption="Rows as a table on an iPhone">
   <img className="block dark:hidden" src="/images/ios-row-grid.png" alt="A table on an iPhone, with the first column fixed" />
@@ -13,10 +13,12 @@ Tap a table under **Objects** to see its rows. An iPhone shows each row as a car
 ## Find a row
 
 - **Search** looks in all columns, except those with binary data. Tap the search key on the keyboard to start.
-- **Filter** gives you conditions. Tap **Add Condition**, choose a column, a comparison and a value, then tap **Apply**.
+- **Filter** shows only the rows that meet your conditions. Tap **Add Condition**, choose a column, a comparison and a value, then tap **Apply**.
 - **Sort** by tapping a column's name. With cards, use **More > Sort By**.
 
-With several conditions, choose whether all or any of them have to match. If [Safe Mode](/ios/security#safe-mode) is off, you can also write the condition yourself under **SQL**.
+With several conditions, choose whether all or any of them have to match. Turn off **Use This Condition** to try the filter without one of them, or tap **Remove Condition** to drop it. If [Safe Mode](/ios/security#safe-mode) is off, you can also write the condition yourself under **SQL**.
+
+If you see **No Matching Rows**, the table isn't empty: your filter or your search hides the rows. Tap **Clear Filter** or **Clear Search** to get them back, or **Edit Filter** to change a condition.
 
 At the bottom, you go to the next page. Tap the page number to go to a certain page or to show more rows at once. On MySQL and some others, sort the table first if you want to be sure that no row is missing between two pages.
 
@@ -39,6 +41,17 @@ If a value points to another table, tap the link below it. **Open Table** takes 
 </Frame>
 
 To copy a value, touch and hold it. **Share** sends the whole row as text, JSON, CSV or SQL.
+
+### With VoiceOver
+
+Choose **More > Grid** to go through a table value by value. Touch a value to hear its column and what's in it, and swipe to go to the next one. Each row starts with its key and its number, such as "id 42, row 3".
+
+Swipe up or down for the actions:
+
+- **On a value:** copy it, or copy the column's name.
+- **On a row:** share or copy it, look at a row it points to, or delete it.
+
+Double-tap either one to open the row.
 
 ## Change a row
 
@@ -66,11 +79,14 @@ Tap **+**. Each column uses its default until you enter something. To save empty
 
 ## Delete
 
-- **One row:** touch and hold it, then tap **Delete Row**.
-- **Several rows:** tap **More > Select Rows**, choose them and tap **Delete**.
-- **All rows, or the table:** touch and hold the table in the list, and choose **Truncate Table** or **Drop Table**.
+| To delete | Do this |
+|---|---|
+| One row | Touch and hold it, then tap **Delete Row** |
+| Several rows | Tap **More > Select Rows**, choose them and tap **Delete** |
+| All rows in a table | Touch and hold the table in the list, then tap **Truncate Table** |
+| The table itself | Touch and hold it in the list, then tap **Drop Table** |
 
-You can't undo any of these.
+You can't undo any of these, so TablePro asks first. Check that the question names what you meant: for a row, the table and the value of its key, and for a whole table, the database and the schema it's in.
 
 ## See how a table is built
 
