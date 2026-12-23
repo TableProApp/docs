@@ -3,7 +3,7 @@ title: Browse and edit rows
 description: Look through a table and change what's in it
 ---
 
-Tap a table under **Objects** to see its rows. An iPhone shows each row as a card, and an iPad as a table. You can switch under **More**.
+Tap a table under **Objects** to see its rows. The database and the schema are under its name, so you can tell two copies of a table apart. An iPhone shows each row as a card, and an iPad as a table. You can switch under **More**.
 
 <Frame caption="Rows as a table on an iPhone">
   <img className="block dark:hidden" src="/images/ios-row-grid.png" alt="A table on an iPhone, with the first column fixed" />
@@ -17,6 +17,8 @@ Tap a table under **Objects** to see its rows. An iPhone shows each row as a car
 - **Sort** by tapping a column's name. With cards, use **More > Sort By**.
 
 With several conditions, choose whether all or any of them have to match. If [Safe Mode](/ios/security#safe-mode) is off, you can also write the condition yourself under **SQL**.
+
+If you see **No Matching Rows**, the table isn't empty: your filter or your search hides the rows. Tap **Clear Filter** or **Clear Search** to get them back, or **Edit Filter** to change a condition.
 
 At the bottom, you go to the next page. Tap the page number to go to a certain page or to show more rows at once. On MySQL and some others, sort the table first if you want to be sure that no row is missing between two pages.
 
@@ -68,7 +70,7 @@ Tap **+**. Each column uses its default until you enter something. To save empty
 
 - **One row:** touch and hold it, then tap **Delete Row**.
 - **Several rows:** tap **More > Select Rows**, choose them and tap **Delete**.
-- **All rows, or the table:** touch and hold the table in the list, and choose **Truncate Table** or **Drop Table**.
+- **All rows, or the table:** touch and hold the table in the list, and choose **Truncate Table** or **Drop Table**. Check the database and the schema in the question before you agree.
 
 You can't undo any of these.
 
