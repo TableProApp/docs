@@ -18,16 +18,18 @@ When you're done, press `Cmd+S`.
 
 ## Check the SQL before you save
 
-Press `Cmd+Shift+P` to see what's going to run.
+Click **Review** in the bar below, or choose **Data > Review Changes** (`Cmd+Shift+P`). You see each statement that's going to run. Click **Save Changes** to run them.
 
 <Frame caption="The SQL that Save Changes will run">
   <img className="block dark:hidden" src="/images/schema-change-preview.png" alt="The preview with two ALTER TABLE statements and a Save Changes button" />
   <img className="hidden dark:block" src="/images/schema-change-preview-dark.png" alt="The preview with two ALTER TABLE statements and a Save Changes button" />
 </Frame>
 
-If a change can lose data or lock the table, such as removing a column or changing its type, TablePro always asks first.
+If your database can't make one of the changes, you see the reason instead of the SQL. Take that change back, then review again.
 
-To take back the last step, press `Cmd+Z`. To drop all of them, click **Discard** in the bar below.
+If a change can lose data or lock the table, such as removing a column or changing its type, TablePro always asks before it runs.
+
+To take back the last step, press `Cmd+Z`. To drop all of them, click **Discard** in the bar.
 
 <Warning>
 On MySQL, MariaDB and Oracle, each statement takes effect on its own. If the third one fails, the first two stay. Refresh with `Cmd+R` before you try again, so you don't run them twice.
