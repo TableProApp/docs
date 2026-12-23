@@ -10,4 +10,4 @@
 | SQL Server | `sqlcmd` |
 | Oracle, on macOS only | `sqlplus` |
 
-`clickhouse-client` speaks ClickHouse's native protocol, not the HTTP one the connection uses, so the server has to accept the native port too. For HTTP port 8123 it dials 9000, for 8443 and 443 it dials 9440, and on any other port no client opens.
+`clickhouse-client` uses another port than the connection does: 9000, or 9440 if the connection is encrypted. The server has to accept that one too.

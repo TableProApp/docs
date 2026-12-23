@@ -1,0 +1,143 @@
+---
+title: Connection settings
+description: What each field of a connection does
+---
+
+import LocalCredentialConsent from "/snippets/local-credential-consent.mdx";
+
+Right-click a connection and choose **Edit…** to see its settings. This page explains all of them. If you just want to connect, start with [Connect to a database](/mac/connections).
+
+<Frame caption="The settings of a PostgreSQL connection">
+  <img className="block dark:hidden" src="/images/connection-form-fields.png" alt="The General tab of a PostgreSQL connection" />
+  <img className="hidden dark:block" src="/images/connection-form-fields-dark.png" alt="The General tab of a PostgreSQL connection" />
+</Frame>
+
+If a field needs your attention, its tab gets a red triangle. Click **Connect** or **Save**, and you're taken to the field.
+
+## General
+
+| Field | What to enter |
+|---|---|
+| **Name** | Anything you like. If you leave it empty, TablePro uses the host and database |
+| **Type** | Your database. **Change…** switches to another one and tells you first which settings you'd lose |
+| **Environment** | Production, staging, development or local. For a new production connection, [Safe Mode](/mac/safe-mode) asks before every change |
+| **Address** | Choose **Unix Socket** if the server is on this Mac and doesn't use a port. For MySQL, MariaDB and PostgreSQL |
+| **Host**, **Port** | Where the server is. Leave **Host** empty for this Mac |
+| **Database** | The one that opens first. You can often leave it empty |
+| **Credentials** | Type them here, or use a [saved sign-in](/mac/saved-sign-ins) |
+| **Username**, **Password** | The password goes into your Mac's Keychain |
+| **Save Password** | With **Ask Every Time**, it's never saved |
+| **Use ~/.pgpass** | Takes the password from that file, on PostgreSQL, Redshift, CockroachDB and KingbaseES |
+
+For a file such as SQLite, you choose the file instead of a server. Some databases have fields of their own, explained on their page under [Databases](/databases).
+
+If someone gave you an address such as `postgresql://app@db.example.com:5432/shop`, paste it into **Host**. TablePro fills in the rest.
+
+### Appearance
+
+Choose an icon and a color, add tags, or put the connection in a group. A red icon for production is a good idea.
+
+## Network
+
+**Connect Via** is how TablePro gets to the server. Leave it on **Direct** if you can reach it from your Mac.
+
+| Choice | When you need it |
+|---|---|
+| **SSH Tunnel** | You have an SSH server that can reach the database. See [Connect through SSH](/mac/ssh) |
+| **Cloudflare Tunnel** | It's behind Cloudflare Access. See [Cloudflare](/mac/cloudflare) |
+| **Cloud SQL Auth Proxy** | It's MySQL, PostgreSQL or SQL Server on Google Cloud. See [Google Cloud](/mac/google-cloud) |
+| **SOCKS Proxy** | Your company gave you a SOCKS address. See [SOCKS](/mac/socks) |
+| **Tunnel Command** | You use `kubectl`, AWS or another command. See [Tunnel command](/mac/tunnel-command) |
+
+Nearly every database on a server can use all of them. SAP HANA, PGlite and cloud services such as Snowflake, BigQuery and DynamoDB can't. For SQLite, you can open a [file on another computer](/mac/remote-files).
+
+**SSL Mode** decides whether the connection is encrypted. See [Encrypt a connection](/mac/encryption).
+
+## Safety
+
+| Field | What it does |
+|---|---|
+| **Safe Mode** | Asks before changes, or doesn't allow them. See [Safe Mode](/mac/safe-mode) |
+| **Manual Commit** | Nothing is saved until you commit. See [Transactions](/mac/transactions#always-decide-yourself) |
+| **Masking** | Hides columns such as emails. See [Data masking](/mac/data-masking) |
+| **Access** | What apps outside TablePro may do. See [Let AI apps use your databases](/mac/ai-access) |
+| **Policy** | Whether AI may use this connection |
+| **AI Rules** | What the assistant should know about this database. See [Ask AI](/mac/ai-ask) |
+
+## Advanced
+
+| Field | What it does |
+|---|---|
+| **Startup Commands** | SQL that runs every time you connect |
+| **Pre-Connect Script**, **Post-Disconnect Script** | Run something on your Mac [before and after](#run-something-before-you-connect) |
+| **Connect Timeout** | How many seconds connecting may take, including the tunnel. Normally 30 |
+| **Query Timeout** | Different from the one in [Settings](/mac/settings#query-timeout), only for this connection. `0` is no limit. It [doesn't work the same everywhere](/databases/differences#query-timeout) |
+| **Large Value Limit** | Longer values are only loaded when you open them. Normally 64 KB, on PostgreSQL, MySQL, MariaDB and SQLite |
+| **Identifier Case** | Upper or lower case for the [names suggested to you](/mac/autocomplete#upper-or-lower-case), on PostgreSQL, PGlite, Oracle and Snowflake |
+| **Attached Databases** | More files to open with this one, on SQLite, DuckDB and libSQL |
+| **Extensions** | [SQLite extensions](/databases/sqlite-extensions) to load |
+| **Local Only** | Never syncs this connection |
+
+### Startup commands
+
+Put each on its own line. They also run when TablePro connects again after a lost connection.
+
+```sql inline
+SET search_path TO payroll, public;
+```
+
+If one fails, you're still connected. You won't see an error.
+
+### Run something before you connect
+
+Maybe you need the VPN first, or `aws sso login`. Put it under **Pre-Connect Script**:
+
+```bash
+scutil --nc start "Office VPN"
+until nc -z "$TABLEPRO_HOST" "$TABLEPRO_PORT"; do sleep 1; done
+```
+
+When you connect, TablePro shows you the script. Click **Run Script**. If it fails, TablePro doesn't connect and shows you why.
+
+Scripts have 10 seconds. If yours needs longer, enter up to 300 under **Timeout**.
+
+To clean up afterwards, use **Post-Disconnect Script**:
+
+```bash inline
+scutil --nc stop "Office VPN"
+```
+
+These variables tell your script about the connection. The password isn't one of them.
+
+| Variable | What it is |
+|---|---|
+| `TABLEPRO_CONNECTION_NAME` | The name |
+| `TABLEPRO_HOST`, `TABLEPRO_PORT` | The server, as you entered it |
+| `TABLEPRO_USER` | The username |
+| `TABLEPRO_DATABASE` | The database |
+
+Scripts aren't included when you share a connection.
+
+## Test it
+
+**Test Connection** tries what you've entered, without saving it. If it works, you'll see the version and how long it took. If not, click **Details** to see what went wrong and what you can do.
+
+Next to it, the `...` menu copies the connection as a URL without the password, exports it to a file, duplicates or deletes it.
+
+To save a new connection without connecting, press `Cmd+S`.
+
+## Sign-ins from this Mac
+
+<LocalCredentialConsent />
+
+## Connection health
+
+TablePro checks every 30 seconds whether you're still connected, except while something is running. If you're not, it [connects again](/mac/reconnect).
+
+Each check is a small query. If your database charges per query, or goes to sleep when it isn't used, go to **Settings > Connections** and set **Check open connections** to **Only when used**.
+
+## If something goes wrong
+
+### Your saved sign-in is gone
+
+Someone deleted the profile this connection used. Click **Enter Credentials Here** and type the username and password. For an SSH profile, click **Switch to Inline Configuration**.

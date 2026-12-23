@@ -1,0 +1,59 @@
+---
+title: Open a client or a shell
+description: Use psql, mysql and other command-line tools inside TablePro
+---
+
+import WindowsPreview from "/snippets/windows-preview.mdx";
+
+<WindowsPreview />
+
+Sometimes `psql` is just quicker. TablePro can open it in a tab, already signed in.
+
+1. Turn on **Settings > Terminal > Terminal tabs**.
+2. Open a connection.
+3. Choose **Database > Open … in psql**. The menu shows the name of your database and your tool.
+
+The tool has to be installed on your PC:
+
+| Database | Tool |
+|---|---|
+| PostgreSQL | `psql` |
+| MySQL, MariaDB | `mysql` or `mariadb` |
+| SQLite | `sqlite3` |
+| Redis | `redis-cli` |
+| MongoDB | `mongosh` |
+| ClickHouse | `clickhouse-client` |
+| SQL Server | `sqlcmd`, the version written in Go |
+
+For a normal PowerShell or command prompt, press `` Ctrl+` ``. If your connection uses SSH, **Database > Open shell on …** opens one on that server.
+
+<Warning>
+[Safe Mode](/windows/safe-mode) can't see what you type here. If it's set to **Confirm writes**, TablePro asks once when the tab opens.
+</Warning>
+
+## Run a script in psql or mysql
+
+Some scripts need `psql`, for example because of `\copy`. Open the script in a query tab and choose **Query > Run file in psql**. This works with all the tools above except `redis-cli`.
+
+## Shortcuts
+
+| You want to | Press |
+|---|---|
+| Copy, paste | `Ctrl+Shift+C`, `Ctrl+V` |
+| Find | `Ctrl+Shift+F` |
+| Previous or next prompt | `Ctrl+Shift+Left`, `Ctrl+Shift+Right` |
+| Open a link | `Ctrl`-click |
+
+## If it doesn't open
+
+### … was not found
+
+Install the tool. If you have it, add its folder to `PATH` and start TablePro again.
+
+### It says something about the TLS mode
+
+The tool can't encrypt the connection the way you've set it up, so TablePro doesn't start it. Use a query tab instead.
+
+### The connection is read only
+
+Then you can't open a database tool or a shell on the server. An ordinary shell still works.

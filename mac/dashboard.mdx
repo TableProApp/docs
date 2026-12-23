@@ -1,0 +1,58 @@
+---
+title: Sessions and server activity
+description: See who's connected, what's running, and stop a query that hangs
+---
+
+Press `Cmd+Option+Shift+D`, or choose **Database > Server > Server Dashboard**.
+
+<Frame caption="Active sessions at the top, slow queries at the bottom">
+  <img className="block dark:hidden" src="/images/server-dashboard.png" alt="The dashboard with active sessions, server metrics, saved queries and slow queries" />
+  <img className="hidden dark:block" src="/images/server-dashboard-dark.png" alt="The dashboard with active sessions, server metrics, saved queries and slow queries" />
+</Frame>
+
+You can see who's connected, how busy the server is, and which queries have been running for more than a second. It refreshes every five seconds. Change that under **Auto Refresh**.
+
+## Stop a query that hangs
+
+1. Find it under **Active Sessions**. The one that's been running the longest is often the culprit. Point at the query to read all of it.
+2. Select the row and click **Cancel Query**.
+
+If that doesn't help, click **Terminate Session**. It closes the whole connection, and the server undoes whatever that session hadn't committed.
+
+<Warning>
+Both work even if Safe Mode is on **Read-Only**. TablePro asks you to confirm, but it doesn't check Safe Mode.
+</Warning>
+
+Some servers can only do one of the two. MongoDB can cancel a query but not close a session. MySQL before 5.0, Oracle before 18c, SQL Server and ClickHouse only have **Terminate Session**. On ClickHouse, that stops the query and leaves the connection open.
+
+On Redis, you can only cancel a client that's waiting, such as in `BLPOP`.
+
+## Watch a number of your own
+
+You might want to keep an eye on the number of open orders or jobs in a queue. Save a query for it, then click **+** under **Saved Queries** and choose it.
+
+- One value is shown as a large number.
+- A date and a number per row become a line chart, if your [plan](/account/plans) includes charts.
+- Anything else is shown as a small table.
+
+The query can only read, and it has to be a single statement. If it's slow, open **Tile Options** and let it run less often. You can change its size there too.
+
+## If you see less than you expect
+
+The server only shows what your user is allowed to see. Ask your administrator for these:
+
+| Database | What's missing | What you need |
+|---|---|---|
+| PostgreSQL | The queries of other users | The `pg_monitor` role |
+| MySQL, MariaDB | Other users' sessions | The `PROCESS` privilege |
+| Oracle | Everything | `SELECT_CATALOG_ROLE`, and `ALTER SYSTEM` to stop a session |
+| MongoDB | Metrics and other users | `clusterMonitor`, and `hostManager` to stop a query |
+| Redis | Whatever the message names | `client`, `info` and `slowlog` in your user's ACL |
+
+### There are no slow queries
+
+MongoDB only records them if you turn on the profiler. Run `db.runCommand({ profile: 1 })` in a query tab. Redis and ClickHouse show queries that have already finished.
+
+### The menu item is dimmed
+
+There's a dashboard for PostgreSQL, KingbaseES, Redshift, CockroachDB, MySQL, MariaDB, SQL Server, ClickHouse, Oracle, MongoDB, Redis, Memcached and Typesense. The last two only have metrics.

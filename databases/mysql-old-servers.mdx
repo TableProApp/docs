@@ -1,0 +1,36 @@
+---
+title: Older MySQL servers
+description: What works on MySQL 4.1 to 5.7 and on older versions of MariaDB
+---
+
+You can browse and edit tables on every version from 4.1. Some features need a newer server:
+
+| Feature | MySQL | MariaDB |
+|---|---|---|
+| Views, procedures and functions | 5.0.2 | All |
+| Users | 5.0.2 | All |
+| Triggers | 5.0.10 | All |
+| Events and partitions | 5.1.6 | All |
+| Parameters of a procedure | 5.5.3 | All |
+| The server itself refuses changes on a read-only connection | 5.6.5 | 10.0 |
+| The server stops a query after the time limit | 5.7.8 | 10.1.1 |
+| Roles | 8.0 | 10.0.5 |
+| An index on an expression | 8.0.13 | Not available |
+
+On servers without a time limit of their own, TablePro stops a slow `SELECT` itself. An `UPDATE`, a `CALL` or an `ALTER TABLE` isn't stopped.
+
+On servers that can't refuse changes, TablePro checks your SQL itself when a connection is read-only. It blocks any function it doesn't know.
+
+## Stop a query on MySQL 4.1
+
+This version can't stop a query, so TablePro closes the connection. You lose an open transaction, table locks and variables, and the next statement tells you so. Run those statements again.
+
+## You can't sign in with an old password
+
+Passwords from before MySQL 4.1 are stored in a format that isn't safe, and signing in with them may fail with a message about `mysql_old_password`. Ask the administrator to set the password again with `old_passwords` turned off.
+
+You can't connect to MySQL 4.0 at all.
+
+## Error messages look garbled
+
+If the server's language is Korean or Japanese, for example, you may see this when a connection fails. Once you're connected, messages look right.

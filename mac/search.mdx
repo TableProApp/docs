@@ -1,0 +1,41 @@
+---
+title: Search every table
+description: Find out where a value is stored
+---
+
+Someone sends you an order number, and you don't know which table it's in. You can search them all.
+
+1. Press `Ctrl+Cmd+4`, or click **Search** at the top of the sidebar.
+2. Type the value and press `Return`.
+3. Double-click a table in the results to open it with just the matching rows.
+
+<Frame caption="Each table that has the value">
+  <img className="block dark:hidden" src="/images/search-database.png" alt="The search in the sidebar, with the tables that contain the value and how many rows match" />
+  <img className="hidden dark:block" src="/images/search-database-dark.png" alt="The search in the sidebar, with the tables that contain the value and how many rows match" />
+</Frame>
+
+Each table is a separate query, so a large database takes a while. Click **Stop** at any time and you keep what's been found.
+
+## Search faster
+
+Click **All Tables** and pick a schema, or choose **Choose Tables…** and tick the ones that make sense.
+
+You can also right-click a schema in the sidebar and choose **Search Schema…**.
+
+## Find exactly this value
+
+At first, `100` also finds `51003`. In the menu under the search field, choose **Matches Exactly**. **Starts With** and **Match Case** are there too.
+
+## What's searched
+
+Text columns are always searched. Numbers, dates and UUIDs are searched if you type one, and have to match completely. Write dates like `2026-03-14`.
+
+Files and other binary data are skipped, unless you choose **Include Binary Columns**. Yes-or-no columns, times, lists and shapes are never searched. On Oracle, Trino, Snowflake and BigQuery, neither are JSON columns.
+
+You can use this on databases that work with SQL. Cassandra, ScyllaDB and DynamoDB don't have it.
+
+## If a table wasn't searched
+
+Look under **Not Searched**. You'll see the reason, usually that you're not allowed to read the table or that it took too long. Select it and press `Return` to try again.
+
+If a table says **1,000+ rows**, counting stopped there. Open it to see them all.

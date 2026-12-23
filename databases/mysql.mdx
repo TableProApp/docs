@@ -1,153 +1,67 @@
 ---
-title: MySQL
-description: Connect to MySQL 4.1 and later with the bundled MariaDB Connector/C driver
+title: MySQL and MariaDB
+description: Connect to a MySQL or MariaDB server
 ---
 
-MySQL 8 accounts on `caching_sha2_password` connect on the first try, with no auth plugin to switch over. The same bundled driver covers every release from 4.1 (see [Older servers](#older-servers)), plus [MariaDB](/databases/mariadb), [TiDB](/databases/tidb), [Databend](/databases/databend), and [OceanBase](/databases/oceanbase).
+TablePro works with MySQL 4.1 and later, and with every version of MariaDB. The driver is built in.
 
-## Quick setup
+## Connect
 
-<Steps>
-  <Step title="Create Connection">
-    Click **New Connection…** on the welcome window and pick **MySQL**
-  </Step>
-  <Step title="Test and Save">
-    Fill in host, port, and credentials, or set **Address** to **Unix Socket** for a server on this Mac. Click **Test Connection**, then **Connect**
-  </Step>
-</Steps>
+If you have a connection string, click **New Connection…** and paste it into the search field:
 
-## Connection settings
-
-| Field | Default | Notes |
-|-------|---------|-------|
-| **Address** | **Host and Port** | **Unix Socket** connects through the server's socket file on this Mac. See [Unix socket](#unix-socket) |
-| **Host** | `localhost` | Always TCP, `localhost` included |
-| **Port** | `3306` | |
-| **Socket** | empty | With **Address** set to **Unix Socket**: the full path of the socket file |
-| **Username** | empty | An empty field connects as your macOS login name |
-| **Password** | empty | Stored in the macOS Keychain |
-| **Database** | empty | Optional. Leave it empty and open one with `Cmd+K` |
-
-Every connection sets its session character set to `utf8mb4` once it logs in, over any `init_connect`
-the server runs, so emoji and non-Latin text round-trip untouched. The **Connect Timeout** on the
-**Advanced** tab bounds the whole attempt; an empty field uses 30 seconds.
-
-## Unix socket
-
-A server on this Mac listens on a socket file as well as a port, and a server started with `skip-networking` listens only there. Set **Address** to **Unix Socket** and enter the file's path in **Socket**. Host and Port leave the form, and so does **Connect Via**: a tunnel cannot reach a file on this Mac.
-
-The server reports its path:
-
-```sql
-SELECT @@socket;
+```
+mysql://user:password@db.example.com:3306/shop
 ```
 
-| Where | Socket |
-|-------|--------|
+Otherwise, choose **MySQL** or **MariaDB**, click **Continue**, and enter the host, username and password. You can leave **Database** empty and choose one later with `Cmd+K`.
+
+Here's what to enter for some common servers:
+
+| Server | Host and port | Username |
+|---|---|---|
+| Homebrew | `localhost`, 3306 | `root`, without a password |
+| Docker | `localhost` and the port you mapped | `root`, with the password from `MYSQL_ROOT_PASSWORD` |
+| MAMP | `localhost`, 8889 | `root`, password `root` |
+| Amazon RDS, Aurora | The endpoint from the AWS console | Your user, or [AWS IAM](/mac/aws) |
+| Google Cloud SQL | The instance's address, or the [Auth Proxy](/mac/google-cloud) | Your user, or Google Cloud IAM |
+
+For a server on the internet, open the **Network** tab and set **SSL Mode** to **Verify Identity**. The default, **Preferred**, connects without encryption if the server doesn't offer it.
+
+If you can only reach the server from another machine, [connect through SSH](/mac/ssh).
+
+## Connect with a socket
+
+Some servers on your Mac don't listen on a port at all. In that case, set **Address** to **Unix Socket** and enter the path of the socket file:
+
+| Server | Socket |
+|---|---|
 | Homebrew, MySQL installer | `/tmp/mysql.sock` |
 | MAMP | `/Applications/MAMP/tmp/mysql/mysql.sock` |
 | Local | `~/Library/Application Support/Local/run/<site id>/mysql/mysqld.sock` |
 
-The note under the field says when nothing is at the path or the file there is not a socket. Save still works, so a connection can be set up before its server starts. A path starting with `~` is expanded, and macOS caps a socket path at 103 bytes.
+For any other server, run `SELECT @@socket;` in a client that's already connected.
 
-**SSL Mode** still applies. **Preferred** connects without TLS over a socket, as the `mysql` client does; **Required** and stricter encrypt the connection. Backup and restore reach the server through the same socket.
+## Sign in to MariaDB with Kerberos
 
-## Connection URL
+Choose **Kerberos (GSSAPI)** under **Authentication > Method**. See [Sign in with Kerberos](/databases/kerberos).
 
-```text
-mysql://user:password@host:3306/database
-mysql://user:password@localhost/database?socket=%2Ftmp%2Fmysql.sock
-```
+## Give the connection back when you're not using it
 
-`socket` replaces host and port. It needs host `localhost` or no host. Opening a URL connects directly. See [Connection URL Reference](/connections/urls#unix-socket).
+Each open connection takes one of the places the server has. If there aren't many, open the **Advanced** tab and enter a number of minutes for **Release the Server Connection After**. TablePro then disconnects when you've been idle that long, and connects again with your next query.
 
-## Common setups
+It stays connected as long as it has something you'd lose, such as an open transaction, a temporary table or a variable.
 
-| Where | Settings |
-|-------|----------|
-| Homebrew | `localhost:3306` |
-| Docker | `localhost` with the mapped port, password from `MYSQL_ROOT_PASSWORD` |
-| MAMP Pro | `localhost:8889`, user and password `root` |
-| AWS RDS / Aurora | Endpoint hostname, password or [AWS IAM](/connections/aws-iam), which signs a fresh 15-minute token on each connect |
-| Google Cloud SQL | **Connect Via** set to **Cloud SQL Auth Proxy** and the instance name, or the instance IP with a Google Cloud IAM option as the **Authentication** method. See [Cloud SQL Auth Proxy](/connections/cloud-sql-proxy) |
-| Remote production | [SSH tunnel](/connections/ssh-tunneling) |
+## Text looks garbled
 
-## Users & Roles
+If you see `ãƒ¡ãƒ¼ãƒ«` instead of `メール`, the program that saved the text told the server the wrong encoding. The text is stored that way, so every program shows it like this.
 
-**Database > Server > Users & Roles** manages users, roles, and privileges. Changes are staged and shown as SQL before they run. See [Users & Roles](/features/users-roles).
-
-## Query plans
-
-`EXPLAIN FORMAT=JSON`, `EXPLAIN FORMAT=TREE`, and `EXPLAIN ANALYZE` render as a plan diagram or tree; plain multi-column `EXPLAIN` stays in the results grid. See [EXPLAIN Visualization](/features/explain-visualization).
-
-<Frame caption="EXPLAIN rendered as a visual plan">
-  <img className="block dark:hidden" src="/images/explain-diagram.png" alt="Visual EXPLAIN plan diagram" />
-  <img className="hidden dark:block" src="/images/explain-diagram-dark.png" alt="Visual EXPLAIN plan diagram" />
-</Frame>
-
-## Browsing
-
-The sidebar lists one database's tables, or every accessible database with **Show All Databases** in the sidebar's **View Options**. Switch databases with `Cmd+K`. A connection with an empty **Database** field opens on **No Database Selected** in the flat list: click **Choose a Database…** to pick one. A tab keeps the database it was opened on; MySQL switches database in place, so that tab runs on the same connection rather than a second one. The `USE` goes out only when the session may have left that database, so `ROW_COUNT()` and `SHOW WARNINGS` answer for your own last statement.
-
-Table and column comments show in the UI: dimmed after a table's name in the sidebar, and in the grid header tooltip. Turn that off under **View Options**, the button beside the sidebar’s filter field.
-
-A partitioned table shows how many partitions it holds and lists them under it. A `RANGE` partition is labelled `VALUES LESS THAN (2024)` and a `LIST` one `VALUES IN (1,2,3)`; `HASH` and `KEY` partitions state no bound, so their rows carry the position instead. Subpartitions nest under the partition they subdivide.
-
-A MySQL partition belongs to its table rather than standing as one, so its row offers **Copy Name**, **Copy Bound** and **Copy Table Name** and nothing that writes. Query one with `SELECT * FROM orders PARTITION (p2024)` in the editor.
-
-## Releasing an idle connection
-
-A connection holds a server thread and one slot against `max_connections` for as long as it is open, and MySQL's `wait_timeout` rarely reclaims it because the connection check counts as activity on the server. **Release the Server Connection After**, on the **Advanced** tab, hands the connection back after that many minutes of no queries and takes a new one on the next query. `0`, the default, keeps it.
-
-To stop the check itself, set **Check open connections** to **Only when used** in **Settings > Connections**. That is the connection-wide setting; this one is per connection and closes the connection rather than quietening it.
-
-Reconnecting costs a TCP connect, the TLS handshake and authentication: measured at 2ms against a server on the same machine and 800ms to 1.9s across the internet. That cost lands on the first query after an idle period, so leave this at `0` for a remote server unless the slot matters more than the wait.
-
-A release is refused, with the reason, while the session holds anything a reconnect would destroy: an open transaction, a temporary table, a prepared statement, a `GET_LOCK`, `LOCK TABLES`, `FLUSH TABLES WITH READ LOCK`, an open `HANDLER`, a user variable, a changed session setting, a database selected with `USE`, or a stored routine call, `EXECUTE IMMEDIATE` or MariaDB block, whose body is opaque. The statements a dump runs inside `/*!40101 ... */` count, since the server executes them. The transaction comes from the server itself, so one opened by `SET autocommit = 0` or by an `XA START` counts as well.
-
-## Rows affected
-
-An `UPDATE` counts every row it matched, a row that already held the new value included: `UPDATE t SET a = 1` over two rows that both hold `1` reports 2 rows affected, and `ROW_COUNT()` returns 2. `INSERT ... ON DUPLICATE KEY UPDATE` onto a row that already holds the values reports 1, and 2 when it changes the row. The session is opened with `CLIENT_FOUND_ROWS`, which is how a [save](/features/change-tracking#saving) tells a row that held the value from a row that is gone. MariaDB, TiDB and OceanBase count the same way.
-
-## When the server drops the connection
-
-A read that fails because the server closed the connection is run once more on a new one, and only from a session holding nothing: the same list as above. Every other statement reports the error, because the second session answers from different state. Measured on MySQL 8.4.11, replaying regardless: `SELECT @total` came back `NULL` where it had come back 42, and `SELECT DATABASE()` came back as the connection's own database rather than the one `USE` had selected, neither of them raising anything. `LAST_INSERT_ID()`, `ROW_COUNT()`, `FOUND_ROWS()` and `CONNECTION_ID()` are never replayed either, whatever the session holds: their answer belongs to the connection that is gone.
-
-The second run is inside a read-only transaction, so a function the read calls cannot write twice. MySQL before 5.6.5, MariaDB before 10.0 and OceanBase get none, and a read whose reply was lost reports the error there.
-
-A connection with startup commands that run `SET` is holding a changed session setting from the moment it opens, so it reports the error rather than retrying. **Database > Reconnect** takes a new connection and puts back the database and the startup commands.
-
-Waiting has its own limit, and reaching it is a different case. The socket gives the server the [query timeout](/customization/connection-settings#query-timeout) plus 30 seconds, and a statement that outlasts that is never sent again: the first copy is almost certainly still running there. It is stopped with `KILL QUERY` from a second connection, and the error comes back after that. MySQL 4.1 has no `KILL QUERY`; see [Older servers](#older-servers).
-
-## Older servers
-
-MySQL 4.1 to 5.1 lack catalogs that newer servers have, so TablePro reads those servers through `SHOW` statements instead. Tables, structure, data, indexes and foreign keys work on all of them. Objects a version cannot have are left out rather than shown as errors: routines before 5.0.2, triggers before 5.0.10, events and partition counts before 5.1.6. A routine's parameters are listed from 5.5.3. **Users & Roles** needs 5.0.2, the release that added `CREATE USER`.
-
-### Stopping a query on MySQL 4.1
-
-Stopping a query closes its connection, because 4.1 has no `KILL QUERY`. The query timeout stops a query the same way. Closing the connection discards the session's open transaction, table locks and variables. When the session held any of those, the next statement fails with a message saying so, and TablePro reconnects before the one after it. Run the discarded statements again.
-
-### Error messages in other languages
-
-A server before 5.5 set to a non-English language, such as Korean or Japanese, sends its error messages in that language's character set. TablePro reads the language once connected and shows them correctly. An error while connecting, such as a wrong password or an unknown database, arrives before the language can be read and still shows garbled.
-
-### Pre-4.1 password hashes
-
-An account with a pre-4.1 password hash cannot sign in: the connection fails with error 5010 naming `mysql_old_password`. The hash is 16 characters long in `mysql.user`, which servers running with `old_passwords=1` write. Set a new password with `old_passwords` off to switch the account to the 4.1 hash. MySQL 4.0 and older cannot connect at all.
-
-## Garbled non-Latin text
-
-A comment or value that reads `ãƒ¡ãƒ¼ãƒ«` where `メール` belongs was written by a client that sent UTF-8 while telling the server it was sending Latin 1. A `mysql` command-line client without a UTF-8 locale does that, and so does a MySQL 5.7 container loading its `docker-entrypoint-initdb.d` scripts, and so does any client on a server whose `init_connect` runs `SET NAMES latin1`. The server stored the garbled form, so every UTF-8 client shows the same thing.
-
-To work with such a database the way that client did, set **Encoding** to **UTF-8 via Latin 1** on the **Advanced** tab and reconnect. Text written through Latin 1 then reads correctly, text stored correctly still reads correctly, and whatever you save is stored the way the old client stored it, so the application that wrote the data keeps reading it.
+To read and change it anyway, set **Encoding** to **UTF-8 via Latin 1** on the **Advanced** tab, and connect again. What you save is stored in the same way as before, so the old program can still read it.
 
 <Warning>
-With **UTF-8 via Latin 1**, a correctly stored value you edit is saved in the garbled form, and a table or column whose non-Latin name was stored correctly cannot be opened. Use it on a database written through Latin 1, never on one where applications write UTF-8.
+Only use this for a database where all the text looks garbled. In a normal one, it would garble what you save.
 </Warning>
 
-An SQL export taken with **UTF-8 via Latin 1** holds the text as it reads, in UTF-8. Restoring it gives a database with the text fixed, which the old client then reads as `?`. Restore it where you are moving off that client, not as a backup of the database it still writes to.
-
-To fix the stored text instead, convert it in place. The `WHERE` clause skips values that were stored correctly:
+To repair a column for good, make a backup and run this. It leaves text alone that's already correct:
 
 ```sql
 UPDATE orders
@@ -156,72 +70,41 @@ WHERE note = CONVERT(CONVERT(note USING latin1) USING utf8mb4)
   AND CONVERT(CAST(CONVERT(note USING latin1) AS BINARY) USING utf8mb4) IS NOT NULL;
 ```
 
-Table comments take one `ALTER TABLE` each. This query writes them for the current database; run the statements it returns:
-
-```sql
-SELECT CONCAT('ALTER TABLE `', TABLE_NAME, '` COMMENT = ',
-  QUOTE(CONVERT(CAST(CONVERT(TABLE_COMMENT USING latin1) AS BINARY) USING utf8mb4)), ';')
-FROM information_schema.TABLES
-WHERE TABLE_SCHEMA = DATABASE() AND TABLE_COMMENT <> ''
-  AND TABLE_COMMENT = CONVERT(CONVERT(TABLE_COMMENT USING latin1) USING utf8mb4)
-  AND CONVERT(CAST(CONVERT(TABLE_COMMENT USING latin1) AS BINARY) USING utf8mb4) IS NOT NULL;
-```
-
-A column comment is part of the column's definition. Copy it from the **Structure** tab while **UTF-8 via Latin 1** is on, then switch back to **UTF-8**, reconnect, and paste it into the same column.
-
-## Behind a protocol proxy
-
-DBLE, MyCat and ShardingSphere-Proxy answer `information_schema` from their own configuration rather than from the database in front of you. A logical schema whose name is not a physical database reads back empty there, or with `ERROR 1064`.
-
-Point the connection at the proxy and browse as usual. Tables, columns, indexes and foreign keys come from `SHOW` statements when the catalog says nothing, and nothing changes on a direct server. The sidebar, the **Structure** tab, schema comparison and the ER diagram all fill in from that. Each whole-schema read costs one statement per table on that path, every time: a sidebar refresh, an ER diagram and a schema compare each pay it again.
-
-Two fields are unavailable on that path, because only `information_schema` carries them:
-
-- A generated column's expression. The column still shows as generated.
-- A foreign key's `ON DELETE` and `ON UPDATE` where the server prints no clause for them. MySQL 8.0.11 and 8.0.12 print nothing for `RESTRICT`, which reads back as `NO ACTION`. 8.0.13 and later print it.
-
-## SSL/TLS
-
-New connections default to **Preferred**: TLS first, dropping to plain text only after an SSL handshake error. Pick **Verify CA** with the provider's certificate for strict validation. See [SSL/TLS](/connections/ssl).
-
-A server that asks for the password as typed, through `mysql_clear_password` (LDAP, some PAM setups) or PAM's `dialog`, gets it only over TLS. **Preferred** asks for TLS outright and drops to plain text only when the server has none; such a server, or one on **Disabled**, fails with "The server asked for the password in plain text". Set **SSL Mode** to **Required** or stricter for such a login. A [Unix socket](#unix-socket) never leaves the Mac, and the [Cloud SQL Auth Proxy](/connections/cloud-sql-proxy) and an SSH tunnel to the server's socket encrypt the way there, so they send it as before.
-
-## Limitations
-
-- `LOAD DATA LOCAL INFILE` is refused by the driver. Load the file with **File > Import > Import Data…** instead.
-- An index key over an expression, such as `lower(email)`, needs MySQL 8.0.13 or later. MariaDB has none, so index a generated column instead. The **Indexes** tab stops the save on either server before anything runs.
-
-## Troubleshooting
+## If you can't connect
 
 ### Connection refused
 
-Nothing answered on that host and port. Check the server is running (`brew services start mysql`), the port is right, and `skip-networking` is off.
+Nothing answers at that host and port. Check that the server is running. With Homebrew, that's `brew services start mysql`. If it runs with `skip-networking`, use the socket.
 
 ### Can't connect to local server through socket '…' (2)
 
-The number at the end says why the socket did not open:
+The number at the end tells you why:
 
-| Number | Cause |
-|--------|-------|
-| `2` | Nothing is at that path. Start the server, or copy the path from `SELECT @@socket;` |
-| `61` | The file is there and no server is listening on it, usually left behind by a server that stopped. Start the server |
-| `13` | Your macOS account cannot open the file or a folder on its path |
+| Number | What it means |
+|---|---|
+| `2` | There's no file at this path. Start the server, or check the path |
+| `61` | The file is there, but the server isn't running |
+| `13` | You're not allowed to open the file |
 
-### Access denied for user '…'@'…' (using password: YES)
+### Access denied for user '…'@'…'
 
-The password is wrong, or no account covers the host you connect from. Sign in with an account that can read the `mysql` schema and run `SHOW GRANTS FOR 'name'@'host';` with the real user name and host. Without that access, the statement fails with `SELECT command denied`.
+The password is wrong, or the user may not sign in from your computer. MySQL treats `'anna'@'localhost'` and `'anna'@'%'` as two different users.
 
-### Access denied for user '…'@'…' to database '…'
+If the message ends with `to database '…'`, the password is right, but the user has no rights in that database. An administrator can check with `SHOW GRANTS FOR 'anna'@'%';`.
 
-The account can see the database in the list but holds no privilege in it, so the server refuses to open it. An account whose only privilege there covers routines, such as `EXECUTE`, opens the database and lists no tables. Check what the server matched and granted:
+### The server asked for the password in plain text
 
-```sql
-SELECT CURRENT_USER();
-SHOW GRANTS;
-```
+This happens with LDAP and some other sign-ins. Set **SSL Mode** to **Required**, so the password is encrypted on its way.
 
-`CURRENT_USER()` can name a different account from the one you typed, such as `'name'@'%'` when `'name'@'localhost'` holds the grants. A role listed in `SHOW GRANTS` grants nothing until it is active, and a new connection starts with its default roles only: ask for `SET DEFAULT ROLE ALL TO 'name'@'host';`. Otherwise ask for `SELECT` on the database.
+### The MariaDB Kerberos service principal is not registered
 
-### Authentication plugin errors
+The server uses another name than TablePro expected. Ask your administrator for the value of `gssapi_principal_name`.
 
-`caching_sha2_password` needs no configuration. For any other plugin, read the account's plugin with `SELECT user, plugin FROM mysql.user;`.
+## Good to know
+
+- `LOAD DATA LOCAL INFILE` doesn't work here. [Import the file](/mac/import) instead.
+- When you update a row to the value it already has, it still counts as an affected row.
+- If the connection drops, TablePro runs a query again only if it just reads and nothing else was going on. Otherwise you see the error, and **Database > Reconnect** gets you going again.
+- With DBLE, MyCat or ShardingSphere-Proxy, large databases take longer to load, because TablePro has to ask for each table.
+
+For MySQL 5.x and 4.1, see [Older MySQL servers](/databases/mysql-old-servers).

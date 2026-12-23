@@ -1,0 +1,74 @@
+---
+title: Users and roles
+description: Add users and choose what they can do
+---
+
+Choose **Database > Server > Users & Roles**. Users are on the left, the database and its tables in the middle, and what the user can do with them on the right.
+
+<Frame caption="Pick a user, then a table, then what they can do">
+  <img className="block dark:hidden" src="/images/users-roles.png" alt="A list of users, a tree with databases and tables, and a list of privileges" />
+  <img className="hidden dark:block" src="/images/users-roles-dark.png" alt="A list of users, a tree with databases and tables, and a list of privileges" />
+</Frame>
+
+Nothing changes on the server until you click **Save** and look over the SQL.
+
+## Create a user who can only read
+
+1. Click **+** below the list of users.
+2. Enter a name and a password, or click **Generate** for a random one. Copy it now, because you can't see it again.
+3. Select the user, then the database in the middle, and turn on **Connect**.
+4. On PostgreSQL, select the schema too and turn on **Usage**.
+5. Select the tables. Hold `Shift` to pick a range. Turn on **Select**.
+6. Click **Save**, check the SQL, and click **Save Changes**.
+
+On SQL Server and Dameng, a new user can already connect. On Oracle, select **Server** and turn on **CREATE SESSION** instead.
+
+On MySQL and MariaDB, the host is part of the user. `app@localhost` and `app@%` are two different users.
+
+## See where access comes from
+
+A box is only ticked if the user got that privilege directly. Look at **Effective** to see what they get another way, such as from a role or from a privilege on the whole database.
+
+To give one user the same privileges as another, right-click them and choose **Copy Privileges From**.
+
+## Change a password, or stop someone from signing in
+
+Right-click the user and choose **Change Password**. The password doesn't show up in your query history.
+
+Under **Attributes** you can turn off **Can log in**, change which roles they belong to, and limit how many connections they can have.
+
+## Remove a user
+
+Select them and press `Cmd+Delete`, then click **Save**.
+
+If a PostgreSQL role owns tables, TablePro asks who should get them, or whether to delete them. This only covers the database you're in. If they own something in another one, do the same there.
+
+On Oracle and Dameng, a user who owns tables can only be removed with `DROP USER … CASCADE` in a query tab.
+
+## If something goes wrong
+
+### Save is refused while a transaction is open
+
+Commit or roll back in your query tab first.
+
+### Only some of the changes went through
+
+MySQL, Oracle and Dameng can't undo these changes. The message lists what ran and what didn't. PostgreSQL and SQL Server undo everything.
+
+### You locked yourself out
+
+TablePro warns you before you remove your own privileges, but it doesn't stop you. You'll need another administrator to fix it.
+
+### A name already exists
+
+TablePro only compares names. If you want `app@localhost` next to `app@%`, create it with SQL.
+
+## What you'll need SQL for
+
+- Renaming a user
+- Roles in MySQL 8
+- Passing on a privilege to others (`WITH GRANT OPTION`)
+- Default privileges for tables that don't exist yet
+- `DENY`, Windows logins and `EXECUTE` on SQL Server
+
+You can manage users on MySQL 5.0.2 and later, MariaDB, TiDB, OceanBase, PostgreSQL, PGlite, KingbaseES, SQL Server, Oracle, Dameng and Typesense.

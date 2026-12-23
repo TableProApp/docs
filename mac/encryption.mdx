@@ -1,0 +1,83 @@
+---
+title: Encrypt the connection
+description: Choose an SSL mode and fix certificate errors
+---
+
+If your database is on another computer, the connection to it should be encrypted. Otherwise anyone on the network in between can read your password and your data.
+
+**SSL Mode** is on the **Network** tab of the connection form.
+
+## Which mode to choose
+
+Use **Verify Identity** when you can. It encrypts the connection and checks that you're talking to the right server.
+
+If that fails because TablePro doesn't trust the certificate, ask your provider for its CA certificate. Amazon RDS and Supabase both have one to download. Choose the file under **CA Certificate**.
+
+<Frame caption="Choose the CA certificate you got from your provider">
+  <img className="block dark:hidden" src="/images/connection-ssl-settings.png" alt="The Network tab with SSL Mode at Verify CA, a CA certificate, and a client certificate and key" />
+  <img className="hidden dark:block" src="/images/connection-ssl-settings-dark.png" alt="The Network tab with SSL Mode at Verify CA, a CA certificate, and a client certificate and key" />
+</Frame>
+
+Here's what each mode does:
+
+| Mode | Encrypted | Checks the server |
+|---|---|---|
+| **Disabled** | No | No |
+| **Preferred** | If the server offers it | No |
+| **Required (skip verify)** | Yes | No |
+| **Verify CA** | Yes | That your CA signed the certificate |
+| **Verify Identity** | Yes | That, and that the certificate is for this host |
+
+<Warning>
+**Preferred** connects without encryption if the server doesn't offer it, and it doesn't tell you. Don't use it for a database you reach over the internet.
+</Warning>
+
+A few databases treat **Preferred** differently or always encrypt. [TLS by database](/databases/tls) has the list.
+
+## If the server wants a certificate from you
+
+Some servers only let in computers that have their own certificate. Choose yours under **Client Certificates**, together with its key.
+
+## Behind a tunnel
+
+You can use the same modes through SSH or another tunnel. TablePro checks the certificate against the name in **Host**, so that has to be the database's real name, not `localhost`.
+
+If you see **… doesn't work through a tunnel**, this database can't check certificates that way. Choose **Required (skip verify)**. The connection is still encrypted.
+
+## Fix an error
+
+### no pg_hba.conf entry for host … no encryption
+
+The server only accepts encrypted connections. Change **SSL Mode** from **Disabled** to **Verify Identity**, or to **Required (skip verify)** if you don't have a certificate to check against.
+
+MySQL says the same thing as `Connections using insecure transport are prohibited`.
+
+### SSL is required, but the server does not support it
+
+The server isn't set up for encryption. Turn it on there if you can. If the database is on your own Mac or a network you trust, you can choose **Preferred**.
+
+### certificate verify failed, or self-signed certificate
+
+TablePro doesn't know who signed the certificate. Choose the CA certificate under **CA Certificate**.
+
+**Required (skip verify)** also makes the error go away, but then nothing checks that it's the right server.
+
+### hostname does not match certificate
+
+The certificate is for another name. Use the name your provider gave you in **Host**, not an IP address or a name of your own.
+
+### client certificate required
+
+See [If the server wants a certificate from you](#if-the-server-wants-a-certificate-from-you).
+
+### client private key is encrypted
+
+Enter the key's passphrase in **Key Passphrase**. If you don't see that field, this database can't use a protected key, so make a copy without a passphrase:
+
+```bash inline
+openssl pkey -in encrypted.key -out client.key
+```
+
+### SSL handshake failed
+
+The server and TablePro have no TLS version in common, which usually means the server is very old. Update it if you can.

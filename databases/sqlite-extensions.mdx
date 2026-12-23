@@ -1,0 +1,64 @@
+---
+title: SQLite extensions
+description: Use sqlite-vec, SpatiaLite and other extensions
+---
+
+If you see `no such module: vec0` or `no such function: ST_AsText`, the database needs an extension.
+
+## Add an extension
+
+1. Get the file. For SpatiaLite, run `brew install libspatialite`. For sqlite-vec, download it from its [releases](https://github.com/asg017/sqlite-vec/releases).
+2. Edit your connection and open the **Advanced** tab.
+3. Under **Extensions**, click **Add Extension…** and choose the `.dylib` file.
+4. Click **Save** and connect.
+
+<Frame caption="Extensions on the Advanced tab">
+  <img className="block dark:hidden" src="/images/sqlite-extensions.png" alt="The list of extensions of a connection" />
+  <img className="hidden dark:block" src="/images/sqlite-extensions-dark.png" alt="The list of extensions of a connection" />
+</Frame>
+
+Homebrew's files are in `/opt/homebrew/lib`. If the file dialog doesn't show that folder, press `Cmd+Shift+G` and type it.
+
+If one extension needs another, drag that one above it.
+
+Leave **Entry Point** empty, unless the extension's documentation gives you a name for it.
+
+This also works for libSQL files. It doesn't work for a file that's opened directly on a server.
+
+## Load Extensions?
+
+An extension is a program that can do anything on your Mac. If a connection came from somewhere else, such as iCloud, a shared file or your team, TablePro asks before it loads them. Only agree if you know the files.
+
+`load_extension()` in a query is always refused.
+
+AI apps can only use SQLite's own functions on such a connection. If one needs another function, run the query yourself.
+
+## If an extension doesn't load
+
+### library load disallowed by system policy
+
+macOS blocks files from the internet. If you trust this one, run:
+
+```bash inline
+xattr -d com.apple.quarantine ~/Downloads/vec0.dylib
+```
+
+### incompatible architecture
+
+You have the file for the other kind of Mac. For Apple silicon, download the one with `aarch64` or `arm64` in its name.
+
+### The code signature of "…" is damaged
+
+The file was changed after it was signed. If you trust it, sign it again:
+
+```bash inline
+codesign --force --sign - /path/to/extension.dylib
+```
+
+### The file has no function named …
+
+Look up the entry point in the extension's documentation and enter it under **Entry Point**.
+
+### There is no file at "…"
+
+It was moved or deleted. Choose it again.

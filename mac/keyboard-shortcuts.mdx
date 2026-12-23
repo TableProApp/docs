@@ -1,0 +1,219 @@
+---
+title: Keyboard shortcuts
+description: Every shortcut on the Mac, and how to change them
+---
+
+These are the ones you'll use most:
+
+| Shortcut | What it does |
+|---|---|
+| `Cmd+Return` | Run the query |
+| `Cmd+Shift+O` | Open a table or query by name |
+| `Cmd+T` | New query tab |
+| `Cmd+S` | Save your changes |
+| `Cmd+Shift+F` | Filter the table |
+| `Cmd+K` | Switch to another database |
+| `Cmd+R` | Refresh |
+
+The same key can do something else in the editor than in the grid. `Cmd+[` moves a line to the left while you're writing SQL, and goes to the previous page while you're in a table.
+
+"None" means that the command has no shortcut yet. You can [give it one](#change-a-shortcut), unless the table says otherwise.
+
+## Queries
+
+| What it does | Shortcut |
+|---|---|
+| Run the statement you're in | `Cmd+Return` |
+| Run everything | `Cmd+Shift+Return` |
+| Run without a row limit | `Cmd+Option+Return` |
+| Run and go to the next statement | `Ctrl+Cmd+Return` |
+| Previous or next statement | `Ctrl+Cmd+Left`, `Ctrl+Cmd+Right` |
+| Stop | `Cmd+.` |
+| Explain | `Cmd+Option+E` |
+| Format | `Cmd+Shift+L` |
+| Save the query | `Cmd+D` |
+| Fold or unfold a block | `Cmd+Option+Left` |
+| Fold all, unfold all | `Cmd+Option+Shift+Left`, `Cmd+Option+Shift+Right` |
+| Show parameters | None |
+| Explain, optimize or review with AI | `Cmd+L`, `Cmd+Option+L`, `Cmd+Option+Shift+L` |
+
+## Write SQL
+
+You can't change these, except for the ones for finding text.
+
+| What it does | Shortcut |
+|---|---|
+| Show suggestions | `Ctrl+Space` |
+| Turn a line into a comment | `Cmd+/` |
+| Move a line right or left | `Cmd+]`, `Cmd+[` |
+| Move a line up or down | `Option+Up`, `Option+Down` |
+| Copy the line below | `Cmd+Shift+D` |
+| Delete the line | `Cmd+Shift+K` |
+| Select up to the previous or next statement | `Option+Shift+Up`, `Option+Shift+Down` |
+| Find, find and replace | `Cmd+F`, `Cmd+Option+F` |
+| Next or previous match | `Cmd+G`, `Cmd+Shift+G` |
+| Find what's selected | `Cmd+E` |
+| Bigger or smaller text | `Cmd+=`, `Cmd+-` |
+
+## Results
+
+| What it does | Shortcut |
+|---|---|
+| Previous or next result | `Cmd+Option+[`, `Cmd+Option+]` |
+| Pin | `Cmd+Option+P` |
+| Close | `Cmd+Shift+W` |
+| Show or hide the results | `Cmd+Option+R` |
+| Switch the view (data, structure, JSON, chart, map, output) | `Cmd+Option+1` to `Cmd+Option+6` |
+| Fetch all rows | None |
+
+## Get around in a table
+
+| What it does | Shortcut |
+|---|---|
+| Move | Arrow keys |
+| Next or previous cell | `Tab`, `Shift+Tab` |
+| First or last column | `Cmd+Left`, `Cmd+Right` |
+| First or last row | `Home`, `End` |
+| Go to a row | Type the first letters of its value |
+| Go to a column | `Cmd+Shift+J` |
+| Previous or next page | `Cmd+[`, `Cmd+]` |
+| First or last page | `Cmd+Option+Up`, `Cmd+Option+Down` |
+| Select more cells | `Shift` and an arrow key |
+| Select to the edge | `Cmd+Shift` and an arrow key |
+| Select the whole row | `Shift+Space` |
+| Select all | `Cmd+A` |
+| Peek at the linked row | `Space` |
+| Find in the rows on screen | `Cmd+F` |
+| Show the filters | `Cmd+Shift+F` |
+| Count all rows | None |
+
+## Edit rows
+
+| What it does | Shortcut |
+|---|---|
+| Edit the cell | `Return` |
+| Edit it in a larger editor | `Option+Return` |
+| Save the cell and go to the next | `Tab` |
+| Leave the cell unchanged | `Escape` |
+| Add a row | `Cmd+Shift+N` |
+| Copy a row as a new one | `Cmd+Shift+D` |
+| Delete the selected rows | `Delete` |
+| Set to NULL | `Cmd+Option+N` |
+| See the SQL first | `Cmd+Shift+P` |
+| Save | `Cmd+S` |
+| Undo, redo | `Cmd+Z`, `Cmd+Shift+Z` |
+| Empty the tables selected in the sidebar | `Option+Delete` |
+| Set to empty or default, set many cells, generate a UUID | None |
+
+In the inspector, `Ctrl+Option+N` sets a field to NULL and `Ctrl+Option+D` to its default. You can't change those two.
+
+## Copy, import and export
+
+| What it does | Shortcut |
+|---|---|
+| Copy, paste, cut | `Cmd+C`, `Cmd+V`, `Cmd+X` |
+| Copy rows as tab-separated text | `Cmd+Shift+C` |
+| Copy with column names | `Cmd+Option+C` |
+| Copy as JSON | `Cmd+Option+J` |
+| Copy as CSV, Markdown, `IN` list, `INSERT` or `UPDATE` | None |
+| Export tables | `Cmd+Shift+E` |
+| Export the result | `Cmd+Option+Shift+E` |
+| Import | `Cmd+Shift+I` |
+
+## Tabs and windows
+
+| What it does | Shortcut |
+|---|---|
+| New tab | `Cmd+T` |
+| Close the tab, or a window without tabs | `Cmd+W` |
+| Bring back a closed tab | `Cmd+Shift+T` |
+| Go to tab 1 to 8 | `Cmd+1` to `Cmd+8` (fixed) |
+| Go to the last tab | `Cmd+9` (fixed) |
+| Previous or next tab | `Cmd+Shift+[`, `Cmd+Shift+]` |
+| Recently used tab | `Ctrl+Tab` |
+| Back, forward | `Ctrl+Cmd+[`, `Ctrl+Cmd+]` |
+| Open a file, save, save as | `Cmd+O`, `Cmd+S`, `Cmd+Shift+S` |
+| Close other tabs, close all, keep open | None |
+
+## Connections
+
+| What it does | Shortcut |
+|---|---|
+| New connection | `Cmd+N` |
+| Show all connections | `Cmd+Shift+1` |
+| Switch connection | `Ctrl+Cmd+C` |
+| Switch database | `Cmd+K` |
+| Previous or next open connection | `Ctrl+Cmd+Up`, `Ctrl+Cmd+Down` |
+| Move the tab to another connection | `Ctrl+Option+Cmd+C` |
+| Disconnect | `Cmd+Option+.` |
+| Disconnect and close its tabs | `Ctrl+Cmd+W` |
+| Server dashboard | `Cmd+Option+Shift+D` |
+| Query Insights | `Cmd+Option+Shift+I` |
+| Commit, roll back | None |
+
+## Parts of the window
+
+| What it does | Shortcut |
+|---|---|
+| Sidebar | `Cmd+0` |
+| Strip with your connections | `Cmd+Option+0` |
+| Toolbar | `Cmd+Option+T` |
+| Tables, queries, history, search | `Ctrl+Cmd+1` to `Ctrl+Cmd+4` |
+| History | `Cmd+Y` |
+| Inspector | `Cmd+Option+I` |
+| AI assistant | `Cmd+Option+A` |
+| Copy the path of the open file | `Cmd+Option+Shift+C` |
+| Full screen | `Ctrl+Cmd+F` |
+| Settings | `Cmd+,` |
+
+`Tab` goes from one part of the window to the next. In the editor, `Tab` indents, so use one of these to get out:
+
+| Go to | Shortcut |
+|---|---|
+| Connections | `Ctrl+Cmd+Option+0` |
+| Filter field of the sidebar | `Ctrl+Cmd+Option+F` |
+| List of tables | `Ctrl+Cmd+Option+L` |
+| Editor | `Ctrl+Cmd+Option+E` |
+| Results | `Ctrl+Cmd+Option+R` |
+| Inspector | `Ctrl+Cmd+Option+I` |
+| Assistant | `Ctrl+Cmd+Option+A` |
+
+## Terminal and debugger
+
+These work once you turn on the [terminal](/mac/terminal) or the [debugger](/mac/debugger).
+
+| What it does | Shortcut |
+|---|---|
+| New terminal tab | `Ctrl+Cmd+T` |
+| Clear the terminal | `Option+Cmd+K` |
+| Previous or next prompt | `Option+Shift+Cmd+Up`, `Option+Shift+Cmd+Down` |
+| Continue debugging | `Ctrl+Cmd+Y` |
+| Step over, into, out | `F6`, `F7`, `F8` |
+| Set or remove a breakpoint | None |
+
+## Data files
+
+A [CSV or other data file](/mac/data-files) has the same shortcuts as a table. `Cmd+Shift+H` switches between "the first row has the column names" and "it's data".
+
+## Change a shortcut
+
+1. Go to **Settings > Keyboard**.
+2. Search for the command and click its shortcut.
+3. Press the new keys.
+
+<Frame caption="Click a shortcut and press the new keys">
+  <img className="block dark:hidden" src="/images/settings-keyboard.png" alt="The list of commands, each with its shortcut" />
+  <img className="hidden dark:block" src="/images/settings-keyboard-dark.png" alt="The list of commands, each with its shortcut" />
+</Frame>
+
+If another command already uses them, TablePro asks whether to take them away from it. `Delete` removes a shortcut, and the curved arrow brings back the original.
+
+A shortcut needs `Cmd` or `Ctrl`, or one of the keys `F1` to `F12`. If a key is taken by macOS or the editor, a line below tells you.
+
+## Use the shortcuts of another app
+
+If your fingers know another database app, choose it under **Use Shortcuts From** at the bottom of **Settings > Keyboard**. You can still change single shortcuts afterwards.
+
+This replaces shortcuts you've changed yourself. To go back, choose **TablePro** in the same menu.
+
+For Vim and Emacs, see [Vim keys](/mac/vim) and [Emacs keys](/mac/emacs).

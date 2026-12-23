@@ -1,0 +1,79 @@
+---
+title: SSH
+description: Connect to a database through a server you can reach with SSH
+---
+
+If you can run `ssh` to a server, and that server can reach your database, TablePro can use the same route.
+
+## Set it up
+
+Open the connection form, click the **Network** tab and set **Connect Via** to **SSH Tunnel**. Under **Server**, enter the SSH server's host and your username there.
+
+If the server is already in your `~/.ssh/config`, you don't have to type any of that. Choose it from **Config Host**.
+
+<Frame caption="Servers from ~/.ssh/config are listed for you">
+  <img className="block dark:hidden" src="/images/ssh-config-hosts.png" alt="The Config Host menu listing the servers from the SSH config file" />
+  <img className="hidden dark:block" src="/images/ssh-config-hosts-dark.png" alt="The Config Host menu listing the servers from the SSH config file" />
+</Frame>
+
+Next, choose how you sign in to the server under **Method**:
+
+- **Private Key** if you have a key file. Leave **Key File** empty to use your usual one.
+- **SSH Agent** if your keys are in 1Password, Secretive or `ssh-agent`. Set **Agent Socket** to the one you use.
+- **Password** if that's all the server gave you.
+- **Keyboard Interactive** if the server refuses your password even though it's right.
+- **None** for a server that already knows who you are, such as one on Tailscale SSH.
+
+Now go back to the **General** tab and check **Host**. This is the database's address as seen from the SSH server. If the database runs on that same server, enter `localhost`.
+
+Click **Test Connection**. The first time, TablePro shows you the server's fingerprint and asks whether to connect. Click **Connect** if it's the server you expect.
+
+<Warning>
+If TablePro later says **The Identity of "…" Has Changed**, click **Cancel** and ask whoever runs the server. Either it was set up again, or someone is pretending to be it.
+</Warning>
+
+## Verification codes
+
+If the server asks for a code when you sign in, TablePro shows you the question and waits for your answer.
+
+You can also have it fill in the code. Under **Two-Factor Authentication**, choose **Auto Generate** and paste the secret you got when you set up your authenticator app.
+
+## Go through more than one server
+
+If you have to jump through a bastion to reach the SSH server, click **Add Jump Host** and enter the bastion's details. Add one for each hop, in the order you pass through them.
+
+You don't need this if your `~/.ssh/config` already has a `ProxyJump` line for the server. TablePro follows it.
+
+## The database only listens on a socket
+
+Some servers don't open a port for the database at all. Under **Forward To**, enter the path of the socket file in **Socket Path**. TablePro then ignores **Host** and **Port**.
+
+| Database | Usual path |
+|---|---|
+| PostgreSQL | `/var/run/postgresql/.s.PGSQL.5432` |
+| MySQL and MariaDB | `/var/run/mysqld/mysqld.sock` |
+| Redis | `/var/run/redis/redis.sock` |
+
+## Use the same server for other connections
+
+Choose **Save These as a Profile…** from the **SSH Profile** menu. Your other connections can then use the profile, and you only have to change it in one place. See [Reuse a sign-in](/mac/saved-sign-ins).
+
+## It doesn't connect
+
+The most common messages are here. [SSH config and errors](/databases/ssh) has the rest.
+
+### The SSH server could not reach …
+
+You got into the SSH server, but it couldn't get to the database. Check **Host** on the **General** tab. If the database runs on the SSH server itself, it has to be `localhost`, not the server's public name.
+
+### No SSH agent answered
+
+TablePro is asking the wrong agent. Apps opened from the Dock don't see the settings in your shell, so a 1Password or Secretive agent isn't found by itself. Set **Agent Socket** to **1Password**, or to **Custom Path** for another one.
+
+### The database refuses the login
+
+The SSH part is working. The username and password on the **General** tab are for the database, and they're usually different from the ones for the server.
+
+### It fails at once on your own network
+
+macOS asks before an app may reach other computers on your network. Open **System Settings > Privacy & Security > Local Network** and turn on TablePro.

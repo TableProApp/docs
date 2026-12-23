@@ -1,0 +1,58 @@
+---
+title: ER diagram
+description: See how your tables are connected
+---
+
+Choose **Database > View ER Diagram**. You'll see every table in the schema, with lines for the foreign keys.
+
+<Frame caption="The tables in one schema">
+  <img className="block dark:hidden" src="/images/er-diagram.png" alt="A diagram with several tables and the lines between them" />
+  <img className="hidden dark:block" src="/images/er-diagram-dark.png" alt="A diagram with several tables and the lines between them" />
+</Frame>
+
+Drag a table to move it. TablePro remembers where you put it, and **Reset Layout** puts everything back.
+
+- Zoom with a pinch, or hold `Cmd` and scroll.
+- Click **Fit to Window** to see it all.
+- Point at a line to see which columns it connects.
+- Double-click a table to open its rows.
+
+Tables in other schemas aren't shown.
+
+## Read the lines
+
+The end with the fork can have many rows. The end with the bar has one. So if the fork is at `Invoice` and the bar at `Customer`, a customer can have many invoices. A circle means the column can be empty.
+
+## Make a large diagram easier to read
+
+Open **Diagram Options** (the `...` button):
+
+- **Compact Mode** only shows the key columns.
+- **Show Views** turns views on and off.
+- **Collapse Junction Tables** hides tables that only connect two others, and draws one line between those instead. It's on by default.
+- **Connect to Columns** draws lines from column to column. Turn it off to draw them from table to table.
+
+## Change tables from the diagram
+
+Right-click a table to add a column, or a column to rename or delete it. Right-click an empty spot and choose **New Table…** to add a table.
+
+To add a foreign key, point at a column, drag from the dot on its right side, and drop it on the column it should point to. To remove one, click its line and press `Delete`.
+
+Changes are only drawn at first. Click **Review** to see the SQL, and press `Cmd+S` to save. This works the same as in [the table's structure](/mac/change-table).
+
+## Save or share the diagram
+
+Click the share button and choose a format:
+
+- **PNG** for a picture. Very large diagrams are scaled down.
+- **SVG** or **PDF** for one that stays sharp at any size.
+- **Mermaid** for a README on GitHub. **Copy as Mermaid** puts it on the clipboard.
+- **Graphviz DOT** for the `dot` tool.
+
+You get the whole diagram, no matter how far you've zoomed in. `Cmd+C` copies it as a picture.
+
+## If there are no lines
+
+Your database has to support foreign keys. TablePro reads them from MySQL, MariaDB, TiDB, OceanBase, PostgreSQL, KingbaseES, Redshift, CockroachDB, PGlite, SQLite, SQL Server, Oracle, DuckDB, Snowflake, Spanner, SAP HANA, Dameng, libSQL, Turso and Cloudflare D1.
+
+If yours is one of these, the tables probably have no foreign keys. Many applications keep track of the connections themselves.

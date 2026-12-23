@@ -1,0 +1,93 @@
+---
+title: Export
+description: Save tables or query results as CSV, Excel, JSON, SQL and other files
+---
+
+There are two ways to export, and they don't give you the same rows:
+
+- **File > Export > Export Tables…** (`Cmd+Shift+E`) exports whole tables. It doesn't care about the filter or sorting on your screen.
+- **File > Export > Export Results…** (`Cmd+Option+Shift+E`) exports what the open tab shows, with its filter, sorting and hidden columns.
+
+## Export the rows you're looking at
+
+1. Filter the table or run your query.
+2. Press `Cmd+Option+Shift+E`, or right-click a row and choose **Export Results…**.
+3. Choose a format and click **Export**.
+
+If the tab only loaded part of a long result, TablePro runs the query again and exports all of it.
+
+One filter doesn't make it into the file: values you've ticked off in a column of a query result. That only hides rows on screen. Put the condition in your `WHERE` instead.
+
+## Export whole tables
+
+1. Press `Cmd+Shift+E`, or right-click a table and choose **Export…**.
+2. Tick the tables you want.
+3. Choose a format and click **Export**.
+
+<Frame caption="Tables on the left, options for the format on the right">
+  <img className="block dark:hidden" src="/images/export-dialog.png" alt="The export sheet, with one table ticked in the list and the CSV options next to it" />
+  <img className="hidden dark:block" src="/images/export-dialog-dark.png" alt="The export sheet, with one table ticked in the list and the CSV options next to it" />
+</Frame>
+
+There's no limit on the number of rows. You can click **Stop** at any time.
+
+To export only some of a table, click the filter icon in its row. You can add a condition, limit the number of rows, or choose columns. Write the condition as you would after `WHERE`, such as `Country = 'Brazil'`.
+
+If you export the same tables often, save them under **Saved Selections**. It remembers the options and filters too.
+
+If a schema is missing from the list, it's probably hidden in the sidebar. Right-click it there and choose **Export…**.
+
+## Which format to choose
+
+| Format | Good for |
+|---|---|
+| CSV | Spreadsheets, and almost everything else |
+| XLSX | Excel, with one sheet per table |
+| JSON | Scripts and web apps |
+| SQL | Putting tables into another database of the same kind |
+| Markdown | Pasting into a README or an issue |
+| Parquet | Data tools such as pandas and Spark |
+| MQL | Putting MongoDB collections into another MongoDB |
+| Data Dictionary | A description of your tables, without the data |
+
+Markdown, Parquet, MQL and Data Dictionary can't be imported back into TablePro.
+
+You'll have to download Parquet first: choose **Install Parquet Export…** at the end of the format list. It writes one file per table.
+
+[Export and import formats](/databases/file-formats) explains every option.
+
+### Open a CSV in Excel
+
+If names like "Luís" look wrong in Excel on Windows, export again with **Add byte order mark for Excel** on.
+
+If you're exporting data that strangers typed in, turn on **Sanitize formula-like values** too. It stops Excel from running a cell that starts with `=`.
+
+### Keep long text whole
+
+An Excel cell holds 32,767 characters. Longer text is cut, and TablePro tells you how many cells that affected. Use CSV if you need all of it.
+
+## Export as SQL
+
+A SQL export can hold more than tables: views, functions, triggers, sequences, types and permissions, if your database has them. For each table, choose what goes in:
+
+- **Structure** creates the table and its indexes.
+- **Drop** deletes the old table first.
+- **Data** adds the rows.
+
+<Warning>
+All three are on to begin with. If you run the file on the wrong database, **Drop** deletes the tables there before it creates them again. Untick **Drop** unless you want that.
+</Warning>
+
+To export only the structure, tick the database and then untick **Drop** and **Data** in its row.
+
+Tables come out in an order that lets foreign keys work, so you can run the file from top to bottom. It doesn't create the database or schema. Do that first on the other side.
+
+If the other server says a statement is too large, choose a lower **Max INSERT size**. To get several smaller files, use **Split every**.
+
+If other people are changing the data while you export, turn on **Read every table at one snapshot**, so all the tables are from the same moment.
+
+## Describe your tables
+
+Choose **File > Export > Export Data Dictionary…** to get a document that lists every table with its columns, types, keys and comments. It's handy for a new colleague or an auditor. You can write it as Markdown or as one HTML page.
+
+It doesn't read any rows. MongoDB, Firebase, Bigtable, DynamoDB, SurrealDB and Qdrant don't have it, because they don't keep a fixed list of columns.

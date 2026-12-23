@@ -1,0 +1,58 @@
+---
+title: Query parameters
+description: Run the same query with different values
+---
+
+Put a colon and a name where the value goes:
+
+```sql
+SELECT * FROM Customer
+WHERE Country = :country;
+```
+
+1. Press `Cmd+Return`. A field for `country` appears below the editor.
+2. Type `Brazil`.
+3. Press `Cmd+Return` again.
+
+<Frame caption="One field for each name">
+  <img className="block dark:hidden" src="/images/query-parameters.png" alt="Two fields, country and since, above the results" />
+  <img className="hidden dark:block" src="/images/query-parameters-dark.png" alt="Two fields, country and since, above the results" />
+</Frame>
+
+Don't put quotes around the value, or in the query. TablePro takes care of that, also for values with an apostrophe.
+
+The next time, just change the value. TablePro keeps the values with the tab. They aren't stored in your [history](/mac/history).
+
+Next to each field you can set the type, such as **Integer** or **Date**, or tick **NULL**. If you use a name twice, you only fill it in once.
+
+## Search with LIKE
+
+Put the `%` in the value, not in the query:
+
+```sql inline
+SELECT * FROM Customer WHERE Email LIKE :email;
+```
+
+Then type `%gmail%`.
+
+## Several values
+
+One name is one value. For a list, use several:
+
+```sql inline
+SELECT * FROM Customer WHERE Country IN (:a, :b, :c);
+```
+
+## If it doesn't work
+
+### Missing value for parameter
+
+A field is empty. Type something, or tick **NULL**.
+
+### You need a colon in your query
+
+Colons in quotes and comments are left alone, and so is `::` in PostgreSQL. If TablePro still asks for something that isn't a value, turn off **Query parameters** in **Settings > Editor**.
+
+### No fields appear
+
+MongoDB, Redis, Elasticsearch and other databases without SQL don't have parameters.

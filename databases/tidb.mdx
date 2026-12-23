@@ -1,52 +1,36 @@
 ---
 title: TiDB
-description: Connect to TiDB and TiDB Cloud through the bundled MySQL driver on port 4000
+description: Connect to TiDB or TiDB Cloud
 ---
 
-Point the connection at a TiDB server's SQL port, never at PD or TiKV. No minimum TiDB version is enforced. Host, user, password, SSH tunnels, SSL/TLS and `Cmd+K` database switching work as on [MySQL](/databases/mysql).
+Choose **TiDB**, not MySQL, so that you get the right plans, types and system databases. The driver is built in.
 
-## Connection settings
+Enter the host, username and password. The port is `4000`. That's the port for SQL, not the one for PD or TiKV.
 
-| Field | Default | Notes |
-|-------|---------|-------|
-| **Port** | `4000` | TiDB Cloud uses 4000 as well |
-| **Database** | empty | Optional. Leave it empty and open one with `Cmd+K` |
-| **SSL Mode** | Preferred | TLS first, plain text if the server refuses. Use **Required** on TiDB Cloud |
+Or paste a connection string:
 
-**Release the Server Connection After** is on the **Advanced** tab. AWS IAM, Cloud SQL Auth Proxy and Unix socket are not offered; reach a private cluster through an [SSH tunnel](/connections/ssh-tunneling).
-
-## Connection URL
-
-```text
-tidb://user:password@host:4000/database
+```
+tidb://user:password@host:4000/shop
 ```
 
-`tidb+ssh://` opens it through an SSH tunnel. See [Connection URL Reference](/connections/urls).
+For TiDB Cloud, set **SSL Mode** to **Verify Identity** on the **Network** tab.
 
-## What differs from MySQL
+Most of it works as with [MySQL](/databases/mysql). Here's what's different.
 
-- `INFORMATION_SCHEMA`, `METRICS_SCHEMA`, `PERFORMANCE_SCHEMA`, `mysql` and `sys` are system databases: the database switcher lists them under **System**, and the sidebar tree shows them only with [**Show system databases and schemas**](/customization/general-settings#sidebar) on, or when one is the database in use. A TiDB server saved as a MySQL or MariaDB connection lists `METRICS_SCHEMA` with your own databases. Sequences are not listed as tables.
-- **Stop** sends `KILL TIDB QUERY` for the connection's own session.
-- `EXPLAIN` and `EXPLAIN ANALYZE` show TiDB's plan as text, not as a plan tree.
-- CHECK constraints appear in the Structure tab on TiDB 7.2 and later, when the cluster has `tidb_enable_check_constraint` on. Adding one from the Structure tab is not offered.
-- The type picker has MySQL's types without the Spatial group.
-- Foreign keys can be created, without the `SET DEFAULT` action. Tables and views can be renamed, and virtual generated columns are supported.
-- [Users & Roles](/features/users-roles) works, with no connection limit field.
-- Table Maintenance offers `ANALYZE TABLE` only.
+## What doesn't work
 
-A connection saved as **MySQL** that reaches a TiDB server still gets TiDB's **Stop**, sequence and Users & Roles handling. The sidebar, type picker, EXPLAIN and the other items above follow the connection type, so choose **TiDB** for all of them.
+- There are no triggers, procedures or events in TiDB.
+- You can't use **Back Up Database…**. Use [Dumpling](https://docs.pingcap.com/tidb/stable/dumpling-overview).
+- You can [compare](/mac/compare) the structure of two TiDB databases, but not of TiDB and MySQL.
+- Plans are shown as text.
+- You can see `CHECK` constraints from TiDB 7.2 on, but not add one in the **Structure** tab.
 
-## Limitations
+## Rows are missing between two pages
 
-- No triggers, stored routines or events.
-- No Server Dashboard, and **File > Back Up Database…** stays dimmed. Export with [Dumpling](https://docs.pingcap.com/tidb/stable/dumpling-overview) instead.
-- [Compare & Sync](/features/compare-sync) writes no structure script between TiDB and MySQL or MariaDB. TiDB against TiDB works.
-- Pages of an unsorted table can repeat or skip rows on a table spread over several regions. Sort by a column to get stable pages.
-- Behind TiProxy or a load balancer, **Stop** needs Global Kill, on by default since TiDB 6.1. Without it, connect straight to one TiDB node.
-- TiDB closes a session that receives `KILL TIDB QUERY` while idle, so **Stop** pressed just as a statement finishes can end the session, along with its open transaction, temporary tables and variables.
+TiDB doesn't return rows in a fixed order. Sort the table by a column, and the pages fit together.
 
-## Related
+## Stop doesn't work, or ends your session
 
-- [MySQL](/databases/mysql), for connection fields, SSL/TLS, and troubleshooting
-- [MariaDB](/databases/mariadb)
-- [SSH Tunneling](/connections/ssh-tunneling)
+Behind a load balancer, TiDB can only stop a query with Global Kill, which is on by default since version 6.1. Without it, connect to one server directly.
+
+If you click **Stop** just as a query ends, TiDB closes the connection. An open transaction is lost then.

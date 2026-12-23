@@ -1,0 +1,117 @@
+---
+title: Sync your computers
+description: Have the same connections, saved queries and settings on all your computers
+---
+
+There are two ways to sync. On a Mac or a Windows computer, you need [Pro or a seat in a team](/account/plans) for both. iCloud between an iPhone and an iPad is free.
+
+| | iCloud | TablePro Sync |
+|---|---|---|
+| Works on | Mac, iPhone, iPad | Mac, Windows |
+| Passwords | If you turn it on | Yes, unless you turn it off |
+| Query history, projects | No | Yes |
+| Who can read it | Apple stores it in your iCloud account | Only your own devices |
+| What you need | iCloud on each device | A [recovery key](/account/recovery-key) |
+
+Choose iCloud if you use the iPhone app. Choose TablePro Sync if you use Windows, or want your query history everywhere. You can only use one at a time on each computer. There's no sync on Linux yet. You can [move your connections with a file](/linux/files).
+
+## Turn it on
+
+<Tabs>
+  <Tab title="Mac">
+    Go to **Settings > Sync** and choose **iCloud** or **TablePro Sync** next to **Sync this Mac with**.
+  </Tab>
+  <Tab title="Windows">
+    Go to **Settings > Sync** and choose **TablePro Sync** next to **Sync this computer with**.
+  </Tab>
+  <Tab title="iPhone and iPad">
+    See [Sync with your Mac](/ios/sync).
+  </Tab>
+</Tabs>
+
+<Frame caption="Choose how to sync">
+  <img className="block dark:hidden" src="/images/sync-provider.png" alt="The three choices at the top of the Sync settings" />
+  <img className="hidden dark:block" src="/images/sync-provider-dark.png" alt="The three choices at the top of the Sync settings" />
+</Frame>
+
+The first time you use TablePro Sync, you see how many things will be uploaded, and you get a recovery key. On your other computers, you [approve each one](/account/recovery-key#add-another-computer).
+
+## Choose what's synced
+
+The switches are under **What Syncs**. TablePro Sync also has your query history, without a switch.
+
+With TablePro Sync, the keys of your AI providers and the secret fields of some databases stay on each computer. With iCloud, they're synced too if you turn on **Passwords**.
+
+**To keep a connection on this computer,** right-click it and choose **Exclude from TablePro Sync** or **Exclude from iCloud Sync**. On Windows, turn on **Local only** in its options.
+
+<Warning>
+**Exclude from iCloud Sync** also removes the saved password from your other devices. You have to enter it there again.
+</Warning>
+
+### Passwords in iCloud
+
+With iCloud, **Passwords** is off at first. If you turn it on, they're saved in iCloud Keychain. You need iCloud Keychain on your other devices too. Passwords you saved before are only synced when you save them again.
+
+## Continue on another device
+
+If you're signed in to the same Apple Account, you can start on one device and go on with another. Open a connection or a table on your Mac, and the TablePro icon appears in the Dock of your other Mac, or in the app switcher of your iPhone. This is Apple's Handoff and has to be on for both.
+
+## Changes from your team
+
+Your own changes arrive by themselves. If someone in your team changes the server or the sign-in of a shared connection, or lowers its Safe Mode, you're asked first. Click **Review…** and compare the old and new values.
+
+<Frame caption="Look at a change before you use it">
+  <img className="block dark:hidden" src="/images/sync-approvals-review.png" alt="The old and the new value of a changed connection, with buttons to approve" />
+  <img className="hidden dark:block" src="/images/sync-approvals-review-dark.png" alt="The old and the new value of a changed connection, with buttons to approve" />
+</Frame>
+
+## Move from iCloud to TablePro Sync
+
+1. In **Settings > Sync**, choose **TablePro Sync**.
+2. Look at what will be uploaded and click **Move to TablePro Sync**.
+3. Do the same on your other Macs. Until then, they don't get your changes.
+
+<Frame caption="What will be moved">
+  <img className="block dark:hidden" src="/images/sync-move-to-tablepro-sync.png" alt="The number of connections, passwords and other items that will move" />
+  <img className="hidden dark:block" src="/images/sync-move-to-tablepro-sync-dark.png" alt="The number of connections, passwords and other items that will move" />
+</Frame>
+
+Your data stays in iCloud until you click **Delete iCloud Data…**.
+
+You can go back the same way. Things you deleted in the meantime are then deleted from iCloud too.
+
+## When your plan ends
+
+Nothing is deleted. With TablePro Sync, your computers still get changes but don't send any. iCloud stops.
+
+## If something goes wrong
+
+The status is at the top of **Settings > Sync**.
+
+### Waiting for Approval
+
+This computer isn't approved yet. See [Add another computer](/account/recovery-key#add-another-computer).
+
+### Needs Approval Again
+
+Your keys were changed on another device. Approve this one again.
+
+### Some Changes Not Synced
+
+The rest is up to date. Below it, you see what was left out and why. Everything is still on your computer.
+
+### Downloading Only or Uploads Paused
+
+Your plan has ended, or your company's server has no valid license.
+
+### Signed In to Another Account
+
+Choose **Move My Data** to add what's on this computer to the new account, or **Start Empty** to only use what's in there.
+
+### iCloud isn't ready, or iCloud storage is full
+
+Open **System Settings** and click your name. Check that you're signed in, that TablePro is allowed to use iCloud, and that you have space left.
+
+### A connection asks for its password after a sync
+
+Its server was changed on another device. TablePro doesn't send your old password to a new server. Enter it once more.

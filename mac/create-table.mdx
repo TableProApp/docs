@@ -1,0 +1,31 @@
+---
+title: Create a table
+description: Set up the columns, keys and indexes of a new table
+---
+
+1. Click **+** at the bottom of the sidebar and choose **New Table…**.
+2. Enter a **Table Name**.
+3. Fill in the first column, then click **+** for more.
+4. Press `Cmd+S`.
+
+The new table opens in its own tab.
+
+Turn on **Primary Key** for the column that identifies a row, usually `id`. Use the other tabs to add **Indexes**, **Foreign Keys** and **Checks** before you create the table. They work the same as when you [change a table](/mac/change-table).
+
+To see the SQL while you work, click **DDL**.
+
+If **Create Table** is dimmed, look at the list above it. It says what's missing. Click a line to go there.
+
+On MySQL and MariaDB you can choose the **Engine**, **Character Set** and **Collation** in the inspector. If you don't, the table gets the ones your database uses.
+
+## If a step fails
+
+On most databases, nothing is created. On MySQL the table can already be there while an index failed. TablePro opens it, so you can add the index again.
+
+## If New Table… is dimmed
+
+You can create tables this way on MySQL, MariaDB, TiDB, OceanBase, Databend, PostgreSQL, PGlite, KingbaseES, SQLite, SQL Server, ClickHouse, DuckDB, Oracle, Snowflake, libSQL, Turso, Cloudflare D1, Trino, Presto, Teradata and Dameng. [MongoDB](/databases/mongodb) and [DynamoDB](/databases/dynamodb) have their own forms.
+
+For other databases, write a `CREATE TABLE` in a [query tab](/mac/query).
+
+If yours is in the list, the connection is probably read-only. See [Safe Mode](/mac/safe-mode).

@@ -1,0 +1,132 @@
+---
+title: Change a table
+description: Add, rename and remove columns, indexes and foreign keys
+---
+
+You can change a table without writing `ALTER TABLE` yourself. TablePro writes the SQL, and nothing happens on the server until you save.
+
+Right-click a table and choose **Show Structure**. Or open the table and click **Structure** at the top.
+
+<Frame caption="The columns of a table">
+  <img className="block dark:hidden" src="/images/table-structure.png" alt="The columns of a table in the Structure view, with tabs for indexes, foreign keys and more" />
+  <img className="hidden dark:block" src="/images/table-structure-dark.png" alt="The columns of a table in the Structure view, with tabs for indexes, foreign keys and more" />
+</Frame>
+
+Double-click something to change it. You can also select a row and edit it in the inspector (`Cmd+Option+I`), which has more room and shows every field.
+
+When you're done, press `Cmd+S`.
+
+## Check the SQL before you save
+
+Press `Cmd+Shift+P` to see what's going to run.
+
+<Frame caption="The SQL that Save Changes will run">
+  <img className="block dark:hidden" src="/images/schema-change-preview.png" alt="The preview with two ALTER TABLE statements and a Save Changes button" />
+  <img className="hidden dark:block" src="/images/schema-change-preview-dark.png" alt="The preview with two ALTER TABLE statements and a Save Changes button" />
+</Frame>
+
+If a change can lose data or lock the table, such as removing a column or changing its type, TablePro always asks first.
+
+To take back the last step, press `Cmd+Z`. To drop all of them, click **Discard** in the bar below.
+
+<Warning>
+On MySQL, MariaDB and Oracle, each statement takes effect on its own. If the third one fails, the first two stay. Refresh with `Cmd+R` before you try again, so you don't run them twice.
+</Warning>
+
+## Columns
+
+Click **+** below the list to add a column, or **−** to remove the selected one. To copy a column, press `Cmd+Shift+D`.
+
+To set the type, open the list in the **Type** cell or type it yourself, such as `VARCHAR(255)`. Your own [enums and other types](/mac/views#types) are in the list too.
+
+<Frame caption="Search for a type, or type your own">
+  <img className="block dark:hidden" src="/images/structure-type-picker.png" alt="The list of types under a Type cell, with a search field" />
+  <img className="hidden dark:block" src="/images/structure-type-picker-dark.png" alt="The list of types under a Type cell, with a search field" />
+</Frame>
+
+Some fields are hidden to save space, such as **Collation** and **Auto Increment**. Right-click a column header and choose **Show All Columns**.
+
+### Default values
+
+Open the list in the **Default** cell and pick one, or choose **Custom…**. If you type into the cell yourself, write it as SQL. Text needs quotes: `'pending'`, not `pending`.
+
+### Primary key
+
+Turn on **Primary Key** for the column, or for several if the key has more than one. You can change the key of an existing table on MySQL, MariaDB, PostgreSQL, PGlite, SQL Server, DuckDB, Snowflake and Dameng.
+
+### Generated columns
+
+On PostgreSQL 12 and later, CockroachDB, PGlite, MySQL, MariaDB and SQLite, a column can be calculated from others. Set **Generated** to **STORED** or **VIRTUAL** and write the formula under **Expression**.
+
+You can't turn an existing column into a generated one. Remove it and add it again.
+
+### Column order
+
+Drag a row by its number, or right-click it and choose **Move Column Up** or **Move Column Down**. Save your other changes first.
+
+On MySQL, MariaDB, ClickHouse and Oracle this happens right away. SQLite has to build the table again, so you confirm it first. On PostgreSQL you get a script to run yourself. Read it, because it drops the old table at the end.
+
+## Indexes
+
+Under **Indexes**, click **+** and enter the columns, such as `Country, City`. On PostgreSQL, SQLite, DuckDB and MySQL 8.0.13 or later you can also index an expression, such as `lower(Email)`.
+
+- For a MySQL index on part of a text column, write `Email(20)`.
+- For an index on some of the rows, fill in **Condition**. PostgreSQL and SQLite have this.
+
+If TablePro says a PostgreSQL index is invalid, it was interrupted while it was built. It slows down writes and doesn't help queries. Delete it, or run `REINDEX INDEX` on it.
+
+## Foreign keys
+
+Under **Foreign Keys**, click **+** and choose the column, the table it points to and the column there. **On Delete** and **On Update** decide what happens when the other row goes away or changes.
+
+If saving fails, there are probably rows that point to nothing. Find and fix those first.
+
+SQLite can't add a foreign key to an existing table, so TablePro builds the table again with your rows in it. You see the script before it runs. On Turso and Cloudflare D1 you have to run it yourself.
+
+## Checks
+
+A check is a rule that every row has to follow, such as `Total >= 0`. Under **Checks**, click **+** and write the rule. The database looks at every existing row, and refuses the rule if one breaks it.
+
+<Frame caption="Two rules for a table of products">
+  <img className="block dark:hidden" src="/images/structure-constraints.png" alt="The Checks tab with two rules for the price and stock of a product" />
+  <img className="hidden dark:block" src="/images/structure-constraints-dark.png" alt="The Checks tab with two rules for the price and stock of a product" />
+</Frame>
+
+If you don't see **Checks**, your server is probably too old. MySQL has them from 8.0.16 and MariaDB from 10.2.1. SQLite needs 3.53 before you can change them.
+
+## Triggers
+
+Under **Triggers** you can read, add, change and remove triggers. Double-click one to edit its SQL. Changes wait for `Cmd+S`, like everything else.
+
+Oracle only gives TablePro the first part of a trigger, so you can't see its body there.
+
+## Comments and table options
+
+Click an empty spot so nothing is selected. The inspector now shows the table itself, with its **Comment**, size and number of rows.
+
+For MySQL and MariaDB you'll also find the **Character Set**, the **Collation** and **Next Auto Increment** there.
+
+<Frame caption="Options of a MySQL table">
+  <img className="block dark:hidden" src="/images/structure-options.png" alt="The inspector with a comment, character set, collation and the next auto increment value" />
+  <img className="hidden dark:block" src="/images/structure-options-dark.png" alt="The inspector with a comment, character set, collation and the next auto increment value" />
+</Frame>
+
+A new character set only counts for columns you add later. To change the text you already have, turn on **Convert existing columns**. This copies the whole table, and letters that the new character set doesn't have are lost.
+
+## See the CREATE TABLE statement
+
+Click **DDL**. To leave out the owner and the permissions, turn off **View > Include Owner and Privileges**.
+
+## Who can use the table
+
+On PostgreSQL, **Privileges** lists who can read or change the table. To change that, double-click a role to open it in [Users and roles](/mac/users).
+
+## ClickHouse parts
+
+ClickHouse tables have a **Parts** tab. You can merge parts with **Optimize**, or drop or detach a partition.
+
+## If you can't edit something
+
+Views, foreign tables and system tables have limits. On PostgreSQL you can still rename the columns of a view. Point at the dimmed button to see the reason.
+
+Redshift, CockroachDB, BigQuery and several other databases only let you look at the structure here. Use SQL to change it. [How databases differ](/databases/differences#changing-tables) has the list.

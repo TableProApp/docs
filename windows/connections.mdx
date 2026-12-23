@@ -1,0 +1,91 @@
+---
+title: Connect
+description: Add a connection, reach a server through SSH, and keep your connections in order
+---
+
+import WindowsPreview from "/snippets/windows-preview.mdx";
+
+<WindowsPreview />
+
+Press `Ctrl+N`, pick your database and fill in the form:
+
+1. Enter the **Host**. Leave the port as it is, unless yours is different.
+2. Enter your user name and password.
+3. Enter the **Database**. MySQL needs one. For the others, you can often leave it empty.
+4. Click **Test**. If it says "Connected. These settings work.", click **Connect**.
+
+The password goes into Windows Credential Manager, not into a file.
+
+If you have an address such as `postgresql://app@db.example.com/shop`, copy it and press `Ctrl+V` on the Connections page. TablePro fills in the form for you.
+
+## Which databases work
+
+| Database | Good to know |
+|---|---|
+| PostgreSQL | |
+| MySQL, MariaDB | Enter a database name |
+| SQL Server | Can sign you in with your Windows account |
+| SQLite, DuckDB | Choose a file, or make a new one with **New file...** |
+| ClickHouse | Uses the HTTP port, normally 8123 |
+| MongoDB | Not Atlas or replica sets, and no `mongodb+srv://` addresses |
+| Redis, Valkey | You can look at keys, but only change them with commands |
+| Cassandra, ScyllaDB | |
+| SAP HANA | You can look at data, but not edit rows |
+
+There are no plugins for more databases on Windows. The [Mac](/mac/install) has many more.
+
+## Open a database file
+
+Double-click a SQLite or DuckDB file in File Explorer, or press `Ctrl+O`. It isn't added to your connections, so you can't save queries with it. To use it more often, add it with `Ctrl+N`.
+
+DuckDB can't read other files, such as a CSV, until you turn on **Allow file access** under **Options**. Only do that for a database you trust.
+
+## Connect through SSH
+
+If you can only reach the database from another server, turn on **SSH tunnel**:
+
+1. Enter the **SSH host** and your **SSH user name**.
+2. Under **Authentication**, choose your key, a password, or the SSH agent. Pageant works too.
+3. Under **Host** at the top, enter the database's address as the SSH server sees it. Often that's `localhost`.
+
+The first time, TablePro shows you the server's fingerprint. Compare it with the one you were given and click **Trust and connect**.
+
+If you go through several servers, list them under **Jump hosts**, such as `me@first.example.com:22, me@second.example.com:22`.
+
+TablePro doesn't read your `.ssh/config` file on Windows, so enter the real address instead of a short name.
+
+## Encrypt the connection
+
+Open **SSL/TLS**. **Required, verify the certificate and host** is the safest, because it also checks that you're talking to the right server. If your company has its own certificates, choose the file under **CA certificate**.
+
+**Preferred, any certificate** encrypts if the server can, but doesn't check who answers.
+
+## Bring your connections over
+
+Choose **File > Import from another app...** and tick your app. It works with TablePlus, DBeaver, DataGrip, Beekeeper Studio, Navicat and DBX.
+
+- Passwords come along, except from TablePlus. From DataGrip, only if it keeps them in its own file.
+- Saved queries come along from DBeaver, DBX and DataGrip.
+- From Navicat, export your connections to an `.ncx` file first.
+
+To move them to another PC with TablePro, use **File > Export connections...** there and **File > Import connections...** here. Passwords aren't in the file.
+
+## Keep them in order
+
+Right-click a connection to rename it, copy it, add it to **Favorites**, or give it a tag. You can also drag it into a group.
+
+A color helps you to notice production. Edit the connection and choose one under **Appearance**.
+
+### Projects
+
+If you work for several clients, put their connections in projects and only see one at a time. Click the button next to **Connections** at the top and choose **New project...**. Then right-click a connection and choose **Move to project**.
+
+A connection in a group moves together with its group. If you delete a project, its connections stay.
+
+## Delete a connection
+
+Right-click it and choose **Delete**. Its password and its saved queries are deleted too. Its history stays, unless you tick **Also delete its query history**.
+
+## If you lose the connection
+
+TablePro connects again by itself, and your tabs stay as they are. A transaction you hadn't committed is gone.

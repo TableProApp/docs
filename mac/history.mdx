@@ -1,0 +1,49 @@
+---
+title: Query history
+description: Find a query you ran before, and run it again
+---
+
+Press `Cmd+Y`. The sidebar shows what you've run, the newest first. A red mark means that it failed.
+
+<Frame caption="Your queries, by day">
+  <img className="block dark:hidden" src="/images/query-history.png" alt="The history in the sidebar, with the details of one query on the right" />
+  <img className="hidden dark:block" src="/images/query-history-dark.png" alt="The history in the sidebar, with the details of one query on the right" />
+</Frame>
+
+Type a few words to search. `customer brazil` finds queries with both, in any order.
+
+## Use a query again
+
+- Double-click it to put it in the editor.
+- Press `Cmd+Return` to run it in a new tab. If it changes data, TablePro asks first.
+- Right-click it to copy or [save](/mac/saved-queries) it.
+
+The inspector, `Cmd+Option+I`, shows the whole query, how long it took, and the error if there was one.
+
+If you saved changes to rows and want the old values back, right-click that entry and choose **Restore Previous Values…**. See [Undo a saved change](/mac/undo).
+
+## Find more
+
+At first you only see what you wrote yourself, for this connection. Click the filter button for the rest:
+
+- **All Connections** instead of this one
+- **Source**, such as **Row Edits**, **Structure Changes**, **Imports**, or **AI and MCP** for what AI apps did
+- **Time Range** and **Outcome**, for example only failed ones
+
+## Don't record something
+
+A query is stored as you wrote it, so a password in it is stored too. Before you run one, click the `...` next to the filter button and choose **Pause Recording**. Nothing is recorded until you click **Resume**.
+
+The values of [parameters](/mac/parameters) are never stored. Neither are the passwords you set under Users and roles.
+
+## Delete history
+
+Select an entry and press `Delete`. **Clear History…** in the `...` menu deletes everything in the list, but not what your filters hide.
+
+To delete all of it, use **Clear History…** in **Settings > Data > Query History**. That also deletes the [earlier versions](/mac/query#get-back-an-earlier-version) of your query tabs.
+
+## Keep it longer or shorter
+
+The last 10,000 queries, for 90 days. You can change both in **Settings > Data > Query History**.
+
+Your history is on your Mac, in `~/Library/Application Support/TablePro/query_history.db`. iCloud Sync leaves it there. [TablePro Sync](/account/sync) copies it to your other devices, encrypted so that only you can read it. Queries that may contain a password stay on this Mac.

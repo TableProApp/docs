@@ -1,0 +1,38 @@
+---
+title: Find slow queries
+description: See which of your queries take the most time
+---
+
+<Info>This is part of [Pro](/account/plans).</Info>
+
+Query Insights looks at everything you've run and shows you where the time goes. Press `Cmd+Option+Shift+I`.
+
+<Frame caption="The last four weeks">
+  <img className="block dark:hidden" src="/images/query-insights.png" alt="A summary, a chart with queries per day, and lists of the slowest and most common queries" />
+  <img className="hidden dark:block" src="/images/query-insights-dark.png" alt="A summary, a chart with queries per day, and lists of the slowest and most common queries" />
+</Frame>
+
+The same query with other values counts as one. If you've looked up 400 orders by their ID, that's one line, not 400.
+
+## What to look at
+
+| List | What it's good for |
+|---|---|
+| **Slowest** | At the top is what costs you the most time altogether, often a quick query you run constantly. Choose **Average Time** to find ones that are slow every time |
+| **Got Slower** | Queries that take at least half as long again as before. A missing index or a growing table is often the reason |
+| **Most Run** | What you do all day |
+| **Failures** | What keeps going wrong, with the last error |
+
+When you've found one, right-click it and choose **Load in Editor**. Then press `Cmd+Option+E` to see [what the database does](/mac/explain).
+
+## Change what's included
+
+At the top, choose the connection, the time and the source. **Got Slower** compares the time you've chosen with the same time before that.
+
+At first, only queries you wrote yourself count. Choose **Every Source** to include the ones TablePro runs when you open tables.
+
+## What it doesn't know
+
+It only knows what you've run on this Mac. For what's happening on the server right now, open the [server dashboard](/mac/dashboard).
+
+It also depends on your [history](/mac/history#keep-it-longer-or-shorter). Queries that are no longer in there don't count.

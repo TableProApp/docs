@@ -1,0 +1,50 @@
+---
+title: Edit rows
+description: Change, add and delete rows, and save them when you're ready
+---
+
+1. Click a cell and start typing, or press `F2`.
+2. Press `Enter`.
+3. Press `Ctrl+S` to save.
+
+Nothing changes in your database until step 3.
+
+| You want to | Do this |
+|---|---|
+| Add a row | `Ctrl+N` |
+| Copy a row as a new one | Right-click it and choose **Duplicate** |
+| Delete rows | Select them and press `Delete` |
+| Go on to the next cell | `Tab` |
+| Enter NULL | `Ctrl+Backspace` |
+| Enter empty text or the default | Right-click the cell |
+| Change the same column in many rows | Select them, then right-click a cell |
+| Edit long text or a date | `Alt+Enter` for **Row Details** |
+| Undo, redo | `Ctrl+Z`, `Ctrl+Shift+Z` |
+| Throw all changes away | Click **Discard** |
+
+You can't undo after you've saved. New rows you delete before saving are gone right away.
+
+## When a save fails
+
+Usually nothing is saved if one row is refused, for example because a required value is missing. Correct it and save again.
+
+ClickHouse, Cassandra, ScyllaDB and MongoDB work differently: rows before the refused one are already saved.
+
+### Save Result Unknown
+
+You lost the connection during the save, so TablePro can't tell whether it went through. Click **Reload Table** and look before you save again. Otherwise, a row might be added twice.
+
+## Paste from a spreadsheet
+
+Copy the cells there and press `Ctrl+V` here. They become new rows, and TablePro tells you if some values didn't fit. For a large table, [import a CSV file](/linux/export#import-a-csv-file).
+
+## Edit the result of a query
+
+That works too, if your query is a `SELECT` from one table and includes its primary key.
+
+## If you can't edit
+
+- **The table has no primary key.** TablePro can't tell the rows apart. Use an `UPDATE` instead. The same goes for views.
+- **The connection is read-only.** Click the padlock at the top.
+- **It's Redis.** Use a command.
+- **It's a special column.** Keys, computed columns, binary values, arrays and values over 1 MB can't be edited here.

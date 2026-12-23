@@ -1,0 +1,125 @@
+---
+title: Firebase
+description: Browse and edit Cloud Firestore and the Realtime Database
+---
+
+import RegistryPlugin from "/snippets/registry-plugin.mdx";
+
+<RegistryPlugin name="Cloud Firestore" />
+
+## Connect
+
+1. In the Firebase console, open **Project settings > Service accounts** and generate a new private key.
+2. In TablePro, choose **Cloud Firestore** or **Firebase Realtime Database**.
+3. Choose the file under **Service Account Key** and click **Connect**.
+
+You can leave the other fields empty. TablePro finds the project and the default database.
+
+If you use `gcloud`, run `gcloud auth application-default login` and choose **Application Default Credentials** instead.
+
+TablePro doesn't follow your security rules. What you can do depends on the roles of the account:
+
+| Database | To read | To write |
+|---|---|---|
+| Firestore | Cloud Datastore Viewer | Cloud Datastore User |
+| Realtime Database | Firebase Realtime Database Viewer | Firebase Realtime Database Admin |
+
+### Use the emulator
+
+Choose **Emulator (no credentials)** and enter your **Project ID**. The **Emulator Host** is usually `127.0.0.1:8080` for Firestore and `127.0.0.1:9000` for the Realtime Database.
+
+## Firestore
+
+Each collection is a table, and `__name__` is the document's ID. `*/orders` stands for all collections called `orders`, wherever they are.
+
+### Keep the cost down
+
+Google charges for each document that's read. To get to page 100, Firestore reads all the pages before it, so filter instead of paging. A filtered table also counts its rows.
+
+### Filter
+
+You can use equals, greater, less, between, in list and starts with. **contains** only works on lists. Firestore can't search inside text, and upper and lower case always matter.
+
+Documents that don't have the field you sort by aren't shown.
+
+### Change a document
+
+Edit it in the grid, or select it and choose **Data > Edit Document…**. Special types look like this:
+
+```json
+{
+  "since": { "$timestamp": "2026-10-12T08:00:00Z" },
+  "owner": { "$ref": "teams/core" },
+  "home": { "$geo": { "latitude": 45.46, "longitude": 9.19 } }
+}
+```
+
+You can't rename a document. Add a new one and delete the old one. A collection is gone when you delete its last document.
+
+### Write a request
+
+```http
+GET users?pageSize=20
+GET users/alice
+PATCH users/alice?updateMask=age {"age": 31}
+POST users {"name": "Bob"}
+DELETE users/alice
+```
+
+Without `updateMask`, `PATCH` replaces the whole document. For a search, use `QUERY` with a `structuredQuery` from Google's documentation.
+
+## Realtime Database
+
+The sidebar has the top level of your data. Each child is a row, and `$key` is its name.
+
+### Keep the cost down
+
+Google charges for what you download. `GET /chats` downloads everything under it, so add a limit:
+
+```http inline
+GET /chats?orderBy="$key"&limitToFirst=20
+```
+
+Later pages download the earlier ones again. Filter by `$key` to start further down.
+
+### Filter
+
+You can filter by one column, and only sort by the same one.
+
+### Change a value
+
+Edit it in the grid, or use `PUT`, `PATCH`, `POST` and `DELETE`.
+
+<Warning>
+`PUT` replaces everything under the path. What isn't in your JSON is deleted. A new row with a key that exists also replaces the old one.
+</Warning>
+
+If someone deletes a child while you edit it in the grid, your save creates it again with only the fields you changed. **Edit Document…** checks for that.
+
+## Good to know
+
+- You see the data as it was when it was loaded. Refresh to see changes.
+- The **Structure** tab only looks at 50 documents, so rare fields may be missing.
+- You can't import a file.
+
+## If something goes wrong
+
+### Permission denied
+
+The account doesn't have the role from the table above.
+
+### Enter a Project ID, or use a service account key that names one
+
+Your Google sign-in doesn't belong to a project. Enter the **Project ID**.
+
+### The query requires an index
+
+Click the link in the message and create the index. It takes a few minutes until it's ready.
+
+### Index not defined, add ".indexOn"
+
+In the Firebase console, open the **Rules** of the Realtime Database and add the line from the message.
+
+### The document changed after it was opened
+
+Someone else has saved it. Open it again and make your change once more.

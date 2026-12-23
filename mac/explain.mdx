@@ -1,0 +1,90 @@
+---
+title: Read a query plan
+description: Find out why a query is slow
+---
+
+Before a database runs your query, it decides how: which index to use, which table to read first. That's the query plan. Put the cursor in a query and press `Cmd+Option+E` to see it.
+
+<Frame caption="A plan from PostgreSQL">
+  <img className="block dark:hidden" src="/images/explain-diagram.png" alt="A plan as boxes with arrows, and the details of one step on the right" />
+  <img className="hidden dark:block" src="/images/explain-diagram-dark.png" alt="A plan as boxes with arrows, and the details of one step on the right" />
+</Frame>
+
+This doesn't run the query. The numbers are the database's guesses.
+
+## Find the slow step
+
+Each step has a sign for its share of the work:
+
+| Sign | Share |
+|---|---|
+| Green circle | Up to 5% |
+| Yellow diamond | More than 5% |
+| Orange triangle | More than 20% |
+| Red triangle | More than 50% |
+
+Click the worst one and read its details on the right. These are common causes:
+
+- **It reads a whole table to find a few rows.** You'll see something like `Seq Scan` or `Table Scan`. An [index](/mac/change-table#indexes) on the column in your `WHERE` or `JOIN` usually fixes that. SQL Server tells you which one, under **Missing Indexes**.
+- **It expected 10 rows and got 100,000.** The database's statistics are out of date. Run [`ANALYZE`](/mac/table-health#run-maintenance-on-a-table) on the table.
+- **It sorts a lot of rows.** An index in the right order can save it the work.
+
+**Tree** shows the same steps as a list, with a bar for the metric you choose. **Raw** shows the text from the database.
+
+<Frame caption="The same plan as a list">
+  <img className="block dark:hidden" src="/images/explain-tree.png" alt="The steps of a plan as a list, with bars for the cost of each one" />
+  <img className="hidden dark:block" src="/images/explain-tree-dark.png" alt="The steps of a plan as a list, with bars for the cost of each one" />
+</Frame>
+
+## Measure instead of guess
+
+Choose **Query > Explain With** and then **EXPLAIN ANALYZE**, or **Actual Plan** on Oracle and SQL Server. Now you see how long each step really took and how many rows it had.
+
+<Warning>
+This runs the query. If it's a `DELETE`, the rows are gone.
+</Warning>
+
+On PostgreSQL, a step with **Loops** at 500 ran 500 times. **Actual Time** is for one of them.
+
+## Check whether it got better
+
+1. Look at the plan of your query.
+2. Add the index, or change the query.
+3. Press `Cmd+Option+E` again.
+4. Click **Compare** and choose the earlier plan under **Baseline**.
+
+You'll see whether it's faster or slower, and which steps changed. This works as long as the query has the same tables and columns. Other values in the `WHERE` are fine.
+
+Plans are kept until they take up 100 MB. Click the pin to keep one for good. Plans over 2 MB, and plans of queries with [parameters](/mac/parameters), aren't kept.
+
+## Save a plan as a picture
+
+In **Diagram**, click the export button for a PNG. Right-click a step to copy its details.
+
+## Which databases have plans
+
+| Database | Diagram and tree | Can measure |
+|---|:---:|:---:|
+| PostgreSQL, PGlite, KingbaseES, CockroachDB | Yes | Yes |
+| MySQL, MariaDB | With **EXPLAIN (JSON)** | If you type `EXPLAIN ANALYZE` |
+| TiDB, Databend | As text | Yes |
+| OceanBase, StarRocks | As text | No |
+| SQL Server, Oracle | Yes | Yes |
+| SQLite, libSQL, Turso, Cloudflare D1 | Yes, without numbers | No |
+| ClickHouse, DuckDB, Dameng | Yes, without numbers | No |
+| Spanner, SAP HANA | Yes | No |
+| Trino, Presto | As text | Yes |
+| Redshift, Snowflake, Teradata, SurrealDB, Cloudflare R2 SQL | As text | No |
+| BigQuery | Only what the query will cost | No |
+
+On MongoDB, add `.explain()` to your query.
+
+## If you can't see the plan
+
+### SQL Server says permission was denied
+
+Your user needs `SHOWPLAN` for this database.
+
+### Oracle can't show the actual plan
+
+Your user needs `SELECT_CATALOG_ROLE`. The estimated plan works without it.

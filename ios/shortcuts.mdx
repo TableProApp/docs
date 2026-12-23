@@ -1,0 +1,46 @@
+---
+title: Shortcuts and widgets
+description: Open a connection from the Home Screen, or add rows from the Shortcuts app
+---
+
+## Put your connections on the Home Screen
+
+Touch and hold the Home Screen, tap **Edit > Add Widget** and look for TablePro. The small widget opens one connection, and the medium one has four.
+
+They're the first ones in your list. To change them, set **More > Sort By** to **Manual** in TablePro and drag the ones you want to the top.
+
+Search on your iPhone also finds your connections by name.
+
+## Add rows from Shortcuts
+
+In the Shortcuts app, TablePro has three actions:
+
+| Action | What it does |
+|---|---|
+| **Open Connection** | Opens TablePro with this connection |
+| **Add Row to Table** | Adds one row, as JSON or CSV |
+| **Add Rows to Table** | Adds many rows, from text or a file, up to 10,000 |
+
+For example, you could log your expenses with one tap. The row is JSON with the names of your columns:
+
+```json inline
+{ "date": "2026-12-23", "amount": 4.50, "note": "Coffee" }
+```
+
+Columns you leave out get their default. This works with every database except Redis and MongoDB.
+
+You can also ask Siri: "Open Shop in TablePro".
+
+### If a shortcut fails
+
+- **TablePro is locked.** Open the app and unlock it first. A shortcut that runs by itself can't do that.
+- **The connection is read-only.** Change its [Safe Mode](/ios/security#safe-mode).
+- **The SSH server is new.** Open the connection once in the app, so you can check the fingerprint.
+
+## Continue on your Mac
+
+Open a table on your iPhone, and TablePro's icon appears in the Dock of your Mac. Click it to open the same table there. Both need the same connection from [iCloud](/ios/sync).
+
+## Links
+
+`tablepro://connect/<id>` opens a connection, and `tablepro://connect/<id>/table/Customer` a table. You can put these in a note or a reminder. See [URL scheme](/developers/url-scheme).

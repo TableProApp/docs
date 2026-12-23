@@ -1,151 +1,90 @@
 ---
 title: Keyboard shortcuts
-description: Every key the Linux app binds, by where the focus is
+description: Every shortcut on Linux
 ---
 
-import LinuxTerminalKeys from "/snippets/linux-terminal-keys.mdx";
+Press `Ctrl+?` in TablePro to see this list there.
 
-`Ctrl+?` lists the keys in force inside the app, as does **Keyboard Shortcuts** in the main menu. The tables here are TablePro's own keys. A [preset](#shortcuts-from-another-app) swaps in another app's, and no key can be rebound on its own yet.
+## Everywhere
 
-Focus decides what some keys do. `Ctrl+F` searches the connection list, filters a table tab, finds in query results or finds in the editor, by where the focus is. `Escape` closes a dialog, stops a running query, or drops a selection or extra cursors.
-
-## General
-
-| Action | Shortcut |
+| What it does | Shortcut |
 |---|---|
-| New window | `Ctrl+Shift+N` |
-| Preferences | `Ctrl+,` |
-| Search connections | `Ctrl+F` |
-| Query history | `Ctrl+Shift+H` |
-| Export the active tab's results or rows | `Ctrl+Shift+E` |
+| New query tab | `Ctrl+T` |
+| Open a table or query by name | `Ctrl+Shift+O` |
+| History | `Ctrl+Shift+H` |
+| AI assistant | `Ctrl+Alt+A` |
 | Show or hide the sidebar | `F9` |
-| Show or hide the assistant | `Ctrl+Alt+A` |
-| Keyboard shortcuts | `Ctrl+?` |
-| Close a dialog | `Escape` |
+| Refresh | `F5` or `Ctrl+R` |
+| Preferences | `Ctrl+,` |
+| New window | `Ctrl+Shift+N` |
 | Quit | `Ctrl+Q` |
 
 ## Tabs
 
-| Action | Shortcut |
+| What it does | Shortcut |
 |---|---|
-| New SQL editor tab | `Ctrl+T` |
-| Close the tab, or an empty window | `Ctrl+W` |
-| Reopen the last closed tab | `Ctrl+Shift+T` |
-| Switch to the recent tab. Hold `Ctrl` and press `E` again to go further back | `Ctrl+E` |
-| View open tabs | `Ctrl+Shift+O` |
-| Next tab | `Ctrl+Tab` or `Ctrl+Page Down` |
-| Previous tab | `Ctrl+Shift+Tab` or `Ctrl+Page Up` |
-| Move the tab right | `Ctrl+Shift+Page Down` |
-| Move the tab left | `Ctrl+Shift+Page Up` |
-| Name the SQL editor tab, when it has no file and another tab is open | `F2` |
+| Close, bring back | `Ctrl+W`, `Ctrl+Shift+T` |
+| Next or previous | `Ctrl+Tab`, `Ctrl+Shift+Tab` |
+| The one you used last | `Ctrl+E` |
+| Tab 1 to 9 | `Alt+1` to `Alt+9` |
+| Show all | `Ctrl+Alt+O` |
+| Move right or left | `Ctrl+Shift+Page Down`, `Ctrl+Shift+Page Up` |
+| Rename | `F2` |
 
-## Table tab
+## Queries
 
-| Action | Shortcut |
+| What it does | Shortcut |
 |---|---|
-| Filter rows | `Ctrl+F` |
-| Read the table again | `F5` or `Ctrl+R` |
-| Save pending changes | `Ctrl+S` |
-| Undo the last change | `Ctrl+Z` |
-| Redo the last change | `Ctrl+Shift+Z` or `Ctrl+Y` |
-| Previous page | `Alt+Page Up` |
-| Next page | `Alt+Page Down` |
-| Select all rows | `Ctrl+A` |
-| Clear the selection | `Ctrl+Shift+A` |
-| First row of the page | `Ctrl+Home` |
-| Last row of the page | `Ctrl+End` |
-| Extend the selection to the clicked row | `Shift+click` |
-| Add or remove the clicked row | `Ctrl+click` |
+| Run everything, or what's selected | `Ctrl+Enter` |
+| Run the statement you're in | `Ctrl+Shift+Enter` |
+| Stop | `Escape` |
+| Go from the editor to the results and back | `F6` |
+| Format | `Ctrl+Shift+F` |
+| Comment | `Ctrl+/` |
+| Find, replace | `Ctrl+F`, `Ctrl+H` |
+| Next or previous match | `Ctrl+G`, `Ctrl+Shift+G` |
+| Select the next same word, or all | `Ctrl+D`, `Ctrl+Shift+L` |
+| Add another cursor | `Ctrl`-click, `Shift+Alt+Up`, `Shift+Alt+Down` |
+| Open a file, save, save as | `Ctrl+O`, `Ctrl+S`, `Ctrl+Shift+S` |
 
-## Data grid
+## Rows
 
-| Action | Shortcut |
+| What it does | Shortcut |
 |---|---|
-| Move between cells | Arrow keys |
+| Filter a table, or find in a result | `Ctrl+F` |
+| Next or previous page | `Alt+Page Down`, `Alt+Page Up` |
+| First or last row of the page | `Ctrl+Home`, `Ctrl+End` |
 | Edit a cell | `F2` or `Enter` |
-| Toggle a boolean cell | `Space` |
-| Show the cell menu | `Menu` or `Shift+F10` |
-| Set the cell to NULL | `Ctrl+Backspace` |
-| Open the referenced row | `Ctrl+J` |
-| Widen the column | `Shift+Alt+Right` |
-| Narrow the column | `Shift+Alt+Left` |
-| Move the column left | `Alt+Left` |
-| Move the column right | `Alt+Right` |
-| Insert a row | `Ctrl+N` |
-| Mark rows for deletion | `Delete` |
-| Copy the cell or the selected rows | `Ctrl+C` |
-| Paste | `Ctrl+V` |
-| Clear the multi-row selection | `Escape` |
-| Show or hide Row Details | `Alt+Enter` |
-| Find in rows | `Ctrl+F` |
-| Next match | `Ctrl+G` |
-| Previous match | `Ctrl+Shift+G` |
+| Go on to the next or previous cell | `Tab`, `Shift+Tab` |
+| Switch between true and false | `Space` |
+| Set to NULL | `Ctrl+Backspace` |
+| Add a row | `Ctrl+N` |
+| Delete rows | `Delete` |
+| Undo, redo | `Ctrl+Z`, `Ctrl+Shift+Z` |
+| Save | `Ctrl+S` |
+| Show the whole row | `Alt+Enter` |
+| Go to the linked row | `Ctrl+J` |
+| Copy, paste | `Ctrl+C`, `Ctrl+V` |
+| Select all, select none | `Ctrl+A`, `Ctrl+Shift+A` |
+| Export | `Ctrl+Shift+E` |
+| Move the column | `Alt+Left`, `Alt+Right` |
+| Make the column wider or narrower | `Shift+Alt+Right`, `Shift+Alt+Left` |
 
-While a cell is being edited:
+## Diagram
 
-| Action | Shortcut |
+| What it does | Shortcut |
 |---|---|
-| Finish editing | `Enter` |
-| Cancel editing | `Escape` |
-| Finish and edit the next cell | `Tab` |
-| Finish and edit the previous cell | `Shift+Tab` |
-| Save the value in Row Details | `Ctrl+Enter` |
-
-## SQL editor
-
-| Action | Shortcut |
-|---|---|
-| Run the query or the selected text | `Ctrl+Enter` |
-| Run the statement at the cursor | `Ctrl+Shift+Enter` |
-| Cancel the running query | `Escape` |
-| Move between the editor and the results | `F6` |
-| Format SQL | `Ctrl+Shift+F` |
-| Toggle line comment | `Ctrl+/` |
-| Add a cursor at the next match | `Ctrl+D` |
-| Add a cursor at every match | `Ctrl+Shift+L` |
-| Add a cursor on the line above | `Shift+Alt+Up` |
-| Add a cursor on the next line | `Shift+Alt+Down` |
-| Add or remove a cursor | `Ctrl+click` |
-| Return to one cursor | `Escape` |
-| Open a SQL file | `Ctrl+O` |
-| Save to the SQL file | `Ctrl+S` |
-| Save to another SQL file | `Ctrl+Shift+S` |
-| Find | `Ctrl+F` |
-| Find and replace | `Ctrl+H` |
-| Next match | `Ctrl+G` |
-| Previous match | `Ctrl+Shift+G` |
-| Accept the assistant's suggestion | `Tab` |
-| Dismiss the assistant's suggestion | `Escape` |
-
-## Table structure
-
-| Action | Shortcut |
-|---|---|
-| Save pending changes | `Ctrl+S` |
-
-## ER diagram
-
-| Action | Shortcut |
-|---|---|
-| Zoom in | `Ctrl+Plus` or `Ctrl+=` |
-| Zoom out | `Ctrl+Minus` |
-| Reset zoom | `Ctrl+0` |
-| Best fit | `F` |
-| Read the tables again | `F5` or `Ctrl+R` |
-| Open the selected table | `Enter` |
-| Move the selected table | `Alt+Left`, `Alt+Right`, `Alt+Up`, `Alt+Down` |
+| Zoom | `Ctrl+Plus`, `Ctrl+Minus`, `Ctrl+0` |
+| Fit everything on screen | `F` |
+| Move a table | `Alt` and an arrow key |
+| Open a table | `Enter` |
 
 ## Terminal
 
-These work while **Preferences > General > Terminal Tabs** is on, in the Flatpak, and in the .deb and .rpm from the release after 0.1.0. **Keyboard Shortcuts** lists `` Ctrl+` `` in every build, and it does nothing where the terminal is off or missing. In a terminal tab, `Ctrl` with a letter goes to the program, except `Ctrl+Q`: see [Terminal](/linux/terminal#keys).
+`` Ctrl+` `` opens a new terminal tab, once you've [turned it on](/linux/terminal). The other shortcuts are [on that page](/linux/terminal#shortcuts).
 
-<LinuxTerminalKeys />
+## Use the shortcuts of another app
 
-## Shortcuts from another app
+If you know another database app, choose it under **Shortcuts** in **Preferences > Editor**: TablePlus, DBeaver, DataGrip, Beekeeper Studio, Navicat or DBX. If both apps use the same keys for different things, the other app wins.
 
-Pick an app under **Preferences > Editor > Shortcuts** (`Ctrl+,`) to use its keys: TablePlus, DBeaver, DataGrip, Beekeeper Studio, Navicat or DBX. The [setup guide](/linux/connect#setup-guide)'s **Editor** page has the same row. **TablePro**, at the top of the list, is the set on this page.
-
-- A preset key wins. The TablePro command that held it has no key while the preset is on.
-- A TablePro key with no modifier keeps working beside the preset's chord: `Escape` still stops a run, and `Delete` still marks rows.
-- Copy, paste, cut, undo, select all, quit and zoom keep their keys under every preset, and so do the keys GNOME keeps, such as `Alt+Tab`.
-- A preset key that is `Alt` with a letter or digit is left out, and its command keeps the key on this page.
+You can't change single shortcuts on Linux yet.

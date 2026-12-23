@@ -1,0 +1,120 @@
+---
+title: Connect
+description: Add a connection on your iPhone or iPad
+---
+
+1. Tap **+** and choose your database.
+2. Enter the host, username, password and the name of the database.
+3. Tap **Test Connection**.
+4. Tap **Save**.
+
+Then tap the connection to open it.
+
+The host starts as `127.0.0.1`, which is your phone itself. For a database on your computer, enter the computer's address, such as `192.168.1.20`.
+
+The first time you connect to something on your own network, iOS asks whether TablePro may do that. Tap **Allow**.
+
+## Open a SQLite or DuckDB file
+
+Choose SQLite or DuckDB and tap **Open Database File**.
+
+- With SQLite, TablePro makes its own copy. Your original doesn't change.
+- With DuckDB, you work in the original file.
+
+**In-Memory Database** for DuckDB is only for trying things out. Everything is gone when you close it.
+
+## MongoDB
+
+For Atlas, or any address with `mongodb+srv://`, turn on **Use SRV Record**. If your user was created in another database, enter that under **Auth Database**.
+
+## Cloudflare D1
+
+You need two things from the Cloudflare dashboard: your **Account ID**, and an **API Token** with the permission **Account > D1 > Edit**. Then tap **Database** and choose one.
+
+## Oracle
+
+Under **Connect Using**, choose whether you were given a **Service Name** or a **SID**. If you pick the wrong one, the test offers to switch.
+
+## Encrypt the connection
+
+Choose an **SSL Mode**. **Verify Identity** is the safest, because it also checks that you're talking to the right server. SQL Server only has **Required**.
+
+If you were given certificates, choose the files or paste them. For a `.p12` file, use **Import PKCS#12**. A key with a passphrase has to be in a `.p12`.
+
+## Connect through SSH
+
+If you can only reach the database from another server:
+
+1. Turn on **SSH Tunnel** and enter that server.
+2. Choose a password or a private key. You can pick a key file or paste the key.
+3. If the server asks for a code, choose one under **TOTP**. TablePro can make the code for you or ask each time.
+
+The first time, compare the server's fingerprint with the one you were given and tap **Trust**.
+
+If you go through several servers, use **Add Jump Host**. Each one needs a key.
+
+<Frame caption="Jump hosts from your Mac need their keys here">
+  <img className="block dark:hidden" src="/images/ios-jump-hosts.png" alt="Two jump hosts from a Mac that still need a key" />
+  <img className="hidden dark:block" src="/images/ios-jump-hosts-dark.png" alt="Two jump hosts from a Mac that still need a key" />
+</Frame>
+
+A security key or the SSH agent only works on the Mac.
+
+## Sign in with AWS or Google Cloud
+
+For MySQL and PostgreSQL, choose how to sign in under **Authentication > Method**. MariaDB and Redis work with AWS too.
+
+| Method | What you need |
+|---|---|
+| **AWS IAM (Access Key)** | The access key and the region |
+| **AWS IAM (Profile)** | The profile is on your Mac, so enter an access key for this device |
+| **AWS IAM (SSO)** | The start URL. Then tap **Sign In with IAM Identity Center** |
+| **Google Cloud IAM (Service Account)** | The key file of the service account |
+| **Google Cloud IAM (Application Default)** | A key for this device |
+
+<Frame caption="A profile from your Mac needs a key here">
+  <img className="block dark:hidden" src="/images/ios-iam-sign-in.png" alt="A connection that asks for an access key for this device" />
+  <img className="hidden dark:block" src="/images/ios-iam-sign-in-dark.png" alt="A connection that asks for an access key for this device" />
+</Frame>
+
+A SQL Server connection with Microsoft Entra ID can only be made on the Mac. After that, it works here too: tap **Sign In** and enter the code you're shown.
+
+## Keep them in order
+
+| You want to | Do this |
+|---|---|
+| Edit a connection, or make it a favorite | Swipe right |
+| Delete it | Swipe left |
+| Rename, copy or move it | Touch and hold it |
+| Sort the list | **More > Sort By** |
+| Change many at once | **Edit** at the top |
+
+Groups, tags, colors and [projects](/mac/projects) work as on the Mac.
+
+## Switch database or disconnect
+
+Tap the title at the top. There you'll find the other databases and schemas, **Connection Info** and **Disconnect**. If you just go back to the list, the connection stays open.
+
+On an iPad, touch and hold a connection and choose **Open in New Window** to see two side by side.
+
+## If it doesn't connect
+
+### Local Network Access Required
+
+Go to **Settings > Privacy & Security > Local Network** on your device and turn on TablePro. If it's already on, restart the device.
+
+### Connection refused
+
+There's no database at that address and port. Check both, and whether the server allows connections from other computers.
+
+### The server is not responding
+
+You may need a VPN, or a firewall is in the way.
+
+### SSH Host Key Changed
+
+Maybe the server was set up again, but someone could also be pretending to be it. Ask whoever runs it before you tap **Connect Anyway**.
+
+### Connection lost
+
+Tap **Reconnect**. A transaction you hadn't committed is gone.

@@ -1,0 +1,80 @@
+---
+title: Set up AI
+description: Connect Claude, OpenAI, a local model or another AI provider
+---
+
+TablePro can answer questions about your database, write queries, and explain or fix the ones you have. You bring your own AI account, and TablePro doesn't charge for it.
+
+## Add a provider
+
+1. Open **Settings > AI**.
+2. Turn on **Enable AI features** if it's off.
+3. Click **Add Provider** and choose one.
+4. Paste your API key, or sign in.
+5. Choose a model and click **Add**.
+
+<Frame caption="Settings > AI">
+  <img className="block dark:hidden" src="/images/ai-chat-settings-provider.png" alt="The AI settings with the switch at the top and an empty list of providers" />
+  <img className="hidden dark:block" src="/images/ai-chat-settings-provider-dark.png" alt="The AI settings with the switch at the top and an empty list of providers" />
+</Frame>
+
+If you've entered a key, click **Test Connection** to check it. Your key is stored in the macOS Keychain.
+
+You can add several providers. The one under **Active provider** is used everywhere in the app.
+
+## Which one to choose
+
+If you have an API key for Claude or OpenAI, start with that. Everything in TablePro works with those.
+
+| Provider | How you sign in | Good to know |
+|---|---|---|
+| Claude, OpenAI, Gemini, xAI, Meta | API key | |
+| OpenRouter, Requesty, OpenCode Zen | API key. Optional for OpenCode Zen | One account for models from many companies |
+| GitHub Copilot | Your GitHub account | No images in the chat |
+| ChatGPT | Your ChatGPT account | Uses your plan's Codex limit. This isn't an official way in, so it may stop working. No images |
+| Claude Agent | Claude Code on your Mac | Uses your Claude plan. [Read this first](#use-your-claude-subscription) |
+| Ollama, llama.cpp, MLX | Nothing | The model runs on your Mac, and nothing is sent anywhere |
+| **Custom Provider…** | API key, if the server wants one | Any server that works like OpenAI's |
+
+For a custom provider, paste the address from its own documentation, including the version: `https://api.example.com/v1`. The full address TablePro is going to use is shown below the field.
+
+For a local model, start the server first. With llama.cpp, start `llama-server` with `--jinja`, or the assistant can't look at your tables.
+
+Some models can think longer before they answer. If yours can, you'll find **Reasoning** on the provider's page.
+
+## Use your Claude subscription
+
+With **Claude Agent**, TablePro talks to Claude Code instead of using an API key.
+
+1. Install Claude Code, version 2.1.205 or later.
+2. Run `claude /login` in Terminal.
+3. Add **Claude Agent** in TablePro.
+4. Turn on **MCP server** in **Settings > AI**. Without it, Claude can't see your tables.
+
+It can read your data, but not change it, whatever you allow in the chat. It uses the same limits as claude.ai and Claude Code, so a long session here can use up what you need there.
+
+Claude Code is meant for you to use directly, so an update can break this. Anthropic's [terms for your plan](https://www.anthropic.com/legal/consumer-terms) apply. If you want something dependable, use **Claude** with an API key.
+
+## Use Apple Intelligence
+
+macOS has a small model built in. It's free, and nothing leaves your Mac.
+
+Under **Apple Intelligence** in **Settings > AI**, turn on **Use for inline suggestions and query actions**. The chat keeps using your provider.
+
+You need macOS 26, a Mac that supports Apple Intelligence, and Apple Intelligence turned on in System Settings. If you don't see the section, your Mac can't use it.
+
+The model can only read a little at a time. If your query is too long for it, TablePro offers to send it to your provider instead.
+
+## Get suggestions while you type
+
+Turn on **Suggest SQL while typing** in **Settings > AI**. Pause for a moment, and a suggestion shows up in gray. Press `Tab` to take it, or keep typing.
+
+To make it wait longer, change **Delay**.
+
+## Turn AI off
+
+Turn off **Enable AI features** to remove the chat, the suggestions and the AI commands from the app.
+
+To keep AI away from one connection, open its form, click **Safety** and set **Policy** to **Never**. That also stops [other AI apps](/mac/ai-clients).
+
+Next: [ask something about your database](/mac/ai-ask).

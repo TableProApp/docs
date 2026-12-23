@@ -1,0 +1,88 @@
+---
+title: Tabs and several databases
+description: Work with several tables, databases and servers in one window
+---
+
+## Open tables in tabs
+
+Click a table to look at it. The next table you click takes its place. If you want to keep a table open, double-click it.
+
+<Frame caption="Tables and queries, each in their own tab">
+  <img className="block dark:hidden" src="/images/tabs.png" alt="A window with two table tabs and a query tab" />
+  <img className="hidden dark:block" src="/images/tabs-dark.png" alt="A window with two table tabs and a query tab" />
+</Frame>
+
+A tab with an italic title is one that the next click replaces. As soon as you sort, filter or edit, it stays.
+
+If you'd rather get a new tab every time, change **Click a table to** in **Settings > General**. **Select Only** doesn't open the table at all, which helps when your tables are slow.
+
+`Cmd+T` opens an empty query tab.
+
+## Switch between tabs
+
+| Shortcut | Goes to |
+|---|---|
+| `Ctrl+Tab` | The tab you used before this one. Keep `Ctrl` pressed to choose from a list |
+| `Cmd+Shift+[` and `Cmd+Shift+]` | The tab to the left or right |
+| `Cmd+1` to `Cmd+8` | The first eight tabs |
+| `Cmd+9` | The last tab |
+
+<Frame caption="Keep Ctrl pressed to see this list">
+  <img className="block dark:hidden" src="/images/recent-tabs.png" alt="A list of recently used tabs over the window" />
+  <img className="hidden dark:block" src="/images/recent-tabs-dark.png" alt="A list of recently used tabs over the window" />
+</Frame>
+
+## Close and reopen
+
+`Cmd+W` closes a tab, and `Cmd+Shift+T` brings it back with your SQL. TablePro remembers the last 20 for 30 days. Changes to rows that you didn't save are gone.
+
+A dot on a tab means that it has unsaved changes.
+
+**Close Other Tabs** and **Close All Tabs** are in the **File** menu. They leave pinned tabs open. To pin one, right-click it and choose **Pin Tab**.
+
+## Name a query tab
+
+Double-click the tab and type a name. To get the old name back, clear it.
+
+## Use several databases
+
+Press `Cmd+K` and choose another database. The strip on the left now shows both, each with its own tabs. Click one to go back to it.
+
+<Frame caption="Two connections, one with two databases">
+  <img className="block dark:hidden" src="/images/workspace-rail.png" alt="The strip on the left with two connections, one of them with two databases" />
+  <img className="hidden dark:block" src="/images/workspace-rail-dark.png" alt="The strip on the left with two connections, one of them with two databases" />
+</Frame>
+
+A tab always stays with the database you opened it in. Switching databases never makes an open query run somewhere else. The name of the tab's database is at the top of the window.
+
+To open another server in the same window, click **+** at the bottom of the strip. The strip appears when you have more than one thing open. `Cmd+Option+0` hides it, and `Ctrl+Cmd+Up` and `Ctrl+Cmd+Down` move through it.
+
+An icon next to a connection means that something needs your attention:
+
+| Icon | Meaning |
+|---|---|
+| Orange bolt, crossed out | You lost the connection. Click it, then **Reconnect** |
+| Red triangle | It couldn't connect. Click it to see why |
+| Orange hourglass | There's a [transaction](/mac/transactions) you haven't finished |
+
+Right-click a connection to close it or to disconnect. Closing keeps its tabs for next time. **Disconnect** leaves it in the strip.
+
+## Run a query on another server
+
+You've tried a query on staging, and now you want it on production:
+
+1. Press `Ctrl+Option+Cmd+C`, or right-click the tab and choose **Move Tab to Connection…**.
+2. Choose the connection.
+3. Check where you are, and press `Cmd+Return`.
+
+Nothing runs until you do that.
+
+## Put two windows next to each other
+
+Drag a tab out of the window. For a whole connection, right-click it in the strip and choose **Open in New Window**.
+
+If that doesn't work, the tab has unsaved changes or something's still running. Live messages, the debugger and the terminal can't be moved.
+
+## After a restart
+
+Your tabs come back, with their SQL, sorting and filters. Results are loaded again when you go to a tab. If you'd rather start fresh, change what happens at startup in **Settings > General**.

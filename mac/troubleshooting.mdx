@@ -1,0 +1,85 @@
+---
+title: Troubleshooting
+description: What to check when TablePro won't open, connect or save
+---
+
+Problems with one particular database are covered on [its own page](/databases).
+
+## TablePro won't connect
+
+When a connection fails, the window shows the error from the server. Click **Details** to read all of it.
+
+### Connection refused
+
+TablePro reached the computer, but no database answered on that port. Check that the server is running and that the port is right. If the database is on another computer, it may only accept connections from itself. That's a setting on the server.
+
+### The connection times out
+
+Nothing answered at all. Usually a firewall is in the way, or you need to be on a VPN. You can check from Terminal, with your own host and port:
+
+```bash inline
+nc -zv db.example.com 5432
+```
+
+If this times out too, the problem is in the network and not in TablePro.
+
+### The username or password is wrong
+
+Click **Edit Connection…** in the window, correct it, and connect again.
+
+### Local Network Access Required
+
+macOS asks before an app may talk to other devices on your network. If you clicked **Don't Allow**, TablePro can't reach a database at an address like `192.168.1.20`.
+
+Click **Open System Settings**, find TablePro under **Local Network**, and turn it on. Then click **Try Again**.
+
+### The server's certificate is rejected
+
+See [Encrypt the connection](/mac/encryption). Don't turn off certificate checks just to get past the error. They're what tells you that you're talking to the right server.
+
+### The SSH tunnel doesn't work
+
+See [SSH](/mac/ssh).
+
+## A driver won't install
+
+TablePro downloads drivers from the internet, so check your connection and try again. Behind a strict firewall, you can [install a driver from a file](/databases/drivers).
+
+If a driver stops working after an update, open **Settings > Plugins**. It shows what's wrong and usually has a button that fixes it.
+
+## A query stops or is missing rows
+
+TablePro stops reading after 10,000 rows, so a large result doesn't fill up your Mac's memory. To get the rest, click the row count below the result and choose **Fetch All Rows**.
+
+If a query is cancelled after a while, it ran into the query timeout. You can change it in **Settings > Connections**. Reconnect afterwards, because connections that are already open keep the old limit.
+
+## You can't edit or save
+
+A few things make a table or result read-only:
+
+- The connection's [Safe Mode](/mac/safe-mode) is set to **Read-Only**.
+- The result comes from more than one table, for example from a join.
+- Your query left out the table's primary key.
+
+If a save fails on a table with no primary key, someone else has probably changed the row since you loaded it. Press `Cmd+R` and make your change again.
+
+## TablePro won't open
+
+Check that your Mac has macOS 13 or later. If macOS says the app is damaged, [download it again](/mac/install). Reinstalling doesn't touch your connections.
+
+## Report a problem
+
+Choose **Help > Report an Issue**. We can usually fix it faster if you tell us:
+
+- the version from **TablePro > About TablePro**, and your macOS version
+- which database you use, and its version
+- the error, copied with **Copy** or **Copy Details**
+- what you did just before it happened
+
+Issues are public. The copied details don't include your password, but they do include the server's address, so remove that if you'd rather keep it private.
+
+If we ask for a log, this command prints the last half hour:
+
+```bash inline
+log show --predicate 'subsystem BEGINSWITH "com.TablePro"' --last 30m
+```

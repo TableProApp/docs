@@ -1,0 +1,66 @@
+---
+title: Use a company server
+description: Sign in to your organization's own TablePro server
+---
+
+If your company runs its own server, your administrator gives you an address such as `tablepro.example.com`.
+
+<Tabs>
+  <Tab title="Mac">
+    1. Go to **Settings > Account** and click **Use a Company Server…**.
+    2. Enter the address and click **Continue**.
+    3. Sign in with your work account.
+  </Tab>
+  <Tab title="Windows">
+    1. Go to **Settings > Account** and click **Use a company server...**.
+    2. Enter the address and click **Continue**.
+    3. Sign in with your work account in the browser.
+  </Tab>
+  <Tab title="Linux">
+    1. Go to **Preferences > Account > Company Server** and click **Use a Company Server…**.
+    2. Enter the address and click **Continue**.
+    3. Sign in with your work account in the browser.
+  </Tab>
+</Tabs>
+
+<Frame caption="On a Mac">
+  <img className="block dark:hidden" src="/images/company-server-sign-in.png" alt="The window with a field for the address of the server" />
+  <img className="hidden dark:block" src="/images/company-server-sign-in-dark.png" alt="The window with a field for the address of the server" />
+</Frame>
+
+The server is a preview and made for the Mac app. Ask your administrator before you use it with the others.
+
+If you were signed in to tablepro.app, you're signed out there. To go back, sign out and choose **Use TablePro's Server**.
+
+## What's different
+
+- You have Pro, on as many devices as you like. Your company pays for it.
+- [TablePro Sync](/account/sync) and the [Team Library](/account/team) are on your company's server. Your administrator can turn off sync, passwords or the query history.
+- You can't share results as links.
+- If the server's license has ended, you still get changes, but yours wait on your computer until it's renewed.
+
+## If the address doesn't work
+
+### Enter the server's https address
+
+It has to start with `https://` and have nothing after the name.
+
+### This address does not answer as a TablePro server
+
+There are two addresses, one for the website and one for the app. Ask for the one for the app.
+
+### This server has no TablePro license installed
+
+Your administrator has to [install it](/self-hosted/operations).
+
+### This server's TablePro license is not valid for this server
+
+The license is for another address.
+
+### A certificate error on Linux
+
+If your company uses its own certificates, the Flatpak version doesn't see them. Install the `.deb` or `.rpm`.
+
+## For administrators
+
+To set the address for everyone, see [Manage company computers](/account/manage-computers). To run a server, see [Self-hosted server](/self-hosted).

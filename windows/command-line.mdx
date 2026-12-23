@@ -1,0 +1,63 @@
+---
+title: Query from the command line
+description: Use the tablepro command in PowerShell and in scripts
+---
+
+import WindowsPreview from "/snippets/windows-preview.mdx";
+
+<WindowsPreview />
+
+```powershell inline
+tablepro query -c Shop "SELECT * FROM Customer LIMIT 5"
+```
+
+`Shop` is the name of a connection you've saved. The command comes with the app, but it needs two things first:
+
+1. Turn on **Settings > MCP server > Enable MCP server**.
+2. Edit the connection. Under **Options**, **External clients** must not be **Blocked**.
+
+If TablePro isn't open, it's started for you. In a script, you have to open it yourself.
+
+## What you can do
+
+| Command | What it does |
+|---|---|
+| `tablepro query -c Shop "SELECT …"` | Runs a query |
+| `tablepro query -c Shop -f report.sql` | Runs a file |
+| `tablepro connections` | Lists your connections |
+| `tablepro databases`, `schemas`, `tables` | Lists what's in one |
+| `tablepro describe Customer -c Shop` | Shows the columns. Add `--ddl` for the `CREATE` statement |
+| `tablepro export Customer -c Shop --format csv` | Prints a table as CSV, JSON or SQL |
+| `tablepro open shop.sqlite` | Opens a file or a connection URL in the app |
+| `tablepro status` | Checks whether the command can reach the app |
+| `tablepro completion powershell` | Prints a script that lets you complete commands with `Tab` |
+
+Add `--help` to a command to see its options.
+
+## Save the output
+
+```powershell inline
+tablepro query -c Shop --limit 1000 "SELECT * FROM Customer" > customers.csv
+```
+
+In the terminal you see a table, and in a file you get CSV. Choose something else with `--format`: `csv`, `tsv`, `json`, `jsonl` or `table`.
+
+<Warning>
+You get 100 rows unless you add `--limit`, and 1,000 at most. For a whole table, [export it in the app](/windows/export).
+</Warning>
+
+## Change data
+
+Set **External clients** to **Read and write** for the connection. TablePro then asks you to confirm each change in the app, so a script can't do it on its own.
+
+## In a script
+
+A query may take 30 seconds. For more, add `--timeout` with up to 300. The exit code tells you what happened:
+
+| Code | Meaning |
+|---|---|
+| 0 | It worked |
+| 1 | The database or the connection failed |
+| 2 | The command is wrong |
+| 3 | A setting doesn't allow it |
+| 4 | It took too long |

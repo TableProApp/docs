@@ -1,60 +1,46 @@
 ---
 title: Roles on a self-hosted server
-description: The server's owner, admins and members, the owner, admin, editor and member roles inside each team, and how to remove someone from the server
+description: Who runs the server, who runs a team, and what to do when someone leaves
 ---
 
-A self-hosted server has two layers of roles. The server role decides who runs the server: who creates teams and who removes people. The team role decides what someone does inside one team, as on tablepro.app.
-
-Changing a role, removing or restoring someone, transferring a team and creating a team API token each need a passkey of your account; see [Step-up](/self-hosted/sign-in#step-up).
+There are two kinds of roles: one for the whole server, and one inside each team.
 
 ## Server roles
 
-| Role | Can |
+| Role | What they can do |
 |---|---|
-| Owner | Everything an admin can, plus remove or restore an admin, and, when no IdP group decides, make a member an admin or an admin a member. Exactly one. Never removed |
-| Admin | Create teams, see everyone who has signed in under **Server > Members**, and remove or restore members |
-| Member | Sign in, and join the teams they are invited to |
+| Member | Sign in and join teams |
+| Admin | Also create teams, and remove or restore members under **Server > Members** |
+| Owner | Also remove admins, and choose them. There's only one |
 
-The owner is whoever opens the link `bootstrap` printed and signs in. Everyone else becomes a member at their first sign-in, unless the IdP's admin group says otherwise.
+The owner is whoever opened the link from `bootstrap`. Everyone else starts as a member.
 
-How someone becomes an admin depends on `IDP_ADMIN_GROUP_ID`:
+**To choose admins yourself,** the owner clicks **Make admin** under **Server > Members**.
 
-- **Set.** The IdP group decides, at each sign-in, and for OIDC at each check the server makes with the IdP. Someone with no groups is in no group. **Server > Members** shows the roles read-only, and a change in the group takes effect at the person's next sign-in.
-- **Unset.** The owner chooses **Make admin** or **Make member** on **Server > Members**, and each change is audited. A sign-in keeps the role.
+**To let a group in your identity provider decide,** set `IDP_ADMIN_GROUP_ID`. Its members become admins the next time they sign in.
 
-Setting `IDP_ADMIN_GROUP_ID` on a server that ran without it hands the choice to the group at each person's next sign-in. The owner stays owner either way.
-
-### Replace the owner
-
-When the owner can no longer sign in, run `bootstrap --replace-owner` as on [Docker Compose](/self-hosted/docker-compose#run-a-command) or [AWS](/self-hosted/aws#run-a-command). Whoever opens its link within the hour and signs in becomes the owner, and the owner before them a member.
+If the owner can't sign in anymore, run `bootstrap --replace-owner`. Whoever opens the link within an hour is the new owner.
 
 ## Team roles
 
-The owner or an admin of the server creates a team with **Create a team…** and becomes its owner. Inside each team:
+They're the same as in [other teams](/account/team): member, editor, admin and owner. Only admins of the server can create a team.
 
-| Role | Can |
-|---|---|
-| Owner | Everything an admin can, plus transfer ownership and delete the team. Exactly one per team, and never removed |
-| Admin | Invite and remove members, change their roles, make API tokens, read the audit log, rename the team, and change the Team Library |
-| Editor | Add, change and remove the team's Team Library items: publish connections and queries from the Mac, and delete items on the team's **Library** page |
-| Member | Read the team's library and leave the team |
-
-Owners and admins invite with **Invite member…**, an email address and a role, then **Create invitation**. The server sends no email: copy the link it shows and send it yourself. A link works for 7 days for whoever opens it with an account on this server. **New link** on a pending invitation replaces the earlier link.
-
-Every team member reads the library through their server seat. Teams have no seats of their own on a self-hosted server.
+To invite someone, click **Invite member…**, then **Create invitation**. Copy the link and send it to them. It works for 7 days, for anyone who has it.
 
 ## Seats
 
-Each person takes one seat of the license at their first sign-in and keeps it until removed. A sign-in with every seat taken, or with no license installed, is refused. `license status` shows the seats taken; see [License](/self-hosted/operations#license).
+Everyone takes one seat when they first sign in, and keeps it until you remove them. If all seats are taken, nobody new can sign in.
 
 ## Remove someone
 
-Removing someone from the IdP stops their sign-ins, but the seat and some credentials stay until they are removed on the server. An owner or admin opens **Server > Members** and chooses **Remove from server…** beside the person. That:
+If you only remove them from your identity provider, they can't sign in, but they keep their seat, and API tokens they've made still work. So also open **Server > Members** and choose **Remove from server…**. This
 
-- signs them out of the portal and every app, and they cannot sign in again until restored;
-- takes them out of every team, and makes the remover the owner of each team they owned;
-- revokes the team API tokens they created and the invitation links they were handed;
-- frees their seat;
-- deletes what they synced with TablePro Sync 30 days later: their own data and query history.
+- signs them out everywhere
+- takes them out of all teams, and gives you the ones they owned
+- stops their API tokens and invitations
+- frees their seat
+- deletes their synced data after 30 days
 
-Only the owner removes an admin, and nobody removes the owner or themselves. **Restore…** lets a removed person sign in again; their next sign-in takes a seat, and their teams are not given back. Restored within those 30 days, they keep what they synced.
+Then change the database passwords they knew. TablePro [lists them for each team](/account/team#when-someone-leaves).
+
+**Restore…** brings them back, but not into their teams.

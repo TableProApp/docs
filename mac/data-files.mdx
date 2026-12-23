@@ -1,0 +1,92 @@
+---
+title: CSV and Excel files
+description: Open a data file, clean it up and save it, without a database
+---
+
+You can work on a CSV file the way you'd work on a table. Double-click it in Finder, or choose **File > Open File…**. You don't need a connection.
+
+<Frame caption="20,000 orders, narrowed down to one city">
+  <img className="block dark:hidden" src="/images/data-files.png" alt="A CSV file with 20,000 orders, showing only the ones from Hanoi" />
+  <img className="hidden dark:block" src="/images/data-files-dark.png" alt="A CSV file with 20,000 orders, showing only the ones from Hanoi" />
+</Frame>
+
+Your file doesn't change until you press `Cmd+S`.
+
+## Which files you can open
+
+| File | Can you change it? |
+|---|---|
+| `.csv`, `.tsv`, `.tab`, `.psv`, `.txt`, `.dat` | Yes |
+| `.json` with a list of objects, `.jsonl`, `.ndjson` | Yes |
+| `.xlsx` | No, but you can save it as CSV. Each sheet is a tab |
+| `.csv.gz` and other compressed files | No, but you can save it as a normal file |
+
+Large files are fine. A CSV with several million rows opens in about a second.
+
+## Find what you need
+
+Type in **Search All Columns** in the toolbar to keep only the rows that contain it. Click a header to sort. For more, press `Cmd+Shift+F` and [build a filter](/mac/filter).
+
+To learn about a column, right-click its header and choose **Column Statistics…**. You'll see the most common values, how many are empty, and the average for numbers. Click a value to see its rows.
+
+<Frame caption="What's in a column">
+  <img className="block dark:hidden" src="/images/data-files-statistics.png" alt="How often each status appears in the file" />
+  <img className="hidden dark:block" src="/images/data-files-statistics-dark.png" alt="How often each status appears in the file" />
+</Frame>
+
+## Clean it up
+
+Right-click a header, or use the **Data** menu:
+
+| Command | What it does |
+|---|---|
+| **Trim Whitespace** | Removes spaces before and after the text |
+| **Change Case** | Makes everything uppercase, lowercase or Title Case |
+| **Replace in Column…** | Finds and replaces in one column |
+| **Remove Duplicate Rows…** | Keeps the first of each. You choose which columns to compare |
+| **Fill Down** | Copies the first value to the cells below it |
+| **Split Column…** | Makes several columns out of one, for example at a comma |
+| **Merge Columns…** | Puts two columns together |
+| **Rename Column…**, **Insert Column Left**, **Delete Column** | Change the columns themselves |
+
+Rows you've filtered out aren't touched. If you've selected cells, only those change. `Cmd+Z` takes each step back.
+
+Double-click a cell to edit it. `Cmd+Shift+N` adds a row, and `Cmd+Delete` deletes the ones you've selected.
+
+## Save it
+
+`Cmd+S` saves the file in the same format, and leaves the rows you didn't change exactly as they were. For CSV, TSV or JSON Lines instead, choose **File > Save As…**. For Excel, Markdown or SQL, choose **File > Export > Export Results…**.
+
+## Put it in a database
+
+1. Open the connection you want to use.
+2. Go back to the file and choose **Data > Import into Table…**.
+3. Choose the connection, and [check the columns](/mac/import).
+
+Your changes come along, even if you haven't saved them.
+
+## If the file looks wrong
+
+### Everything's in one column, or letters are garbled
+
+TablePro guessed wrong. Choose **Data > File Properties…**, set the **Delimiter** or the encoding, and click **Reload**. Save your changes first, because reloading drops them.
+
+### The first row should be the names of the columns
+
+Press `Cmd+Shift+H`. Press it again to turn the names back into a row.
+
+### Numbers are sorted as text
+
+Right-click the header and choose **Change Type**. This doesn't change the file. **Reset to Inferred** undoes it.
+
+### Some rows have more or fewer fields
+
+Click **Show These Rows** above the table. It's often a comma that should have been inside quotes.
+
+### Saving stops at a character
+
+The file's encoding doesn't have it. Choose **File > Save As…** and set **Text Encoding** to UTF-8.
+
+### The file changed while it was open
+
+If you've changed something too, TablePro asks which version to keep. Otherwise it loads the new one.

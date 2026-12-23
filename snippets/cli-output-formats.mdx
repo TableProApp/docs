@@ -1,13 +1,11 @@
-Rows go to standard output. Errors, notices and truncation messages go to standard error.
+In the terminal you see a table, and in a file or a pipe you get CSV. Choose something else with `--format`:
 
-For queries, browse commands and `status`, the default is `table` when standard output is a terminal and `csv` otherwise. Set `--format` in scripts to choose it explicitly.
-
-| Format | Shape | NULL |
+| Format | What you get | An empty value is |
 |---|---|---|
-| `csv` | Header and comma-separated rows; quotes protect commas, quotes and line breaks | Empty field; an empty string is `""` |
-| `tsv` | Header and tab-separated rows; tabs, newlines, carriage returns and backslashes become `\t`, `\n`, `\r` and `\\` | Empty field |
-| `json` | An array of objects keyed by column name | `null` |
+| `table` | Columns that line up | `NULL` |
+| `csv` | Commas, with a header | Nothing. Empty text is `""` |
+| `tsv` | Tabs, with a header | Nothing |
+| `json` | A list of objects | `null` |
 | `jsonl` | One object per line | `null` |
-| `table` | Aligned columns; control characters shown as escapes | `NULL` |
 
-Several result sets become an array of arrays in JSON, consecutive objects in JSONL, or blocks separated by a blank line in the other formats. Repeated column names get numbered JSON keys, such as `id` and `id_2`.
+Errors go to standard error, so they don't end up in your file.

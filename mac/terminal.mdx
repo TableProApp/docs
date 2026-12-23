@@ -1,0 +1,73 @@
+---
+title: Open psql or a shell
+description: Use your database's own command line client in a tab
+---
+
+import TerminalClients from "/snippets/terminal-clients.mdx";
+
+Some things are easier in `psql`, `mysql` or a plain shell. You can open one in a tab, already signed in.
+
+First turn it on: open **Settings > Plugins** and turn on **Terminal** under **Modules**.
+
+## Open your database's client
+
+Connect, then choose the command in the **Database** menu. It's called **Open in psql**, or whichever client your database has.
+
+<Frame caption="The sample database in sqlite3">
+  <img className="block dark:hidden" src="/images/terminal-sqlite3.png" alt="A tab with sqlite3, a list of tables and the result of a query" />
+  <img className="hidden dark:block" src="/images/terminal-sqlite3-dark.png" alt="A tab with sqlite3, a list of tables and the result of a query" />
+</Frame>
+
+You need to have the client installed. If it's missing, TablePro tells you which one to get.
+
+<TerminalClients />
+
+TablePro gives the client your password without showing it to other programs. If the connection uses SSH or another tunnel, the client goes through that too.
+
+[Safe Mode](/mac/safe-mode) asks once, when the client opens. After that, it doesn't check what you type. On **Read-Only** you can't open one at all.
+
+## Run a script in the client
+
+If your script uses something only the client knows, such as `\copy` in `psql`, open it in a query tab and choose **Query > Run File in psql**. It runs everything in the tab, not only the selected part.
+
+Read the output to see whether it worked. `psql` goes on after an error, and still ends as if all went well.
+
+## Open a shell
+
+Press `Ctrl+Cmd+T` for a normal shell on your Mac.
+
+If your connection uses SSH, choose **Database > Open SSH Shell** to get one on the server. You don't have to sign in again. It stays open even when the database is down, so you can restart it from there.
+
+## Useful keys
+
+- `Cmd+F` finds text in what's on screen and above.
+- `Cmd+Option+K` clears the terminal.
+- `Cmd`-click opens a link.
+- Hold `Option` while you drag to select a block.
+
+If `Option` types special characters in Emacs or `readline`, turn on **Use Option as Meta key** in **Settings > Keyboard**.
+
+If you paste several lines, TablePro usually asks first, because the shell could run them right away.
+
+**Navigate > Jump to Previous Prompt** and **Edit > Select Last Command Output** only work if your shell marks its prompts. fish 4 does. zsh and bash need a prompt tool that does it.
+
+## If the command is dimmed
+
+There's no client that can use these connections:
+
+- Redis with Sentinel or Cluster.
+- MongoDB with X.509, AWS or another sign-in that isn't a password. The same goes for a replica set through a tunnel.
+- SQL Server with Kerberos or Microsoft Entra ID, or without a username.
+- PostgreSQL with Kerberos, if the encryption has to come from Kerberos too.
+- ClickHouse through a tunnel.
+- A [SQLite file on a server](/mac/remote-files).
+
+It can also be your **SSL Mode**. Some clients can't do **Preferred** or **Verify Identity**. Choose another [mode](/mac/encryption), or use the query editor.
+
+## If the client says it can't sign in
+
+A command that [fetches the password](/mac/secret-manager) isn't run for the client. Neither is an AWS sign-in. TablePro uses the password in your Keychain, or the one you typed.
+
+## When you close the tab
+
+Whatever is still running stops. Let long jobs finish first. Terminal tabs don't come back after you quit.

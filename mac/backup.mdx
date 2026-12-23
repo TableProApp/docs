@@ -1,0 +1,129 @@
+---
+title: Back up and restore
+description: Save a whole database to a file, and put it back
+---
+
+A backup keeps the tables, views, functions and triggers of a database in one file. TablePro makes it with your database's own tools, so you can also restore it without TablePro.
+
+## Install the tool
+
+Except for DuckDB, you need a command line tool:
+
+| Database | Install |
+|---|---|
+| PostgreSQL, Redshift | `brew install libpq` |
+| MySQL, MariaDB | `brew install mysql-client` |
+| MongoDB | `brew install mongodb/brew/mongodb-database-tools` |
+| SQLite, libSQL | `brew install sqlite` |
+| SQL Server | [Download SqlPackage from Microsoft](https://learn.microsoft.com/sql/tools/sqlpackage/sqlpackage-download) |
+
+If you already have one, TablePro finds it. If it's missing or too old for your server, the message tells you what to install.
+
+Other databases have no backup in TablePro. [Export as SQL](/mac/export#export-as-sql) instead, or [let the server write a file](#databases-without-a-backup).
+
+## Back up
+
+1. Choose **File > Back Up Database…**.
+2. Tick the databases you want.
+3. Choose a folder under **Save to** and click **Back Up**.
+
+<Frame caption="One file for each database you tick">
+  <img className="block dark:hidden" src="/images/backup-dump-dialog.png" alt="The backup sheet with one database ticked and a folder to save to" />
+  <img className="hidden dark:block" src="/images/backup-dump-dialog-dark.png" alt="The backup sheet with one database ticked and a folder to save to" />
+</Frame>
+
+The file name has the database and the time in it, so you won't overwrite an older backup.
+
+You can open a database in the list and untick tables. Be careful with that: a PostgreSQL backup of only some tables may not restore without the others, and the sheet warns you. SQL Server always includes the structure of every table, and DuckDB always backs up everything.
+
+DuckDB gives you two formats. Choose the `.duckdb` file if you want to restore it. Choose Parquet if you want to read the data with other tools.
+
+## Restore
+
+<Warning>
+Restore into an empty database if you can. What happens to tables that are already there depends on the database, and stopping halfway leaves it partly restored.
+</Warning>
+
+1. [Create an empty database](/mac/create-database).
+2. Choose **File > Restore Database…** and choose the backup file.
+3. Choose the empty database under **Restore Into**.
+4. Read the confirmation and click **Restore**.
+
+You can't pick single tables from a backup. Restore it to an empty database, then [copy the table](/mac/copy) from there.
+
+If the database isn't empty:
+
+| Database | Tables that are already there |
+|---|---|
+| MySQL, MariaDB | Deleted and created again, if they're in the backup |
+| PostgreSQL, Redshift | Kept. Rows from the backup are added |
+| MongoDB | Kept. Documents are added, unless their `_id` is taken |
+| SQLite, libSQL | Usually kept, with rows from the backup added |
+| DuckDB, SQL Server | The restore stops before it changes anything |
+
+A MongoDB backup goes into the database you choose, even if it came from one with another name. If the file has collections from several databases, they all end up in that one.
+
+On PostgreSQL, everything you restore belongs to the user you're connected as. Permissions, tablespaces and replication settings aren't restored.
+
+## If it doesn't work
+
+### The tool was not found
+
+Run the command in the message, then try again.
+
+### The backup and the server have different versions
+
+`pg_dump` can't back up a PostgreSQL server that's newer than itself, and `pg_restore` can't read a file from a newer `pg_dump`. Install the version in the message. With Homebrew, that's `brew install postgresql@17`, for example.
+
+### SSL Mode can't be checked through a tunnel
+
+The tools connect to your Mac's end of the tunnel, so they can't match the server's name. Choose a lower [**SSL Mode**](/mac/encryption) for the connection. It's still encrypted.
+
+### The server asked for the password in plain text
+
+The server uses PAM or LDAP, and the connection isn't encrypted. Set **SSL Mode** to **Required (skip verify)**.
+
+### DuckDB says a transaction can only write to one database
+
+You have changes in a query tab that you haven't committed. Commit them or roll them back.
+
+### The password would be visible
+
+You only see this with SQL Server. SqlPackage takes the password on its command line, where other programs on your Mac can read it while it runs. If that's a problem, connect with [Kerberos](/databases/kerberos).
+
+## Databases without a backup
+
+Oracle, Snowflake and BigQuery can write a file themselves. Run the statement in a query tab. The file ends up on the server or in cloud storage, not on your Mac.
+
+<CodeGroup>
+```sql Oracle
+DECLARE
+  h NUMBER;
+BEGIN
+  h := DBMS_DATAPUMP.OPEN('EXPORT', 'TABLE');
+  DBMS_DATAPUMP.ADD_FILE(h, 'orders.dmp', 'DP_DIR');
+  DBMS_DATAPUMP.ADD_FILE(h, 'orders.log', 'DP_DIR', NULL, DBMS_DATAPUMP.KU$_FILE_TYPE_LOG_FILE);
+  DBMS_DATAPUMP.METADATA_FILTER(h, 'SCHEMA_EXPR', 'IN (''SALES'')');
+  DBMS_DATAPUMP.METADATA_FILTER(h, 'NAME_EXPR', 'IN (''ORDERS'')');
+  DBMS_DATAPUMP.START_JOB(h);
+  DBMS_DATAPUMP.DETACH(h);
+END;
+```
+
+```sql Snowflake
+COPY INTO @my_stage/orders
+FROM sales.orders
+FILE_FORMAT = (TYPE = CSV, COMPRESSION = GZIP, HEADER = TRUE)
+OVERWRITE = FALSE;
+```
+
+```sql BigQuery
+EXPORT DATA OPTIONS (
+  uri = 'gs://my-bucket/orders-*.csv',
+  format = 'CSV',
+  overwrite = false
+) AS SELECT * FROM sales.orders;
+```
+</CodeGroup>
+
+In the Oracle example, `DP_DIR` is a directory your administrator has set up on the server. The job keeps running after the statement returns, and you can follow it in `DBA_DATAPUMP_JOBS`.

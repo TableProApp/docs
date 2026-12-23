@@ -1,0 +1,69 @@
+---
+title: Views, sequences and types
+description: Create and change views, fix a sequence, and work with enums and other types
+---
+
+## Views
+
+A view is a saved query that looks like a table. Click one in the sidebar to see its rows.
+
+To create one, click **+** at the bottom of the sidebar, choose **New View…** and finish the SQL. Press `Cmd+Enter` to run it.
+
+To change one, right-click it and choose **Edit View Definition**. If you only want to read it, choose **Show DDL**.
+
+Dropping a view with **Drop View** doesn't touch the tables behind it.
+
+### Refresh a materialized view
+
+A materialized view keeps its own copy of the rows, so it gets old. Right-click it and choose **Refresh Materialized View…**.
+
+Nobody can read the view while it refreshes. On PostgreSQL, turn on **Refresh concurrently** to avoid that. If it's dimmed, one of these is missing:
+
+- The view has to have been filled once already.
+- It needs a unique index on plain columns, without a condition. [Add one](/mac/change-table#indexes) under **Indexes** in its structure.
+
+### Add a comment
+
+Right-click a table or view, choose **Edit Comment…**, write it and press `Cmd+S`. [Not every database](/databases/differences#comments) has comments.
+
+## Sequences
+
+PostgreSQL and MariaDB use sequences to number new rows. You'll find them under **Sequences** in the sidebar. Point at one to see which column uses it.
+
+### Fix a duplicate key error after an import
+
+If you add rows with their own numbers, the sequence doesn't notice. The next insert then fails, because it gets a number that's taken. On PostgreSQL:
+
+1. Right-click the sequence and choose **Set Next Value…**.
+2. Choose **After the Highest Value** and save.
+
+You can also enter a number yourself with **A Specific Value**.
+
+To change the step, the limits or whether it starts over, choose **Edit Sequence…**. On MariaDB, use `SETVAL` in a query tab.
+
+## Types
+
+PostgreSQL and PGlite let you create your own types, such as an enum with a few allowed values. They're under **Types** in the sidebar.
+
+<Frame caption="An enum and its labels">
+  <img className="block dark:hidden" src="/images/user-defined-types-sidebar.png" alt="The Types section in the sidebar, with an enum open next to it" />
+  <img className="hidden dark:block" src="/images/user-defined-types-sidebar-dark.png" alt="The Types section in the sidebar, with an enum open next to it" />
+</Frame>
+
+To create one, right-click **Types** and choose **New Type…**:
+
+- An **Enum Type** is a list of allowed values.
+- A **Composite Type** has several fields.
+- A **Domain** is another type with a rule, such as text that has to look like an email address.
+
+Double-click a type to change it, then press `Cmd+S`.
+
+You can add labels to an enum and rename them, but PostgreSQL can't remove one or change the order. Create a new type instead, and move your columns over to it.
+
+A field in a composite type can't get another type while a table uses it.
+
+If a new rule on a domain is refused, some rows break it. Fix them first. Or turn off **Check the values already stored**, and click **Validate** once you've cleaned up.
+
+**Drop Type…** is refused while something uses the type. On PostgreSQL, **Cascade** drops those columns and functions too.
+
+SQL Server, Cassandra and ScyllaDB show their types as well, but you can only read and drop them.

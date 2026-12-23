@@ -1,0 +1,47 @@
+---
+title: Undo a saved change
+description: Put rows back the way they were before you saved
+---
+
+<Info>This is part of [Pro](/account/plans).</Info>
+
+`Cmd+Z` only works until you save. After that, TablePro can still put back what it changed, for up to 7 days.
+
+## Undo your last save
+
+1. Open the table.
+2. Choose **Data > Restore Previous Values…**.
+3. Read what's going to happen to each row, and click **Restore**.
+
+You can restore an earlier save too. Press `Cmd+Y` to open the history, right-click the save and choose **Restore Previous Values…**.
+
+If you do this often, add the button to the toolbar with **View > Customize Toolbar…**.
+
+## What happens to each row
+
+| Status | Meaning |
+|---|---|
+| **Will restore** | The old values are put back |
+| **Changed since the save** | Someone changed it after you. It's left alone |
+| **Already restored** | Nothing to do |
+| **Row no longer exists** | It's been deleted |
+| **A row with this key already exists** | Another row took the place of the one you deleted |
+
+Restoring is a save like any other, so you can undo that as well.
+
+## What it can't bring back
+
+- Changes that didn't come from the table view, such as an `UPDATE` in a query tab
+- Rows that other tables lost because of your delete, or that a trigger changed
+- Tables you dropped or emptied
+- Rows from a table without a primary key
+- New rows whose ID came from the database, and values you set to **Default** or the current time
+- Values larger than 1 MB
+
+For those, you need a [backup](/mac/backup).
+
+## Where the old values are
+
+They're kept on your Mac, encrypted, and never synced. TablePro keeps the last 50 saves per table and 32 MB altogether, so with large changes an old save can be gone before the 7 days are over.
+
+To turn this off or delete what's stored, go to **Settings > Data > Data Rewind**.

@@ -1,0 +1,127 @@
+---
+title: Debug a routine
+description: Step through a PostgreSQL or Oracle function, line by line
+---
+
+When a function does something you don't expect, you can stop it halfway and look at its variables. This works for PL/pgSQL on PostgreSQL and PL/SQL on Oracle.
+
+<Warning>
+Debugging really runs the function. When it finishes, its changes are saved.
+</Warning>
+
+## Before you start
+
+1. Open **Settings > Plugins** and turn on **Routine Debugger** under **Modules**.
+2. Set up the server. On PostgreSQL you need [an extension](#set-up-postgresql), on Oracle [a privilege](#set-up-oracle).
+
+## Start debugging
+
+1. Right-click the function in the sidebar and choose **Debug…**.
+2. Fill in the arguments.
+3. Click **Start Debugging**.
+
+<Frame caption="Fill in the arguments">
+  <img className="block dark:hidden" src="/images/routine-debugger-start.png" alt="The start sheet with two arguments and their values" />
+  <img className="hidden dark:block" src="/images/routine-debugger-start-dark.png" alt="The start sheet with two arguments and their values" />
+</Frame>
+
+It stops at the first line, before anything has happened.
+
+For a procedure in an Oracle package, choose **Debug > Debug Routine…**, pick the package, and then the procedure under **Entry Point**.
+
+## Step through it
+
+<Frame caption="Paused at a breakpoint">
+  <img className="block dark:hidden" src="/images/routine-debugger-tab.png" alt="A paused function with a breakpoint, its variables and the call stack" />
+  <img className="hidden dark:block" src="/images/routine-debugger-tab-dark.png" alt="A paused function with a breakpoint, its variables and the call stack" />
+</Frame>
+
+Click next to a line number to set a breakpoint. Then:
+
+- **Continue** runs to the next breakpoint.
+- **Step Over** runs one line.
+- **Step Into** goes into the function that the line calls.
+- **Step Out** finishes the current function and goes back to the caller. Only on Oracle.
+
+You see the variables below. PostgreSQL doesn't show records there, so add a `RAISE NOTICE` to print them. That shows up under **Output**.
+
+## Stop without saving
+
+Click **Stop** and the changes are undone. An error does the same. If a PostgreSQL procedure has already run its own `COMMIT`, that part stays.
+
+If TablePro can't stop it on the server, the message says how to do it yourself.
+
+Don't force quit TablePro in the middle of this. On PostgreSQL, the function then keeps its locks until the server restarts.
+
+## Set up PostgreSQL
+
+Install the `pldebugger` package on the server. On Debian and Ubuntu it's called `postgresql-17-pldebugger`, with your version number. Then run this as a superuser, in each database you want to debug:
+
+```sql inline
+CREATE EXTENSION pldbgapi;
+```
+
+You have to own the function or be a superuser. Amazon RDS doesn't have this extension.
+
+## Set up Oracle
+
+Your administrator has to give you these. You only need the second one for functions in another schema.
+
+```sql
+GRANT DEBUG CONNECT SESSION TO app_user;
+GRANT DEBUG ON hr.payroll_pkg TO app_user;
+```
+
+If TablePro asks to **Compile for Debug**, that's needed for breakpoints. Other sessions that use the package may get one ORA-04068 error.
+
+### Let the server connect to your Mac
+
+Oracle has two ways to debug. With the newer one, the server connects to your Mac, which often isn't possible. TablePro then uses the older one by itself. You only need this section if you want the newer one, which shows more about records.
+
+Leave **Protocol** on **Automatic**. Enter your Mac's address under **Debugger Host**, and ask your administrator to run:
+
+```sql
+BEGIN
+  DBMS_NETWORK_ACL_ADMIN.APPEND_HOST_ACE(
+    host       => '192.168.1.20',
+    lower_port => 4000,
+    upper_port => 4999,
+    ace        => xs$ace_type(
+                    privilege_list => xs$name_list('jdwp'),
+                    principal_name => 'APP_USER',
+                    principal_type => xs_acl.ptype_db));
+END;
+/
+```
+
+The host is your Mac, and the ports are the ones under **Debugger Ports**. If the macOS firewall asks, allow TablePro to accept connections.
+
+## If it doesn't work
+
+### This server has no PL/pgSQL debugger
+
+The package isn't installed on the server. See [Set up PostgreSQL](#set-up-postgresql).
+
+### The PL/pgSQL debugger isn't installed in this database
+
+Run `CREATE EXTENSION pldbgapi` in it.
+
+### The server couldn't start the debugger
+
+Add `plugin_debugger` to `shared_preload_libraries` in `postgresql.conf` and restart the server.
+
+### The routine sets client_min_messages or transaction_timeout
+
+The debugger can't work with those. Take that `SET` out of the function while you debug.
+
+### The debugger's session was interrupted
+
+The server has a `transaction_timeout` that's shorter than one of your steps. Raise it.
+
+### The function has no Debug… item
+
+PostgreSQL can't debug trigger functions, or functions with an `anyelement` or `record` argument, directly. Debug a function that calls it, and step into it.
+
+### ORA-24247, or the database couldn't reach TablePro
+
+The server isn't allowed to connect to your Mac, or can't find it. Set **Protocol** to **DBMS_DEBUG**.

@@ -1,0 +1,74 @@
+---
+title: Files on your computer
+description: Where TablePro keeps your data on a Mac and Windows, and how to back it up
+---
+
+For Linux, see [Your data and backups](/linux/files).
+
+## Back up
+
+Quit TablePro and copy the whole folder:
+
+<Tabs>
+  <Tab title="Mac">
+    `~/Library/Application Support/TablePro`
+
+    In Finder, choose **Go > Go to Folder…** and paste it. Time Machine includes it.
+  </Tab>
+  <Tab title="Windows">
+    Choose **Settings > About > Open the data folder**.
+
+    <Warning>
+    If you uninstall TablePro on Windows, this folder is deleted. Copy it first.
+    </Warning>
+  </Tab>
+</Tabs>
+
+Passwords aren't in it, so you have to enter them again on another computer. To take only your connections with you, [export them](/account/share-connections) instead. With Pro, that file can include the passwords.
+
+## What's in the folder on a Mac
+
+| File or folder | What's in it |
+|---|---|
+| `Core/` | Connections, groups, tags, projects and the Team Library |
+| `connections.json` | A copy of your connections for older versions |
+| `query_history.db` | The queries you've run |
+| `sql_favorites.db` | Saved queries |
+| `query_tab_versions.db` | Earlier versions of your query tabs |
+| `TabState/`, `RecentlyClosedTabs/` | Open and closed tabs, with their queries |
+| `ai_chats/`, `AIChatImages/` | Conversations with the assistant |
+| `RemoteDatabaseFiles/` | Copies of SQLite files you've opened on a server |
+| `FilterState/`, `ColumnLayout/`, `HighlightRules/` | What each table remembers |
+| `known_hosts` | SSH servers you've trusted |
+| `Plugins/` | Drivers you've installed |
+| `ExecutionAudit.json` | [What was allowed and refused](#who-ran-what) |
+| `mcp-audit.db` | What other apps did, for 90 days |
+
+Settings are in `~/Library/Preferences/com.TablePro.plist`.
+
+The queries in these files are plain text. If you've typed a password into a query, it's in there too. To delete them, [clear your history](/mac/history) and your conversations.
+
+## What's in the folder on Windows
+
+| File or folder | What's in it |
+|---|---|
+| `connections.json` | Connections, groups and projects |
+| `state\saved_queries.db` | Saved queries |
+| `state\history\history.db` | The queries you've run |
+| `settings.json` | Settings and shortcuts |
+| `session.json` | Open tabs and what you haven't saved |
+| `crashes\` | The last 20 crash reports |
+
+## Passwords
+
+On a Mac, they're in your Keychain. On Windows, they're in the Credential Manager under **Windows Credentials**. Don't delete the entries that mention TablePro if you still need them.
+
+## Who ran what
+
+On a Mac, `ExecutionAudit.json` has a line for everything that [Safe Mode](/mac/safe-mode) decided: when, which connection, whether it was you, the assistant, another app or an import, and whether it was allowed. Instead of the query, it has a SHA-256 code of it.
+
+It stays on your Mac and grows over time. Each line has a code of the one before, so you can see if someone has changed something in between. It's not proof, because someone who can write the file can also calculate the codes again.
+
+## If the connections file is damaged
+
+On a Mac, TablePro goes back to its last good copy and keeps the damaged one next to it, with `corrupt` or `unreadable` in its name. Don't edit these files yourself. TablePro then stops running commands that get passwords, until you save the connection in the app.

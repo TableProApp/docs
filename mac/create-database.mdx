@@ -1,0 +1,51 @@
+---
+title: Create and drop databases
+description: Work with databases and schemas on a server
+---
+
+## Switch to another database
+
+Press `Cmd+K` and choose one. Depending on what you're connected to, it may be called a schema, keyspace or dataset.
+
+<Frame caption="Press Cmd+K">
+  <img className="block dark:hidden" src="/images/database-switcher.png" alt="The database list with a search field" />
+  <img className="hidden dark:block" src="/images/database-switcher-dark.png" alt="The database list with a search field" />
+</Frame>
+
+SQLite keeps each database in its own file, so open the other file instead.
+
+## Create a database
+
+1. Press `Cmd+K` and click **New Database…**.
+2. Enter a name, and choose a character set if it asks for one.
+3. Create it, then switch to it.
+
+If the button isn't there, your database can't do this from a client.
+
+## Drop a database
+
+1. Switch to another database. You can't drop the one you're in.
+2. Right-click it in the sidebar or in the `Cmd+K` list, and choose **Drop Database**.
+3. Press `Cmd+S`.
+
+<Warning>
+This deletes every table in it, and you can't undo it. [Make a backup](/mac/backup) first.
+</Warning>
+
+Nothing happens until you press `Cmd+S`. To take it back, choose **Data > Discard Changes…**.
+
+To drop several, select them in the sidebar with `Cmd` or `Shift`. They're dropped one after the other, and it stops at the first one that fails.
+
+## Rename a database
+
+Switch to another one first, then right-click it and choose **Rename**. PostgreSQL, KingbaseES, Redshift, CockroachDB and ClickHouse can do this. For MySQL, [make a copy](/mac/copy) with the new name.
+
+## Schemas
+
+On PostgreSQL, PGlite, Redshift and CockroachDB, choose **Database > Schema > New Schema…** to create one. You can set its owner. PostgreSQL and PGlite also let you choose which roles can use it. To change this later, right-click the schema and choose **Edit Schema…**.
+
+If a privilege is ticked and dimmed, another role gave it out. Only that role can take it back.
+
+You can drop a schema on PostgreSQL, PGlite, KingbaseES, Redshift, CockroachDB, SQL Server, SurrealDB and Dameng. PostgreSQL and Dameng drop everything in it, and anything elsewhere that depends on it. SQL Server only drops a schema that's empty.
+
+On Oracle, a schema is a user. [Create a user](/mac/users) instead.

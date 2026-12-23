@@ -1,0 +1,61 @@
+---
+title: What leaves your computer
+description: What TablePro sends over the internet, where it goes, and how to turn it off
+---
+
+Your databases, queries and results stay between your computer and your server. We never see them, unless you share them yourself.
+
+| What | Where it goes | When | How to stop it |
+|---|---|---|---|
+| [Usage data](/account/usage-data) | PostHog, in the EU | Mac and Linux: on. iPhone: only if you agree. Windows: never | Turn off **Share usage data** |
+| Check for updates | `updates.tablepro.app`, on Windows GitHub | Once a day. Not on Linux | On a Mac, **Settings > General**. On Windows, a [company policy](/account/manage-computers) |
+| List of plugins | `updates.tablepro.app` | On a Mac, when it starts | A [company profile](/account/manage-computers) |
+| Your account | `api.tablepro.app` | After you sign in | Sign out |
+| [Shared results](/account/share-results) | `api.tablepro.app` | When you create a link | Stop the link |
+| [Team Library](/account/team) | `api.tablepro.app` | When you publish something | Delete it from the library |
+| [TablePro Sync](/account/sync) | `api.tablepro.app`, or your company's server | If you turn it on | Turn it off |
+| [iCloud](/account/sync) | Your own iCloud | If you turn it on | Turn it off |
+| [AI](#ai) | The provider you choose | When you use it | Remove the provider |
+| List of AI models | `updates.tablepro.app` | If you use Claude, OpenAI, Gemini, xAI or Meta | Remove the provider |
+
+TablePro doesn't send crash reports. On iPhone, Apple sends them to us if you've allowed that for all apps.
+
+The [privacy policy](https://tablepro.app/privacy) explains how long we keep data and what your rights are.
+
+## AI
+
+Nothing is sent until you add a provider. After that, a question also includes:
+
+- the names of your tables and columns, for up to 20 tables
+- the query in your tab
+- the first 10 rows of the result, only if you turn on **Include query results**
+
+If you let the assistant run queries, it sees their results too. For each connection you can decide whether AI is allowed at all. See [What AI can see and change](/mac/ai-access).
+
+If you turn on suggestions while you type, your query is sent each time you pause. You're not asked each time, but it only starts once you've allowed AI for that connection.
+
+## Shared results and teams
+
+For a shared link, we store the rows, the query and the title. Columns you remove never leave your computer. Of a masked column, we only get what the mask leaves, such as the last 4 digits of a card.
+
+In a Team Library, we can read the connections and queries, but not the passwords. They're locked with a key only your team has.
+
+## TablePro Sync
+
+Everything is locked before it's sent, and only your own devices can open it. We see how many items you have, how big they are and when they change. We don't see names, servers, queries or passwords.
+
+## Your account
+
+When you sign in, we get the name of your computer, its system, the TablePro version and a code that stands for this computer. That's how the limit of 3 devices works.
+
+## Other apps on your Mac
+
+If you [connect Claude, Cursor or other apps](/mac/ai-clients), they talk to TablePro on your own Mac. Nobody can reach it from outside. What those apps then send to their own servers is up to them.
+
+## Extra downloads
+
+TablePro only gets these if you use them: [drivers](/databases/drivers) and the Cloud SQL proxy, and the GitHub Copilot server. It checks each one before it runs.
+
+## Passwords
+
+They're in your Keychain on a Mac, in the Credential Manager on Windows and in your keyring on Linux. See [Files on your computer](/account/files) for everything else.

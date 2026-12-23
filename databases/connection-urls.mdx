@@ -1,0 +1,189 @@
+---
+title: Connection URLs
+description: Every kind of connection string TablePro understands, and what you can put in it
+---
+
+A connection string has everything TablePro needs to connect:
+
+```
+postgresql://user:password@db.example.com:5432/shop?sslmode=require
+```
+
+You can use it in two ways:
+
+- **Save it as a connection.** Click **New Connection…** and paste it into the search field.
+- **Open it directly.** Click it as a link, or run `open "postgresql://…"` in Terminal. Nothing is saved.
+
+If your username or password has a special character, write it as a code, or the address can't be read:
+
+| Character | Write |
+|---|---|
+| `@` | `%40` |
+| `:` | `%3A` |
+| `/` | `%2F` |
+| `#` | `%23` |
+| `%` | `%25` |
+
+## Databases
+
+"As a link" tells you whether macOS opens this kind of address with TablePro.
+
+| Database | Starts with | As a link |
+|---|---|:---:|
+| PostgreSQL | `postgresql://`, `postgres://` | Yes |
+| Amazon Redshift | `redshift://` | Yes |
+| CockroachDB | `cockroachdb://`, `cockroach://` | Yes |
+| KingbaseES | `kingbase://`, `kingbase8://` | Yes |
+| PGlite | `pglite://` | No |
+| MySQL, MariaDB | `mysql://`, `mariadb://` | Yes |
+| TiDB, OceanBase | `tidb://`, `oceanbase://` | Yes |
+| StarRocks | `starrocks://` | No |
+| SQL Server | `sqlserver://`, `mssql://` | Yes |
+| Oracle | `oracle://` | Yes |
+| Dameng | `dm://` | Yes |
+| SAP HANA | `hdb://` | No |
+| Teradata | `teradata://` | No |
+| Trino, Presto | `trino://`, `presto://` | No |
+| ClickHouse | `clickhouse://`, `ch://` | Yes |
+| SQLite | `sqlite://` | Yes |
+| DuckDB | `duckdb://` | Yes |
+| DuckDB server | `quack://` | No |
+| MotherDuck | `md:` | No |
+| Cloudflare D1 | `d1://` | Yes |
+| libSQL, Turso | `libsql://`, and `turso://`, which isn't a link | Yes |
+| Beancount | `beancount://` | No |
+| MongoDB | `mongodb://`, `mongodb+srv://` | Yes |
+| Redis | `redis://`, encrypted `rediss://` | Yes |
+| Cassandra | `cassandra://`, `cql://` | Yes |
+| ScyllaDB | `scylladb://`, `scylla://` | Yes |
+| etcd | `etcd://`, encrypted `etcds://` | Yes |
+| SurrealDB | `surrealdb://` | Yes |
+| Memcached | `memcached://` | No |
+| Kafka | `kafka://` | No |
+| Neo4j | `neo4j://`, `bolt://`, encrypted `neo4j+s://`, `bolt+s://`, without a check `neo4j+ssc://`, `bolt+ssc://` | No |
+
+You can also paste a JDBC address such as `jdbc:postgresql://…`. For SQL Server, put the settings after a `?`, not after semicolons. For Oracle, only `jdbc:oracle:thin://` works, not the form with an `@`.
+
+The others, such as BigQuery, Snowflake, DynamoDB and Elasticsearch, don't have one. Use the form.
+
+## What comes after the host
+
+Usually that's the database. In these, it's something else:
+
+| Address | What it is |
+|---|---|
+| `redis://host:6379/2` | The number of the database |
+| `cassandra://host:9042/shop` | The keyspace |
+| `oracle://host:1521/XEPDB1` | The service name |
+| `trino://host:8080/hive/web` | The catalog, then the schema |
+| `dm://host:5236/SHOP`, `hdb://host:443/SHOP` | The schema |
+| `sqlite:///Users/anna/shop.db` | A file. There are three slashes |
+| `quack://host:9494/remotedb` | The name you use in queries |
+| `d1://account-id/shop` | The database, after your account ID |
+
+## Encryption
+
+| Setting | Values |
+|---|---|
+| `sslmode` | `disable`, `prefer`, `require`, `verify-ca`, `verify-full` |
+| `ssl` or `tls` | `true` or `false` |
+
+`ssl=true` checks the server's certificate on Trino, Presto, ClickHouse, SAP HANA, Kafka and DuckDB. On all others it only encrypts, so use `sslmode=verify-full` if the server is on the internet.
+
+If you leave this out, you get the [default of the database](/databases/tls#defaults).
+
+## Through SSH
+
+Add `+ssh`. The SSH server comes first, then the database:
+
+```
+postgresql+ssh://deploy@bastion.example.com:22/user:password@10.0.0.5:5432/shop
+```
+
+| Setting | What it does |
+|---|---|
+| `usePrivateKey=true` | Signs in to the SSH server with a key |
+| `useSSHAgent=true` | Uses the SSH agent |
+| `agentSocket` | The path of another agent |
+| `sshNoAuth=true` | Sends no password or key, for example with Tailscale SSH |
+
+You can only paste these. They don't work as a link.
+
+<Warning>
+With `+ssh`, an encrypted address such as `rediss+ssh://` doesn't turn on encryption to the database. Add `sslmode=require`.
+</Warning>
+
+## Unix socket
+
+For MySQL and MariaDB, use `socket`. For PostgreSQL, use `host` with the folder the socket is in:
+
+```
+mysql://root@localhost/shop?socket=/tmp/mysql.sock
+postgresql://user@localhost:5432/shop?host=/tmp
+```
+
+## MongoDB
+
+| Setting | What it does |
+|---|---|
+| `authSource` | The database your user was created in. Without it, that's the database in the address, or `admin` if there's none |
+| `authMechanism` | For example `SCRAM-SHA-256` |
+| `replicaSet` | The name of the replica set |
+| `uuidRepresentation` | How old UUIDs were saved |
+| `tlsCertificateKeyFile` | Your client certificate |
+
+You can enter several hosts, with commas between them. Other settings are passed on to MongoDB.
+
+## DuckDB remote
+
+`quack://` uses the settings for encryption above. For a server that made its own certificate, add `ssl_fingerprint=` and the fingerprint.
+
+## Settings of the connection
+
+| Setting | What it does | Example |
+|---|---|---|
+| `name` | The name in your list | `name=Shop` |
+| `env` | The environment | `env=production` |
+| `statusColor` | The color | `statusColor=FF3B30` |
+| `safeModeLevel` | [Safe Mode](/mac/safe-mode): `0` is off, `1` asks first, `2` is read-only | `safeModeLevel=2` |
+
+## Open a table
+
+| Setting | What it does | Example |
+|---|---|---|
+| `table`, `view` | Opens it | `table=orders` |
+| `schema` | Switches to this schema first | `schema=reporting` |
+| `column`, `operation`, `value` | Filters by one column | `column=status&operation=Equal&value=open` |
+| `condition` | Filters with SQL | `condition=total%3E1000` |
+
+```
+postgresql://user@host/shop?table=orders&condition=total%3E1000
+```
+
+If TablePro doesn't know the `operation`, it uses "contains".
+
+## Links from other apps
+
+When you click a link, TablePro shows you the server and asks before it connects. Look at it closely if the link came from someone else, above all if it has a filter. That SQL runs as soon as you connect.
+
+For a database on your own Mac, you can choose **Always allow links to this server**. To change that, go to **Settings > Connections > Trusted Links**.
+
+If another app opens the link instead, run `open -b com.TablePro "mysql://…"`.
+
+## Copy a connection string
+
+Right-click a connection and choose **Copy Connection String**. For databases that aren't in the table above, you get an address that TablePro can't read back.
+
+## If it can't be read
+
+### Unsupported database scheme
+
+The beginning isn't in the table. Check for a typo.
+
+### Connection URL must include a host
+
+There's nothing between `//` and the next `/`. If your password has a `/` or `@` in it, write it as a code.
+
+### … is not a Redis database index
+
+After the host, Redis takes a number, such as `/2`.

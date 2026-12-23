@@ -1,0 +1,32 @@
+---
+title: Emacs keys
+description: Which Emacs commands work in the SQL editor
+---
+
+Go to **Settings > Editor** and choose **Emacs** under **Key bindings**. The keys work in the SQL editor. Shortcuts with `Cmd` stay as they are.
+
+| Keys | What it does |
+|---|---|
+| `Ctrl+F` `Ctrl+B` | Next or previous character |
+| `Ctrl+N` `Ctrl+P` | Next or previous line |
+| `Ctrl+A` `Ctrl+E` | Start or end of the line |
+| `Option+F` `Option+B` | Next or previous word |
+| `Ctrl+K` | Kill to the end of the line |
+| `Option+D` | Kill the next word |
+| `Option+Delete` | Kill the previous word |
+| `Ctrl+Space` or `Ctrl+@` | Set the mark |
+| `Ctrl+W` | Kill the region |
+| `Option+W` | Copy the region |
+| `Ctrl+Y` | Yank |
+| `Option+Y` | After a yank, take the one before it |
+| `Ctrl+G` | Drop the region |
+
+If you press `Ctrl+K` three times, one `Ctrl+Y` brings back all three lines. What you kill doesn't go to the Mac's clipboard, so `Cmd+C` and `Cmd+V` keep their own text.
+
+## See suggestions
+
+`Ctrl+Space` sets the mark here. For [autocomplete](/mac/autocomplete), press `Option+Escape`.
+
+## Ctrl+Space switches the keyboard language
+
+macOS uses it for that if you have more than one language. Press `Ctrl+@` instead, or turn it off in **System Settings > Keyboard > Keyboard Shortcuts > Input Sources**.

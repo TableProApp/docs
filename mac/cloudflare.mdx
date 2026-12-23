@@ -1,0 +1,49 @@
+---
+title: Cloudflare Tunnel
+description: Connect to a database protected by Cloudflare Access
+---
+
+If your database is behind Cloudflare Access, TablePro can run `cloudflared` for you. It starts when you connect and stops when you disconnect.
+
+You need two things first: the hostname of the Access application, which your Cloudflare administrator can give you, and `cloudflared` itself:
+
+```bash inline
+brew install cloudflared
+```
+
+## Connect
+
+Open the connection form, click the **Network** tab and set **Connect Via** to **Cloudflare Tunnel**. Enter the application's hostname, then click **Sign In with Browser…** and sign in the way you normally do.
+
+<Frame caption="You only need the hostname">
+  <img className="block dark:hidden" src="/images/cloudflare-tunnel-pane.png" alt="The Network tab with an Access hostname, Browser Sign-In and the Sign In with Browser button" />
+  <img className="hidden dark:block" src="/images/cloudflare-tunnel-pane-dark.png" alt="The Network tab with an Access hostname, Browser Sign-In and the Sign In with Browser button" />
+</Frame>
+
+Click **Test Connection**. Cloudflare decides where the hostname leads, so **Host** and **Port** on the **General** tab don't. You still need the database's own username and password.
+
+If **SSL Mode** is **Verify CA** or **Verify Identity**, enter the name on the database's certificate in **Host**.
+
+## Connect without a browser
+
+Set **Method** to **Service Token** and enter the client ID and secret. TablePro keeps both in your Keychain.
+
+The Access policy has to have a **Service Auth** rule. Without one, Cloudflare asks for a browser sign-in even though you have a token.
+
+## Let other computers use the tunnel
+
+By default only your Mac can use it. **Expose to Local Network** opens it to everyone on your network, and they get past Cloudflare Access as you. Leave it off unless you're sure.
+
+## It doesn't connect
+
+### cloudflared was not found
+
+Install it with Homebrew. If it's in an unusual place, set **Path** to where it is.
+
+### A browser opens every time
+
+If you use a service token, the policy is missing its **Service Auth** rule. Otherwise your sign-in has expired, so sign in again.
+
+### The tunnel did not become ready in time
+
+Check the hostname first. If you turned off **Choose Port Automatically**, another app may be using that port.

@@ -1,0 +1,37 @@
+---
+title: SOCKS proxy
+description: Connect to a database through a SOCKS5 proxy
+---
+
+Open the connection form, click the **Network** tab and set **Connect Via** to **SOCKS Proxy**. Enter the proxy's host and port. If it asks for a login, enter that too.
+
+<Frame caption="The database's own address stays on the General tab">
+  <img className="block dark:hidden" src="/images/socks-proxy-pane.png" alt="The Network tab with the proxy's host, port, username and password" />
+  <img className="hidden dark:block" src="/images/socks-proxy-pane-dark.png" alt="The Network tab with the proxy's host, port, username and password" />
+</Frame>
+
+Leave **Host** on the **General** tab as the database's real address, even if your Mac can't look it up. The proxy does that.
+
+Click **Test Connection**.
+
+This needs macOS 14 or later.
+
+## Use an SSH server as a proxy
+
+SSH can act as a SOCKS proxy. Run this in Terminal, then use `127.0.0.1` and port `1080` in TablePro:
+
+```bash inline
+ssh -D 1080 user@bastion.example.com
+```
+
+If you only need one database, [SSH](/mac/ssh) is simpler. You don't have to keep Terminal open.
+
+## It doesn't connect
+
+### Timed out connecting through the SOCKS proxy
+
+The proxy didn't answer, refused your login, or couldn't reach the database. Check the address and password first, then ask whether the database is reachable from there.
+
+### Local Network Access Required
+
+The proxy is on your own network, and macOS needs your permission. Click **Open System Settings** and turn on TablePro under **Local Network**.

@@ -1,15 +1,13 @@
 ---
-title: MCP Protocol
-description: "Wire contract for TablePro MCP server: protocol versions, required metadata, headers, result envelope, cache hints, and error codes"
+title: Protocol
+description: Write your own MCP client for TablePro over HTTP
 ---
 
-`2026-07-28` is the revision to write against, and two older ones still answer for clients that have not moved. This page is the wire contract; for the tools themselves see [MCP Tools](/developers/mcp-tools).
+Most apps connect with `tablepro-mcp`, which does all of this for you. [Connect an AI app](/mac/ai-clients) explains how. Read on if you want to talk to the server over HTTP yourself.
 
-Most people never read it. The bundled `tablepro-mcp` stdio bridge speaks this for you, and every macOS client in [MCP Clients](/integrations/mcp-clients) goes through the bridge. Read on if you are writing a client against the HTTP endpoint directly.
+## Your first request
 
-## One round trip
-
-Everything below is a detail of this request.
+In **Settings > AI**, turn on **MCP server**. [Create a token](/developers/tokens#create-a-token), then:
 
 ```bash
 curl -sS http://127.0.0.1:23508/mcp \
@@ -33,6 +31,8 @@ curl -sS http://127.0.0.1:23508/mcp \
   }'
 ```
 
+You get:
+
 ```json
 {
   "jsonrpc": "2.0",
@@ -49,102 +49,54 @@ curl -sS http://127.0.0.1:23508/mcp \
 
 ## Endpoint
 
-One path, one method:
-
 ```
 POST http://127.0.0.1:<port>/mcp
 ```
 
-The server binds `127.0.0.1` and speaks plain HTTP, which the specification permits for a server on the same machine, and there is no remote mode. `GET` and `DELETE` on `/mcp` answer `405 Method Not Allowed` with `Allow: POST, OPTIONS`. `OPTIONS` answers `204` for CORS preflight. Any other path answers `404`.
+- The server only answers on this Mac, without TLS. The normal port is 23508. If it's taken, TablePro uses another one, which you see in **Settings > AI**, next to **Status**.
+- Only `POST` works. `GET` and `DELETE` give 405.
+- Connect to `localhost` or `127.0.0.1`, with the right port. It doesn't listen on IPv6.
+- In a browser, only pages from `https://claude.ai` and `https://app.cursor.com` are allowed.
 
-The `Host` header must name a loopback host (`localhost`, `127.0.0.1`, `::1`) and, if it carries a port, the port the server bound. Anything else answers `403 forbidden_host`.
-
-`Origin`, when present, must be `https://claude.ai` or `https://app.cursor.com`. Any other origin answers `403 forbidden_origin`. A request with no `Origin` is fine, which is the normal case for a local client.
-
-The port is `23508` by default. Make it a setting: when that port is busy the server binds another one, and the **Status** row in **Settings > AI** shows the port in use. The handshake file is [not under the contract](/developers/versioning#what-is-not-under-the-contract).
-
-## Local socket and handshake
-
-The bridge and the `tablepro` CLI send HTTP over a Unix socket, normally
-`~/Library/Application Support/TablePro/mcp.sock`. The socket has mode `0600` in a `0700` folder.
-Only processes running as the same macOS user may connect. A bearer token is still required.
-
-If the support path is too long for a Unix socket, or its folder cannot be made private, the socket
-uses the `TablePro-MCP` folder in the user's macOS temporary directory. The handshake records the
-actual path. Use the bundled bridge instead of hard-coding a path.
-
-`~/Library/Application Support/TablePro/mcp-handshake.json` uses format version `3`. It holds
-`socketPath`, `token`, `pid`, `instanceId`, `protocolVersion`, and `expiresAt`. It has no `port` field.
-This file is [outside the stable contract](/developers/versioning#what-is-not-under-the-contract).
-
-Before sending credentials, the bridge checks the file's owner and permissions, expiry, host process,
-and socket ownership and location. Before each request, the bridge and CLI check the connected
-socket's `LOCAL_PEERPID` against the trusted handshake PID and recheck that process's executable.
-It then calls `server/discover` over that socket and checks
-`app.tablepro/instanceId` against the handshake. A mismatch refuses the connection. A restart or
-socket failure requires a fresh trusted handshake; the bridge does not fall back to TCP.
-
-Every stdio client shares the bridge's token, so the bridge adds `app.tablepro/bridgeInstance` to the
-`_meta` of each request it forwards: a random id, one per bridge process. Two sessions of the same
-client send the same `clientInfo` and number their requests alike, and this id keeps a cancellation
-from one session off the other's request. The server reads it only from requests on the bridge token.
-
-A TablePro the bridge launched that does not start the server writes `mcp-start-refused.json` beside
-the handshake, with `pid`, `refusedAt` and `reason`: `turnedOff` when the **MCP server** switch is off,
-`failedToStart` when the server tried and failed. The bridge reads only a refusal written after its own
-launch request, stops polling, and exits with the matching message. A refusal with no `reason` reads as
-`turnedOff`, and one with a reason the bridge does not know reads as `failedToStart`. This file is
-outside the stable contract too.
+`tablepro-mcp` uses a private socket instead, so other programs can't pretend to be TablePro. [It isn't meant for you](/developers/versioning#not-covered).
 
 ## Protocol versions
 
-| Version | Era | Notes |
-|---------|-----|-------|
-| `2026-07-28` | modern | The one to build against. Stateless. |
-| `2025-11-25` | legacy | `initialize` handshake, `Mcp-Session-Id`. |
-| `2025-06-18` | legacy | Same as above. |
+| Version | |
+|---------|-------|
+| `2026-07-28` | Use this one |
+| `2025-11-25`, `2025-06-18` | For [older clients](#older-clients) |
 
-`2025-03-26` is no longer accepted. It requires JSON-RPC batching, which TablePro never implemented.
+`server/discover` tells you what the server supports. With another version, you get `-32022`, and the right ones in `data.supported`.
 
-`server/discover` serves the live list in `supportedVersions`. Read it from there rather than copying it into your client. An unsupported version comes back as error `-32022` with the supported list in `data.supported`.
+## What every request needs
 
-## Every request carries its version
+There are no sessions, so each request says who you are. Put these into `params._meta`:
 
-There is no handshake in the modern era: no `initialize`, no `Mcp-Session-Id`, no `ping`, no `GET` stream, no SSE resumability. Each POST stands on its own, so it has to say who is calling and what it speaks. Two `_meta` fields are required on every request:
+| Field | |
+|---|---|
+| `io.modelcontextprotocol/protocolVersion` | Required |
+| `io.modelcontextprotocol/clientCapabilities` | Required. `{}` is fine |
+| `io.modelcontextprotocol/clientInfo` | `name`, `title` and `version` of your app. People see it in TablePro |
+| `progressToken` | If you want to hear about [progress](#progress) |
+| `traceparent`, `tracestate`, `baggage` | For tracing |
 
-- `io.modelcontextprotocol/protocolVersion` (**required**): a supported version string. Missing or empty is `-32602`; unsupported is `-32022`.
-- `io.modelcontextprotocol/clientCapabilities` (**required**): a JSON object. `{}` is valid and means you support nothing extra. A non-object is `-32602`.
-- `io.modelcontextprotocol/clientInfo` (optional): `name`, `title`, `version`. It names your client in the activity log, which keeps `title`, else `name`, and in **Connected Clients**, which shows the app's own name and logo when `name` matches a client TablePro knows.
-- `progressToken` (optional): string or integer. See [Progress](#progress).
-- `traceparent`, `tracestate`, `baggage` (optional): W3C trace context, carried through untouched.
+And these headers. Most of them repeat something from the body. If they're different, you get `-32020`.
 
-Declaring `elicitation` in `clientCapabilities` changes how TablePro asks for approval of a write. See [Approvals](#approvals-and-input-required).
+| Header | Value |
+|--------|-----------|
+| `Authorization` | `Bearer <token>`. Always required |
+| `Content-Type` | `application/json` |
+| `MCP-Protocol-Version` | The same as in `_meta` |
+| `Mcp-Method` | The same as `method` |
+| `Mcp-Name` | The tool, the prompt or the address of the resource |
+| `Mcp-Param-<field>` | Optional. The value of one argument |
 
-## Required headers
-
-The modern era mirrors part of the body into headers so a proxy can route and audit without parsing JSON. TablePro checks that the copies agree, and rejects any disagreement with `-32020`.
-
-| Header | When | Must equal |
-|--------|------|-----------|
-| `Content-Type` | always | `application/json` (or any `+json` type) |
-| `MCP-Protocol-Version` | always | `params._meta.io.modelcontextprotocol/protocolVersion` |
-| `Mcp-Method` | always | the JSON-RPC `method` |
-| `Mcp-Name` | `tools/call`, `prompts/get` | `params.name` |
-| `Mcp-Name` | `resources/read` | `params.uri` |
-| `Mcp-Param-<field>` | optional | the matching value in the body |
-| `Authorization` | when authentication is on | `Bearer <token>` |
-
-`Mcp-Param-<field>` is opt-in: send it and it is validated, omit it and nothing happens. The name after the prefix is matched case-insensitively against the arguments object for `tools/call` and against `params` for everything else, descending into nested objects. Values compare as text against strings, numerically against numbers, and as `true`/`false` against booleans. An array or object value never matches.
-
-### Non-ASCII header values
-
-HTTP headers are ASCII. A table name with an accent, or a value with a leading space, is wrapped:
+If a value isn't plain ASCII, or starts or ends with a space, send it in Base64:
 
 ```
 Mcp-Name: =?base64?Y2Fmw6k=?=
 ```
-
-The payload between `=?base64?` and `?=` is standard base64 of the UTF-8 bytes, and TablePro decodes the wrapper before comparing to the body. Wrap only when you have to: a value that is already printable ASCII with no leading or trailing space goes as is. A malformed wrapper, or a header carrying a control character, is `-32020`.
 
 ## Methods
 
@@ -164,13 +116,9 @@ The payload between `=?base64?` and `?=` is standard base64 of the UTF-8 bytes, 
 | `ping` | none | legacy |
 | `logging/setLevel` | none | legacy |
 
-An unknown method answers HTTP `404` with JSON-RPC `-32601`. A method that exists but is modern-only answers the same way to a legacy client.
+Something else gives 404 and `-32601`. The only notification that does something is `notifications/cancelled`.
 
-`notifications/cancelled` is the only notification the server acts on. Every other notification is accepted with `202` and dropped.
-
-### `server/discover`
-
-Replaces `initialize` for stateless clients. It takes no parameters beyond `_meta` and needs no scope, so it is the first call a client should make. It does not list the caller in **Connected Clients**; the first other request does.
+`server/discover` is a good first call, because it needs no scope. `instructions` is a short text you can give to the model.
 
 ```json
 {
@@ -197,24 +145,25 @@ Replaces `initialize` for stateless clients. It takes no parameters beyond `_met
 }
 ```
 
-`instructions` is the same text a legacy `initialize` returns. It tells the model to start from `list_connections`, to call `describe_table` before writing SQL, and to treat a refusal as the user's policy rather than a transient error.
+## Answers
 
-The stdio bridge calls `server/discover` before it forwards anything, and refuses to start if the server does not list `2026-07-28`.
+`resultType` is `complete`, or `input_required` if [someone has to approve something](#approvals) first.
 
-## Result envelope
+If a query fails, that isn't an error of the protocol. You get a normal answer with `isError`, so check for it:
 
-Every modern result carries `resultType`:
+```json
+{
+  "content": [{ "type": "text", "text": "query_failed: relation \"user\" does not exist" }],
+  "isError": true,
+  "resultType": "complete"
+}
+```
 
-- `"complete"`: the normal case. The payload is the answer.
-- `"input_required"`: the server needs the user to approve something. See [Approvals](#approvals-and-input-required).
+The text starts with one of these: `invalid_argument`, `not_connected`, `not_found`, `denied`, `timeout`, `unsupported`, `query_failed`, `user_cancelled` or `internal_failure`.
 
-Only `tools/call`, `resources/read` and `prompts/get` may return `input_required`.
+### Cache answers
 
-Modern results also carry `_meta.io.modelcontextprotocol/serverInfo`. Legacy results carry neither field.
-
-### Cache hints
-
-Six methods return `ttlMs` and `cacheScope` so a client can cache without guessing:
+Some answers say in `ttlMs` how long you can keep them. `private` ones are only for the same token.
 
 | Method | `ttlMs` | `cacheScope` |
 |--------|---------|--------------|
@@ -225,17 +174,13 @@ Six methods return `ttlMs` and `cacheScope` so a client can cache without guessi
 | `resources/list` | 30000 | `private` |
 | `resources/read` | 5000 to 300000 by URI | `private` |
 
-`public` means the answer does not depend on the token. `private` means it does: `tools/list` is filtered by the token's scopes, and a resource read by its connection allowlist. A `ttlMs` of `0` means do not cache. No other method carries a cache hint, and a hint that reaches a result from a method that may not carry one is stripped before it goes out.
+### Lists
 
-## Pagination
-
-`tools/list`, `prompts/list`, `resources/list` and `resources/templates/list` page at 50 items. When more remain, the result carries `nextCursor`; pass it back as `params.cursor` for the next page.
-
-A cursor is opaque and bound to the method that issued it. Handing a `tools/list` cursor to `prompts/list` is `-32602`.
+Lists have 50 entries at a time. If there are more, send `nextCursor` back as `params.cursor`.
 
 ## Progress
 
-Send `_meta.progressToken` on a request and the server streams `notifications/progress` back **on that request's own response stream**. The response switches to `text/event-stream`, progress notifications arrive as SSE frames with no event name, and the final JSON-RPC response is the last frame. There is no separate `GET` stream to open, and no notification ever arrives out of band.
+With a `progressToken`, you get the answer as `text/event-stream`: a few messages about the progress, then the result.
 
 ```
 data: {"jsonrpc":"2.0","method":"notifications/progress","params":{"progressToken":"t1","progress":0.3,"total":1.0,"message":"Executing"}}
@@ -243,27 +188,21 @@ data: {"jsonrpc":"2.0","method":"notifications/progress","params":{"progressToke
 data: {"jsonrpc":"2.0","id":1,"result":{}}
 ```
 
-`progress` must advance; an update that does not move forward is dropped. `execute_query` reports at 0.0, 0.3 and 1.0.
+## Cancel a request
 
-## Cancellation
-
-Send `notifications/cancelled` with the `requestId` of a request that is still running:
-
-```json
+```json inline
 { "jsonrpc": "2.0", "method": "notifications/cancelled", "params": { "requestId": 7, "reason": "user aborted" } }
 ```
 
-The notification is answered with `202` whether or not anything matched. The cancelled request finishes with `-33002`. A write the database had already started is not stopped: it runs to the end, and the `-33002` carries `data: { "outcome": "unknown" }`. It may have been applied, so check before sending it again.
+You always get 202. The request itself ends with `-33002`. If it's a change that the database has already started, it can't be stopped. The error then has `"outcome": "unknown"`, so check before you send it again.
 
-Cancellation is per principal: a token can only cancel its own requests. Revoking a token cancels everything it has in flight.
+You can only cancel your own requests. TablePro also cancels them if you close the connection, or after 330 seconds.
 
-The server also cancels for you. Every handler has a 330-second deadline, and the server polls for a dropped connection once a second, so a client that walks away does not leave a query running. [`subscriptions/listen`](/developers/mcp-subscriptions#closing) is the one method that deadline does not reach.
+## Approvals
 
-## Approvals and input required
+[Safe Mode](/mac/safe-mode) decides when a person has to approve a statement. When it's off, normal changes run without a question. Statements that delete for good always ask.
 
-A statement that writes needs the user's consent. Where that consent is collected depends on what your client declared in `clientCapabilities`.
-
-Without `elicitation`, TablePro shows its own confirmation dialog on the user's Mac and the call blocks until they answer. With it, the call returns `resultType: "input_required"` instead:
+Normally, the question shows up in TablePro and your request waits. If your app can ask, put `elicitation` into `clientCapabilities`. You then get the question:
 
 ```json
 {
@@ -288,9 +227,7 @@ Without `elicitation`, TablePro shows its own confirmation dialog on the user's 
 }
 ```
 
-The `description` carries the statements as they will run, with parameter values filled in and line breaks kept. The prompt names the connection, database and schema in use. Render the text as a block. If it exceeds 2,000 UTF-16 code units, the full confirmation opens on the Mac instead of sending a shortened form.
-
-Present the form, then repeat the **same** call with the answer and the state echoed back:
+Show the whole text, and send the same call again with the answer:
 
 ```json
 {
@@ -303,58 +240,33 @@ Present the form, then repeat the **same** call with the answer and the state ec
 }
 ```
 
-`requestState` is signed and bound to the token, the method, and a digest of the parameters. Change any argument between the two calls and it is rejected with `-32602`. It expires after 5 minutes. It is also bound to where the statement runs: the connection, database and schema it resolved to, and the statements shown. If the user switches the connection's database or schema between the two calls, the second call returns a new `input_required` naming the new target, and nothing runs until that one is approved. The same happens when the connection reconnected in between, even to the same database. A call that runs several statements, such as `export_data` with several tables, asks once with every statement listed, and the approval runs them all in that call. An accepted approval is used once: sending the same `requestState` and answer again fails with `-32602`, and nothing runs. Call again without `requestState` to ask for a new approval. An `action` other than `accept`, or `approved: false`, fails the call with a `denied` tool error.
-
-A call that carries `inputResponses` or `requestState` is never cached, whatever the method's normal hint says.
-
-An accepted form stands in for TablePro's own dialog only on a `fullAccess` token. On a `readOnly` or `readWrite` token, Safe Mode still puts its dialog on the Mac afterwards, so a write is confirmed twice: once in your interface, once in TablePro's. Ask for `fullAccess` at [pairing](/developers/pairing) if the second prompt is not what you want.
+- You have 5 minutes, and can't change anything in the call.
+- If someone has switched to another database in the meantime, you get a new question.
+- If the text is longer than 2,000 characters, TablePro asks by itself.
+- Without a `fullAccess` token, TablePro asks once more itself.
 
 ## Errors
 
-TablePro's own error codes live in `-33000` and above. The `-32000` block is frozen by the specification and TablePro no longer uses it. The three codes in `-32020` and below are defined by the specification itself.
-
-| Code | HTTP | Meaning |
+| Code | HTTP | What it means |
 |------|------|---------|
-| `-32700` | 400 | Parse error. The body is not JSON. |
-| `-32600` | 400 | Invalid request. Bad envelope, or a JSON-RPC response sent to the server. |
-| `-32601` | 404 | Method not found. |
-| `-32602` | 400 | Invalid params. Also unknown tool, unknown prompt, unknown resource URI, bad cursor, bad `requestState`. |
-| `-32603` | 500 | Internal error. |
-| `-32020` | 400 | Header mismatch. A required header is missing, malformed, or disagrees with the body. |
-| `-32021` | 400 | Missing required client capability. `data.requiredCapabilities` names it. |
-| `-32022` | 400 | Unsupported protocol version. `data.supported` lists what is accepted. |
-| `-33000` | 503 | Server error. Service unavailable. |
-| `-33001` | 404 | Session not found. Legacy sessions only. |
-| `-33002` | 200 | Request cancelled. |
-| `-33003` | 200 | Request timeout. The statement or the handler deadline ran out. |
-| `-33005` | 413 | Payload too large. The body cap is 10 MB. |
-| `-33006` | 503 | Server disabled. |
-| `-33007` | 403 | Forbidden. Token scope, connection allowlist, AI policy, external access, or [the active project](/developers/mcp-tools#the-active-project) rejected the call. |
-| `-33008` | 401 | Token expired. |
-| `-33009` | 401 | Unauthenticated. No token, or an unknown or revoked one. |
-| `-33010` | 429 | Rate limited. Carries `Retry-After`. |
+| `-32700` | 400 | The body isn't JSON |
+| `-32600` | 400, 415 | The request is wrong. 415 means the wrong `Content-Type` |
+| `-32601` | 404 | There's no such method |
+| `-32602` | 400 | Something's wrong in `params`: an unknown tool, prompt or resource, an argument that's missing or unknown, or an old cursor |
+| `-32603` | 500 | Something went wrong in TablePro |
+| `-32020` | 400 | A header is missing, or isn't the same as in the body |
+| `-32022` | 400 | This version isn't supported |
+| `-33000` | 503 | The server can't answer now |
+| `-33001` | 404 | The session is gone. Only for older clients |
+| `-33002` | 200 | Canceled |
+| `-33003` | 200 | It took too long |
+| `-33005` | 413 | The body is larger than 10 MB |
+| `-33007` | 403 | There's no such connection, or it's not allowed, by the token, the connection, its AI policy or the open project. `data.requiredScopes` says if a scope is missing |
+| `-33008` | 401 | The token has expired |
+| `-33009` | 401 | There's no token, or it's unknown or revoked |
+| `-33010` | 429 | [Too many requests](/developers/tokens#limits). See `Retry-After` |
 
-Resource-not-found is `-32602`, not a code of its own. An unknown method is HTTP `404`.
-
-`401` responses carry a `WWW-Authenticate` challenge: `Bearer realm="TablePro"` for a missing token, `Bearer error="invalid_token"` for an unknown or revoked one, and `error_description="token expired"` when it expired. A `403` from a scope check carries `Bearer error="insufficient_scope"` and lists the scopes in `data.requiredScopes`.
-
-### Tool errors are not protocol errors
-
-A tool that fails because the database said no returns a **successful** JSON-RPC result with `isError: true`:
-
-```json
-{
-  "content": [{ "type": "text", "text": "query_failed: relation \"user\" does not exist" }],
-  "isError": true,
-  "resultType": "complete"
-}
-```
-
-The text starts with a machine-readable code: `invalid_argument`, `not_connected`, `not_found`, `denied`, `timeout`, `unsupported`, `query_failed`, `user_cancelled`, or `internal_failure`. Error text is redacted before it leaves the process, so a driver message that echoed a password does not reach the client.
-
-Protocol errors are reserved for the envelope: a malformed request, a missing scope, an expired token. A client that only handles JSON-RPC errors reads every failed query as a success.
-
-## Transport limits
+## Limits
 
 | Limit | Value |
 |-------|-------|
@@ -364,15 +276,12 @@ Protocol errors are reserved for the envelope: a malformed request, a missing sc
 | Idle connection timeout | 30 seconds |
 | Handler deadline | 330 seconds |
 
-Per-caller request rates, auth lockouts and pairing lockouts are counted separately and are listed under [rate limits](/developers/tokens#rate-limits).
+## Older clients
 
-## Legacy era
+If there's no protocol version in `_meta`, the server expects the old way:
 
-A request with no `io.modelcontextprotocol/protocolVersion` in `_meta` is treated as legacy, and legacy still works the old way:
+1. Send `initialize` with `2025-11-25` or `2025-06-18` as `protocolVersion`.
+2. Send the `Mcp-Session-Id` you get with every request.
+3. After 15 minutes without a request, or if there are more than 16 sessions, yours can be gone. You then get `-33001`. Send `initialize` again.
 
-1. `POST /mcp` with `initialize` and a `protocolVersion` of `2025-11-25` or `2025-06-18`. Any other value is `-32022`.
-2. The response carries `protocolVersion`, `capabilities`, `serverInfo` and `instructions`. `capabilities` follows the token: `tools` needs `tools:read`, and `resources`, `prompts` and `completions` need `resources:read`.
-3. Every later request carries `Mcp-Session-Id`. A session belongs to the token that created it; presenting it under another token is `-33001`.
-4. A session lives until the server stops. The store holds at most 16 and evicts the least recently used past that. A session the server does not recognize is `-33001`, and the client has to `initialize` again.
-
-Legacy clients see `resources.subscribe: false` and cannot call `server/discover` or `subscriptions/listen`. Their results carry no `resultType`, no cache hints, and no `serverInfo` in `_meta`. Legacy is there so an old client keeps working, not as a target to build against.
+These clients can't use `server/discover` or `subscriptions/listen`, and don't get `resultType` or `ttlMs`.

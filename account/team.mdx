@@ -1,0 +1,80 @@
+---
+title: Teams
+description: Share connections, passwords and queries with the people you work with
+---
+
+With the [Team plan](/account/plans), everyone with a seat gets Pro and can use the Team Library. You manage people and payments at [account.tablepro.app](https://account.tablepro.app).
+
+## Invite people
+
+1. Open your team and click **Invite people…**.
+2. Enter an email address, choose a role and turn on **Give a seat**.
+
+They click the link in the email, sign in and choose **Accept invitation**. The link works for 7 days. Then they sign in to TablePro with the same account. If nothing happens there, click **Refresh** next to the plan.
+
+| Role | What they can do |
+|---|---|
+| Member | Use the library |
+| Editor | Also add, change and delete what's in it |
+| Admin | Also manage people and see the audit log |
+| Owner | Everything, including payments. There's only one |
+
+Someone without a seat is in the team, but can't use the library. The owner doesn't need one to pay and manage.
+
+## Share a connection
+
+Right-click it and choose **Share > Publish to Team Library…**. On Windows, it's **Publish to Team Library**. Everyone sees it under **Team Library** in their list, and has to approve it once.
+
+To change it for everyone, right-click it there and choose **Edit…**.
+
+Some things aren't shared: SQL that runs when you connect, passwords of SSH keys, and the keys themselves. Each person needs their own copy of a key file. On Windows, team connections that use a [tunnel command](/mac/tunnel-command) don't open yet.
+
+If your team already shares a folder or a Git repository, you can use [Team Catalog](/account/share-connections#share-a-folder) instead, without passwords.
+
+## Share passwords
+
+Passwords are locked with a key that only your team has. We can't read them. Before that works, each person has to be confirmed once.
+
+**Create the key.** An owner or admin goes to **Settings > Account > Teams**, opens the team and clicks **Create Team Keys**. They need a [recovery key](/account/recovery-key) of their own first.
+
+**Confirm someone:**
+
+1. The new person sets up a recovery key under **Settings > Account > End-to-End Encryption** and then opens the team under **Settings > Account > Teams** and clicks **Show My Words…**. On Windows, the words are under **Settings > Sync > Team keys**.
+2. They read the six words to an owner or admin, in person or on a call.
+3. The owner or admin clicks **Confirm…** next to their name and checks that the words are the same.
+
+Until then, they can see the connections but have to enter the passwords themselves.
+
+<Warning>
+**Accept Without Comparing** skips the check. If someone else has taken over the account, they get all your team's passwords.
+</Warning>
+
+If you don't want to share passwords at all, turn off **Password sync** under **Team settings > Policies**. We then delete the ones we have.
+
+## Share queries
+
+Choose **File > Share > Publish Saved Queries to Team**. This sends **all** your saved queries. On Windows, it's in the **Saved queries** pane.
+
+The others see them under **Team Library**, and can't change them. If you delete one of yours and publish again, it's gone for everyone.
+
+## Two people changed the same thing
+
+You see **1 Team Library conflict**. Click **Resolve…**, compare the two, and choose **Keep Mine** or **Keep Theirs**.
+
+## When someone leaves
+
+1. Remove them at [account.tablepro.app](https://account.tablepro.app), or turn off their seat. The library disappears from their computer within a day, or after 14 days at the latest if it's offline.
+2. In TablePro, open the team under **Settings > Account > Teams**. **Credentials to Rotate** lists the passwords this person could read. Change them on your servers.
+3. If the team key has to be changed too, click **Rotate Team Key…**.
+
+If no owner or admin can open the key anymore, **Start Over…** creates a new one. All shared passwords have to be entered again.
+
+## Leave a team or end it
+
+Open the team in your account and click **Leave team**. As the owner, you first have to give the team to someone else, or delete it.
+
+When the plan ends, the library disappears from everyone's computers but stays in your account.
+
+## On Linux
+
+A seat gives you Pro, but there's no Team Library yet. Ask for a [file with the connections](/account/share-connections).

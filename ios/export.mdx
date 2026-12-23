@@ -1,0 +1,63 @@
+---
+title: Export and import
+description: Save rows to a file, or load one into a table
+---
+
+## Export a table
+
+1. Touch and hold the table and choose **Export…**.
+2. Choose a format and tap **Export**.
+3. Choose where to save or send the file. Then tap **Done**.
+
+TablePro deletes its own copy after that, so save the file first.
+
+You can also start from an open table with **More > Export…**. Your filter then applies. For a query, use **Export Results…**, and for everything, **More > Export Database…** in the list of tables.
+
+| Format | Good for |
+|---|---|
+| CSV, Excel | Spreadsheets |
+| JSON | Programs |
+| Markdown | Notes and tickets |
+| SQL | Another database of the same kind |
+| MQL | MongoDB |
+
+An SQL file deletes each table before it creates it again. If you'll load it into a database that already has data, turn off **Drop**.
+
+If Excel puts everything in one column, set **Delimiter** to a semicolon, or choose Excel as the format.
+
+### Just copy a few rows
+
+Choose **More > Copy Page**, or select rows and tap **Copy**. The text is only there for 60 seconds, and only on this device.
+
+## Import a file
+
+You can import CSV, TSV, JSON and Excel files into any database except MongoDB and Redis.
+
+1. Open the table and choose **More > Import Rows…**.
+2. Choose the file.
+3. Check that each column goes to the right place. **Match Columns** does that for you if the names are the same.
+4. Tap **Import**.
+
+To make a new table from the file, start from the list of tables with **More > Import…** and choose **New table**.
+
+Another app can also send a file to TablePro with the share button.
+
+If a row is wrong, nothing is imported. You can change that under **On error**. If some rows are already in the table, choose **Update** or **Insert, Skip Existing** under **Import as**.
+
+<Warning>
+**Delete existing rows first** empties the table before the import. TablePro remembers this switch, so check it every time.
+</Warning>
+
+## Run a SQL file
+
+Choose **More > Run SQL File…** in the list of tables. It takes `.sql` and `.sql.gz` files. On MySQL, an error doesn't undo everything, because some statements are saved right away.
+
+## Go to another app in the meantime
+
+An export or import keeps running. If iOS stops it, there's no half-finished file, and the import is undone.
+
+## Move your connections
+
+**More > Export Connections** in the list of connections makes a `.tablepro` file. Turn on **Include passwords** to add them, protected by a passphrase. Nobody can open the file without it, not even you.
+
+It has the connections of the [project](/mac/projects) you're in. Open the file on another device to add them there.

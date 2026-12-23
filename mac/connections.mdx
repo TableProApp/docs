@@ -1,0 +1,88 @@
+---
+title: Create and organize connections
+description: Save the databases you use, tell them apart, and switch between them
+---
+
+A connection remembers where a database is and how to sign in to it. You fill it in once, then open it with a double-click.
+
+## Create one
+
+Press `Cmd+N` and choose the kind of database you have. If its driver isn't installed yet, TablePro installs it when you continue.
+
+<Frame caption="Type to search the list">
+  <img className="block dark:hidden" src="/images/database-type-chooser.png" alt="The New Connection sheet with a search field and a list of database types" />
+  <img className="hidden dark:block" src="/images/database-type-chooser-dark.png" alt="The New Connection sheet with a search field and a list of database types" />
+</Frame>
+
+Fill in the host, port, username and password, then click **Test Connection**. If the test fails, the message tells you which step went wrong, and **Details** shows what the server said.
+
+Click **Connect** when it works. The connection is saved and opens. If you're setting up several at once, choose **Save Without Connecting** from the **…** menu instead.
+
+There are more fields on the other tabs, but most connections don't need them. [Connection form](/mac/connection-form) explains each one.
+
+### From a connection URL
+
+If someone gave you a URL such as `postgresql://app@db.example.com:5432/shop`, paste it into the New Connection sheet and click **Use URL**. The form opens filled in.
+
+<Frame caption="TablePro shows what it found in the URL">
+  <img className="block dark:hidden" src="/images/import-from-url.png" alt="A connection URL with the type, host, user and database TablePro found in it" />
+  <img className="hidden dark:block" src="/images/import-from-url-dark.png" alt="A connection URL with the type, host, user and database TablePro found in it" />
+</Frame>
+
+If the password contains characters such as `@`, `#` or `%`, they have to be encoded in the URL. `p@ssword` becomes `p%40ssword`. [Connection URLs](/databases/connection-urls) lists what each database accepts.
+
+### From somewhere else
+
+You can also bring connections over from [another database app](/mac/switch), [your project's `.env` file](/mac/project-folder), [a teammate](/account/share-connections) or [your AWS account](/mac/aws#import-your-databases-from-aws).
+
+## Mark the one that matters
+
+It's easy to mix up staging and production when both windows look the same. When you create the real one, set **Environment** to **Production**, and TablePro asks before it changes anything there.
+
+If the connection already exists, setting **Environment** isn't enough. Click the **Safety** tab too and choose **Ask First** or **Read-Only**. See [Safe Mode](/mac/safe-mode).
+
+Give it a color under **Appearance**. The toolbar takes that color whenever the connection is open. You can also pick an icon.
+
+<Frame caption="A color and an icon make production hard to miss">
+  <img className="block dark:hidden" src="/images/connection-customization.png" alt="The Appearance section with a red color, a flame icon, a Production group and a production tag" />
+  <img className="hidden dark:block" src="/images/connection-customization-dark.png" alt="The Appearance section with a red color, a flame icon, a Production group and a production tag" />
+</Frame>
+
+## Keep a long list tidy
+
+Put connections that belong together in a group. Choose **File > New Group…**, then drag connections into it. Groups can hold other groups. If you delete a group, the ones inside it go too, but the connections are kept.
+
+Tags work across groups. You could tag every connection a client gave you, for example, then choose that tag from the tag menu in the toolbar. If connections seem to be missing later, a tag filter is probably still on. Click **Clear Filters**.
+
+Add tags under **Appearance** in the connection form.
+
+Right-click a connection you use every day and choose **Add to Favorites** to keep it at the top. To change the order of the rest, use the sort menu in the toolbar. **Manual** lets you drag them where you want.
+
+If you work on several products, give each one a [project](/mac/projects) so you only see its connections.
+
+## Switch to another connection
+
+Press `Ctrl+Cmd+C`, type a few letters of the name and press `Return`. The window moves to that connection. Hold `Cmd` while you click to open it in a new window instead.
+
+Your query tabs stay with the connection they were written for. To take one along, press `Ctrl+Option+Cmd+C`.
+
+## Switch to another database
+
+If the server has more than one database, press `Cmd+K` to choose another. You can also click the database name in the toolbar.
+
+<Frame caption="Click the name to change the database">
+  <img className="block dark:hidden" src="/images/database-switcher-toolbar.png" alt="The menu under the database name in the toolbar, with shop checked" />
+  <img className="hidden dark:block" src="/images/database-switcher-toolbar-dark.png" alt="The menu under the database name in the toolbar, with shop checked" />
+</Frame>
+
+## Edit or delete a connection
+
+Right-click it in the welcome window and choose **Edit…**. If the connection is open, most changes take effect the next time you connect.
+
+The same menu has **Duplicate**, which is handy when you need the same server with another login, and **Delete…**.
+
+<Warning>
+Deleting a connection also deletes the saved queries that belong to it. Your database isn't touched.
+</Warning>
+
+If you've changed the sample database and want it back the way it was, right-click it in the welcome window and choose **Reset Sample Database…**.

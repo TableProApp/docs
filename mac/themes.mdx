@@ -1,0 +1,95 @@
+---
+title: Themes and fonts
+description: Change the colors and fonts, or make your own theme
+---
+
+Go to **Settings > Appearance**. You choose one theme for light mode and one for dark mode, and TablePro switches together with your Mac.
+
+<Frame caption="Appearance settings">
+  <img className="block dark:hidden" src="/images/settings-appearance.png" alt="The Appearance settings, with a light theme, a dark theme and two fonts" />
+  <img className="hidden dark:block" src="/images/settings-appearance-dark.png" alt="The Appearance settings, with a light theme, a dark theme and two fonts" />
+</Frame>
+
+If you want TablePro to stay dark while the rest of your Mac is light, choose **Dark** at the top.
+
+These themes come with TablePro:
+
+| Light | Dark |
+|---|---|
+| Default Light | Default Dark |
+| Catppuccin Latte | Catppuccin Mocha |
+| GitHub Light | GitHub Dark |
+| Gruvbox Light | Gruvbox Dark |
+| One Light | One Dark |
+| Solarized Light | Solarized Dark |
+| Tokyo Night Light | Tokyo Night |
+| | Dracula |
+| | Nord |
+
+The two default themes use the colors of macOS, including your accent color.
+
+## Fonts
+
+You can choose one font for the editor and one for the tables. `Cmd+=` and `Cmd+-` change the size of the one you're in.
+
+## Use a theme from VS Code
+
+1. Find the theme's `.json` file. Installed themes are in `~/.vscode/extensions/`, usually in a folder called `themes`.
+2. In **Settings > Appearance**, click **Manage Themes**.
+3. Drag the file onto the list.
+4. Right-click the theme and choose **Use for Dark Appearance** or **Use for Light Appearance**.
+
+TablePro takes the colors of the editor and turns them into colors for tables too. Italics and the colors of VS Code's own sidebar aren't used.
+
+## Make your own
+
+1. Click **Manage Themes**, then **+**, then **New Theme Based On**, and choose a theme you like.
+2. Click a color to change it. The preview at the top shows it right away.
+3. Close the window. Your changes are already saved.
+
+A line below each color tells you where it comes from. To go back to the standard color, click the arrow next to it. If text gets hard to read, you'll see a note.
+
+To send your theme to someone, right-click it and choose **Export…**. They drag the file onto their own list.
+
+With [sync](/account/sync), your themes are on all your Macs.
+
+## Colors for text, numbers and dates
+
+Turn on **Color values by type** in **Settings > Data**, and each kind of value gets its own color in a table. The theme decides which.
+
+## Colors for connections
+
+Give your production database a red icon, and you'll always notice when you're in it. Edit the connection and choose a **Color** under **Appearance**.
+
+<Frame caption="A color for each connection">
+  <img className="block dark:hidden" src="/images/connection-colors-sidebar.png" alt="Open connections with icons in different colors" />
+  <img className="hidden dark:block" src="/images/connection-colors-sidebar-dark.png" alt="Open connections with icons in different colors" />
+</Frame>
+
+## Theme files
+
+Your themes are JSON files in `~/Library/Application Support/TablePro/Themes/`. You can edit them with any text editor, and TablePro notices right away. To get one to start with, export a theme.
+
+```json
+{
+  "schema": 3,
+  "id": "user.midnight",
+  "name": "Midnight",
+  "appearance": "dark",
+  "window": { "background": "#242933" },
+  "editor": {
+    "background": "#2E3440",
+    "text": "#D8DEE9",
+    "syntax": { "keyword": "#81A1C1", "string": "#A3BE8C" }
+  },
+  "dataGrid": { "background": "#2E3440", "selection": "#434C5E" }
+}
+```
+
+`schema`, `id`, `name` and `appearance` are required. `schema` is `4` if you set colors for types of values, and `3` otherwise. The `id` has to be different from your other themes and can't start with `tablepro.`.
+
+Colors are `#RRGGBB`, or `#RRGGBBAA` if they're partly transparent. All of them are optional.
+
+### Couldn't Load
+
+A theme listed there has a mistake in its file. The reason is below its name, often with the line. Comments aren't allowed in the file, for example. After you fix it, the theme appears by itself.

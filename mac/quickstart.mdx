@@ -1,0 +1,75 @@
+---
+title: Quickstart
+description: Install TablePro, open a database, and run your first query
+---
+
+## Install
+
+If you use Homebrew:
+
+```bash inline
+brew install --cask tablepro
+```
+
+If you don't, [download TablePro](/mac/install) and drag it to your Applications folder.
+
+## Open a database
+
+You don't need your own database to try TablePro. Choose **Help > Open Sample Database** and you'll get a small music store with customers, invoices and songs. If that's what you want, skip to [Look around](#look-around).
+
+To connect to your own, click **New Connection…** and choose the kind of database you have.
+
+<Frame caption="Choose your database">
+  <img className="block dark:hidden" src="/images/database-type-chooser.png" alt="The New Connection sheet, with a list of databases and a search field" />
+  <img className="hidden dark:block" src="/images/database-type-chooser-dark.png" alt="The New Connection sheet, with a list of databases and a search field" />
+</Frame>
+
+If TablePro doesn't have the driver for it yet, the button says **Install and Continue** and downloads it for you.
+
+Fill in where the database is and how you sign in. If it runs on your Mac, you can leave **Host** empty. The port is already filled in, and you rarely need to change it.
+
+Before you go on, click **Test Connection**. If something is wrong, you'll find out here.
+
+<Frame caption="The green check mark means it worked">
+  <img className="block dark:hidden" src="/images/connection-test.png" alt="The connection form with a green check mark next to Test Connection" />
+  <img className="hidden dark:block" src="/images/connection-test-dark.png" alt="The connection form with a green check mark next to Test Connection" />
+</Frame>
+
+Click **Connect** to open the database.
+
+## Look around
+
+Your tables are in the sidebar. Click one to see what's in it.
+
+<Frame caption="The Customer table in the sample database">
+  <img className="block dark:hidden" src="/images/database-basics-table.png" alt="The sidebar with the store's tables, and the Customer table open next to it" />
+  <img className="hidden dark:block" src="/images/database-basics-table-dark.png" alt="The sidebar with the store's tables, and the Customer table open next to it" />
+</Frame>
+
+You can double-click a cell to edit it. Nothing is written to the database until you press `Cmd+S`, so feel free to try things.
+
+<Frame caption="A change waiting to be saved">
+  <img className="block dark:hidden" src="/images/database-basics-unsaved.png" alt="An edited cell, underlined, and a bar with Review, Discard and Save" />
+  <img className="hidden dark:block" src="/images/database-basics-unsaved-dark.png" alt="An edited cell, underlined, and a bar with Review, Discard and Save" />
+</Frame>
+
+## Run a query
+
+Press `Cmd+T` for a new query tab and type some SQL. In the sample database, this finds the customers in Brazil:
+
+```sql
+SELECT FirstName, LastName, City
+FROM Customer
+WHERE Country = 'Brazil';
+```
+
+Press `Cmd+Enter` to run it. The result shows up below the editor.
+
+<Frame caption="Five customers in Brazil">
+  <img className="block dark:hidden" src="/images/database-basics-query.png" alt="The query in the editor, with five rows below it" />
+  <img className="hidden dark:block" src="/images/database-basics-query-dark.png" alt="The query in the editor, with five rows below it" />
+</Frame>
+
+## Where to go from here
+
+If you're coming from another database app, you can [bring your connections with you](/mac/switch). If you work with production data, set up [Safe Mode](/mac/safe-mode) first, so TablePro asks before it changes anything.

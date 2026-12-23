@@ -1,0 +1,35 @@
+---
+title: SQL Server scripts
+description: How TablePro runs scripts with GO, variables and procedures
+---
+
+## Run a script
+
+Press `Cmd+Shift+Return`. TablePro sends it as `sqlcmd` and SQL Server Management Studio do: everything up to a line with `GO` goes to the server at once. `GO 5` runs that part five times.
+
+You need a `GO` before and after each `CREATE PROCEDURE`, `CREATE VIEW`, `CREATE FUNCTION`, `CREATE TRIGGER` and `CREATE SCHEMA`.
+
+`Cmd+Return` only runs the statement with the cursor in it.
+
+## Use a variable
+
+A variable only exists until the next `GO`, and both statements have to run together:
+
+```sql
+DECLARE @country nvarchar(40) = N'Brazil';
+SELECT * FROM Customer WHERE Country = @country;
+```
+
+Select both lines and press `Cmd+Return`, or run the whole script. If you see `Must declare the scalar variable "@country"`, only the second one ran.
+
+## See the results
+
+Each result gets its own tab, up to 100. What you print with `PRINT` is under **Output**.
+
+If a statement fails, the script stops there. What ran before stays, so put `BEGIN TRAN` and `COMMIT` around things that belong together.
+
+**Fetch All Rows** isn't offered for the result of a procedure or a query with a variable. Raise the [row limit](/mac/settings#rows-and-results) instead.
+
+## Import a file
+
+A `.sql` file with `GO` in it runs the same way. A file without any is cut at each semicolon. That goes wrong for a procedure without `BEGIN` and `END`, so add a line with `GO` at the end of the file.

@@ -1,0 +1,61 @@
+---
+title: Charts and maps
+description: Turn a table or the results of a query into a picture
+---
+
+## Draw a chart
+
+<Info>Charts are part of [Pro](/account/plans). Maps are free.</Info>
+
+Let's see which countries bring in the most money. Run this in a query tab:
+
+```sql
+SELECT BillingCountry, SUM(Total) AS Revenue
+FROM Invoice
+GROUP BY BillingCountry
+ORDER BY Revenue DESC;
+```
+
+Press `Cmd+Option+4` for the chart. Choose **Bar** in the inspector on the right, **BillingCountry** for **X** and **Revenue** for **Y**.
+
+There are also line, area and scatter charts. Point at a chart to read the exact values.
+
+- **Series** splits the data into several lines or colors, for example one for each year.
+- **Facet** draws a small chart for each value.
+
+`Cmd+Option+1` takes you back to the rows.
+
+### Not all rows are in the chart
+
+A chart uses the rows you've loaded, and at most 2,000 points, 20 series and 12 small charts. If it leaves something out, it says so. Let the database do the counting with `GROUP BY`, as above.
+
+## Show places on a map
+
+If your results have a column with points, lines or areas, press `Cmd+Option+5`. Click a shape to select its row, and press `Cmd+Option+1` to see that row.
+
+<Frame caption="A table of stores on the map">
+  <img className="block dark:hidden" src="/images/results-map.png" alt="Twelve stores as pins on a map of Europe" />
+  <img className="hidden dark:block" src="/images/results-map-dark.png" alt="Twelve stores as pins on a map of Europe" />
+</Frame>
+
+**Fit to Result** zooms out until everything is visible. If there are several columns with shapes, choose one at the top.
+
+The map comes from Apple. Your data isn't sent to anyone to draw it.
+
+This works with PostGIS, MySQL, MariaDB, MongoDB, Snowflake, Elasticsearch and ClickHouse.
+
+### There's no map
+
+The results need a column with shapes that TablePro can read. That's not possible yet for SQL Server, Oracle, SpatiaLite, Teradata, Trino, Presto, Spanner, Cassandra and BigQuery.
+
+### The map is empty
+
+Your shapes use another coordinate system. Convert them in your query:
+
+```sql inline
+SELECT name, ST_Transform(geom, 4326) FROM places;
+```
+
+### Some shapes are missing
+
+The line above the map says how many, and why. A map can show 100,000 shapes, and only one coordinate system at a time. For curves, use `ST_CurveToLine`.

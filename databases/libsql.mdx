@@ -1,102 +1,59 @@
 ---
-title: libSQL / Turso
-description: Connect to Turso cloud databases, self-hosted sqld, or local libSQL files
+title: libSQL and Turso
+description: Connect to Turso, a libSQL server or a local file
 ---
 
 import RegistryPlugin from "/snippets/registry-plugin.mdx";
 
-**Connection Mode** decides every other field on the form. Remote speaks the Hrana HTTP protocol to Turso or a self-hosted sqld; Local File opens a libSQL file with the SQLite engine the driver carries.
+<RegistryPlugin name="libSQL / Turso" />
 
-<RegistryPlugin name="libSQL / Turso" plugin="libSQL / Turso Driver" />
-
-## Quick setup
-
-Click **New Connection…**, select **libSQL / Turso**, pick a **Connection Mode**, fill in the fields it leaves on screen, then click **Test Connection** and **Connect**.
-
-<Frame caption="The libSQL connection form with the Connection Mode dropdown">
-  <img className="block dark:hidden" src="/images/libsql-connection-mode.png" alt="libSQL connection form with Connection Mode set to Remote (Turso), then Credentials, Save API Token, API Token and Database URL" />
-  <img className="hidden dark:block" src="/images/libsql-connection-mode-dark.png" alt="libSQL connection form with Connection Mode set to Remote (Turso), then Credentials, Save API Token, API Token and Database URL" />
+<Frame caption="Choose between a server and a file">
+  <img className="block dark:hidden" src="/images/libsql-connection-mode.png" alt="The connection form for libSQL with its two modes" />
+  <img className="hidden dark:block" src="/images/libsql-connection-mode-dark.png" alt="The connection form for libSQL with its two modes" />
 </Frame>
 
-## Connection settings
+## Connect to Turso
 
-### Remote (Turso)
+1. Get the address and a token:
 
-| Field | Description |
-|-------|-------------|
-| **Database URL** | `https://your-db-name.turso.io`, or `http://localhost:8080` for sqld. A `libsql://` URL is rewritten to `https://`, and trailing slashes are dropped |
-| **API Token** | The bearer token, in the password field, labeled **API Token** for this driver. Leave it empty for a sqld started without `--auth-jwt-key-file`. Stored in the macOS Keychain |
+   ```bash
+   turso db show my-database --url
+   turso db tokens create my-database
+   ```
 
-There is no host, no port and no Database field: the URL names one database and the connection stays on it. Any Turso database works, as does any sqld serving the Hrana v2 pipeline endpoint.
+2. Set **Connection Mode** to **Remote**.
+3. Paste both into **Database URL** and **API Token**.
 
-### Local File
+For your own server, the address is usually `http://localhost:8080`. If it doesn't need a token, leave that empty.
 
-| Field | Description |
-|-------|-------------|
-| **Database File** | Path to the file. **Choose…** picks one, **New…** names one that does not exist yet, and `~` expands. A path that does not exist is created, along with any missing folders |
+## Open a file
 
-The API Token field is hidden here; a local file needs no authentication. The **Advanced** tab gains two lists in this mode: **Attached Databases**, which attaches more files the way it does for [SQLite](/databases/sqlite#attached-databases), and **Extensions**, which loads SQLite extensions the way it does for [SQLite](/databases/sqlite#extensions).
+Set **Connection Mode** to **Local File** and choose the file. If it doesn't exist, TablePro creates it. You can also [attach other files](/databases/sqlite#work-with-several-files) and [load extensions](/databases/sqlite-extensions).
 
-<Danger>
-Do not open a file that is being synced as a Turso embedded replica while the owning app is running. Concurrent access to a syncing replica can corrupt it.
-</Danger>
+<Warning>
+Don't open the local copy of a Turso database while the app that syncs it is running. The file could be damaged.
+</Warning>
 
-## Connection URL
+## What's different from SQLite
 
-```text
-libsql://your-db-name.turso.io
-https://your-db-name.turso.io
-```
+Most of it works as with [SQLite](/databases/sqlite). On a server:
 
-Importing either creates a Remote connection. See [Connection URL Reference](/connections/urls).
+- **There are no transactions.** Each statement is final right away, and `BEGIN` fails.
+- **Some changes to a table need a script.** TablePro writes it, and you run it yourself. Read it first, because the table is deleted and created again.
+- **Rename a column with SQL.** Use `ALTER TABLE t RENAME COLUMN a TO b`. The **Structure** view can't do it.
+- **One connection is one database.** Add another connection for the next one.
+- **You can't import a file.** Use the Turso CLI.
 
-## Getting a token
+There's also a separate type called **Turso**. Choose **libSQL / Turso** instead, because it can do more, such as triggers and renaming tables.
 
-Take the URL and a fresh token from the Turso [dashboard](https://turso.tech/app) or the CLI:
+Encrypted files don't open. A file isn't synced with Turso either.
 
-```bash
-turso db show <database-name> --url
-turso db tokens create <database-name>
-```
+## If you can't connect
 
-A self-hosted sqld answers on `http://localhost:8080` by default. With JWT authentication on, generate a token matching the key the server started with.
+### Failed to connect to libSQL database
 
-## Schema and SQL
+The token may have expired, so create a new one. Then check the address. It ends after the name of the server, without a path.
 
-libSQL takes SQLite syntax, so browsing, `EXPLAIN QUERY PLAN`, data editing and export behave as they do on [SQLite](/databases/sqlite). The structure editor creates tables, adds and drops columns, and adds and drops indexes; **Triggers** in the Structure tab creates, edits and drops those.
+### Rate limited. Retry after … seconds.
 
-To copy a BLOB from a remote database, select its cell and press `Cmd+C`. The [data grid](/features/data-grid) copies the bytes as `0x` followed by their hex digits.
-
-## SSL/TLS
-
-There is no **SSL Mode**. A Remote connection is encrypted when its **Database URL** starts with `https://` and is not when it starts with `http://`, and a local file is not networked at all. See [SSL/TLS](/connections/ssl).
-
-## Limitations
-
-- Remote mode runs no transaction. Each statement is its own HTTP request and auto-commits, and `BEGIN` fails with `Transactions are not supported in this mode`. Use Local File mode for transactional work.
-- Local File mode does not sync. The file opens standalone, with no embedded-replica sync to a remote Turso database. Reach the remote copy through Remote mode.
-- libSQL-only SQL such as `ALTER TABLE ALTER COLUMN` does not run in Local File mode. The SQLite engine gets the statement and rejects it. Rewrite it as standard SQLite DDL.
-- Remote mode loads no extensions. A Turso database runs the extensions its server was built with.
-- Encrypted libSQL files do not open in Local File mode.
-- The structure editor cannot rename a column, change its type, nullability or default, or edit a foreign key. Recreate the table instead.
-- One connection, one database. A switch returns `Switching databases is not supported`, and there is no create or drop.
-- No bulk import, no SSH tunnel, no custom TLS settings. Load data with the Turso CLI or a direct sqld import.
-
-## Troubleshooting
-
-### Authentication failed
-
-The full message is `Authentication failed. Check your auth token.` The server answered 401 or 403. Generate a new token with `turso db tokens create <name>`; for sqld, check the JWT matches the configured key. Watch for whitespace picked up in the paste.
-
-### Server not found
-
-`Server not found. Check your database URL.` is a 404. The URL wants the bare origin, `https://your-db.turso.io` or `http://localhost:8080`, with no path. Confirm the database exists with `turso db list`.
-
-### Rate limited
-
-`Rate limited. Retry after … seconds.` means Turso is throttling the connection. Wait out the interval it names, then retry.
-
-## Related
-
-- [SQLite](/databases/sqlite)
-- [Import & Export](/features/import-export)
+Turso is slowing you down. Wait that long and try again.

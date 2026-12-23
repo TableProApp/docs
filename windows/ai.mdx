@@ -1,0 +1,69 @@
+---
+title: AI and MCP
+description: Ask an assistant about your database, or let another AI app use it
+---
+
+import WindowsPreview from "/snippets/windows-preview.mdx";
+
+<WindowsPreview />
+
+## Set up the assistant
+
+You need an account with Anthropic or OpenAI, or a model on your own computer.
+
+1. Go to **Settings > AI assistant** and choose a **Provider**.
+2. Paste your **API key** and click **Save key**.
+3. Pick a **Model**.
+
+For Ollama, choose **Ollama or compatible server**. It doesn't need a key.
+
+## Ask something
+
+Choose **View > Show AI assistant** and type your question. **Insert in editor** puts the SQL it suggests in your query tab.
+
+With a query in the editor, you can also choose **Explain with AI**, **Review with AI** or **Optimize with AI** from the **Query** menu. When a query fails, **Fix with AI** suggests a correction.
+
+Conversations are gone when you close TablePro.
+
+## Agent mode
+
+Turn on **Agent mode** to let the assistant look things up itself. It can list your tables, read rows and run queries.
+
+- It reads without asking you.
+- Changes are refused, unless the connection's **External clients** is set to **Read and write**. Then TablePro asks you before each one.
+
+<Warning>
+In Agent mode, the rows it reads go to your AI provider. It can also use your other saved connections, even ones where **AI assistant** is set to **Never**. To keep it out of a connection, set **External clients** to **Blocked** there.
+</Warning>
+
+## What's sent
+
+Without Agent mode, your provider gets your question, the SQL in the editor, and the structure of the tables it needs. It doesn't get any rows.
+
+The first time you ask about a connection, TablePro asks whether that's OK. To always or never allow it, edit the connection and change **AI assistant** under **Options**.
+
+## Let another AI app use your databases
+
+Apps such as Claude Desktop, Cursor or VS Code can connect to TablePro through MCP.
+
+1. Turn on **Settings > MCP server > Enable MCP server**.
+2. Click **Copy address** and paste it into the other app as an HTTP server.
+3. Click **Copy header** and paste it as the `Authorization` header.
+
+TablePro has to be open for this. Only apps on your own PC can connect.
+
+What they may do depends on **External clients** in each connection's options:
+
+| Setting | What it means |
+|---|---|
+| **Blocked** | They don't see this connection |
+| **Read only** | They can read, but not change anything. This is how it starts |
+| **Read and write** | They can also change data, and you confirm each change |
+
+If you're in a [project](/windows/connections#projects), they only see the connections in it.
+
+**Regenerate token...** locks all of them out until you give them the new header. The [list of tools](/developers/mcp-tools) shows everything they can do.
+
+### The port is already in use
+
+Choose another one under **Port**, and change the address in the other app.

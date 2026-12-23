@@ -1,0 +1,151 @@
+---
+title: Export and import formats
+description: Every option for CSV, Excel, JSON, SQL, Parquet and the other file formats
+---
+
+This page lists what each option does. If you want to know how to export or import, start with [Export](/mac/export) or [Import](/mac/import).
+
+## CSV export
+
+| Option | What it does | Default |
+|---|---|---|
+| **Delimiter** | Comma, semicolon, tab or pipe | Comma |
+| **Quote** | Which values go in quotes. **Quote if needed** only does it for values with a comma, a quote or a line break | **Quote if needed** |
+| **Put column names in the first row** | | On |
+| **Write no value (NULL) as empty** | When it's off, the file says `NULL` | On |
+| **Replace line breaks with spaces** | Keeps each row on one line | Off |
+| **Line break** | macOS and Linux, Windows, or very old Macs | macOS |
+| **Decimal** | Period or comma | Period |
+| **Encoding** | UTF-8, ISO Latin 1 or Windows-1252. The last two can't hold every character, and TablePro lists the ones it had to replace with `?` | UTF-8 |
+| **Add byte order mark for Excel** | Excel on Windows needs this to read UTF-8. Other programs may see it as part of the first column name | Off |
+| **Sanitize formula-like values** | Puts a `'` in front of text that starts with `=`, `+`, `-` or `@`. Numbers aren't changed | Off |
+
+Binary values are written as `0x` and hex digits.
+
+## CSV import
+
+| Option | What it does | Default |
+|---|---|---|
+| **Delimiter** | Comma, semicolon, tab or pipe | Detected |
+| **Quote character** | Double or single | Double |
+| **Encoding** | UTF-8, UTF-16, ISO Latin 1, Windows-1252, Shift JIS, EUC-JP, GB 18030, Big5 or EUC-KR | Detected |
+| **First row is a header** | | On |
+| **Trim leading and trailing spaces** | | Off |
+| **Import empty fields as no value (NULL)** | When it's off, they become empty text | On |
+| **Text for no value (NULL)** | Another value to read as `NULL`, such as `\N` | Empty |
+
+Empty lines are skipped. A line with only commas is a row without values.
+
+For a yes or no column in MySQL, MariaDB, SQL Server or SQLite, you can write `true`, `yes`, `on`, `t` or `y`, and their opposites.
+
+## Excel
+
+An export has one sheet per table. A sheet holds 1,048,576 rows, so a longer table continues on the next one. A cell holds 32,767 characters, and longer text is cut. The file can't be larger than 4 GB.
+
+| Option | What it does | Default |
+|---|---|---|
+| **Include column headers** | | On |
+| **Convert NULL to empty** | | On |
+
+A number with more than 15 digits, or with zeros in front, is written as text, because Excel would change it.
+
+An import reads the first sheet that isn't hidden. The file has to be an `.xlsx`. Older `.xls` files don't work.
+
+| Option | What it does | Default |
+|---|---|---|
+| **First row holds column names** | When it's off, the fields are called column1, column2 and so on | On |
+| **Trim whitespace** | | Off |
+| **Treat empty cells as NULL** | | On |
+
+## JSON export
+
+| Option | What it does | Default |
+|---|---|---|
+| **Layout** | One JSON object with a list per table, or one row per line. The second is better for large files and gets the ending `.ndjson`, but doesn't say which table a row is from | One object |
+| **Pretty print (formatted output)** | Adds line breaks and spaces. Not for one row per line | On |
+| **Include NULL values** | When it's off, empty fields are left out | On |
+| **Preserve all values as strings** | Writes numbers as text, so no program rounds them | Off |
+
+## JSON import
+
+TablePro reads `.json`, `.jsonl` and `.ndjson` files. These all work:
+
+```json
+[{"name": "Luís"}, {"name": "Leonie"}]
+```
+
+```json
+{"customers": [{"name": "Luís"}, {"name": "Leonie"}]}
+```
+
+```json
+{"name": "Luís"}
+{"name": "Leonie"}
+```
+
+A field that holds an object or a list is saved as JSON text. In a new PostgreSQL table it gets a `jsonb` column. Binary values have to be Base64.
+
+## SQL export
+
+**Structure**, **Drop** and **Data** are set for each table. See [Export as SQL](/mac/export#export-as-sql).
+
+| Option | What it does | Default |
+|---|---|---|
+| **Rows per INSERT** | 1, 100, 500 or 1,000 | 500 |
+| **Max INSERT size** | Starts a new `INSERT` before it gets larger than this. Keep it below `max_allowed_packet` on MySQL | 1 MB |
+| **On existing rows** | What the file does when a row is already there: fail, skip it, replace it or update it. Updating needs a primary key. Works on MySQL, PostgreSQL, SQLite, DuckDB and their relatives | Insert |
+| **Split every** | Starts a new file at this size. Restore the parts in order | One file |
+| **Read every table at one snapshot** | All tables are from the same moment. Works on MySQL, PostgreSQL and SQLite | Off |
+| **Exclude the AUTO_INCREMENT counter** | The counter starts after the highest key instead. MySQL and MariaDB | On |
+| **Exclude DEFINER clauses** | Views belong to whoever runs the file. If you leave them in, the other server needs the same users. MySQL and MariaDB | On |
+| **Compress the file using Gzip** | Writes `.sql.gz` | Off |
+
+Files are written in UTF-8. For Oracle, Dameng, MySQL and SQL Server, run them with the database's own client: SQL*Plus, DISQL, `mysql` or `sqlcmd`. On Redshift, set `PGCLIENTENCODING=UTF8` first if your database isn't UTF-8.
+
+On MySQL, dates in `TIMESTAMP` columns are written in UTC and come back as the same moment in any time zone. That isn't so for a table with a filter.
+
+Permissions are written for the whole server. If the file has a `GRANT` for a table you didn't export, that line fails.
+
+## SQL import
+
+| Option | What it does | Default |
+|---|---|---|
+| **On error** | Undo everything, keep what ran, or skip and go on | **Stop and Rollback** |
+| **Wrap in transaction (BEGIN/COMMIT)** | Lets the import be undone | On |
+| **Disable foreign key checks** | PostgreSQL, PGlite and KingbaseES need a superuser for this. MySQL, MariaDB, TiDB, OceanBase and SQLite don't need anything. Other databases ignore it | On |
+| **Encoding** | UTF-8, UTF-16, Latin-1, Windows-1252, ASCII, Shift JIS, EUC-JP, GB 18030, Big5 or EUC-KR | UTF-8 |
+
+A file with `COPY … FROM STDIN` works on PostgreSQL, CockroachDB and KingbaseES. On Redshift and PGlite, make the file with `pg_dump --inserts`.
+
+A MySQL file in an encoding other than UTF-8, Latin-1 or Windows-1252 stops at a `_binary` value. Make it again with `mysqldump --hex-blob`.
+
+`DELIMITER` lines work on MySQL and MariaDB, and `GO` lines on SQL Server.
+
+## Markdown
+
+| Option | What it does | Default |
+|---|---|---|
+| **Align columns** | Makes the text line up. Looks at the first 200 rows | On |
+| **Write each table's name as a heading** | | On |
+| **NULL shows as** | | `NULL` |
+
+## Parquet
+
+| Option | What it does | Default |
+|---|---|---|
+| **Compression** | Snappy, Zstd, Gzip or none | Snappy |
+| **Rows per group** | | 122,880 |
+
+Numbers, dates and booleans keep their type. Times with a time zone are written in UTC. If a column has a value that doesn't fit its type, the whole column is written as text and TablePro says so.
+
+## MQL
+
+For MongoDB. The file runs in `mongosh` and creates the collections, with their documents, indexes and validators. ObjectIds, dates and binary values keep their type.
+
+**Rows per batch** can be 100, 500, 1,000 or 5,000. The default is 500.
+
+If the export says **No typed documents**, [update the MongoDB driver](/databases/drivers).
+
+## Data Dictionary
+
+Choose Markdown or HTML. Each table gets a section with its columns, indexes and foreign keys. The HTML is one file, ready to print.

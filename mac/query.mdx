@@ -1,0 +1,129 @@
+---
+title: Run a query
+description: Write SQL, run one statement or a whole script, and keep it tidy
+---
+
+Press `Cmd+T` for an empty query tab. Type this and press `Cmd+Return`:
+
+```sql inline
+SELECT Name, Composer FROM Track WHERE AlbumId = 3;
+```
+
+The rows show up below. Names of tables and columns are [completed as you type](/mac/autocomplete).
+
+<Frame caption="A query and its results">
+  <img className="block dark:hidden" src="/images/sql-editor.png" alt="A query in the editor, with its results below" />
+  <img className="hidden dark:block" src="/images/sql-editor-dark.png" alt="A query in the editor, with its results below" />
+</Frame>
+
+The name of the database is at the top of the window. Check it before you run something, especially if you have staging and production open.
+
+## Run part of a script
+
+A tab can hold many statements, with a semicolon after each one.
+
+| You want to run | Do this |
+|---|---|
+| The statement with the cursor in it | `Cmd+Return` |
+| One statement anywhere | Click the run button next to it |
+| Only some of the text | Select it and press `Cmd+Return` |
+| This one, and go to the next | `Ctrl+Cmd+Return` |
+| Everything | `Cmd+Shift+Return` |
+
+<Frame caption="Click the button next to a statement to run it">
+  <img className="block dark:hidden" src="/images/sql-editor-statement-run.png" alt="A run button next to each statement" />
+  <img className="hidden dark:block" src="/images/sql-editor-statement-run-dark.png" alt="A run button next to each statement" />
+</Frame>
+
+If you run everything and one statement fails, it stops there. Usually everything before it is undone too. [Transactions](/mac/transactions#running-a-whole-script) explains when it isn't.
+
+`Cmd+.` stops a query.
+
+A function or trigger with `BEGIN` and `END` counts as one statement. For MySQL scripts, `DELIMITER` works too, and for SQL Server `GO`.
+
+## Use a value more than once
+
+Write `:country` instead of a value, and TablePro asks for it when you run the query. See [Query parameters](/mac/parameters).
+
+## Format SQL
+
+Press `Cmd+Shift+L`. This turns
+
+```sql inline
+select c.Country,count(*) from Customer c join Invoice i on i.CustomerId=c.CustomerId where i.Total>10 group by c.Country;
+```
+
+into
+
+```sql
+SELECT c.Country,
+       count(*)
+FROM Customer c
+JOIN Invoice i
+  ON i.CustomerId = c.CustomerId
+WHERE i.Total > 10
+GROUP BY c.Country;
+```
+
+You can [change how it looks](/mac/formatter). Redis, etcd, SurrealDB and Kafka don't have this.
+
+## Get around in a long script
+
+- `Cmd+F` finds text, and `Cmd+Option+F` replaces it.
+- `Ctrl+Cmd+Right` and `Ctrl+Cmd+Left` go to the next and previous statement.
+- Hold `Option` and drag to select a column of text. `Ctrl+Shift`-click adds another cursor.
+- `Cmd+=` and `Cmd+-` change the text size.
+
+### Fold a block
+
+Move the pointer next to the line numbers and click an arrow to fold a statement, a subquery or a block. Click it again to open it.
+
+<Frame caption="A folded statement">
+  <img className="block dark:hidden" src="/images/code-folding.png" alt="A CREATE TABLE folded to one line, with the number of lines in it" />
+  <img className="hidden dark:block" src="/images/code-folding-dark.png" alt="A CREATE TABLE folded to one line, with the number of lines in it" />
+</Frame>
+
+`Cmd+Option+Left` folds the block you're in. **Fold All** and **Unfold All** are in the **Query** menu.
+
+## Get back an earlier version
+
+TablePro keeps the text of your query tabs whenever you run them, and every few minutes while you type. Choose **File > Revert To** and pick a time, or **Browse All Versions…** to compare first.
+
+It keeps 50 versions for 30 days. Very long scripts, with more than 500,000 characters, aren't kept.
+
+If you've closed the tab, `Cmd+Shift+T` brings it back.
+
+## Share a query
+
+Right-click in the editor and choose **Share Query…** to get a link. It only contains the SQL. See [Share a query result](/account/share-results).
+
+## If something goes wrong
+
+### A character is underlined
+
+Red means that a bracket or a comment isn't closed properly. Orange means that a character looks right but isn't, such as a curly quote `“` or a wide semicolon `；`. This often happens when you copy from a document or a chat. Point at it to see what to type instead.
+
+### There's a small box in your SQL
+
+It marks a character you can't normally see. Choose **Query > Remove Invisible Characters**.
+
+<Frame caption="Characters you normally wouldn't see">
+  <img className="block dark:hidden" src="/images/invisible-characters.png" alt="A query with boxes such as ZWSP and BS in it" />
+  <img className="hidden dark:block" src="/images/invisible-characters-dark.png" alt="A query with boxes such as ZWSP and BS in it" />
+</Frame>
+
+### The error is cut off
+
+Click **Show Details** next to it. **Copy** gives you the whole text. If you've [set up AI](/mac/ai), **Fix with AI** suggests a correction.
+
+### The error offers to change a setting
+
+Sometimes a query needs something that's turned off in the connection. If you click the button, TablePro saves the change and connects again.
+
+### The query waits and does nothing
+
+Another query is still running on the same connection, maybe in another tab. Go there and stop it, or wait.
+
+### MongoDB says a method doesn't exist
+
+Queries have to start with `db.`. See [Queries for MongoDB](/databases/mongodb-shell).

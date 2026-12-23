@@ -1,0 +1,97 @@
+---
+title: Share a result as a link
+description: Send a query or its result to someone who doesn't have TablePro
+---
+
+The other person opens the link in a browser. They don't need an account. It shows the rows as they are now, not later changes.
+
+You need a [TablePro account](/account/sign-in) for this.
+
+| | Free | Pro and Team |
+|---|---|---|
+| Links at the same time | 5 | 1,000 |
+| Rows | 1,000 | 10,000 |
+| How long it works | Up to 30 days | As long as you like |
+| Password, no downloads | | Yes |
+
+## Create a link
+
+<Tabs>
+  <Tab title="Mac">
+    Right-click the rows and choose **Share Result…**. To share only the query, right-click it in the editor and choose **Share Query…**.
+  </Tab>
+  <Tab title="Windows">
+    See [Share a result or query](/windows/query).
+  </Tab>
+  <Tab title="Linux">
+    See [Share a query or result](/linux/query#share-it).
+  </Tab>
+</Tabs>
+
+<Frame caption="Check what you're about to share">
+  <img className="block dark:hidden" src="/images/share-sheet.png" alt="The sheet with title, expiry and a preview of the rows" />
+  <img className="hidden dark:block" src="/images/share-sheet-dark.png" alt="The sheet with title, expiry and a preview of the rows" />
+</Frame>
+
+1. Choose when the link should stop working.
+2. Look at **Rows that will be shared**.
+3. Click **Create Link**. On Windows, it's **Share**. The link is copied.
+
+If you turn on **Hide SQL**, the page only shows the rows. We still store the query.
+
+If you share a table, all its rows are included up to the limit, with your filter, not only the page you see.
+
+## Hide personal data
+
+Under **Columns**, choose for each one whether to **Keep**, **Mask** or **Remove** it. This happens on your computer, so we never get the original values. **Last 4 Characters** does show the real last four.
+
+<Frame caption="Two columns are masked">
+  <img className="block dark:hidden" src="/images/share-sheet-columns.png" alt="The columns, two of them masked" />
+  <img className="hidden dark:block" src="/images/share-sheet-columns-dark.png" alt="The columns, two of them masked" />
+</Frame>
+
+TablePro masks columns that look like email addresses, phone numbers, passwords or card numbers. It can miss some, so check them yourself.
+
+If your connection has [masking rules](/mac/data-masking), those columns can't be shown.
+
+<Warning>
+Anyone who has the link can open it. Don't share what you wouldn't send by email.
+</Warning>
+
+## Change or stop a link
+
+Choose **File > Share > Manage Shared Links…**. You see how often each one was opened. Select one to change its title, date or password, or click **Revoke…** to stop it right away. You can't undo that.
+
+On Free, **Extend 30 days** keeps it going.
+
+If you've used all your links, the sheet lists them, so that you can stop one.
+
+When Pro ends, your links stop after 30 days.
+
+## Share as a team
+
+If you have a seat in a team, choose the team next to **Share as**. Owners and admins can then see and stop the link too. They can also turn off public links for the whole team, under **Team settings > Policies**.
+
+## Open a link in TablePro
+
+Click **Open in TablePro** on the page. The query opens in a new tab, and doesn't run until you say so.
+
+If you see something illegal or harmful, click **Report this link** at the bottom of the page.
+
+## If something goes wrong
+
+### This result is too large to share
+
+A link holds about 4.5 MB and 100 columns, and a value can have up to 256 KB. Remove the column with the long values.
+
+### Too many links just now
+
+You can create 60 links an hour and 300 a day. Try again later.
+
+### This shared link is no longer available
+
+It has expired or was stopped. Ask for a new one.
+
+### Sharing is turned off for this account
+
+Write to [hello@tablepro.app](mailto:hello@tablepro.app).

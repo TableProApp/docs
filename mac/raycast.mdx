@@ -1,0 +1,43 @@
+---
+title: Raycast
+description: Find connections, look up tables and run queries from Raycast
+---
+
+## Install
+
+1. Get [TablePro from the Raycast Store](https://www.raycast.com/ngoquocdat/tablepro).
+2. In TablePro, open **Settings > AI** and turn on **MCP server**.
+3. In Raycast, run **Pair with TablePro**.
+4. Choose which connections Raycast can use, and click **Approve**.
+
+If TablePro isn't in your Applications folder, change **TablePro App** in the extension's settings.
+
+## What you can do
+
+| Command | What it does |
+|---|---|
+| **Search Connections** | Finds a connection and opens it |
+| **Open Connection** | Opens one by name, such as "Open Connection prod" |
+| **TablePro Menu Bar** | Puts your recent connections in the menu bar |
+| **Search Schema** | Looks through databases and schemas |
+| **Search Tables** | Finds a table, opens it or copies its `CREATE TABLE` |
+| **Recent Tabs** | Goes back to an open tab |
+| **Run Query** | Runs SQL and shows up to 50 rows |
+| **Search Query History** | Finds a query you ran before |
+| **Pair with TablePro** | Connects Raycast again |
+
+If you use Raycast AI, type `@tablepro` in a chat to ask about your database. Your question then goes to the AI that Raycast uses.
+
+## If it doesn't work
+
+### There are no connections
+
+You didn't tick them when you paired, or they're **Blocked** under **External Clients**. Run **Pair with TablePro** again, or change the connection's **Safety** tab.
+
+### Commands hang
+
+Turn on **MCP server** in **Settings > AI**.
+
+### You see 401
+
+Raycast's access has ended. Run **Pair with TablePro** again.

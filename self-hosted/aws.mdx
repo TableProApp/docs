@@ -1,55 +1,40 @@
 ---
 title: Run on AWS Fargate
-description: Run the self-hosted TablePro server as one ECS Fargate task behind an Application Load Balancer, with RDS for PostgreSQL 18 and keys in Secrets Manager
+description: Run the server on ECS Fargate with RDS for PostgreSQL and a load balancer
 ---
 
-Fargate runs the server as one ECS service with one task, behind an Application Load Balancer, with RDS for PostgreSQL 18 and the secrets in Secrets Manager. The server calls no AWS API, so the task needs no task role.
-
-Replace every `<...>` in the files on this page with your own values.
+Replace everything in `<...>` with your own values. The server doesn't use any AWS service itself, so it doesn't need a task role.
 
 ## Network
 
-Six subnets across two Availability Zones: two for the ALB, two for the task and two for RDS.
+Use six subnets in two Availability Zones: two for the load balancer, two for the task and two for the database.
 
-- **Load balancer.** An internet-facing ALB in two public subnets that hold nothing else. Listener 443 with an ACM certificate for both hostnames (a wildcard covers them) and the policy `ELBSecurityPolicy-TLS13-1-2-2021-06`. Listener 80 redirects to 443.
-- **Certificate and DNS.** Request the certificate with DNS validation, add the CNAME record ACM names for each hostname, and wait until it is issued. Then point both hostnames at the ALB's DNS name, with a CNAME or a Route 53 alias record.
+1. **Certificate.** Request one for both host names. Add the DNS records AWS shows you, and point both names at the load balancer.
 
-  ```bash
-  aws acm request-certificate --domain-name tablepro-account.example.com \
-    --subject-alternative-names tablepro.example.com --validation-method DNS
-  aws acm describe-certificate --certificate-arn <certificate-arn> \
-    --query 'Certificate.DomainValidationOptions[].ResourceRecord'
-  aws acm wait certificate-validated --certificate-arn <certificate-arn>
-  aws elbv2 describe-load-balancers --names <alb-name> --query 'LoadBalancers[0].DNSName' --output text
-  ```
+   ```bash
+   aws acm request-certificate --domain-name tablepro-account.example.com \
+     --subject-alternative-names tablepro.example.com --validation-method DNS
+   aws acm describe-certificate --certificate-arn <certificate-arn> \
+     --query 'Certificate.DomainValidationOptions[].ResourceRecord'
+   aws acm wait certificate-validated --certificate-arn <certificate-arn>
+   aws elbv2 describe-load-balancers --names <alb-name> --query 'LoadBalancers[0].DNSName' --output text
+   ```
 
-- **Target group.** Type `ip`, port 8080, health check path `/readyz`, matcher 200, interval 15 seconds, healthy threshold 2, unhealthy threshold 5, deregistration delay 30 seconds. No host rules: the server routes by `Host` itself.
-- **ALB attributes.** `routing.http.drop_invalid_header_fields.enabled=true`, `routing.http.preserve_host_header.enabled=true`, `routing.http.xff_header_processing.mode=append` (the default), `deletion_protection.enabled=true`.
-- **Security groups.** The ALB takes 443 and 80 from the clients. The task takes 8080 from the ALB's group only. RDS takes 5432 from the task's group only.
-- **Task subnets.** Two of their own, never the ALB's. The task pulls the image from GHCR, with OIDC it calls the IdP, with `LICENSE_RENEWAL=on` it calls `api.tablepro.app` on 443, and with `SMTP_HOST` set it reaches the relay on `SMTP_PORT`: use private subnets with a NAT gateway, or public subnets with `assignPublicIp`.
-- **No egress.** Mirror the image to ECR with `oras cp -r` ([Image and keys](/self-hosted/image#mirror-to-a-private-registry)), run an OIDC IdP inside the VPC, and take a term other than monthly: each license file is then installed by hand. A SAML IdP needs no route from the task: the browser carries its answer.
-- **Database subnets.** Two more, for RDS's DB subnet group. They need no route out.
-- **Client address.** `CLIENT_ADDRESS=xff`, with `CLIENT_ADDRESS_TRUSTED_CIDRS` set to the CIDRs of the ALB's subnets. Not the VPC's CIDR: a workload elsewhere in it would set its own rate-limit key.
+2. **Load balancer.** Create an Application Load Balancer with a listener on 443 and the policy `ELBSecurityPolicy-TLS13-1-2-2021-06`. Redirect port 80 to it. Set these attributes to `true`: `routing.http.drop_invalid_header_fields.enabled`, `routing.http.preserve_host_header.enabled` and `deletion_protection.enabled`.
+3. **Target group.** Use type `ip`, port 8080 and the health check `/readyz`. You don't need rules for the host names.
+4. **Security groups.** Let the internet reach the load balancer on 443 and 80, only the load balancer reach the task on 8080, and only the task reach the database on 5432.
+
+The task has to reach the internet for the image and your identity provider. Use a NAT gateway, or public subnets with `assignPublicIp`. If that's not allowed, [copy the image](/self-hosted/image#mirror-to-a-private-registry) to ECR, use SAML and don't pay monthly, because you then install licenses yourself.
 
 ## Database
 
-- **Instance.** RDS for PostgreSQL 18, single-AZ, `db.t4g.small`, gp3 20 GB, encrypted, automated backups kept 7 to 35 days, deletion protection on, in the database subnets. `db.t4g.micro` runs a staging install. Check the class is orderable in your Region first:
+Create an RDS instance with PostgreSQL 18, 20 GB of `gp3`, encryption, deletion protection and automated backups kept for 7 to 35 days. `db.t4g.small` is enough. Check that you can get it in your region:
 
-  ```bash
-  aws rds describe-orderable-db-instance-options --engine postgres --engine-version 18.6 --db-instance-class db.t4g.small
-  ```
+```bash inline
+aws rds describe-orderable-db-instance-options --engine postgres --engine-version 18.6 --db-instance-class db.t4g.small
+```
 
-- **TLS.** RDS forces TLS from PostgreSQL 15. `DATABASE_URL` checks the server against the RDS CA bundle in the image with `sslmode=verify-full&sslrootcert=/etc/ssl/rds-global-bundle.pem`.
-
-## Secrets and the execution role
-
-| Secret | Holds | Injected as |
-|---|---|---|
-| `tablepro/db` | `{"password": "<the tablepro role's password>"}` | `PGPASSWORD`, by its `password` key |
-| `tablepro/oidc` | The OIDC client secret, as plain text. None with SAML or a public OIDC client | `OIDC_CLIENT_SECRET` |
-| `tablepro/keys` | The output of [`credentials.sh`](/self-hosted/image#generate-the-keys) | `TABLEPRO_CREDENTIALS` |
-
-Create `tablepro/db` with a new password, and `tablepro/keys` from the `credentials.json` that `credentials.sh` wrote:
+## Secrets
 
 ```bash
 aws secretsmanager create-secret --name tablepro/db \
@@ -57,36 +42,34 @@ aws secretsmanager create-secret --name tablepro/db \
 aws secretsmanager create-secret --name tablepro/keys --secret-string file://credentials.json
 ```
 
-The task execution role `tablepro-cloud-execution` has `AmazonECSTaskExecutionRolePolicy`, plus `secretsmanager:GetSecretValue` on the three secrets and on an SMTP password's secret when you add one, and `kms:Decrypt` when they use a customer managed key.
+`credentials.json` comes from [`credentials.sh`](/self-hosted/image#create-your-keys). If your OIDC client has a secret, save it as `tablepro/oidc`.
 
-ECS reads a secret only when a task starts. After changing one, run `aws ecs update-service --cluster tablepro --service tablepro-cloud --force-new-deployment`.
+Create the role `tablepro-cloud-execution` with the policy `AmazonECSTaskExecutionRolePolicy`, and allow it `secretsmanager:GetSecretValue` for these secrets. If you use your own KMS key, also allow `kms:Decrypt`.
 
-## Create the database role
+When you change a secret, deploy the service again. A task only reads them when it starts.
 
-The server never uses the master user. Create its own role and database once, as the master user, with `psql` in a one-off task: RDS takes 5432 from the task's security group only, so no bastion is needed.
+## Create the database user
+
+The server shouldn't use the main user of the database. This creates its own, without a bastion.
 
 <Steps>
   <Step title="Create the cluster and the log group">
-    Keep the logs 30 to 90 days.
-
     ```bash
     aws ecs create-cluster --cluster-name tablepro
     aws logs create-log-group --log-group-name /ecs/tablepro-cloud
     aws logs put-retention-policy --log-group-name /ecs/tablepro-cloud --retention-in-days 30
     ```
   </Step>
-  <Step title="Find the master password's secret">
-    An instance with `ManageMasterUserPassword` keeps the master password in a secret RDS manages:
-
+  <Step title="Find the main password">
     ```bash
     aws rds describe-db-instances --db-instance-identifier <db-instance-id> \
       --query 'DBInstances[0].MasterUserSecret.SecretArn' --output text
     ```
 
-    With a master password you set yourself, store it as `{"password": "..."}` in a secret of your own and use that ARN.
+    If you've set it yourself, save it in a secret as `{"password": "..."}`.
   </Step>
-  <Step title="Register the setup task">
-    Its execution role, `tablepro-db-setup-execution`, has `AmazonECSTaskExecutionRolePolicy`, plus `secretsmanager:GetSecretValue` on the master password's secret and `tablepro/db`. Keep it apart from `tablepro-cloud-execution`, so the server's tasks never read the master password.
+  <Step title="Register the task">
+    Create the role `tablepro-db-setup-execution` like the one above, but for the main password and `tablepro/db`. Use a separate role, so the server can never read the main password.
 
     ```json ecs-db-setup-task-definition.json
     {
@@ -135,28 +118,22 @@ The server never uses the master user. Create its own role and database once, as
     }
     ```
 
-    ```bash
+    ```bash inline
     aws ecs register-task-definition --cli-input-json file://ecs-db-setup-task-definition.json
     ```
-
-    The master user is no superuser on RDS. From PostgreSQL 16 it cannot give a database to a role it created until it is granted that role, so without `grant tablepro to current_user`, `create database` fails with `must be able to SET ROLE "tablepro"`.
   </Step>
   <Step title="Run it">
-    In the task subnets, with the task's security group:
-
     ```bash
     task=$(aws ecs run-task --cluster tablepro --task-definition tablepro-db-setup --launch-type FARGATE \
       --network-configuration 'awsvpcConfiguration={subnets=[<subnet>],securityGroups=[<task-group>],assignPublicIp=<ENABLED|DISABLED>}' \
       --query 'tasks[0].taskArn' --output text)
     ```
 
-    Its log stream is `db-setup/psql/<task ID>`; [Read the output](#read-the-output) shows how. It ends with `CREATE DATABASE` when the role and the database exist.
+    It worked if the [log](#read-the-output) `db-setup/psql/<task ID>` ends with `CREATE DATABASE`.
   </Step>
 </Steps>
 
 ## Task definition
-
-ARM64, 0.5 vCPU and 1 GB, with `GOMEMLIMIT=700MiB`. `migrate` runs `migrate up` and exits; `app` starts only once it exited 0. Both run read-only with every capability dropped.
 
 ```json ecs-task-definition.json
 {
@@ -252,18 +229,13 @@ ARM64, 0.5 vCPU and 1 GB, with `GOMEMLIMIT=700MiB`. `migrate` runs `migrate up` 
 }
 ```
 
-With a SAML IdP, replace `OIDC_ISSUER` and `OIDC_CLIENT_ID` with `SAML_IDP_ENTITY_ID` in every server container: `migrate` and `app` here, and `install` in the [license task definition](#install-the-license). Drop the `OIDC_CLIENT_SECRET` secret. Every server container checks the whole configuration at start, and refuses OIDC settings next to `SAML_IDP_ENTITY_ID`.
-
-With a monthly license, add `{ "name": "LICENSE_RENEWAL", "value": "on" }` to `app`'s `environment`. See [Renew](/self-hosted/operations#renew).
-
-To email passkey notices, add `SMTP_HOST`, `SMTP_TLS`, `SMTP_FROM` and, for a relay that takes a login, `SMTP_USERNAME` to `app`'s `environment`, and `SMTP_PASSWORD` to its `secrets` from a secret of its own. See [Email](/self-hosted/settings#email).
-
-```bash
+```bash inline
 aws ecs register-task-definition --cli-input-json file://ecs-task-definition.json
 ```
 
-- `app`'s health check runs `/tablepro-cloud healthcheck`, which checks `/healthz`, so a database outage restarts nothing.
-- `stopTimeout` 60 covers the 10 seconds HTTP drains and the 30 seconds background jobs drain after SIGTERM.
+- **With SAML,** replace `OIDC_ISSUER` and `OIDC_CLIENT_ID` with `SAML_IDP_ENTITY_ID` in `migrate` and `app`, and remove the OIDC secret. Do the same in the [license task](#install-the-license), or it stops.
+- **If you pay monthly,** add `LICENSE_RENEWAL` with `on` to `app`.
+- **For email,** add the [SMTP settings](/self-hosted/settings#email) to `app`, and the password as a secret.
 
 ## Service
 
@@ -274,9 +246,12 @@ aws ecs register-task-definition --cli-input-json file://ecs-task-definition.jso
 | `maximumPercent` | 200 |
 | `deploymentCircuitBreaker` | On, with rollback |
 | `healthCheckGracePeriodSeconds` | 60 |
-| Platform version | `LATEST` |
 
-An EventBridge rule on `SERVICE_DEPLOYMENT_FAILED` to an SNS topic tells you when a deploy fails. A second rule tells you when any container in the cluster exits non-zero: a `migrate` or `serve` that refuses to start, or a one-off command that fails. It also catches wrong arguments, which print plain text that no filter on the JSON logs matches.
+<Warning>
+Never run more than one task. Each one updates the database when it starts, and two at once can break it.
+</Warning>
+
+To get a message when a task fails, create this rule and send it to an SNS topic. Do the same for `SERVICE_DEPLOYMENT_FAILED`.
 
 ```json eventbridge-task-exit.json
 {
@@ -297,15 +272,11 @@ aws events put-rule --name tablepro-task-exit --event-pattern file://eventbridge
 aws events put-targets --rule tablepro-task-exit --targets Id=alerts,Arn=<sns-topic-arn>
 ```
 
-The topic's access policy must let `events.amazonaws.com` publish to it.
-
-<Warning>
-Keep one task. Each task runs the migrations as it starts, and the second half of them takes no lock. Start a one-off command only while no deploy is under way, since it runs `migrate` too.
-</Warning>
+The topic has to allow `events.amazonaws.com` to publish.
 
 ## Run a command
 
-A one-off command is `aws ecs run-task` with the task definition and a command override on `app`, in the service's subnets and security group. A standalone task does not take the service's network settings: use `assignPublicIp=ENABLED` in public subnets, or it cannot pull the image, and `DISABLED` behind a NAT gateway.
+This runs `bootstrap`, which prints the link for the first owner:
 
 ```bash
 task=$(aws ecs run-task --cluster tablepro --task-definition tablepro-cloud --launch-type FARGATE \
@@ -314,15 +285,9 @@ task=$(aws ecs run-task --cluster tablepro --task-definition tablepro-cloud --la
   --query 'tasks[0].taskArn' --output text)
 ```
 
-`license status`, `migrate status`, `bootstrap --replace-owner`, `sync new-epoch`, `passkeys reset <email>`, `mail test <address>` and `version` run the same way, with their words as the command. [Docker Compose](/self-hosted/docker-compose#run-a-command) lists what each one does.
-
-<Warning>
-`bootstrap` prints the owner's claim link to the log stream, where anyone who reads the log group can use it within its hour. Running `bootstrap` again voids the earlier link.
-</Warning>
+For another command, change the words in `command`. [Docker Compose](/self-hosted/docker-compose#run-a-command) lists them all. Don't run one while you're deploying.
 
 ### Read the output
-
-Wait for the task to stop, check each container's exit code, then read the command's log stream:
 
 ```bash
 aws ecs wait tasks-stopped --cluster tablepro --tasks "$task"
@@ -332,11 +297,15 @@ aws logs get-log-events --log-group-name /ecs/tablepro-cloud --log-stream-name "
   --start-from-head --query 'events[].[message]' --output text
 ```
 
-Each container logs to the stream `<prefix>/<container>/<task ID>`: `app/app/<task ID>` for a command, `migrate/migrate/<task ID>` when `migrate` exited non-zero and `app` never started, `license/install/<task ID>` for the license, and `db-setup/psql/<task ID>` for the database role. The lines arrive a few seconds after the task stops.
+If there's nothing, `migrate` has failed. Look at `migrate/migrate/<task ID>`.
+
+<Warning>
+Anyone who can read the log can use the link from `bootstrap` for an hour. If you run it again, the old link stops working.
+</Warning>
 
 ## Install the license
 
-A second task definition writes the license file to a volume only its own task holds, then runs `license install` on it. Register it once, with the same values as the first:
+Register this task once, with the same values as above:
 
 ```json ecs-license-task-definition.json
 {
@@ -409,7 +378,7 @@ A second task definition writes the license file to a volume only its own task h
 }
 ```
 
-Then run it with the file. A renewal is the same run with the new file:
+Then run it with your file. Do the same when you get a new one.
 
 ```bash
 task=$(aws ecs run-task --cluster tablepro --task-definition tablepro-cloud-license --launch-type FARGATE \
@@ -419,6 +388,6 @@ task=$(aws ecs run-task --cluster tablepro --task-definition tablepro-cloud-lice
   --query 'tasks[0].taskArn' --output text)
 ```
 
-The file holds no secret. `--query` keeps the response, which repeats the whole file, out of the terminal. `install` prints the installed license to the stream `license/install/<task ID>`; [read it](#read-the-output) the same way.
+The result is in the log `license/install/<task ID>`.
 
-Upgrades, restores and the log events to alert on are under [License and upkeep](/self-hosted/operations).
+Next, set up [backups](/self-hosted/operations#back-up) and [alerts](/self-hosted/operations#alerts).

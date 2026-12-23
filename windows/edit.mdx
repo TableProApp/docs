@@ -1,0 +1,57 @@
+---
+title: Edit rows
+description: Change, add and delete rows, and save them when you're ready
+---
+
+import WindowsPreview from "/snippets/windows-preview.mdx";
+
+<WindowsPreview />
+
+1. Click a cell and press `F2`, or double-click it.
+2. Type the new value and press `Enter`.
+3. Press `Ctrl+S` to save.
+
+Nothing changes in your database until step 3. What you've changed is yellow, new rows are green, and rows you'll delete are red.
+
+<Frame caption="Changes that aren't saved yet">
+  <img className="block dark:hidden" src="/images/windows-data-grid.png" alt="A table with a changed cell in yellow and a deleted row in red" />
+  <img className="hidden dark:block" src="/images/windows-data-grid-dark.png" alt="A table with a changed cell in yellow and a deleted row in red" />
+</Frame>
+
+| You want to | Do this |
+|---|---|
+| Add a row | `Ctrl+Shift+N` |
+| Copy a row as a new one | `Ctrl+Shift+D` |
+| Delete rows | Select them and press `Delete` |
+| Go on to the next cell | `Tab` |
+| Enter NULL, or the column's default | Right-click the cell and choose **Set value** |
+| Undo, redo | `Ctrl+Z`, `Ctrl+Y` |
+| See the SQL first | `Ctrl+Shift+P` |
+| Throw all changes away | **File > Discard changes...** |
+
+You can't undo after you've saved.
+
+## When a save fails
+
+Usually nothing is saved if one row is refused, for example because a required value is missing. Your changes are still there, so correct the row and save again.
+
+MongoDB, ClickHouse and Cassandra work differently: rows before the refused one are already saved. The message says **Save incomplete**.
+
+If you lose the connection during a save, TablePro can't tell whether it went through. Press `F5` and look before you save again.
+
+## Paste from a spreadsheet
+
+Copy the cells there and press `Ctrl+V` here. They become new rows. They don't replace the rows you're on, as they would in Excel.
+
+For more than about a thousand rows, [import a CSV file](/windows/export#import-a-csv-file).
+
+## Edit the result of a query
+
+That works too, if your query is a `SELECT` from one table and includes its primary key. If not, TablePro tells you why.
+
+## If you can't edit
+
+- **The table has no primary key.** TablePro can't tell the rows apart. Use an `UPDATE` instead.
+- **The connection is read only.** Check its [Safe Mode](/windows/safe-mode).
+- **It's SAP HANA or Redis.** Use a query.
+- **The table's columns changed.** Press `F5` to load it again.

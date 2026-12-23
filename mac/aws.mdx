@@ -1,0 +1,94 @@
+---
+title: Amazon RDS and Redshift
+description: Import your databases from AWS and sign in with IAM instead of a password
+---
+
+You can connect to an RDS or Aurora database with a username and password, like any other. This page is about the two things TablePro adds: finding your databases for you, and signing in with IAM.
+
+## Import your databases from AWS
+
+Choose **File > Import > Import from AWS…**. Pick the profile you use with the AWS CLI and the regions to look in.
+
+<Frame caption="Pick at least one region">
+  <img className="block dark:hidden" src="/images/import-from-aws.png" alt="The Import from AWS sheet with a profile, one region checked and AWS IAM selected" />
+  <img className="hidden dark:block" src="/images/import-from-aws-dark.png" alt="The Import from AWS sheet with a profile, one region checked and AWS IAM selected" />
+</Frame>
+
+Under **Authentication**, choose whether to sign in with IAM or a password. Then click **Continue**, choose the databases you want and import them.
+
+If you chose IAM, fill in **Username** on each connection afterwards. AWS doesn't say which database user you should be.
+
+The import finds RDS and Aurora databases. Add Redshift [by hand](/databases/redshift).
+
+Your AWS user needs the `rds:DescribeDBInstances` and `rds:DescribeDBClusters` permissions. The `AmazonRDSReadOnlyAccess` policy has both.
+
+## Sign in with IAM
+
+With IAM you don't have a database password at all. Someone who manages the database has to set it up once.
+
+First, turn on IAM database authentication for the instance or cluster in the AWS console. Then make a user that signs in that way:
+
+<Tabs>
+  <Tab title="PostgreSQL">
+    ```sql
+    CREATE USER app_user;
+    GRANT rds_iam TO app_user;
+    ```
+  </Tab>
+  <Tab title="MySQL and MariaDB">
+    ```sql inline
+    CREATE USER 'app_user' IDENTIFIED WITH AWSAuthenticationPlugin AS 'RDS';
+    ```
+  </Tab>
+</Tabs>
+
+From then on that user can't sign in with a password.
+
+In TablePro, open the connection form and set **Method** under **Authentication** to **AWS IAM (Profile)**. Choose your profile and enter the database user in **Username**.
+
+<Frame caption="There's no password field with IAM">
+  <img className="block dark:hidden" src="/images/aws-iam-authentication-fields.png" alt="The General tab with AWS IAM (Profile), a username, a region and a profile name" />
+  <img className="hidden dark:block" src="/images/aws-iam-authentication-fields-dark.png" alt="The General tab with AWS IAM (Profile), a username, a region and a profile name" />
+</Frame>
+
+TablePro reads `~/.aws/config` and `~/.aws/credentials` the same way the AWS CLI does, so a profile that works there works here. That includes profiles that assume a role, sign in with IAM Identity Center, or get credentials from another program. Profiles with `mfa_serial` or `web_identity_token_file` don't work, and neither do ones that get credentials from an EC2 instance or a container.
+
+If you don't use the AWS CLI, choose **AWS IAM (Access Key)** and enter the key. Temporary keys also need their session token.
+
+## IAM through a tunnel
+
+If TablePro opens the [tunnel](/mac/private-database), there's nothing more to do. Keep the real RDS address in **Host**.
+
+If you open the tunnel yourself and **Host** is `127.0.0.1`, TablePro can't tell which database it is. Enter the real address in **RDS Endpoint**:
+
+```text inline
+mydb.abc123.us-east-1.rds.amazonaws.com:5432
+```
+
+You also need **RDS Endpoint** if **Host** is a name of your own and you go through a tunnel. Without a tunnel, TablePro follows your own name to the RDS address by itself.
+
+## Redshift
+
+The same choices are under **Method** on a Redshift connection. See [Amazon Redshift](/databases/redshift) for the permissions it needs.
+
+## It doesn't connect
+
+### PAM authentication failed, or Access denied
+
+The database user isn't set up for IAM, or the address doesn't match. Check the `GRANT` or `CREATE USER` above, then compare **Host** and the port with the AWS console.
+
+### Could not determine an AWS region
+
+**Host** doesn't look like an RDS address. Copy the endpoint from the AWS console. For a global database, fill in **AWS Region** too.
+
+### TablePro cannot sign an RDS token
+
+You're connecting to a tunnel you opened yourself. Fill in **RDS Endpoint**.
+
+### AWS SSO Sign-In Required
+
+Your AWS session has expired. Click **Sign In with Browser…**, or run `aws sso login` in Terminal.
+
+### Profile "…" was not found
+
+The profile isn't in `~/.aws/config` or `~/.aws/credentials`, or it has no credentials in it. Run `aws sts get-caller-identity --profile <name>` to check.

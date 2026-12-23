@@ -1,0 +1,39 @@
+---
+title: SQL files and Git folders
+description: Open, edit and save .sql files
+---
+
+Double-click a `.sql` file in Finder, or press `Cmd+O`. It opens in a query tab, and nothing runs until you say so.
+
+`Cmd+S` saves it back to the file. `Cmd+Shift+S` saves a copy. If you have unsaved rows in the results too, the first `Cmd+S` saves those and the second one the file.
+
+To see where the file is, `Cmd`-click its name at the top of the window.
+
+## Work with a whole folder
+
+Link the folder and its files show up in the sidebar for every connection. You can commit, pull and push there as well. See [Share a folder of SQL files](/mac/saved-queries#share-a-folder-of-sql-files).
+
+## Run a file without opening it
+
+For a very large script, such as a database dump, use **File > Import** instead. It doesn't load the file into the editor. See [Import data](/mac/import).
+
+## If the file changes somewhere else
+
+Say you run `git pull` while the file is open. If you haven't changed it, the tab updates by itself. If you have, you'll see **Changed on Disk**:
+
+- **Reload** uses the file and drops your changes.
+- **Keep My Changes** overwrites the file when you save.
+
+Before it overwrites anything, TablePro shows you both next to each other.
+
+If the file was deleted, your text is still in the tab. Choose **Save As** to keep it.
+
+## If it can't be saved
+
+### The encoding can't store a character
+
+Older files often use an encoding that doesn't know emoji, for example. Press `Cmd+Shift+S` to save it as UTF-8.
+
+### Letters look wrong
+
+TablePro guessed the encoding from the text. Open the file in a text editor, save it as UTF-8, and open it again.

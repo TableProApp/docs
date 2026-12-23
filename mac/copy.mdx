@@ -1,0 +1,97 @@
+---
+title: Copy to another database
+description: Copy tables, or a whole database, to another server or another kind of database
+---
+
+You can copy tables from one connection straight to another, without a file in between. The other side can even be a different kind of database, such as MySQL to PostgreSQL.
+
+1. Right-click a table and choose **Copy To…**. To copy several, `Cmd`-click them first.
+2. Choose the connection, database and schema to copy to.
+3. Choose what to copy: the structure, the data, or both.
+4. Click **Continue** and check the plan.
+5. Click **Copy**.
+
+Nothing is written until you click **Copy**. The plan shows the SQL that will run, how many rows each table has, and anything that has to be left out.
+
+If the connection you want is dimmed, it's set to read-only.
+
+## If the table is already there
+
+Choose what happens to tables with the same name:
+
+- **Skip it** leaves the other table alone. This is the safe choice.
+- **Replace it** deletes the other table and creates it again.
+- **Add rows to it** keeps the other table and adds your rows.
+
+With **Add rows to it**, columns are matched by name. If yours have other names, click **Columns…** next to the table. To empty the table first, turn on **Delete existing rows first**.
+
+## Copy only some of the rows
+
+Click the filter icon next to a table to add a condition or a limit. Write the condition as you would after `WHERE`.
+
+<Warning>
+**Replace it** still deletes every row on the other side, even if you only copy a few. Use **Add rows to it** with a filter.
+</Warning>
+
+## Copy to a different kind of database
+
+TablePro translates each column to the closest type on the other side. For example, `TINYINT(1)` in MySQL becomes `BOOLEAN` in PostgreSQL. Whenever a type isn't an exact match, the plan has a line about it:
+
+- A gray arrow means the new type is wider. Every value still fits.
+- An orange triangle means something is lost, such as a time zone or an index. Read these before you go on.
+
+Views, functions and triggers aren't copied to another kind of database, because they're written in SQL that only the first one understands. Neither are check constraints and partitions.
+
+A few things to watch for:
+
+- A PostgreSQL `numeric` without a size becomes a number with a fixed size. If your values have a lot of digits, give the column a size first.
+- MySQL has a limit on the size of a key and of a row. Long text columns can become shorter or turn into `TEXT`, and the plan says which.
+- `0000-00-00` in MySQL becomes `NULL`.
+
+If you want other types than the ones TablePro picked, create the table yourself and copy into it with **Add rows to it**.
+
+This works between MySQL, MariaDB, TiDB, OceanBase, StarRocks, PostgreSQL, Redshift, CockroachDB, PGlite, KingbaseES, SQLite, libSQL, Cloudflare D1, SQL Server, Oracle, Dameng, ClickHouse and DuckDB. Snowflake, BigQuery and other SQL databases can only copy to their own kind.
+
+## Duplicate a whole database
+
+Right-click a database and choose **Duplicate Database…**. Enter a name for the copy, and TablePro creates it on the same server.
+
+On MySQL and MariaDB, the copy gets the tables but not the views, functions and triggers. Those have the old database's name in them. The plan lists what's left out.
+
+SQLite and DuckDB can't do this. Copy the file instead.
+
+## Copy only the rows
+
+MongoDB, Redis and other databases without SQL copy rows into a table that already exists. Open both connections first, then choose **Copy To…** as usual. Pick the table on the other side and match the columns.
+
+If you need this between two SQL databases, choose **Copy Rows Instead…** when TablePro offers it.
+
+## If a copy fails or you stop it
+
+**On error** decides what's kept. **Stop and roll back** undoes the rows, **Stop and keep what ran** leaves them, and **Skip and continue** goes on with the next table.
+
+The result shows how many rows each table really got.
+
+### It can't be stopped
+
+If both sides are on the same connection, the server does the copying itself. That's much faster, but you don't see progress and a step that has started has to finish.
+
+### A type, function or collation does not exist
+
+Your PostgreSQL table uses something that the other database doesn't have, such as PostGIS or a type you created. Add it there first, in a schema with the same name.
+
+### A relation does not exist
+
+A column gets its default from a sequence in another schema, and sequences outside the table's schema aren't copied. Create it on the other side first.
+
+### A foreign key refuses a row
+
+The row points to one that isn't on the other side. Either you didn't copy that table, or a filter left the row out.
+
+### Redshift refuses a column
+
+Redshift has no `jsonb`, `uuid` or arrays. Create the table there with `varchar` columns, then use **Add rows to it**.
+
+### A key can't be written
+
+Oracle, SAP HANA and Teradata don't accept values for a column that always generates its own. Remove that setting from the column on the other side, copy, then put it back.

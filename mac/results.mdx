@@ -1,0 +1,70 @@
+---
+title: Read and compare results
+description: Work with several results, see all rows and find out where the time went
+---
+
+Each statement that returns rows gets its own tab below the editor.
+
+<Frame caption="Three statements, three results">
+  <img className="block dark:hidden" src="/images/query-results.png" alt="Three results as tabs, the first one pinned" />
+  <img className="hidden dark:block" src="/images/query-results-dark.png" alt="Three results as tabs, the first one pinned" />
+</Frame>
+
+A result is named after its table. To choose the name yourself, write a comment above the statement:
+
+```sql
+-- Sales in 2026
+SELECT * FROM Invoice WHERE InvoiceDate >= '2026-01-01';
+```
+
+`Cmd+Option+[` and `Cmd+Option+]` go from one to the next.
+
+## Keep a result
+
+Running a query again replaces its result. To keep the old one, press `Cmd+Option+P` to pin it.
+
+`Cmd+Shift+W` closes a result, and `Cmd+Option+R` hides them all.
+
+## Compare two results
+
+You've rewritten a query and want to know if it still gives the same rows:
+
+1. Run the old query and pin its result.
+2. Run the new one.
+3. Choose **Query > Results > Compare Result With…** and pick the pinned one.
+
+You'll see which rows are only in one of them, and which values changed. Under **Key columns**, choose what identifies a row, such as the ID. Without that, a row with one different value counts as two different rows.
+
+You can also compare with a pinned result from another tab, even from another server.
+
+## See all rows
+
+A query stops after 10,000 rows, so a forgotten `WHERE` doesn't fill your Mac's memory. At the bottom you'll then see **Showing 10,000 rows**. Click it and choose **Fetch All Rows**.
+
+If you know you want everything, press `Cmd+Option+Return` to run it without a limit. A query with its own `LIMIT` is never cut off.
+
+To change the 10,000, go to **Settings > Data > Query result limit**.
+
+## Why was it slow?
+
+Click the time at the bottom:
+
+| Part | What it is |
+|---|---|
+| **Server** | How long the database worked |
+| **First row** | How long until the first row arrived |
+| **Transfer** | How long it took to send you the rest |
+
+If most of it is **Transfer**, your query is fine, but there's a lot of data or the connection is slow. If not, [look at the query plan](/mac/explain).
+
+You can click the time on MySQL, MariaDB, PostgreSQL, CockroachDB, Redshift, ClickHouse and BigQuery.
+
+## Messages from the server
+
+What you print with `RAISE NOTICE` on PostgreSQL, `PRINT` on SQL Server or `DBMS_OUTPUT.PUT_LINE` on Oracle is shown with the result. If there are rows too, press `Cmd+Option+6` to see it.
+
+You don't need `SET SERVEROUTPUT ON`. Very long output is cut off, after 10,000 lines or 1,000 messages on SQL Server.
+
+## Statements without rows
+
+After an `INSERT` or `UPDATE` you'll see **Statement Ran** and how many rows changed.

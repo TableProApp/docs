@@ -1,0 +1,58 @@
+---
+title: Test a plugin
+description: Load your plugin in a build of TablePro you've made yourself
+---
+
+TablePro only loads plugins from the same Apple team that signed the app. In your own build, that's you. So [build TablePro](/developers/build) first.
+
+## Install it
+
+Build your plugin in Xcode, then run this and restart TablePro:
+
+```bash inline
+apple/scripts/install-plugin-dev.sh MyDriverPlugin
+```
+
+It copies the newest build from Xcode's DerivedData to `~/Library/Application Support/TablePro/Plugins`. It doesn't find plugins you've built with `xcodebuild` in another folder.
+
+Don't change anything in the copy. That breaks its signature, and it doesn't load anymore.
+
+## Put it into the app
+
+You can also make it part of your build. TablePro doesn't check the signature then. Add this to `apple/project.yml`:
+
+```yaml
+targets:
+  TablePro:
+    dependencies:
+      - target: MyDriverPlugin
+        embed: true
+        copy:
+          destination: plugins
+```
+
+Run `apple/scripts/generate-project.sh` and build. If you add it in Xcode instead, it's gone the next time you run this. Take it out again before you open a pull request.
+
+## Use one that someone else has signed
+
+In Xcode, open **Product > Scheme > Edit Scheme > Run > Arguments** and add the environment variable `TABLEPRO_ALLOW_UNSIGNED_PLUGINS` with the value `1`. This only works in a Debug build, and the plugin still needs some valid signature.
+
+## If it doesn't load
+
+Look in **Settings > Plugins**, under **Couldn't Load**.
+
+### Plugin code signature verification failed
+
+If it says "bundle is not signed by TablePro", another team has signed it. Sign it with yours, or use the variable above. Otherwise, it isn't signed, or was changed afterwards. Build it again.
+
+### Plugin was built for PluginKit version …
+
+It's too old for this version of TablePro. Build it again with the current PluginKit. If it says "Plugin requires PluginKit version …", it's the other way around: update your copy of TablePro.
+
+### A built-in plugin "…" already provides this bundle ID
+
+Give yours its own bundle ID.
+
+### It's for the other kind of Mac
+
+A Debug build is only for the processor of your Mac. If TablePro runs with Rosetta, it needs the Intel version of your plugin.

@@ -1,112 +1,78 @@
 ---
 title: Snowflake
-description: Connect to Snowflake with password, key-pair, SSO, or OAuth auth
+description: Connect to Snowflake
 ---
 
 import RegistryPlugin from "/snippets/registry-plugin.mdx";
 
-The account identifier is the whole address: `myorg-myaccount`, or the legacy locator `xy12345.us-east-1`, whatever sits in front of `.snowflakecomputing.com`. The form has no host or port field at all.
+<RegistryPlugin name="Snowflake" />
 
-<Frame caption="The Snowflake connection form with an account identifier">
-  <img className="block dark:hidden" src="/images/snowflake-connection-form.png" alt="Snowflake connection form" />
-  <img className="hidden dark:block" src="/images/snowflake-connection-form-dark.png" alt="Snowflake connection form" />
+## Connect
+
+1. Enter the **Account Identifier**. It's what comes before `.snowflakecomputing.com` in your browser, such as `myorg-myaccount`.
+2. Enter the **Database**.
+3. Choose how to sign in, and fill in what's asked.
+4. Enter a **Warehouse** such as `COMPUTE_WH`, unless your user has a default one.
+5. Click **Connect**.
+
+<Frame caption="The Snowflake connection form">
+  <img className="block dark:hidden" src="/images/snowflake-connection-form.png" alt="The connection form for Snowflake" />
+  <img className="hidden dark:block" src="/images/snowflake-connection-form-dark.png" alt="The connection form for Snowflake" />
 </Frame>
 
-## Quick setup
+You can also enter a **Role** on the **Advanced** tab.
 
-Click **New Connection…**, select **Snowflake**, enter the **Account Identifier**, set **Auth Method**, and click **Connect**. The form shows only the fields that method needs. Any account works: the driver speaks the same connector REST protocol as Snowflake's own drivers, so there is no edition or version to match.
+If you use Snowflake's command line, enter the name of a connection from `~/.snowflake/connections.toml` under **CLI Connection Name**. TablePro takes what you leave empty from there. The account and the database still have to be in the form.
 
-<RegistryPlugin name="Snowflake" plugin="Snowflake Driver" />
+## Ways to sign in
 
-## Connection settings
+### In the browser
 
-| Field | Required | Notes |
-|-------|----------|-------|
-| **Account Identifier** | Yes | `myorg-myaccount` or `xy12345.us-east-1` |
-| **Auth Method** | Yes | Password, Key Pair, SSO (Browser), or OAuth Token |
-| **Username** | Most | Password, key-pair, and SSO need it |
-| Credentials | Per method | The form reveals what the method needs: **Password** with **MFA Passcode (TOTP)**, **Private Key File** with **Private Key Passphrase**, or **OAuth Token** |
-| **Warehouse** | No | Compute warehouse such as `COMPUTE_WH` |
-| **Database** | No | Default database. Empty browses all of them |
-| **Schema** | No | Default schema, `PUBLIC` if empty |
-| **Role** | No | Session role, **Advanced** tab |
-| **CLI Connection Name** | No | Section in `~/.snowflake/connections.toml`, **Advanced** tab |
+Choose **Single Sign-On (Browser)**. Your company's sign-in page opens. You have 30 seconds, so if that's too short, raise **Connect Timeout** on the **Advanced** tab.
 
-## Connection URL
+To sign in less often, ask an administrator to set `ALLOW_ID_TOKEN = TRUE`.
 
-Snowflake registers no URL scheme. The CLI config stands in for one: name a section in **CLI Connection Name**, and every field left empty is read at connect from `~/.snowflake/connections.toml`, or a `[connections.<name>]` section of `config.toml`.
+### With a key
 
-## Authentication
+Choose **Key Pair (.p8)** and select your private key. Snowflake needs the public one:
 
-### Password
-
-If the account enforces MFA, put a current code in **MFA Passcode (TOTP)**; it expires in under a minute, so refresh it immediately before connecting. Running `ALTER ACCOUNT SET ALLOW_CLIENT_MFA_CACHING = TRUE;` as ACCOUNTADMIN ends that chore: connect once with a fresh code, and Snowflake returns an MFA token that TablePro keeps in the Keychain.
-
-### Key pair
-
-Point **Private Key File** at an RSA private key in PKCS#8 (`.p8`) format, and add **Private Key Passphrase** for an encrypted key. Register the matching public key on the user first:
-
-```sql
-ALTER USER jane_doe SET RSA_PUBLIC_KEY='MIIBIjANBgkq…';
+```sql inline
+ALTER USER jane SET RSA_PUBLIC_KEY='MIIBIjANBgkq…';
 ```
 
-Every connect signs a one-hour JWT with that key, so the Mac's clock has to be accurate.
+### With a password
 
-### Browser SSO
+If your account uses codes, enter the current one under **MFA Passcode (TOTP)** just before you connect. An administrator can turn on `ALLOW_CLIENT_MFA_CACHING`, so you don't need one each time.
 
-Sends you to your identity provider in the default browser and catches the reply on a loopback port, giving up after 2 minutes. With `ALLOW_ID_TOKEN = TRUE` on the account, Snowflake also returns a sign-in token; it goes to the Keychain, and later connects skip the browser until it is rejected.
+### With a token
 
-### OAuth token
+Paste it under **OAuth Token**. When it expires, you need a new one.
 
-Paste an access token issued for the account. Nothing refreshes it for you.
+## Change the warehouse or role
 
-## Browsing and sessions
+Choose **Database > Server > Session Context**.
 
-The sidebar groups objects by database and schema. Object lists and a table's columns, row count, size and comment come from `SHOW` commands, which the metadata service answers with no warehouse running. Reads across a whole schema, such as autocomplete, take their columns from `INFORMATION_SCHEMA`, which needs one.
+## Things to watch
 
-**Database > Server > Session Context** moves the session to another **Warehouse** or **Role** with `USE WAREHOUSE` and `USE ROLE`, no reconnect. A tab bound to a second database stays on that session too: `USE DATABASE` runs ahead of its statements. One TablePro connection is one Snowflake session, held open while idle by a heartbeat.
+- **Snowflake doesn't check primary keys,** so there can be duplicates. If two rows match, TablePro doesn't change either of them.
+- **Not every column can be changed.** You can make a `VARCHAR` longer, but not shorter. You can remove a default, but not set one. For other types, add a new column.
+- **Times with a local time zone** are shown in UTC, with a `Z` at the end.
+- **The query timeout doesn't work here.** A query stops after 45 minutes.
 
-## Editing
-
-`GET_DDL` supplies the DDL view. Grid saves bind values server-side, VARIANT, OBJECT, and ARRAY cells through `PARSE_JSON`. The structure editor refuses a change Snowflake would reject before anything runs:
-
-| Change | Result |
-|--------|--------|
-| Add, rename, or drop a column | Runs |
-| Widen a VARCHAR | Runs. Shrinking is refused |
-| Change NUMBER precision | Runs at the same scale |
-| Any other type change | Refused |
-| NOT NULL, comment, primary key | Runs |
-| Set a column default to a new value | Refused. Clearing one runs |
-
-## SSL/TLS
-
-No **SSL Mode**, and no plaintext option. Every request is HTTPS to the account endpoint on port 443.
-
-## Limitations
-
-- No SSH tunnel. The editor has no **Network** tab, and the endpoint is reached over HTTPS only.
-- A grid edit keys on the declared primary key, or on every column when there is none. Snowflake never enforces key constraints, so an edit or delete first looks its row up, and when another row matches too, the save stops before anything is written. Edit such rows with a query.
-- `TIMESTAMP_LTZ` values read as the UTC instant, marked `Z`, rather than converted to the session's `TIMEZONE`.
-
-## Troubleshooting
+## If you can't connect
 
 ### 394508, MFA is required
 
-The account enforces MFA on password logins. Enter a current code in **MFA Passcode (TOTP)**, or move to key-pair or browser SSO, which never prompt.
+Enter a code under **MFA Passcode (TOTP)**, or use a key or the browser.
 
 ### 394507, the passcode was rejected
 
-The code was wrong or already expired. A rejected code is remembered and never resent, so open the connection settings and type a fresh one.
+It was wrong or too old. Wait for the next one and enter that.
 
 ### JWT token is invalid
 
-Key-pair auth. The JWT issuer carries your account locator and a timestamp, so check the identifier and the Mac's clock, then confirm the public key is registered on the user.
+Check the account name and your Mac's clock. Then check that the public key belongs to this user.
 
-### No databases in the sidebar
+### You don't see any databases
 
-The connecting role needs `USAGE` on the databases. Set **Warehouse** too: reads across a whole schema, such as autocomplete, run on `INFORMATION_SCHEMA`, which needs one.
-
-### The browser never came back
-
-Sign-in has 2 minutes, and the reply arrives on a loopback port. Allow the popup and retry.
+Your role needs the right `USAGE` on them. Try another role.

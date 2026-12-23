@@ -1,0 +1,33 @@
+---
+title: Reach a private database
+description: Choose a way to connect to a database that isn't open to the internet
+---
+
+Many databases only accept connections from inside a company network or a cloud account. TablePro can get you there without a separate tunnel running in Terminal. It starts one when you connect and stops it when you disconnect.
+
+Ask whoever runs the database how people normally reach it, then find the answer here:
+
+| If you'd normally use | Set **Connect Via** to |
+|---|---|
+| `ssh`, or a server called a bastion or jump host | [SSH Tunnel](/mac/ssh) |
+| Cloudflare Access, or the `cloudflared` command | [Cloudflare Tunnel](/mac/cloudflare) |
+| The Cloud SQL Auth Proxy | [Cloud SQL Auth Proxy](/mac/google-cloud) |
+| A SOCKS proxy | [SOCKS Proxy](/mac/socks) |
+| `kubectl port-forward`, or an AWS Session Manager session | [Tunnel Command](/mac/tunnel-command) |
+| A VPN | Nothing. Turn on the VPN and leave it on **Direct** |
+
+**Connect Via** is on the **Network** tab of the connection form. If a choice is missing, that database doesn't support it.
+
+## What to put in Host
+
+This is where most people get stuck. With an SSH tunnel, a SOCKS proxy or a tunnel command, **Host** on the **General** tab is the database's address *as the other end sees it*, not as your Mac sees it.
+
+If the database runs on the same server you connect to with SSH, for example, **Host** is `localhost`.
+
+With Cloudflare and the Cloud SQL Auth Proxy, the hostname or instance name on the **Network** tab decides where you end up, not **Host**.
+
+## Certificates behind a tunnel
+
+You can still check the database's certificate. TablePro compares it with the name in **Host**, so enter the real name there, even with Cloudflare.
+
+A few databases can't do this through a tunnel. The form then says so under **SSL Mode**, and you have to choose another mode. [TLS by database](/databases/tls#through-a-tunnel) has the list.

@@ -1,0 +1,89 @@
+---
+title: Find your way around
+description: What's in a window, and how to keep a long list of tables short
+---
+
+A window has the tables on the left, your tabs in the middle and the details on the right. You can hide the left side with `Cmd+0` and the right side with `Cmd+Option+I`.
+
+## The toolbar
+
+In the middle, you see which database you're in, whether it's connected, and its [Safe Mode](/mac/safe-mode). Click any of them to change it. If the connection is lost, click there to connect again.
+
+<Frame caption="Click the database to switch to another one">
+  <img className="block dark:hidden" src="/images/database-switcher-toolbar.png" alt="The list of databases, opened from the toolbar" />
+  <img className="hidden dark:block" src="/images/database-switcher-toolbar-dark.png" alt="The list of databases, opened from the toolbar" />
+</Frame>
+
+If a query tab is open, you see the database this query runs in. Switching only moves that tab.
+
+The buttons next to it depend on what's open. A table has **Filter** and **Add Row**, a query has **Run** and **Stop**, and **Save Changes** appears when there's something to save. Point at a button to see what it does. On macOS 13 and 14, buttons you can't use are dimmed instead of hidden.
+
+To add more, such as **Refresh** or **Export**, choose **View > Customize Toolbar…** and drag them in.
+
+## The sidebar
+
+The buttons at the top switch between four lists:
+
+| List | Shortcut |
+|---|---|
+| Tables, views and other objects | `Ctrl+Cmd+1` |
+| [Saved queries](/mac/saved-queries) | `Ctrl+Cmd+2` |
+| [History](/mac/history) | `Ctrl+Cmd+3` |
+| [Search in all tables](/mac/search) | `Ctrl+Cmd+4` |
+
+With the button next to the filter field at the bottom, you decide what's in the list, such as comments, row counts, system databases, or **Show All Databases**.
+
+If you've changed something with another app, press `Cmd+R` to see it.
+
+## Find a table
+
+Type part of its name or comment in the field at the bottom of the sidebar. It also looks in other schemas:
+
+<Frame caption="Tables from other schemas are listed below">
+  <img className="block dark:hidden" src="/images/sidebar-filter-other-schemas.png" alt="The sidebar filtered by timesheet, with matches from three schemas" />
+  <img className="hidden dark:block" src="/images/sidebar-filter-other-schemas-dark.png" alt="The sidebar filtered by timesheet, with matches from three schemas" />
+</Frame>
+
+For tables in one schema, type its name and a dot, such as `payroll.`.
+
+[Open Quickly](/mac/open-quickly) with `Cmd+Shift+O` is often faster, because you don't need the sidebar.
+
+## Hide schemas you don't need
+
+Choose **View > Filter Schemas** and untick them.
+
+<Frame caption="Only show the schemas you work with">
+  <img className="block dark:hidden" src="/images/sidebar-schema-filter.png" alt="A list of schemas with a checkbox for each one" />
+  <img className="hidden dark:block" src="/images/sidebar-schema-filter-dark.png" alt="A list of schemas with a checkbox for each one" />
+</Frame>
+
+They disappear from the sidebar, Open Quickly and the export window. You can still use them in SQL, and so can AI. To see everything again, click **Show All** above the list.
+
+Each database has its own choice, and it stays on this Mac.
+
+## Put tables in folders
+
+If you have hundreds of tables, sort them:
+
+1. Right-click a table and choose **Move to > New Folder**.
+2. Give the folder a name.
+3. Drag more tables into it.
+
+<Frame caption="Folders are listed above the other tables">
+  <img className="block dark:hidden" src="/images/sidebar-table-folders.png" alt="A folder Music with two tables, and a folder Sales with two others" />
+  <img className="hidden dark:block" src="/images/sidebar-table-folders-dark.png" alt="A folder Music with two tables, and a folder Sales with two others" />
+</Frame>
+
+The folders only exist in TablePro. Your database doesn't change. If you delete a folder, its tables go back to the list.
+
+## Temporary tables
+
+When you run `CREATE TEMPORARY TABLE`, the table appears under **Temporary**. You can look at it, but not edit it in the grid. It's gone when you disconnect.
+
+This works on PostgreSQL, MySQL, MariaDB, SQL Server and SQLite.
+
+## Close something that's still running
+
+If you close a window or quit during an import, a query or a backup, TablePro shows you what's running and asks first. A restore you stop halfway can leave the database half restored.
+
+It also asks about rows you haven't saved and [transactions](/mac/transactions) you haven't committed.

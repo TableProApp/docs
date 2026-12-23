@@ -1,0 +1,80 @@
+---
+title: Browse and filter a table
+description: Find a table, look through its rows, and only see the ones you need
+---
+
+Click a table in the sidebar to see its rows. To find one quickly, press `Ctrl+Shift+O` and type part of its name. That also finds saved queries and ones you ran before.
+
+<Frame caption="A table and its rows">
+  <img src="/images/linux-data-grid.png" alt="A table with its rows, and the list of tables on the left" />
+</Frame>
+
+If you can't find a table, it may be in a schema that isn't listed. Click **Schemas** at the bottom of the sidebar and tick it. On MySQL and ClickHouse, the button is called **Databases**.
+
+## Go through the rows
+
+- Click a column header to sort, and again to turn it around.
+- `Alt+Page Down` and `Alt+Page Up` go to the next and previous page.
+- A page has 1,000 rows. You can change that at the bottom.
+
+Large tables aren't counted by themselves. Click **Count Rows** if you want the number, or if you want to go to the last page.
+
+## Filter
+
+Press `Ctrl+F` and type a condition, as you'd write it after `WHERE`:
+
+```sql inline
+Country = 'Brazil' AND Company IS NOT NULL
+```
+
+If you'd rather not write SQL, open **Or use the rule editor**, click **Add Rule** and choose a column, a comparison and a value. Then click **Apply**.
+
+The quickest way is often to right-click a value and choose **Filter by Value** or **Exclude Value**.
+
+TablePro remembers the filter of each table. If rows seem to be missing, click **Clear All**.
+
+**is empty** finds `NULL`, but not empty text. For that, type `Company = ''`.
+
+Cassandra and ScyllaDB can only filter in some ways. You can't search for part of a text on Cassandra, for example. On MongoDB, type a query document instead, such as `{ "status": "paid" }`.
+
+## Look at a value or a row
+
+Press `Alt+Enter` for **Row Details**. It shows the whole row from top to bottom, which is easier for long text, JSON and pictures.
+
+If a column points to another table, `Ctrl+J` takes you to that row. **Show Referencing Rows** in the menu of a cell goes the other way.
+
+Select several rows to see the sum and average of a column at the bottom. **JSON** next to **Data** shows the page as JSON.
+
+## Arrange the columns
+
+Right-click a header to hide a column or make it fit. `Alt+Left` and `Alt+Right` move it. **Wrap Text** shows long values on several lines.
+
+With **Highlight Rules…** you can color rows, for example all unpaid orders in red. That only changes what you see.
+
+## Copy rows
+
+`Ctrl+C` copies the selected cell or rows. Right-click and choose **Copy As** for CSV, JSON, Markdown, `INSERT` statements or a list for `IN`.
+
+## Draw a diagram
+
+Right-click a table or schema and choose **Show ER Diagram** to see the tables and how they're connected. Drag them around, and save the picture as PNG or SVG. This doesn't exist for Redis and MongoDB.
+
+## Look at functions and triggers
+
+Click one in the sidebar to read its code. **Open in Editor** puts it in a query tab, where you can change it.
+
+## Redis
+
+You see the keys of one database, up to 5,000. If there are more, search: `user:*` finds all keys that start with `user:`. Click a key to see what's in it. To change it, use a command in a [query tab](/linux/query#redis-and-mongodb).
+
+## Tabs
+
+| You want to | Do this |
+|---|---|
+| Open a table next to the one you have | `Ctrl`-click it |
+| Close a tab, or bring it back | `Ctrl+W`, `Ctrl+Shift+T` |
+| Go back to the last tab | `Ctrl+E` |
+| Go to the next tab | `Ctrl+Tab` |
+| See all tabs | `Ctrl+Alt+O` |
+
+If a long query or export finishes while you're somewhere else, you get a notification.

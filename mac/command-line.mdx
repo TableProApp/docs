@@ -1,0 +1,145 @@
+---
+title: Query from the command line
+description: Open databases, run queries and export from Terminal or a script
+---
+
+import CliExitStatus from "/snippets/cli-exit-status.mdx";
+import CliOutputFormats from "/snippets/cli-output-formats.mdx";
+import CliSchemaCommands from "/snippets/cli-schema-commands.mdx";
+
+The `tablepro` command uses the connections you've saved in the app, so there are no passwords in your scripts.
+
+## Install it
+
+Copy the line from **Settings > General > Command Line Tool** and run it in Terminal. If TablePro is in your Applications folder, it's this one:
+
+```bash inline
+sudo mkdir -p '/usr/local/bin' && sudo rm -f '/usr/local/bin/tablepro' && sudo ln -s '/Applications/TablePro.app/Contents/SharedSupport/bin/tablepro' '/usr/local/bin/tablepro'
+```
+
+You only do this once. If you move the app, do it again. To remove the command:
+
+```bash inline
+sudo rm /usr/local/bin/tablepro
+```
+
+## Open something in the app
+
+```bash
+tablepro schema.sql
+tablepro app.sqlite3
+tablepro "postgresql://ada@127.0.0.1:5432/shop?table=orders"
+```
+
+SQL files open in a tab and don't run. An address opens the saved connection that matches, or a temporary one.
+
+If a file has the same name as a command, write `tablepro ./tables`.
+
+## Run a query
+
+First turn on **MCP server** in **Settings > AI**. Then:
+
+```bash
+tablepro query -c Staging "SELECT id, email FROM users LIMIT 5"
+```
+
+`-c` is the name of the connection. The first time, TablePro asks what the command may do. It can only read unless you choose **Read & Write**.
+
+You can also run a file, or pipe SQL in:
+
+```bash
+tablepro query -c Staging -f report.sql --format csv > report.csv
+echo 'SELECT count(*) FROM orders' | tablepro query -c Staging --format json
+```
+
+| Option | What it does |
+|---|---|
+| `-c`, `--connection` | The connection, by name or ID |
+| `--database`, `--schema` | Use another database or schema |
+| `--format` | `table`, `csv`, `tsv`, `json` or `jsonl` |
+| `--limit` | How many rows you want. **Maximum row limit** in **Settings > AI** is the most you can get |
+| `--timeout` | Stop after this many seconds, from 1 to 300 |
+| `--read-only` | Refuse anything that changes data |
+
+You get 500 rows unless you ask for more. If there were more, the command says so.
+
+If your SQL starts with a dash, put `--` in front of it.
+
+## Look around
+
+<CliSchemaCommands />
+
+## Export tables
+
+```bash
+tablepro export -c Staging --format csv orders > orders.csv
+tablepro export -c Staging --schema public --format sql orders users > shop.sql
+```
+
+You can use `csv`, `json` or `sql`. The row limit counts here too, so check the messages. To export a large table completely, use [the app](/mac/export).
+
+If a table's name has spaces or other special characters, use `tablepro query` and put the name in quotes in your SQL.
+
+## Use it in a script
+
+Pair the command once, while you're at the Mac:
+
+```bash inline
+tablepro pair
+```
+
+Choose the connections and how long it lasts. After that, scripts run without questions, as long as **Approval** in **Settings > AI** allows it.
+
+`tablepro status` tells you whether everything is ready. `tablepro unpair` takes the access away.
+
+### Output
+
+<CliOutputFormats />
+
+### Exit codes
+
+<CliExitStatus />
+
+### What it won't run
+
+`DROP`, `TRUNCATE` and a `DELETE` without `WHERE` are refused. Do those in the app. Connections that are **Blocked** for external clients, or where AI is set to **Never**, don't exist as far as the command knows.
+
+Run one statement at a time. On SQL Server, a script with `GO` lines works.
+
+## Complete names with Tab
+
+<CodeGroup>
+```bash zsh
+mkdir -p ~/.zsh/completion
+tablepro completion zsh > ~/.zsh/completion/_tablepro
+```
+
+```bash bash
+mkdir -p ~/.bash_completions
+tablepro completion bash > ~/.bash_completions/tablepro.bash
+echo 'source ~/.bash_completions/tablepro.bash' >> ~/.bash_profile
+```
+
+```bash fish
+mkdir -p ~/.config/fish/completions
+tablepro completion fish > ~/.config/fish/completions/tablepro.fish
+```
+</CodeGroup>
+
+For zsh, also add these lines to `~/.zshrc`:
+
+```bash
+fpath=(~/.zsh/completion $fpath)
+autoload -U compinit && compinit
+```
+
+## When a link asks for permission
+
+If you open a database address, TablePro asks before it connects, because links can come from anywhere. Check the host before you click **Connect**.
+
+<Frame caption="Always Allow is only there for databases on your Mac">
+  <img className="block dark:hidden" src="/images/link-trust-alert.png" alt="The question before opening a link to a local database, with Connect, Always Allow and Cancel" />
+  <img className="hidden dark:block" src="/images/link-trust-alert-dark.png" alt="The question before opening a link to a local database, with Connect, Always Allow and Cancel" />
+</Frame>
+
+For a database on your own Mac you can choose **Always Allow**. To take that back, go to **Settings > Connections > Trusted Links**.

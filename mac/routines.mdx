@@ -1,0 +1,62 @@
+---
+title: Functions and triggers
+description: Read the functions, procedures and triggers in your database
+---
+
+Open a schema in the sidebar and you'll find **Functions**, **Procedures** and **Triggers** below its tables. Double-click one to read it.
+
+<Frame caption="A function in PostgreSQL">
+  <img className="block dark:hidden" src="/images/routines-triggers-sidebar.png" alt="The sidebar with functions, procedures and triggers, and the source of a function next to it" />
+  <img className="hidden dark:block" src="/images/routines-triggers-sidebar-dark.png" alt="The sidebar with functions, procedures and triggers, and the source of a function next to it" />
+</Frame>
+
+If a section isn't there, the database has none.
+
+PostgreSQL can have several functions with the same name. You'll see their arguments too, so you can tell them apart.
+
+To find one by name, press `Cmd+Shift+O` and start typing.
+
+## Change a function
+
+1. Open the function.
+2. Choose **File > Open in New Query Tab**.
+3. Edit it and press `Cmd+Enter`.
+
+For most databases, the statement has to start with `CREATE OR REPLACE`. On MySQL and MariaDB, drop the old function first.
+
+Triggers can also be changed [in the table's structure](/mac/change-table#triggers).
+
+To step through a function line by line, use the [debugger](/mac/debugger).
+
+## MySQL events and PostgreSQL extensions
+
+MySQL and MariaDB have an **Events** section with scheduled jobs. PostgreSQL and PGlite list their **Extensions** and versions. You can read these here. To change them, use SQL, such as `ALTER EVENT` or `CREATE EXTENSION`.
+
+## Which databases have them
+
+| Database | Functions | Procedures | Triggers |
+|---|:---:|:---:|:---:|
+| PostgreSQL, KingbaseES | Yes | Yes | Yes |
+| MySQL, MariaDB, OceanBase | Yes | Yes | Yes |
+| SQL Server | Yes | Yes | Yes |
+| Oracle, Dameng | Yes | Yes | Yes |
+| Teradata | Yes | Yes | Yes |
+| Snowflake, BigQuery | Yes | Yes | No |
+| Cassandra, ScyllaDB | Yes | No | Yes |
+| ClickHouse | Yes | No | No |
+| DuckDB | Macros | No | No |
+| SQLite, libSQL, Cloudflare D1 | No | No | Yes |
+
+## If you can't read the source
+
+### Your account is not allowed to read the source
+
+Ask your administrator for the right to read it: `SHOW_ROUTINE` on MySQL, `VIEW DEFINITION` on SQL Server, or `SELECT_CATALOG_ROLE` on Oracle. A SQL Server function created with `WITH ENCRYPTION` can't be read by anyone.
+
+### This database cannot show the source
+
+Cassandra triggers are written in Java, and the server only knows their name.
+
+### It no longer exists
+
+Someone dropped it. Right-click the section and choose **Refresh**.

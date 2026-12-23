@@ -1,0 +1,101 @@
+---
+title: Filter rows
+description: Show only the rows you need, without writing a query
+---
+
+A filter looks through the whole table, not only the rows you've loaded. The examples on this page use **Customer** from the sample music store.
+
+## Filter on a value you can see
+
+Right-click a cell and open **Filter**. On a **Country** cell that says Brazil, choose `Country = "Brazil"`. Five customers are left.
+
+To pick from everything in a column, right-click its header and choose **Filter by Value…**. Tick the values you want.
+
+<Frame caption="Tick the values you want to keep">
+  <img className="block dark:hidden" src="/images/value-filter-popover.png" alt="A list of values with a checkbox and a count for each" />
+  <img className="hidden dark:block" src="/images/value-filter-popover-dark.png" alt="A list of values with a checkbox and a count for each" />
+</Frame>
+
+## Build a filter
+
+1. Press `Cmd+Shift+F`.
+2. Choose a column, choose how to compare it, and enter a value.
+3. Press `Return`.
+
+Click **+** to add another condition. At the top, choose whether **all** of them have to be true, or **any**.
+
+<Frame caption="Three conditions, one of them used on its own">
+  <img className="block dark:hidden" src="/images/filter-panel.png" alt="The filter bar above a table, with three conditions" />
+  <img className="hidden dark:block" src="/images/filter-panel-dark.png" alt="The filter bar above a table, with three conditions" />
+</Frame>
+
+You can turn a condition off with its checkbox, without deleting it. To try one condition alone, click its play button.
+
+If you change a condition, the table stays as it is until you press `Return` or click **Apply**.
+
+### Ways to compare
+
+| Condition | Example |
+|---|---|
+| equals, does not equal | `Brazil` |
+| contains, does not contain, starts with, ends with | `gmail` finds `luis@gmail.com` |
+| greater than, less than, greater or equal, less or equal | `10` |
+| between | `10` and `20` |
+| in list, not in list | `Brazil, France, India` |
+| has no value (NULL), has a value | |
+| is empty, is not empty | Also counts NULL as empty |
+| matches pattern (regex) | `^\+55` |
+
+**contains** and the ones like it ignore upper and lower case, and **equals** doesn't. To change that, open the menu with the comparisons and choose **Match Case**. On MySQL, MariaDB, SQL Server and SQLite the database decides, so it's dimmed there.
+
+**does not equal** also leaves out rows where the column is NULL. Add **has no value (NULL)** and choose **any** if you want those too.
+
+## Write the condition yourself
+
+Conditions can't be put in groups. If you need "A and B, or C", click **SQL** at the right of the bar and write what comes after `WHERE`:
+
+```sql inline
+(Country = 'Brazil' AND SupportRepId = 4) OR Company IS NOT NULL
+```
+
+Write one condition, without a semicolon or a comment. The other conditions aren't used while you're in **SQL**.
+
+MongoDB has **Raw Filter** instead, which takes a filter document such as `{"customer.country": "US"}`. etcd, DynamoDB, Memcached, Weaviate and InfluxDB only have conditions.
+
+## Turn a filter off
+
+In the bar's `...` menu, choose **Turn Off Filter** to see every row and keep the filter for later. **Clear** removes it.
+
+If you filtered a query's results with **Filter by Value…**, right-click the header and choose **Clear Value Filter**.
+
+TablePro remembers the filter of each table, and uses it again when you come back. If you'd rather start with the whole table, change **Saved filters** in **Settings > Data > Filters**.
+
+## Save a filter for other tables
+
+In the `...` menu, choose **Save Filter…** and enter a name. You can use it on every table that has the same columns.
+
+## See the query
+
+Choose **Preview Query** in the `...` menu to see the SQL behind your filter. You can copy it to a query tab.
+
+An export made with **Export Results…** follows your filter. **Export Tables…** exports the whole table.
+
+## Look inside documents
+
+On MongoDB, you can filter on a field inside another one, such as `customer.country`. If yours isn't in the list, open the list of all fields next to it and type the path.
+
+<Frame caption="Fields inside a document">
+  <img className="block dark:hidden" src="/images/filter-nested-fields.png" alt="The list of columns, with fields inside an object below it" />
+  <img className="hidden dark:block" src="/images/filter-nested-fields-dark.png" alt="The list of columns, with fields inside an object below it" />
+</Frame>
+
+In a list of items, two conditions can be true for two different items. If you want one item that matches both, set both conditions to **same element**:
+
+<Frame caption="One item has to match both">
+  <img className="block dark:hidden" src="/images/filter-array-element-scope.png" alt="Two conditions on the same list, set to same element" />
+  <img className="hidden dark:block" src="/images/filter-array-element-scope-dark.png" alt="Two conditions on the same list, set to same element" />
+</Frame>
+
+## Search keys in Redis
+
+Redis has a search field instead of conditions. Type a pattern such as `user:*` and press `Return`. See [Redis](/databases/redis#filtering).

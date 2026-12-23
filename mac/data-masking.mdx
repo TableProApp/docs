@@ -1,0 +1,70 @@
+---
+title: Hide personal data
+description: Cover emails, card numbers and other private values before you share your screen or use AI
+---
+
+If you're about to share your screen or let an AI assistant query your data, you may not want everyone's email address in view. With masking, `luisg@embraer.com.br` shows as `l•••@embraer.com.br`.
+
+## Hide a column
+
+Open the connection form, click the **Safety** tab and find **Masking**. Click **Add Rule**, then type the column in **Pattern** and choose how it should look.
+
+<Frame caption="These two rules hide every email, and the ssn column in users">
+  <img className="block dark:hidden" src="/images/data-masking.png" alt="Two masking rules, one for every email column and one for users.ssn" />
+  <img className="hidden dark:block" src="/images/data-masking-dark.png" alt="Two masking rules, one for every email column and one for users.ssn" />
+</Frame>
+
+A pattern can be a column, a table and a column, or use `*`:
+
+| Pattern | What it hides |
+|---|---|
+| `email` or `*.email` | Every column called `email` |
+| `Customer.Phone` | `Phone` in the `Customer` table |
+| `*password*` | Every column with `password` in its name |
+
+To hide a kind of value instead of a name, set **Match** to **Type** and enter the type, such as `inet`.
+
+If two rules fit the same column, the one higher in the list is used. You can't drag rules, so to change the order, remove one and add it again.
+
+<Frame caption="The Email column in the Customer table">
+  <img className="block dark:hidden" src="/images/data-masking-grid.png" alt="The Customer table with every address in the Email column shown as one letter, dots and the domain" />
+  <img className="hidden dark:block" src="/images/data-masking-grid-dark.png" alt="The Customer table with every address in the Email column shown as one letter, dots and the domain" />
+</Frame>
+
+## What it looks like
+
+| Mask | `luisg@embraer.com.br` becomes |
+|---|---|
+| **Full** | `••••` |
+| **Last 4 Characters** | `••••m.br` |
+| **Email** | `l•••@embraer.com.br` |
+| **Stable Hash** | A code that's the same for the same value |
+| **NULL** | `NULL` |
+
+**Stable Hash** is useful when you need to see that two rows have the same value without seeing what it is.
+
+## Where it applies
+
+The value is hidden in the table, in query results, when you copy or export, in shared links, and in everything an AI assistant or a script gets from TablePro.
+
+Three things still use the real values: [backups](/mac/backup), [copying to another database](/mac/copy) and [comparing two databases](/mac/compare).
+
+## See or edit the real value
+
+You can't edit a table while one of its columns is hidden. Right-click the column's header and choose **Reveal Masked Values…**. TablePro asks for Touch ID or your password, then shows that tab without masks until you close it.
+
+## Masking and AI
+
+AI apps can write any query they like, so TablePro is stricter with them. It follows where each column comes from, so renaming it doesn't help: `SELECT email AS contact` is still hidden. If it can't tell where a value comes from, it hides that too. That includes calculations such as `count(*)`, so some harmless results come back as `••••`.
+
+Tracing works on PostgreSQL, MySQL, MariaDB and SQLite. On other databases, once you have a rule, every column in an AI query is hidden.
+
+## What it can't do
+
+<Warning>
+Masking isn't access control. Anyone who has the login can read the data with another program.
+</Warning>
+
+In your own queries, a rule goes by the name in the result. If you write `SELECT email AS contact`, you'll see the address. It also doesn't always know the table, so `Customer.Phone` can hide a `Phone` column from another table too.
+
+You can also still filter on a hidden column, and so can an AI app. By trying `WHERE email LIKE 'a%'` and so on, it could work out a value it can't see. For data that must stay private, use a login that can't read it.

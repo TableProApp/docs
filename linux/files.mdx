@@ -1,0 +1,65 @@
+---
+title: Your data and backups
+description: Where TablePro for Linux keeps your work, and how to back it up, move it or delete it
+---
+
+## Where your data is
+
+TablePro follows the usual Linux folders:
+
+| Folder | What's in it |
+|---|---|
+| `~/.config/tablepro` | Connections, column widths, filters and row colors |
+| `~/.local/state/tablepro` | Query history, saved queries, open tabs and crash reports |
+| `~/.local/share/tablepro` | The text of your query tabs, and the sample database |
+
+If you installed it with Flatpak, all of it is under `~/.var/app/app.tablepro.TablePro` instead.
+
+Your passwords are in your desktop's keyring, not in these folders. With Flatpak, they're in an encrypted file in the app's folder, and your keyring holds the key to it.
+
+## Back up
+
+Quit TablePro first, so it isn't writing to a file while you copy it. Then copy the three folders above, or the one Flatpak folder, somewhere safe.
+
+Copy the folders whole. The query history is made up of several files that only work together.
+
+With the `.deb` or `.rpm`, your preferences are somewhere else. Save them too:
+
+```bash inline
+dconf dump /app/tablepro/TablePro/ > tablepro-preferences.ini
+```
+
+Passwords aren't in the backup. On another computer, you'll enter each one again.
+
+## Move between a package and Flatpak
+
+The two keep their data in different places, so your connection list will look empty after you switch. Nothing is lost.
+
+In the old installation, choose **Export Connections…** from the main menu and save the file in your home folder. Then choose **Import Connections…** in the new one. You'll have to type your passwords again. History and saved queries don't come along.
+
+## Go back to an older version
+
+Make a backup first. An older version can't always read what a newer one has saved, and then it tells you that your connections "were created by a newer version of TablePro".
+
+If you see that message, install the newer version again and everything will be back. **Reset…** starts an empty list instead, so don't click it if you want to keep your connections.
+
+## Delete everything
+
+This deletes your connections, history and saved queries, and there's no way to get them back. The databases you connect to aren't affected.
+
+If you've connected an AI app such as Claude Code, choose **Remove…** next to it in **Preferences > MCP** first. Otherwise its settings still mention TablePro.
+
+If you installed a `.deb` or `.rpm`, quit TablePro and run:
+
+```bash
+gsettings reset-recursively app.tablepro.TablePro
+rm -rf ~/.config/tablepro ~/.local/state/tablepro ~/.local/share/tablepro ~/.cache/tablepro
+```
+
+Then open your keyring app, such as Passwords and Keys, and delete the entries that start with "TablePro".
+
+For Flatpak, one command removes the app and its data:
+
+```bash inline
+flatpak uninstall --delete-data app.tablepro.TablePro
+```

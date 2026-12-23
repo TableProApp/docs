@@ -1,0 +1,104 @@
+---
+title: Browse and filter a table
+description: Find a table, look through its rows, and only see the ones you need
+---
+
+import WindowsPreview from "/snippets/windows-preview.mdx";
+
+<WindowsPreview />
+
+Click a table in the tree on the left to see its rows. If the list is long, press `Ctrl+P` and type part of the name.
+
+<Frame caption="A table and its rows">
+  <img className="block dark:hidden" src="/images/windows-data-grid.png" alt="A table with its rows, and the tree on the left" />
+  <img className="hidden dark:block" src="/images/windows-data-grid-dark.png" alt="A table with its rows, and the tree on the left" />
+</Frame>
+
+If a folder has more than 500 tables, only the first 500 are listed. Searching finds the others. For Redis, you see up to 5,000 keys.
+
+`Ctrl+Shift+O` opens the command palette, where you'll find tables, saved queries, connections and commands by typing a few letters.
+
+## Go through the rows
+
+- Click a column header to sort. A second click turns it around, and a third stops it.
+- Use the arrows at the bottom to go to the next page. A page has 1,000 rows, and you can change that right there.
+- `Ctrl+F` finds text on this page.
+
+For very large tables, TablePro shows an estimate such as "about 2,000,000 rows". Click **Count rows** if you need the exact number.
+
+## Filter
+
+1. Press `Ctrl+Shift+F`.
+2. Pick a column and how to compare it, such as **contains** or **greater than**.
+3. Type a value and press `Enter`.
+
+<Frame caption="Tracks with GenreId 5">
+  <img className="block dark:hidden" src="/images/windows-table-filter.png" alt="The filter bar with GenreId equals 5, and 12 rows below" />
+  <img className="hidden dark:block" src="/images/windows-table-filter-dark.png" alt="The filter bar with GenreId equals 5, and 12 rows below" />
+</Frame>
+
+Click **+** to add another condition, then choose **Match all** or **Match any**. You can also right-click a cell and choose **Filter**.
+
+For anything else, use **Raw SQL** and write what you'd write after `WHERE`, for example `length(name) > 6`. That's also how you find empty text: `name = ''`.
+
+TablePro remembers the filter of each table. If rows seem to be missing, click **Clear**.
+
+Cassandra can't do **Match any**, and MongoDB and Redis don't have **Raw SQL**.
+
+## Look at a value or a row
+
+Right-click a cell and choose **View value...** to see all of it, as text, JSON, bytes or a picture.
+
+**Details** shows the whole row from top to bottom, which is easier if the table has many columns. **JSON** next to **Data** shows all the rows on the page as JSON.
+
+If a column points to another table, right-click the value and choose **Open referenced row**. **Show referencing rows** goes the other way.
+
+Select several numbers to see their sum and average at the bottom.
+
+## Arrange the columns
+
+Drag a header to move a column. Right-click it to hide it or keep it in place while you scroll. **Reset columns** undoes all of that.
+
+To color certain rows, right-click a cell and choose **Highlight**. That only changes what you see.
+
+## Copy rows
+
+`Ctrl+C` copies what you've selected, and `Ctrl+Shift+C` includes the column names. Right-click and choose **Copy as** for CSV, JSON, Markdown, `INSERT` statements or a list for `IN`.
+
+## See how a table is built
+
+Switch from **Data** to **Structure** for the columns, indexes and foreign keys. **DDL** is the `CREATE TABLE` statement. You can also [change the table](/windows/change-table) there.
+
+<Frame caption="The Structure view">
+  <img className="block dark:hidden" src="/images/windows-table-structure.png" alt="The indexes of the Track table" />
+  <img className="hidden dark:block" src="/images/windows-table-structure-dark.png" alt="The indexes of the Track table" />
+</Frame>
+
+Click a function, procedure or trigger in the tree to read its code. **Open in editor** puts it in a query tab, where you can change it.
+
+<Frame caption="The code of a trigger">
+  <img className="block dark:hidden" src="/images/windows-definition.png" alt="The code of a trigger, with a button to open it in the editor" />
+  <img className="hidden dark:block" src="/images/windows-definition-dark.png" alt="The code of a trigger, with a button to open it in the editor" />
+</Frame>
+
+This works for all of them on PostgreSQL, SQL Server and MySQL. On SQLite you see triggers, and on ClickHouse functions.
+
+### Draw a diagram
+
+**Database > ER diagram** shows your tables and the lines between them. Drag them around, and save the picture as PNG or SVG.
+
+## Tabs
+
+| You want to | Do this |
+|---|---|
+| Open a table next to the one you have | Right-click it and choose **Open in new tab** |
+| Close a tab, or bring it back | `Ctrl+W`, `Ctrl+Shift+T` |
+| Go to the next tab | `Ctrl+Tab` |
+| Give it a name | `F2` |
+| Put it in its own window | **File > Move tab to new window** |
+
+When you start TablePro again, your tabs are back, with everything you hadn't saved.
+
+## Another database on the same server
+
+Press `Ctrl+K` and choose one.

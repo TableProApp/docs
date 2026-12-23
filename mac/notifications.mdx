@@ -1,0 +1,35 @@
+---
+title: Notifications
+description: Do something else while a long query runs, and hear when it's done
+---
+
+If a query, an import or a backup takes longer than 20 seconds and you've gone to another app or tab, TablePro tells you when it's finished. The notification says what happened, for example "1,204 rows in 3m 12s".
+
+Click it to go to the right tab. If something failed, you can copy the error. If a file was written, **Show in Finder** takes you to it.
+
+The first time, macOS asks whether TablePro may send you notifications.
+
+## Change the 20 seconds
+
+Go to **Settings > Notifications**. Choose another time next to **Treat work as long-running after**, or turn off **Show notifications**.
+
+<Frame caption="Notification settings">
+  <img className="block dark:hidden" src="/images/settings-notifications.png" alt="A switch for notifications, and a menu with 20 seconds selected" />
+  <img className="hidden dark:block" src="/images/settings-notifications-dark.png" alt="A switch for notifications, and a menu with 20 seconds selected" />
+</Frame>
+
+A tab that finished in the background also gets a checkmark, or a red triangle if it failed. You'll see that even with notifications off.
+
+## Other notifications
+
+You'll also hear from TablePro when:
+
+- the AI assistant is waiting for your answer
+- an update is ready to install
+- a plugin couldn't be loaded or updated
+- another device wants to sync with your account
+- a program in the [terminal](/mac/terminal) sends a notification
+
+## If you don't see any
+
+If **Settings > Notifications** says that they're off in System Settings, click **Open System Settings** and allow them there. A Focus such as Do Not Disturb hides them too.

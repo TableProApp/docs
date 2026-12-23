@@ -1,0 +1,72 @@
+---
+title: Google Cloud SQL
+description: Connect to MySQL, PostgreSQL or SQL Server on Google Cloud SQL
+---
+
+The simplest way is the Cloud SQL Auth Proxy. It takes care of encryption, and you don't have to add your IP address to the instance. TablePro runs it for you.
+
+## Before you start
+
+Your Google account needs the **Cloud SQL Client** role on the project. Sign in once in Terminal:
+
+```bash inline
+gcloud auth application-default login
+```
+
+Then copy the instance connection name from the instance's overview page in the Google Cloud console. It looks like `my-project:us-central1:app-db`.
+
+## Connect
+
+Open the connection form, click the **Network** tab and set **Connect Via** to **Cloud SQL Auth Proxy**. Paste the instance connection name.
+
+<Frame caption="Paste the instance connection name here">
+  <img className="block dark:hidden" src="/images/cloud-sql-proxy-pane.png" alt="The Network tab with an instance connection name and Application Default Credentials" />
+  <img className="hidden dark:block" src="/images/cloud-sql-proxy-pane-dark.png" alt="The Network tab with an instance connection name and Application Default Credentials" />
+</Frame>
+
+On the **General** tab, enter the database username and password. **Host** and **Port** aren't used, and you can leave **SSL Mode** alone.
+
+Click **Test Connection**. If the proxy isn't on your Mac yet, TablePro downloads it.
+
+If the instance only has a private IP address, turn on **Connect over Private IP**. Your Mac has to be on that network, through a VPN for example.
+
+To use a service account instead of your own, set **Method** to **Service Account Key** and paste the key. It's kept in your Keychain.
+
+## Sign in without a database password
+
+If the instance has IAM database authentication turned on, your Google account can be your database login. You need the **Cloud SQL Instance User** role, and the instance needs a database user for you:
+
+```bash inline
+gcloud sql users create name@example.com --instance=INSTANCE --type=cloud_iam_user
+```
+
+With the proxy, turn on **Use IAM Database Authentication** and leave the password empty.
+
+You can also do this without the proxy if your Mac can already reach the instance. Leave **Connect Via** on **Direct**, enter the instance's IP address in **Host**, and set **Method** on the **General** tab to **Google Cloud IAM (Application Default)**. This works for MySQL and PostgreSQL. To use a service account's key instead of your own account, choose **Google Cloud IAM (Service Account)**.
+
+The username isn't always your full email address:
+
+| Database | Your account | A service account |
+|---|---|---|
+| PostgreSQL | `name@example.com` | `name@project.iam` |
+| MySQL | `name` | `name` |
+
+## It doesn't connect
+
+### The proxy did not become ready in time
+
+Run it yourself to see what it says:
+
+```bash inline
+cloud-sql-proxy --port 5433 my-project:us-central1:app-db
+```
+
+If the port is taken, turn on **Choose Port Automatically**.
+
+### Permission or authentication errors
+
+Check that your account has the **Cloud SQL Client** role, and that you ran `gcloud auth application-default login`. A plain `gcloud auth login` isn't enough.
+
+### The gcloud login does not allow Cloud SQL sign-in
+
+You signed in with `--scopes`, and they don't include Cloud SQL. Run `gcloud auth application-default login` again without them.

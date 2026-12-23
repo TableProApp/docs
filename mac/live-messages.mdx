@@ -1,0 +1,42 @@
+---
+title: Live messages
+description: Watch messages in PostgreSQL, Redis and Kafka as they arrive
+---
+
+If your app uses `NOTIFY` in PostgreSQL, Pub/Sub in Redis or topics in Kafka, you can watch the messages come in. It helps when you want to know whether something was really sent.
+
+First turn it on: open **Settings > Plugins** and turn on **Live Messages** under **Modules**.
+
+## Start watching
+
+1. Choose **Database > Server > Live Messages…**.
+2. Enter the channel or topic. Separate several with commas.
+3. Click **Start Listening**, **Subscribe** or **Start Following**, depending on the database.
+
+New messages show up at the top. Click one to read all of it in the inspector.
+
+You only see what's sent from now on. On PostgreSQL, upper and lower case matter: `Orders` and `orders` are different channels. On Redis, you can use a pattern, such as `news.*`.
+
+Kafka reads without a consumer group, so your own consumers aren't affected.
+
+## Work with the messages
+
+**Pause** holds the list still while you read. Messages keep coming in, and **Resume** shows them. You can filter by text, copy the selected ones, or save them as a CSV with **Export…**.
+
+The list keeps the newest 10,000. When you close the tab, or quit TablePro, they're gone.
+
+## Send a test message
+
+Enter the channel and the text at the bottom and click **Send**.
+
+<Warning>
+This sends a real message, even if Safe Mode is on **Read-Only**. Anything that listens to the channel gets it.
+</Warning>
+
+## If the connection drops
+
+TablePro reconnects by itself and marks the spot with **Connection lost**. Messages sent in between are missing from the list.
+
+If a topic doesn't exist, the tab stops with an error. Check the name and click **Listen Again**.
+
+Sharded Pub/Sub in Redis isn't supported.

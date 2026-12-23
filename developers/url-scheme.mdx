@@ -1,56 +1,37 @@
 ---
-title: URL Scheme
-description: Every tablepro:// deep link action with parameters and examples
+title: URL scheme
+description: Open connections, tables, queries and settings with tablepro:// links
 ---
 
-macOS hands the URL to TablePro, which parses it, confirms anything that could do damage, and opens
-something on screen. Nothing comes back over the scheme: to read rows, use
-[MCP](/developers/mcp-tools).
+A `tablepro://` link opens something in the app. It can't give you data back. For that, use the [command](/mac/command-line) or [MCP](/developers/mcp-tools).
 
-Call it from a shell with `open`, from another app with `NSWorkspace.shared.open(url:)`, or from a
-Raycast extension with `open()` from `@raycast/api`.
+Open one with `open` in a shell, `NSWorkspace.shared.open(url)` in Swift, or `open()` from `@raycast/api`.
 
-| Path after `tablepro://` | Opens |
+| After `tablepro://` | What it opens |
 |---|---|
-| [`connect/<uuid>`](#open-a-connection) | The saved connection, or fronts its window |
-| [`connect/<uuid>/table/…`](#open-a-table) | A table tab, optionally after switching database or schema |
-| [`connect/<uuid>/query?sql=…`](#run-a-query) | A query tab with the SQL prefilled, after a confirmation |
-| [`import?…`](#import-a-connection) | A review sheet that saves a new connection |
-| [`integrations/pair?…`](#start-pairing) | The pairing approval sheet |
-| [`integrations/start-mcp`](#start-the-mcp-server) | Nothing. Starts the MCP server and returns |
-| [`settings/<pane>/<page>`](#open-a-settings-pane) | Settings on that pane or page, or on the last-used pane |
-| [`share?token=…`](#open-a-shared-link) | A new query tab with a shared link's SQL, never run |
-| `acknowledgements` | The Acknowledgements window, which the About window's link opens |
-
-## Connection IDs are UUIDs
-
-Connection paths take the connection's UUID, not its display name.
-
-```text
-tablepro://connect/9f1f0c3e-2e3d-4b14-9c3a-1d2f4ad1f6f1
-```
-
-No UI action copies a connect link. To find a UUID, call the MCP
-[`list_connections`](/developers/mcp-tools) tool or read the
-[`tablepro://connections`](/developers/mcp-resources) resource. The welcome window's
-**Copy TablePro Link** context menu item copies a `tablepro://import?…` link for sharing a connection
-definition, which is a different thing.
+| [`connect/<uuid>`](#open-a-connection) | A connection |
+| [`connect/<uuid>/table/…`](#open-a-table) | A table |
+| [`connect/<uuid>/query?sql=…`](#open-a-query) | A query, without running it |
+| [`import?…`](/developers/connection-import) | A form to save a new connection |
+| [`share?token=…`](#open-a-shared-query) | A shared query |
+| [`settings/…`](#open-settings) | A page in Settings |
+| [`integrations/pair?…`](#pair-your-app) | The window to approve your app |
+| [`integrations/start-mcp`](#start-the-mcp-server) | Nothing. It starts the MCP server |
+| `acknowledgements` | The Acknowledgements window |
 
 ## Open a connection
 
-```text
+```text inline
 tablepro://connect/<connection-uuid>
 ```
 
-Opens the saved connection, or brings its window to front when it is already open. A UUID that
-matches no saved connection shows an error sheet.
+You need the connection's ID, not its name. Get it with [`list_connections`](/developers/mcp-tools#connections) or [AppleScript](/developers/applescript#connection). **Copy TablePro Link** in the app gives you an import link, which is something else.
 
-A connection with a pre-connect script shows the script text in a confirmation dialog first, and
-cancelling that dialog cancels the whole link. This applies to every `connect/…` form.
-
-```bash
+```bash inline
 open "tablepro://connect/9f1f0c3e-2e3d-4b14-9c3a-1d2f4ad1f6f1"
 ```
+
+If the connection is already open, its window comes to the front. If it uses this Mac's sign-ins, environment variables, a script or an extension for SQLite or DuckDB, TablePro may ask first.
 
 ## Open a table
 
@@ -60,14 +41,7 @@ tablepro://connect/<connection-uuid>/database/<db>/table/<table-name>
 tablepro://connect/<connection-uuid>/database/<db>/schema/<schema>/table/<table-name>
 ```
 
-The first form uses the connection's current database and schema. The second switches database first.
-The third switches both, database before schema, which is the Postgres shape.
-
-On an engine with schemas and no database to switch between, such as Oracle, a lone `database`
-segment names the schema. A segment naming a dimension the engine does not have is dropped rather
-than applied to the other one.
-
-Percent-encode table and schema names that contain spaces or reserved characters.
+Without a database or schema, TablePro uses the current one. For Oracle and other databases that only have schemas, put the schema after `database/`. Encode spaces and special characters.
 
 ```bash
 # The current database
@@ -80,99 +54,38 @@ open "tablepro://connect/9f1f0c3e-2e3d-4b14-9c3a-1d2f4ad1f6f1/database/analytics
 open "tablepro://connect/9f1f0c3e-2e3d-4b14-9c3a-1d2f4ad1f6f1/database/app/schema/reporting/table/daily_events"
 ```
 
-## Run a query
+If someone says no to a question about scripts or sign-ins, nothing opens.
 
-```text
+## Open a query
+
+```text inline
 tablepro://connect/<connection-uuid>/query?sql=<percent-encoded-sql>
 ```
 
-A dialog titled **Open a Query from a Link?** appears first, naming the connection and showing the whole SQL, highlighted.
-**Open in New Tab** opens the tab and **Cancel** (`Escape`) drops the link; `Return` presses neither. Nothing executes, the user runs it from the editor. A tab already
-holding exactly this SQL comes to front instead of a second one opening.
+TablePro shows the whole query and asks before it opens it in a tab. It never runs it.
 
-`sql` is required and caps at 51,200 UTF-16 units. Longer than that and the link is dropped.
-
-```bash
+```bash inline
 open "tablepro://connect/9f1f0c3e-2e3d-4b14-9c3a-1d2f4ad1f6f1/query?sql=SELECT%20*%20FROM%20users%20LIMIT%2010"
 ```
 
-To run SQL from a script and read rows back, use the MCP
-[`execute_query`](/developers/mcp-tools) tool. This link hands SQL to the GUI and stops there.
+- Write a space as `%20`. A `+` stays a plus sign, and `URLSearchParams` writes spaces as `+`.
+- The query can have 51,200 characters. Longer links do nothing.
 
-## Start pairing
+## Open a shared query
 
-```text
-tablepro://integrations/pair?client=<name>&challenge=<base64url>&redirect=<url>&response_mode=<mode>&state=<state>&scopes=<scope>&connection-ids=<csv>
+```
+tablepro://share?token=<token>
 ```
 
-Opens the approval sheet. The user picks scope, connections and expiry, and TablePro returns a
-one-time code to `redirect`.
+The token is the last part of a [shared link](/account/share-results). TablePro asks for the password if there's one, and opens the query without running it. This also works on Linux and Windows.
 
-| Parameter | Required | Description |
-|-----------|----------|-------------|
-| `client` | yes | Display name shown in the approval sheet, such as `Raycast on macbook-pro`. |
-| `challenge` | yes | Base64url SHA-256 of the verifier: exactly 43 characters (PKCE). |
-| `redirect` | yes | Where the code is delivered. A loopback `http(s)` URL or a private-use scheme registered by an installed app; anything else is refused, including `tablepro://` and any scheme a web browser handles. |
-| `response_mode` | no | `query` for flat `code` and `state` parameters, `context` for one JSON `context` parameter. Any other value refuses the link. Leaving it out is deprecated: see [Response modes](/developers/pairing#response-modes). |
-| `state` | no | Opaque value of up to 1,024 UTF-8 bytes, returned unchanged with the code or the error. A longer one refuses the link. |
-| `scopes` | no | A permission level, `readWrite` or `fullAccess`, plus `connections:display` for a launcher, separated by spaces or commas. Matching is case-insensitive and takes `read_write`, `read-write`, `full_access`, `full-access` and `full`. Unknown entries are skipped; no level requests `readOnly`, and several start at the lowest. See [Scopes](/developers/pairing#scopes). |
-| `connection-ids` | no | Comma-separated UUIDs to preselect in the allowlist. Only omitting it means every connection: an empty value, or one entry that is not a UUID, refuses the link. |
-
-`scopes` and `connection-ids` are a request, not a grant: the sheet lets the user raise or lower
-both.
-
-```bash
-# The challenge for the RFC 7636 sample verifier, and a loopback listener on port 7391
-open "tablepro://integrations/pair?client=My%20Launcher&challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM&redirect=http%3A%2F%2F127.0.0.1%3A7391%2Fcallback&response_mode=query&state=af0ifjsldkj&scopes=readWrite"
-```
-
-[Pairing](/developers/pairing) has the exchange step and the error codes.
-
-## Start the MCP server
-
-```text
-tablepro://integrations/start-mcp
-```
-
-Starts the MCP server if it is not running, then returns. The bundled `tablepro-mcp` CLI uses this
-to bootstrap on a cold launch. With **MCP server** off in **Settings > AI**, the start is
-refused: no listener, no alert, and a launch made only for this URL quits again.
-
-The server takes the configured port (`23508` by default) and falls back to a kernel-assigned free
-port when that one is busy. The **Status** row in **Settings > AI** shows the port it bound.
-
-A launch whose only reason is this URL stays in the background: no Dock icon, no app switcher entry,
-until it has a window to show.
-
-```bash
-open "tablepro://integrations/start-mcp"
-```
-
-## Import a connection
-
-```text
-tablepro://import?name=<n>&host=<h>&type=<t>&…
-```
-
-Shows a review sheet with the parsed connection, then saves it on **Add Connection**. `name`, `host`
-and `type` are required; the rest of the connection form maps to query parameters listed in
-[Connection Import](/developers/connection-import). Passwords are never accepted in a link.
-
-```bash
-open "tablepro://import?name=Staging&host=db.example.com&port=5432&type=postgresql&username=admin&database=mydb"
-```
-
-## Open a settings pane
+## Open Settings
 
 ```text
 tablepro://settings
 tablepro://settings/<pane>
 tablepro://settings/<pane>/<page>
 ```
-
-The bare link opens Settings on the last-used pane, the same as `Cmd+,`. With a pane id it opens that
-pane, and with a page id after it, that page, with **Back** leading to the pane. The link only
-navigates and never changes a setting.
 
 | Pane | Pane id | Page ids |
 |---|---|---|
@@ -186,49 +99,52 @@ navigates and never changes a setting.
 | AI | `ai` | `slash-commands`, `outside-servers`, `approvals`, `tokens` |
 | Plugins | `plugins` | A plugin's bundle ID, as its page shows it |
 | Sync | `sync` | |
-| Account | `account` | `features`, `devices`, `teams`, `offline` |
-
-Ids are matched exactly, case included, and they stay the same when a pane or page is renamed. An
-unknown pane id opens the last-used pane with no error, and an unknown page id, or one that does not
-apply right now, opens its pane: `devices` while signed out, `slash-commands` while AI features are
-off, `approvals` and `tokens` while the MCP server is off. A link to a pane or page added in
-a later version therefore still opens Settings on an older one. Path segments after the page id and
-query items are ignored.
-
-Ids that earlier versions published still work:
-
-| Id | Opens |
-|---|---|
-| `sidebar` | General, scrolled to **Show connections** |
-| `profiles` | Connections, scrolled to **Credential Profiles** |
-| `mcp` | AI, scrolled to **MCP server**. `mcp/approvals` and `mcp/tokens` open those pages |
-| `license` | Account. `license/<page>` opens that page |
+| Account | `account` | `features`, `encryption`, `devices`, `teams`, `offline` |
 
 ```bash
 open "tablepro://settings/ai/tokens"
 open "tablepro://settings/plugins/com.TablePro.CSVExportPlugin"
 ```
 
-## Open a shared link
+These stay the same when a page gets a new name. If TablePro doesn't know the page, it opens the closest one. Some older names still work: `sidebar`, `profiles`, `mcp` and `license`.
 
-```
-tablepro://share?token=<token>
+## Pair your app
+
+```text inline
+tablepro://integrations/pair?client=<name>&challenge=<base64url>&redirect=<url>&response_mode=<mode>&state=<state>&scopes=<scope>&connection-ids=<csv>
 ```
 
-**Open in TablePro** on a [shared link](/features/shared-links#open-in-tablepro) page sends this URL. The token is the 43 letters and digits at the end of the link. TablePro reads the link, asks for its password if it has one, and opens the SQL in a new query tab without running it. A link that hides its SQL opens nothing. The Linux and Windows apps answer this path too.
+[Pairing](/developers/pairing) explains the whole process.
+
+| Parameter | Required | Description |
+|-----------|----------|-------------|
+| `client` | yes | Display name shown in the approval sheet, such as `Raycast on macbook-pro`. |
+| `challenge` | yes | Base64url SHA-256 of the verifier: exactly 43 characters (PKCE). |
+| `redirect` | yes | Where the code is delivered. A loopback `http(s)` URL or a private-use scheme registered by an installed app; anything else is refused, including `tablepro://` and any scheme a web browser handles. |
+| `response_mode` | no | `query` for flat `code` and `state` parameters, `context` for one JSON `context` parameter. Any other value refuses the link. Leaving it out is deprecated: see [Response modes](/developers/pairing#response-modes). |
+| `state` | no | Opaque value of up to 1,024 UTF-8 bytes, returned unchanged with the code or the error. A longer one refuses the link. |
+| `scopes` | no | A permission level, `readWrite` or `fullAccess`, plus `connections:display` for a launcher, separated by spaces or commas. Matching is case-insensitive and takes `read_write`, `read-write`, `full_access`, `full-access` and `full`. Unknown entries are skipped; no level requests `readOnly`, and several start at the lowest. See [Scopes](/developers/pairing#scopes). |
+| `connection-ids` | no | Comma-separated UUIDs to preselect in the allowlist. Only omitting it means every connection: an empty value, or one entry that is not a UUID, refuses the link. |
+
+```bash
+# The challenge for the RFC 7636 sample verifier, and a loopback listener on port 7391
+open "tablepro://integrations/pair?client=My%20Launcher&challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM&redirect=http%3A%2F%2F127.0.0.1%3A7391%2Fcallback&response_mode=query&state=af0ifjsldkj&scopes=readWrite"
+```
+
+## Start the MCP server
+
+```text inline
+tablepro://integrations/start-mcp
+```
+
+TablePro starts in the background if it isn't open. If **MCP server** is off in **Settings > AI**, nothing happens. The port is 23508, or another free one if that's taken. You can see it in **Settings > AI**, next to **Status**.
 
 ## On iPhone and iPad
 
-The iOS app answers two of these paths: `connect/<uuid>` opens the connection, and
-`connect/<uuid>/table/<table-name>` opens it on that table. Any other path under a connection, such as
-`database/…` or `query`, opens the connection alone. `import`, `integrations` and `settings` links do
-nothing.
+`connect/<uuid>` and `connect/<uuid>/table/<name>` work. Anything else after a connection opens only the connection. Other links do nothing.
 
-## Errors
+## If nothing happens
 
-A URL that fails to parse is dropped with no UI at all: an invalid UUID, an unknown path, a missing
-required parameter, over-limit SQL. The reason goes to the system log under subsystem `com.TablePro`,
-so check Console.app when a link does nothing.
+A link with a mistake in it is ignored without a message: a wrong ID, a missing parameter, a query that's too long, or `.` or `..` as part of the path. Open Console and look for the subsystem `com.TablePro` to see why.
 
-A URL that parses and then fails shows an error sheet. A valid UUID with no matching connection gives
-`No saved connection with ID “…”.` under the title **Couldn't Connect**.
+If the link is fine but something else is wrong, you see **Couldn't Connect**, **Couldn't Open the Link** or **Couldn't Pair** with the reason.

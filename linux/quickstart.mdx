@@ -1,0 +1,55 @@
+---
+title: Quickstart
+description: Install TablePro, open a database, and run your first query on Linux
+---
+
+## Install
+
+On Ubuntu 26.04 or 26.10:
+
+```bash
+sudo add-apt-repository ppa:tablepro/tablepro
+sudo apt install tablepro
+```
+
+For Fedora and everything else, see [Install](/linux/install).
+
+## Open a database
+
+The first time you open TablePro, a short guide helps you get started. If you used another database app before, let it bring your connections over. If you just want to look around, choose **Start Fresh** and then **Sample Database**, a small music store with customers, invoices and songs.
+
+You can open the guide again later with **Setup Guide** in the main menu.
+
+To connect to your own database, choose **New Connection…** in the main menu and pick yours under **Driver**. Fill in where it is and how you sign in. If you have a connection URL, paste it into **Connection URL** at the top and the rest is filled in for you.
+
+<Frame caption="Setting up a PostgreSQL connection">
+  <img src="/images/linux-connect-dialog.png" alt="The connection dialog with PostgreSQL chosen and an SSH tunnel turned on" />
+</Frame>
+
+Click **Test** to check that it works, then **Connect**.
+
+## Look around
+
+Your tables are in the sidebar. Click one to see its rows.
+
+<Frame caption="A table in the Linux app">
+  <img src="/images/linux-data-grid.png" alt="TablePro on Linux with a sidebar of tables and one table open" />
+</Frame>
+
+To change a value, select a cell and press `F2`. Your change waits until you press `Ctrl+S`, so you can still undo it with `Ctrl+Z`.
+
+## Run a query
+
+Press `Ctrl+T` for a new query tab. If you opened the sample database, try this one:
+
+```sql
+SELECT FirstName, LastName, City
+FROM Customer
+WHERE Country = 'Brazil';
+```
+
+Press `Ctrl+Enter` to run it. You should get five customers.
+
+With several statements in the tab, `Ctrl+Enter` runs all of them. `Ctrl+Shift+Enter` runs only the one your cursor is in.
+
+If you'll be working with a database that matters, set up [Safe Mode](/linux/safe-mode) before you go further.

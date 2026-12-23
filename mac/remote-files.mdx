@@ -1,0 +1,34 @@
+---
+title: Open a SQLite file on a server
+description: Work with a SQLite database that's on another computer, over SSH
+---
+
+SQLite databases are files, so there's no server to connect to. If the file is on a computer you can reach with SSH, TablePro can still open it.
+
+## Connect
+
+1. Create a **SQLite** connection and click the **Network** tab.
+2. Set **Location** to **Remote Server over SSH**.
+3. Enter the server and how you sign in to it. It works the same as an [SSH tunnel](/mac/ssh).
+4. In **Path**, enter where the file is on the server, such as `~/app/data.db`. You have to type it, because TablePro can't browse the server's files.
+5. Choose how to open it, then click **Test Connection**.
+
+## Work on the real file, or on a copy
+
+**On the Server** runs your statements on the server, against the real file. You can edit it, and you see changes other programs make. The server needs Python 3.6 or later.
+
+<Warning>
+Your changes are saved to the live file right away. If you only want to look, set [Safe Mode](/mac/safe-mode) to **Read-Only**.
+</Warning>
+
+**As a Read-Only Copy** downloads the file and opens it on your Mac. You can't change anything. TablePro checks for a newer version when you connect again.
+
+If another program is writing to the file while it's downloaded, the copy may be damaged. That can't happen if the server has `sqlite3` 3.27 or later, because TablePro then takes a proper snapshot.
+
+## Some changes are refused
+
+With **On the Server**, the server's own version of SQLite runs your statements, and it may be old. Dropping a column needs SQLite 3.35, for example. To see which version it has:
+
+```sql inline
+SELECT sqlite_version();
+```

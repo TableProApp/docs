@@ -1,0 +1,36 @@
+---
+title: Highlight rows
+description: Give rows or cells a color based on their value
+---
+
+Colors help you spot things in a long table, such as failed payments or invoices from one country.
+
+## Color rows with the same value
+
+Right-click a cell and open **Highlight**. Pick a color under **Rows Where** for the whole row, or under **Cells Where** for just that cell.
+
+To take it away, open the same menu and choose **Remove Highlight**.
+
+## Make a rule
+
+For anything that isn't an exact match, choose **Data > Highlight Rules…**:
+
+1. Click **Add Rule**.
+2. Choose a column, how to compare it and a value, such as **Total**, **greater than**, `10`.
+3. Choose a color, and **Row** or **Cell**.
+4. Click **Done**.
+
+You can use the same comparisons as in a [filter](/mac/filter#ways-to-compare).
+
+<Frame caption="Invoices from the USA in green and from Canada in blue">
+  <img className="block dark:hidden" src="/images/highlight-rules.png" alt="Three rules, with the colored table behind them" />
+  <img className="hidden dark:block" src="/images/highlight-rules-dark.png" alt="Three rules, with the colored table behind them" />
+</Frame>
+
+If two rules match the same row, the upper one wins. Drag a rule to move it.
+
+## Good to know
+
+- Rows you've added or are about to delete are green and red. Use other colors for your rules.
+- Rules look at the stored value, not at what [Display As](/mac/values#dates-stored-as-numbers) makes of it.
+- The rules of a table stay on this Mac, and don't sync. Rules for the results of a query are kept if they come from one table. Otherwise they're gone when you close the tab.

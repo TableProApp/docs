@@ -1,0 +1,95 @@
+---
+title: View JSON, images and long text
+description: Open a value that doesn't fit in a cell
+---
+
+Select a cell and press `Option+Return`. TablePro picks the right way to show what's in it. If you can edit the table, you can edit the value there too, and click **Done**.
+
+<Frame caption="JSON in a cell">
+  <img className="block dark:hidden" src="/images/json-editor-popover.png" alt="JSON from a cell, laid out over several lines, with Text and Tree at the top" />
+  <img className="hidden dark:block" src="/images/json-editor-popover-dark.png" alt="JSON from a cell, laid out over several lines, with Text and Tree at the top" />
+</Frame>
+
+To keep the value open while you work, click **Open in Window**.
+
+## Read a whole row
+
+Press `Cmd+Option+I` to open the inspector. It lists every column of the row you've selected, which is easier than scrolling through a wide table.
+
+<Frame caption="One row in the inspector">
+  <img className="block dark:hidden" src="/images/row-details-inspector.png" alt="The inspector, with a field for each column of the row" />
+  <img className="hidden dark:block" src="/images/row-details-inspector-dark.png" alt="The inspector, with a field for each column of the row" />
+</Frame>
+
+You can edit the fields. With several rows selected, a change applies to all of them. If the list is long, use **Search fields** at the top.
+
+Click **JSON** to see the row as one document. You can open a foreign key there to see the row it points to.
+
+<Frame caption="A track, with its album">
+  <img className="block dark:hidden" src="/images/row-as-json.png" alt="A track as JSON, with its album opened below it" />
+  <img className="hidden dark:block" src="/images/row-as-json-dark.png" alt="A track as JSON, with its album opened below it" />
+</Frame>
+
+With no row selected, the inspector shows the size of the table and your server's version.
+
+## JSON
+
+**Text** is where you edit. **Tree** lets you open and close parts and filter them. Right-click a line in the tree to copy its key or its path, such as `$.user.emails[0]`.
+
+If a text column contains JSON, right-click its header and choose **Display As > JSON**.
+
+To see all rows as JSON, press `Cmd+Option+3`.
+
+If the JSON isn't valid, you can fix it or click **Keep as Text**.
+
+## Images
+
+A picture in a cell is shown as a picture: PNG, JPEG, GIF, WebP, HEIC, SVG, TIFF, BMP, ICO and AVIF. Open it in a window to zoom or to use **Quick Look**.
+
+<Frame caption="An SVG in a cell">
+  <img className="block dark:hidden" src="/images/cell-image-viewer.png" alt="A logo from a cell, shown as a picture" />
+  <img className="hidden dark:block" src="/images/cell-image-viewer-dark.png" alt="A logo from a cell, shown as a picture" />
+</Frame>
+
+Right-click it to copy the picture. SVG files can't load anything from the internet here.
+
+## Files and other binary data
+
+You see the bytes as hex, such as `0x48656C`. You can edit up to 10 KB of them.
+
+If you know what the bytes are, right-click the header and open **Display As**:
+
+| Choice | Use it for |
+|---|---|
+| **Text** | Text in a binary column |
+| **UUID** | IDs stored as 16 bytes |
+| **UUID (Swapped Time)** | IDs that MySQL stored with `UUID_TO_BIN(…, 1)` |
+| **MessagePack**, **igbinary** | Data written by a program or a cache |
+| **Protobuf Schema…**, **Avro Schema…** | Choose the schema file to see field names |
+| **Schema Registry** | [Kafka](/databases/kafka) messages |
+
+Without its schema, a Protobuf message only has numbers for its fields.
+
+## Dates stored as numbers
+
+If a column has values like `1760000000`, right-click the header and choose **Display As > Unix Timestamp (seconds)** or **(milliseconds)**. TablePro often finds out by itself. If it guesses wrong, choose **Raw Value**.
+
+This only changes what you see, not what's stored. **PHP Serialized** is in the same menu.
+
+## Shapes and places
+
+A point or area is shown on a map in the inspector. Click **Text** to edit it. To see all rows on one map, see [Charts and maps](/mac/charts#show-places-on-a-map).
+
+## If a value doesn't open
+
+### JSON Too Large
+
+The tree can show about 100,000 characters. Use **Text** instead.
+
+### Too Large to Preview
+
+Pictures up to 16 MB are shown. Export the row to get the file out.
+
+### Truncated, read only
+
+There are more bytes than fit in the editor, so TablePro doesn't let you save a part of them.

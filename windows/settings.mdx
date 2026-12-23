@@ -1,0 +1,77 @@
+---
+title: Settings
+description: What each setting does, and what it's set to at first
+---
+
+import WindowsPreview from "/snippets/windows-preview.mdx";
+
+<WindowsPreview />
+
+Choose **File > Settings**. Everything is on one page.
+
+| Setting | At first | What it does |
+|---|---|---|
+| **Account** | | [Sign in](/account/sign-in) and see your plan |
+| **Sync** | Off | [Sync your computers](/account/sync) |
+| **App theme** | Use system setting | Light or dark |
+| **Reopen the previous session** | On | Brings back your tabs |
+
+## Editor
+
+| Setting | At first |
+|---|---|
+| **Font**, **Font size** | Cascadia Mono, 14 |
+| **Word wrap** | Off |
+| **Highlight current statement** | On |
+| **Code folding** | On |
+| **Vim mode** | Off |
+| **Light color scheme**, **Dark color scheme** | Default |
+| **Keyboard shortcuts** | See [Keyboard shortcuts](/windows/keyboard-shortcuts#change-a-shortcut) |
+
+## Rows
+
+These are under **Data grid** and **Pagination**.
+
+| Setting | At first | What it does |
+|---|---|---|
+| **Font**, **Font size** | Segoe UI, 14 | |
+| **Row height** | Normal | |
+| **Alternate row backgrounds** | On | Makes every other row darker |
+| **Wrap text in cells** | Off | Shows long text on up to 10 lines |
+| **Date format** | ISO 8601 | Only changes what you see. Copied dates stay ISO 8601 |
+| **NULL display** | `NULL` | What an empty value looks like |
+| **Default page size** | 1,000 | Rows on one page |
+| **Count rows if estimate less than** | 100,000 | Larger tables show an estimate, because counting them is slow |
+
+## Queries
+
+| Setting | At first | What it does |
+|---|---|---|
+| **Row limit** | 10,000 | Where a result stops |
+| **When a statement fails** | As the database does | Or always stop, or always go on |
+| **Query timeout** | 0 | Seconds until a query is canceled. 0 means never |
+| **Results kept per run** | No limit | Keeps only the last results of a long script |
+
+## History
+
+**Keep runs for** is 90 days at first, and **Maximum runs** 10,000. **Clear history...** deletes everything, even what you've pinned.
+
+## Notifications
+
+If a query, an import or an export takes longer than 20 seconds and you're doing something else, Windows tells you when it's done. Change the time under **Only after**.
+
+## Terminal, AI assistant and MCP server
+
+All of them are off at first. See [Open a client or a shell](/windows/terminal) and [AI and MCP](/windows/ai).
+
+## Software update
+
+TablePro looks for new versions once a day and asks before it installs one. To get versions earlier, set **Update channel** to **Beta**. If you go back to **Stable**, you keep the beta until a newer version comes out.
+
+## Your files
+
+Under **About**, click **Open the data folder**. Your connections, history and settings are there. Passwords aren't, because they're in Windows Credential Manager.
+
+<Warning>
+If you uninstall TablePro, Windows deletes this folder. Export your connections first, or copy the folder while TablePro is closed.
+</Warning>

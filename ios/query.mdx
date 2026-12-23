@@ -1,0 +1,82 @@
+---
+title: Run queries
+description: Write SQL on your iPhone or iPad
+---
+
+Open a connection and tap **Query Editor**. Write your query and tap **Run**.
+
+<Frame caption="Run sends the marked statement">
+  <img className="block dark:hidden" src="/images/ios-query-run.png" alt="Three statements with the second one marked, and its result" />
+  <img className="hidden dark:block" src="/images/ios-query-run-dark.png" alt="Three statements with the second one marked, and its result" />
+</Frame>
+
+If there are several statements, **Run** takes the one with the cursor in it. To run all of them, touch and hold the button and choose **Run All Statements**.
+
+Above the keyboard, you'll find the names of your tables and columns, and words such as `SELECT` and `WHERE`.
+
+<Frame caption="Suggestions while you type">
+  <img className="block dark:hidden" src="/images/ios-query-suggestions.png" alt="Names of tables above the keyboard" />
+  <img className="hidden dark:block" src="/images/ios-query-suggestions-dark.png" alt="Names of tables above the keyboard" />
+</Frame>
+
+To save typing, open a table and choose **More > New Query from Table**.
+
+## Results
+
+On an iPhone, they slide up from the bottom. If you've put them away, tap **Show Results**. On an iPad, they're below the query.
+
+A query stops after 10,000 rows. If you need all of them, choose **Export Results…** in the **More** menu.
+
+If a query fails, **Show in Editor** takes you to the mistake.
+
+**Stop** cancels a query. On MySQL and Redis, the server still finishes it.
+
+## Transactions
+
+After `BEGIN`, you see a bar with **Commit** and **Roll Back**. Nothing is final until you tap one of them.
+
+<Frame caption="An open transaction">
+  <img className="block dark:hidden" src="/images/ios-transaction-bar.png" alt="A table with a bar that says Transaction Open" />
+  <img className="hidden dark:block" src="/images/ios-transaction-bar-dark.png" alt="A table with a bar that says Transaction Open" />
+</Frame>
+
+You can go back to your connections in between. The one with the open transaction has an hourglass.
+
+## Save a query
+
+Tap **More > Save Query…** and give it a name. You'll find it under **Queries**. With [iCloud](/ios/sync), your saved queries from the Mac are there too.
+
+<Frame caption="Your saved queries">
+  <img className="block dark:hidden" src="/images/ios-saved-queries.png" alt="A folder and two saved queries" />
+  <img className="hidden dark:block" src="/images/ios-saved-queries-dark.png" alt="A folder and two saved queries" />
+</Frame>
+
+You can rename, move and delete a saved query here. To change its SQL, open it, edit it and save it as a new one.
+
+Keywords only work on the Mac.
+
+## Find an old query
+
+Tap **History**. Tap a query to use it again. TablePro keeps the last 200 for all connections together, and only on this device.
+
+## While a long query runs
+
+You can lock your phone or go to another app. The Lock Screen shows how long it's been running. If you don't want your SQL to be visible there, turn on **Settings > Live Activities > Hide Query**.
+
+## With a keyboard
+
+| What it does | Shortcut |
+|---|---|
+| New connection | `Cmd+N` |
+| Query editor | `Cmd+T` |
+| Run, run all, stop | `Cmd+Return`, `Cmd+Shift+Return`, `Cmd+.` |
+| Tables, queries, history | `Cmd+1`, `Cmd+2`, `Cmd+3` |
+| Search | `Cmd+F` |
+| Add a row, delete rows | `Cmd+Shift+N`, `Cmd+Delete` |
+| Save the row | `Cmd+S` |
+| Refresh | `Cmd+R` |
+| Previous or next page | `Cmd+[`, `Cmd+]` |
+
+## DuckDB says it may not open a file
+
+Your query reads or writes another file. If that's what you want, tap **Allow File Access…**. Only do this for a database you trust.

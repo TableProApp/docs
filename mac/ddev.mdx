@@ -1,0 +1,20 @@
+---
+title: DDEV
+description: Open the database of a DDEV project with one command
+---
+
+In your project's folder, run:
+
+```bash inline
+ddev tablepro
+```
+
+It starts the project if it isn't running, and opens its database in TablePro. The first time, TablePro asks whether to connect. Choose **Always Allow** so it doesn't ask again.
+
+The connection isn't saved, and it shouldn't be. DDEV can use another port each time you start the project, and the command always knows the right one.
+
+If you use VS Code, the [DDEV Manager](https://marketplace.visualstudio.com/items?itemName=biati.ddev-manager) extension can run it for you.
+
+## If the command doesn't exist
+
+You need DDEV 1.25.4 or later, a MySQL, MariaDB or PostgreSQL database in the project, and TablePro in your Applications folder.

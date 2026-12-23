@@ -1,85 +1,66 @@
 ---
-title: Oracle Database
-description: Connection settings, SSL modes, auth compatibility, and column type support for Oracle
+title: Oracle
+description: Connect to Oracle Database or Oracle Cloud
 ---
 
 import RegistryPlugin from "/snippets/registry-plugin.mdx";
 
-The driver speaks TNS in pure Swift, so Instant Client and the rest of Oracle's stack stay off your Mac. Logins work against Oracle Database 11.1 and later, on-premises, in Docker, or in Oracle Cloud.
+TablePro works with Oracle 11.1 and later. You don't need Instant Client.
 
-<Info>
-Oracle 10g and earlier are not supported, and there is no setting that works around it.
-</Info>
+<RegistryPlugin name="Oracle" />
 
-A RAC SCAN listener, a shared server, or Connection Manager in front of the database needs no configuration: the connection follows the listener's redirect to the address it names. Behind an [SSH tunnel](/connections/ssh-tunneling#redirects-to-another-address) or a [SOCKS proxy](/connections/socks-proxy#how-it-works), the redirect goes through the same tunnel; any other tunnel stops at it ([Listener Redirect Not Followed](#listener-redirect-not-followed)). Neither does Native Network Encryption: the server says in its accept packet whether it wants the negotiation, and when it does, AES with a SHA-2 checksum is offered. Set **Network Encryption** to change what TablePro offers.
+## Connect
 
-<RegistryPlugin name="Oracle" plugin="Oracle Driver" />
+Enter the host, username, password and the **Service Name**. The port is `1521`. If you were given a SID instead, change **Connection Type**.
 
-## Connection settings
-
-| Field | Default | Notes |
-|-------|---------|-------|
-| **Host** | `localhost` | |
-| **Port** | `1521` | Listener port |
-| **Connection Type** | Service Name | Switch to SID for an instance that has no service |
-| **Service Name** | - | **Required**. `lsnrctl services` on the server lists what the listener answers for |
-| **Username** | - | Username and password only. There is no OS auth |
-| **Role** | Normal | SYSDBA or SYSOPER for an administrative logon. The account needs the matching privilege, and the session runs as `SYS` rather than as the user you signed in with |
-| **Network Encryption** | Accepted | Matches `SQLNET.ENCRYPTION_CLIENT`, and sets the data-integrity checksum to the same level because the driver negotiates both in one exchange. Accepted offers AES without insisting, which is what Oracle's own clients send. Rejected skips the negotiation, Requested prefers it, Required refuses to connect without it |
-
-There is no Database field. Each user is a schema, and `Cmd+K` or the schema name in the toolbar switches the active one. Oracle's own schemas, such as `SYS`, `SYSTEM` and `XDB`, sit at the end of the schema switcher, and the sidebar lists them only with [**Show system databases and schemas**](/customization/general-settings#sidebar) on, or when one is the schema in use. A tab binds to a schema rather than a database, so nothing reconnects when you switch.
-
-<Frame caption="Oracle connection form">
-  <img className="block dark:hidden" src="/images/oracle-connection-form.png" alt="General pane of an Oracle connection with Host, Port and Schema under Connection" />
-  <img className="hidden dark:block" src="/images/oracle-connection-form-dark.png" alt="General pane of an Oracle connection with Host, Port and Schema under Connection" />
+<Frame caption="The Oracle connection form">
+  <img className="block dark:hidden" src="/images/oracle-connection-form.png" alt="The connection form for Oracle" />
+  <img className="hidden dark:block" src="/images/oracle-connection-form-dark.png" alt="The connection form for Oracle" />
 </Frame>
 
-## Connection URL
+Or paste a connection string. The `jdbc:oracle:thin:@…` form doesn't work.
 
-```text
-oracle://user:password@host:1521/service_name
+```
+oracle://user:password@db.example.com:1521/XEPDB1
 ```
 
-See [Connection URL Reference](/connections/urls) for all parameters.
+Leave **Schema** empty. It doesn't choose a schema, and only counts as the service name if you haven't entered one.
 
-## Authentication
+Not sure about the service name? Run `lsnrctl services` on the server. In Oracle XE it's `XEPDB1`. If you connect to `XE` instead, you won't find your tables.
 
-Username and password are the only credentials. Every verifier in `dba_users.password_versions` works, `10G` included; external, Kerberos, and LDAP-managed accounts do not connect at all. A `10G`-only account still connects, on DES-based hashing Oracle has deprecated; rotate it with `ALTER USER … IDENTIFIED BY` and check that `password_versions` then holds `11G` or `12C`.
+Each user has a schema with the same name. To look at another one, press `Cmd+K`.
+
+To sign in as an administrator, set **Role** to **SYSDBA**.
+
+### Oracle Cloud
+
+TablePro can't use a wallet, so you connect without one:
+
+1. In the Oracle Cloud Console, open your database and set **Mutual TLS (mTLS) authentication** to **Not required**. For that, it needs an access control list with your address, or a private endpoint.
+2. Copy the host, port and service name from the **TLS** connection string.
+3. In TablePro, set **SSL Mode** to **Required** or stricter.
+
+### Encryption
+
+**Preferred** doesn't encrypt anything on Oracle. Choose **Required** if the server supports TLS. For **Verify CA**, you need the certificate.
+
+Many servers use Oracle's own encryption instead. This works by itself. You can require it with **Network Encryption**.
+
+## Transactions
+
+Oracle saves each statement right away in TablePro. If you want to check first, start with `SAVEPOINT`:
 
 ```sql
-CREATE USER app_user IDENTIFIED BY "Password1!";
-GRANT CREATE SESSION, SELECT ANY TABLE TO app_user;
-SELECT username, password_versions FROM dba_users WHERE username = 'APP_USER';
+SAVEPOINT before_raise;
+UPDATE emp SET sal = sal * 1.1 WHERE deptno = 20;
+SELECT ename, sal FROM emp WHERE deptno = 20;
 ```
 
-## Common setups
-
-| Where | Settings |
-|-------|----------|
-| Oracle XE, local | `localhost:1521`, user `system`, service `XEPDB1` |
-| Docker | `gvenzl/oracle-xe:21-slim`, same as local |
-| Remote | Host, port, and credentials as usual; service name from the DBA |
-| Oracle Cloud ADB | One-way TLS, no wallet. See [Oracle Cloud (ADB)](#oracle-cloud-adb) |
-
-A pluggable database has its own service name, and it is not the container's: `XEPDB1` is a PDB inside `XE`, and connecting to the container name gets you the CDB with none of the application schemas. `lsnrctl services` lists both.
-
-## Oracle Cloud (ADB)
-
-Copy host, port, and service name (of the form `mydb_tp`) from the **TLS** connection string in the Oracle Cloud Console, not the mTLS one, then set SSL mode to **Required**, or **Verify CA** with the CA certificate. Wallet files are never read, which also makes this the way out of a wallet that has stopped working.
-
-The database has to accept TLS without mutual TLS: set **Mutual TLS (mTLS) authentication** to *Not Required* and give the database an access control list or a private endpoint. Oracle rejects the connection otherwise.
-
-## Editing and queries
-
-Table info carries columns, types, nullability, primary keys, indexes, foreign keys, and CREATE TABLE DDL. The DDL, and a SQL export, declare the table's primary key, unique and check constraints, so the foreign keys an export adds after the tables find the keys they reference. The structure editor writes `ALTER TABLE` with double-quoted identifiers for case-sensitive names: ADD, RENAME COLUMN, MODIFY, DROP, and CREATE INDEX.
-
-The editor runs SQL and PL/SQL. Its row limit stops the read at the limit and sends your SQL as written. Grid pages, foreign key previews and row-limited exports or copies are written as `OFFSET … ROWS FETCH NEXT … ROWS ONLY` on 12.1 and later, and with `ROWNUM` on 11g, going by the release the server reports at login. Import and export work as they do elsewhere, and a remote server reaches through an [SSH tunnel](/connections/ssh-tunneling).
-
-A partitioned table shows its partition count and lists the partitions under it, each with its position. `ALL_TAB_PARTITIONS.HIGH_VALUE` is a `LONG` column the driver cannot decode, so an Oracle partition row carries the position rather than the bound. Subpartitions nest under their partition. An interval-partitioned table reports no count: the server's figure there is the range it will extend into, not the partitions that exist. Query one with `SELECT * FROM orders PARTITION (p2024)`.
+Then run `COMMIT` or `ROLLBACK TO before_raise`. `CREATE`, `ALTER`, `DROP` and `TRUNCATE` always save what you've done so far.
 
 ## PL/SQL
 
-A block or a stored unit is one statement, however many semicolons are inside it. Put the cursor anywhere in it and press `Cmd+Enter`, or click its run button in the gutter.
+Put the cursor anywhere in a block and press `Cmd+Return`. The whole block runs.
 
 ```sql
 DECLARE
@@ -90,147 +71,46 @@ BEGIN
 END;
 ```
 
-The semicolon after a unit's last `END` is sent with it. A plain SQL statement is sent without its semicolon.
+You'll find what it prints under **Output**, so you don't need `SET SERVEROUTPUT ON`. Lines with only a `/` are fine, but SQL*Plus commands aren't. Instead of `EXEC p`, write `BEGIN p; END;`.
 
-Scripts written for SQL*Plus or SQL Developer run unchanged: a line holding only `/` ends the statement above it and is never sent. Between units the slash is optional, except after `CREATE JAVA SOURCE`, `CREATE MLE MODULE` and a `WRAPPED` unit, which each run to the next `/` line or to the end of the script.
+To go through a procedure step by step, use the [debugger](/mac/debugger).
 
-A `CREATE` whose unit does not compile fails with Oracle's own errors, one per line with its position, instead of reporting success. The unit stays in the schema as INVALID until a version that compiles replaces it.
+## If something goes wrong
 
-`DBMS_OUTPUT.PUT_LINE` lines show with the result of the statement that printed them. See [Server output](/features/query-results#server-output).
+### The listener does not know the requested service name
 
-The [Routine Debugger](/features/routine-debugger) steps through a procedure, a function or a package with breakpoints. It needs `DEBUG CONNECT SESSION`.
+Check **Service Name** with `lsnrctl services`, or switch to SID.
 
-In a trigger body, `:NEW` and `:OLD` are left as written. In an anonymous block, `:name` is a [query parameter](/features/query-parameters) filled from the panel.
+### The server refused the connection
 
-An anonymous block, or a query whose `WITH` clause declares a function, runs code on the server. One that drops or truncates, including through `EXECUTE IMMEDIATE '…'`, raises the [dangerous query warning](/features/safe-mode) before it runs, and a Read-Only connection refuses it like any write. [MCP clients](/developers/mcp-tools) and the AI assistant cannot send either.
-
-## Transactions
-
-A statement commits the moment it succeeds, and another session sees the change at once. A `SELECT ... FOR UPDATE` holds its row locks until the next statement you run that is not a query. To hold changes until you decide, start with `SET TRANSACTION`, `SAVEPOINT` or `LOCK TABLE`. Everything after it waits in one transaction until a `COMMIT` or `ROLLBACK`, and `ROLLBACK TO` a savepoint keeps the rest of it open.
-
-```sql
-SAVEPOINT before_raise;
-UPDATE emp SET sal = sal * 1.1 WHERE deptno = 20;
-SELECT ename, sal FROM emp WHERE deptno = 20;
-ROLLBACK TO before_raise;
-COMMIT;
-```
-
-Run the lines one at a time with `Cmd+Enter`, or all of them with `Cmd+Shift+Enter`. While the transaction is open, a grid save and a batch run inside it and leave the commit to you; see [which transaction a batch runs in](/features/sql-editor#which-transaction-the-batch-runs-in). A `CREATE`, `ALTER`, `DROP` or `TRUNCATE` commits the open transaction before it runs, so a `ROLLBACK` after one takes back only what came later.
-
-If the connection drops while a transaction is open, the next write fails with "The connection was lost while a transaction was open" and runs nothing. Check which of the transaction's changes were saved before running them again.
-
-## Column type support
-
-The Structure tab and the table DDL show each column's type as it was declared: `NVARCHAR2(100)`, `VARCHAR2(50 CHAR)`, `NUMBER(*,2)`, `TIMESTAMP(6) WITH TIME ZONE`, `REF "HR"."ADDRESS_T"`. `VARCHAR2` and `CHAR` always name their unit, `BYTE` or `CHAR`, so a copied definition means the same column whatever `NLS_LENGTH_SEMANTICS` the target session uses.
-
-NCHAR, NVARCHAR2 and NCLOB read the same under either national character set Oracle allows, `AL16UTF16` or `UTF8`. A grid save writes text that is not ASCII into them as `UNISTR('\0EA5...')`, so it keeps characters the database character set lacks.
-
-| Oracle type | Display |
-|---|---|
-| VARCHAR2, NVARCHAR2, CHAR, NCHAR, LONG, CLOB, NCLOB | Text as stored |
-| JSON | JSON text, fields in stored order |
-| NUMBER | Exact digits as stored |
-| BINARY_FLOAT, BINARY_DOUBLE | Native Swift Float/Double |
-| DATE | `YYYY-MM-DD HH:MM:SS` |
-| TIMESTAMP(p) | `YYYY-MM-DD HH:MM:SS` plus exactly p fractional digits |
-| TIMESTAMP WITH TIME ZONE | As TIMESTAMP, followed by the value's own offset, such as `+02:00`, or by its region name, such as `Europe/Paris` |
-| TIMESTAMP WITH LOCAL TIME ZONE | As TIMESTAMP, in the session time zone, followed by that zone's offset |
-| INTERVAL DAY TO SECOND | `D HH:MM:SS` plus fractional seconds when non-zero (up to 9 digits, trailing zeros trimmed) |
-| INTERVAL YEAR TO MONTH | `Y-MM` |
-| RAW, LONG RAW, BLOB | Lowercase hex, truncated to 4 KB |
-| ROWID, UROWID | As Oracle prints it, including the `*` form of an index-organized table's ROWID |
-| BOOLEAN | `true` / `false` |
-| BFILE | `BFILENAME('DIRECTORY', 'file')` |
-| REF | `<unsupported: ref>` placeholder |
-| Object types, such as XMLTYPE and SDO_GEOMETRY | `<unsupported: object>` placeholder; a NULL object shows as NULL |
-
-To read a geometry as text, select `SDO_UTIL.TO_WKTGEOMETRY(column)` instead of the column.
-
-A `TIMESTAMP WITH TIME ZONE` stored with a region name shows the wall clock in that region, then the name: `2026-01-01 00:00:00.000000 Europe/Paris`. The names come from the server's `V$TIMEZONE_NAMES`, read once per connection. When the account cannot read that view, or macOS does not know the region's name, the value shows in UTC with `+00:00`, the same instant without its region. Grant `SELECT` on `V_$TIMEZONE_NAMES` to see the names.
-
-Grid edits, deletes and filters spell dates and timestamps in a form that does not depend on the session's `NLS_DATE_FORMAT`, so they work whatever it is set to. A table without a primary key matches the row by every column, and an edit is refused when that match would need a LOB, LONG, BFILE, XMLTYPE, JSON, VECTOR or object value, since Oracle cannot compare those.
-
-Import and **Copy To** write each value the way a grid edit writes it for the target column's type, so `00123` stays `00123` in a `VARCHAR2`, a date goes through a fixed format, and text for an `NVARCHAR2` keeps characters the database character set lacks. A query parameter follows the type picked for it, as in [Query parameters](/features/query-parameters).
-
-Anything else renders as `<unsupported: type>`. Report those through [GitHub Issues](https://github.com/TableProApp/TablePro/issues).
-
-## Users & Roles
-
-**Database > Server > Users & Roles** manages users, roles, and system and object privileges. Changes are staged and shown as SQL before they run. See [Users & Roles](/features/users-roles).
-
-## SSL/TLS
-
-New connections default to **Disabled**, and there is no opportunistic upgrade: **Preferred** connects in plain TCP, which is why the **SSL/TLS** section on the **Network** tab flags it in red. **Required** is TCPS. **Verify CA** checks the server's certificate against the file in **CA Certificate** and skips the hostname, so it needs a CA certificate: without one, the connection is refused. **Verify Identity** checks the hostname as well. See [SSL/TLS](/connections/ssl).
-
-## On iPhone and iPad
-
-The Oracle driver is compiled into TablePro Mobile, with no plugin to install. Browsing, queries, and row editing work; creating or altering tables and triggers stays on the Mac. See [iPhone and iPad](/ios).
-
-The SSL mode offers no certificate rows there, so **Verify Identity** checks the server against the system trust store and **Verify CA** is not listed for a new connection. A connection saved with **Verify CA** does not connect on iPhone or iPad until its mode changes.
-
-Through an SSH tunnel on iPhone or iPad, a listener redirect is not followed. Enter the redirect target's host and port as the connection's **Host** and **Port**, and keep the tunnel.
-
-## Limitations
-
-- No OS auth, wallets, Kerberos, or LDAP. Create a database user with a password and connect as that.
-- BFILE columns show the directory and file name, never the file's contents.
-- SQL*Plus commands such as `SET SERVEROUTPUT ON`, `SHOW ERRORS` and `EXEC` are not SQL and fail when sent. Delete them, and write `EXEC p` as `BEGIN p; END;`. Output needs no `SET SERVEROUTPUT ON`.
-- On 11g the Structure tab cannot reorder columns or make a column auto-increment. Both need invisible or identity columns, which arrived in 12.1.
-- A view is renamed with `RENAME`, which works only in the schema you log in as. Renaming a view in another schema shows why it cannot.
-- A view definition longer than 4000 bytes cannot be read. **Show DDL**, **Copy DDL**, **Edit View Definition** and SQL export report it instead of showing cut text. Read the full definition in SQL*Plus or SQLcl.
-- On a database whose character set is not Unicode, filters, imports, Copy To and copied SQL still send NCHAR, NVARCHAR2 and NCLOB text through that character set, so a character it lacks becomes `¿`. Write such values with `UNISTR` in the editor.
-
-## Troubleshooting
-
-### ORA-28002: the password will expire within … days
-
-The login worked, and the password is in its grace period. Oracle AI Database 26ai sends `ORA-28098: Profile limits PASSWORD_LIFE_TIME and PASSWORD_GRACE_TIME are not unlimited, password will expire within … days.` instead. The message stays in a bar above the editor until you dismiss it, and comes back on every connect. Change the password with `ALTER USER name IDENTIFIED BY "new password"`, or ask the DBA to, before the grace period ends: after that the login fails with ORA-28001.
-
-### PROCEDURE … was created with compilation errors
-
-The unit is stored but does not compile. Each line after the first gives the line and column in the unit's source and the `PLS-` error there. Fix the source and run the `CREATE OR REPLACE` again.
-
-### Connection refused
-
-Check the listener is up with `lsnrctl status`, that port 1521 is open, and, on Docker, that the container is running (`docker start oracle-xe`).
-
-### Invalid service name
-
-The listener does not answer for that name. List what it does answer for with `lsnrctl services`.
+The listener isn't running, or the port is wrong. On the server, run `lsnrctl status`.
 
 ### Unsupported Password Verifier
 
-The account's verifier is one the driver cannot use, usually a new one such as 23ai. Read `password_versions` for that user and file an issue with the verifier flag the dialog shows.
-
-### Server Version Not Supported
-
-The server is 10g or earlier. Nothing on this side helps; the database has to be 11.1 or later.
+Your password is stored in a way TablePro doesn't know yet. Please [tell us](https://github.com/TableProApp/TablePro/issues), with the number from the message.
 
 ### Login Handshake Timed Out
 
-TCP connected but the login never finished, so the attempt stops when the connection's **Connect Timeout** expires. An empty field on the **Advanced** tab uses 30 seconds. The dialog names the step the server stopped answering at. If that step is network encryption, set **Network Encryption** to Rejected and connect again. Otherwise confirm the host and port reach the listener, and look for a firewall, VPN, or proxy that stalls traffic once the TCP handshake is done.
+The server answered, but then stopped. Set **Network Encryption** to **Rejected** and try again. If that doesn't help, a firewall or VPN may be in the way.
 
-### Connection Dropped During Handshake
+### ORA-28002: the password will expire
 
-The server closed the connection mid-login, and the dialog names the phase it stopped at (`advancedNegotiation`, `dataTypeNegotiation`, `authentication`). Look for a firewall, VPN, or proxy that resets traffic, and confirm the host and port reach the listener itself.
+You're connected, but you'll need a new password soon. Run `ALTER USER name IDENTIFIED BY "new password";`.
+
+### Query Timed Out
+
+Oracle's connection is closed when a query takes too long. An open transaction is lost. Raise the [query timeout](/mac/settings#query-timeout).
+
+### … was created with compilation errors
+
+The procedure is saved but doesn't work. The lines below tell you where the mistakes are.
 
 ### Listener Redirect Not Followed
 
-The listener answered with a redirect to another address, and the dialog shows that address as the redirect target.
+See [Oracle types and listeners](/databases/oracle-types#the-listener-sends-you-somewhere-else).
 
-- Through a Cloudflare tunnel or a tunnel command, the tunnel forwards only to the host it was set up for. Enter the redirect target's host and port as the connection's **Host** and **Port** and keep the tunnel, or use an SSH tunnel or a SOCKS proxy, which follow the redirect.
-- When the tunnel could not open a forward to the target, the SSH server or the SOCKS proxy cannot resolve or reach it. The rest of the message is the tunnel's own reason. Ask the DBA for an address the SSH server or proxy reaches.
-- When the target is an IP address and **SSL Mode** is **Verify Identity**, the certificate cannot be checked against a host name through the tunnel. Set **Verify CA**, or ask the DBA to have the listener redirect to host names.
-- When the target could not be reached, this Mac cannot resolve or route to it. RAC node addresses often resolve only on the server's network. Ask the DBA for an address clients reach, or connect to the target directly.
-- When the target expects TLS, it is a TCPS endpoint. Set an SSL mode.
-- When the listener at the target refused the connection, it does not serve that service, or, with ORA-12516, it tried to redirect the connection again. Ask the DBA to check `LOCAL_LISTENER` and `REMOTE_LISTENER`.
-- After too many redirects, the listeners point at each other. The same two settings are the place to look.
+## What doesn't work
 
-### Native Network Encryption Not Completed
-
-The server requires an encryption or checksum algorithm the driver does not offer. Ask the DBA which ones are set and file an issue with the reason the dialog shows. TLS is the alternative: set an SSL mode instead.
-
-### Native Network Encryption Required
-
-The server requires the negotiation but did not offer it on this connection. Ask the DBA to enable it for this client, or set an SSL mode and use TLS instead.
+- Signing in with Kerberos, LDAP or your system account.
+- Reading a view that's longer than 4,000 bytes. Use SQLcl for that.
+- On Oracle 11g, moving columns and adding one that counts up.

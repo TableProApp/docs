@@ -1,0 +1,120 @@
+---
+title: Browse a table
+description: Sort a table, find a row, and copy what you need
+---
+
+This page uses the sample music store that comes with TablePro. If you want to follow along, choose **Help > Open Sample Database**.
+
+Click **Customer** in the sidebar. You'll see all 59 customers, ordered by their ID.
+
+<Frame caption="The Customer table in the sample database">
+  <img className="block dark:hidden" src="/images/database-basics-table.png" alt="The Customer table, with the list of tables in the sidebar" />
+  <img className="hidden dark:block" src="/images/database-basics-table-dark.png" alt="The Customer table, with the list of tables in the sidebar" />
+</Frame>
+
+## Sort
+
+Suppose you want to see customers by country. Scroll right until you find the **Country** column and click its header. Click it again to go from Z to A.
+
+<Frame caption="Customers sorted by country">
+  <img className="block dark:hidden" src="/images/browse-sorted.png" alt="The Customer table with an arrow in the Country header, starting with Argentina and Australia" />
+  <img className="hidden dark:block" src="/images/browse-sorted-dark.png" alt="The Customer table with an arrow in the Country header, starting with Argentina and Australia" />
+</Frame>
+
+Brazil has five customers, but they're not in any useful order yet. Hold `Option` and click **LastName**, and the names are sorted within each country too.
+
+A click without `Option` starts over with just that column.
+
+## Find a row
+
+Press `Cmd+F` and start typing. This looks through the rows that are already loaded, which for a small table like Customer is all of them. `Cmd+G` goes to the next match.
+
+**Track** is bigger. It has 3,503 songs and TablePro loads 1,000 at a time, so the one you want may not be there yet. When nothing matches, click **Search All Rows** to look through the whole table.
+
+If you get too many matches, open the menu in the search field. You can match upper and lower case, whole words or a regular expression, or search only one column.
+
+If you want to narrow the table down instead, right-click a cell and open **Filter**. On an AlbumId cell that says 3, for example, you can keep only the tracks from that album.
+
+<Frame caption="Filter on a cell's value">
+  <img className="block dark:hidden" src="/images/cell-filter-menu.png" alt="The menu for a cell, open on Filter, with choices such as equals and contains" />
+  <img className="hidden dark:block" src="/images/cell-filter-menu-dark.png" alt="The menu for a cell, open on Filter, with choices such as equals and contains" />
+</Frame>
+
+You can also build a filter by hand. See [Filter rows](/mac/filter).
+
+## Move through a large table
+
+The bottom right corner of the window tells you which page you're on. Click the arrows to move, or click the page number to jump to a page or load more rows at once. A page can hold up to 1,000,000 rows.
+
+<Frame caption="Track has four pages of 1,000 rows">
+  <img className="block dark:hidden" src="/images/data-grid.png" alt="The Track table with page controls in the bottom right corner" />
+  <img className="hidden dark:block" src="/images/data-grid-dark.png" alt="The Track table with page controls in the bottom right corner" />
+</Frame>
+
+When a table is very large, the total starts with `~`. Counting millions of rows can take a while, so TablePro shows the database's estimate. Click the total and choose **Count Rows Exactly** if you need the real number.
+
+## Work with a wide table
+
+Customer has 13 columns, more than fit in most windows. If you only need a few, turn the others off in **View > Columns**. TablePro remembers your choice for that table, and doesn't load the hidden ones.
+
+It also helps to keep the names in view while you scroll. Right-click the **LastName** header and choose **Freeze Up to This Column**. **Unfreeze Columns** undoes that.
+
+And if you know what a column is called, you don't have to go looking for it. Press `Cmd+Shift+J` and type part of the name.
+
+<Frame caption="Typing part of a name is enough">
+  <img className="block dark:hidden" src="/images/column-jump.png" alt="The Jump to Column box with post typed in and PostalCode found" />
+  <img className="hidden dark:block" src="/images/column-jump-dark.png" alt="The Jump to Column box with post typed in and PostalCode found" />
+</Frame>
+
+To make a column wider, drag its edge, or double-click the edge to fit what's in it. For long texts, **View > Wrap Text** shows up to 10 lines per row. `Cmd+=` and `Cmd+-` change the text size.
+
+<Frame caption="With Wrap Text on">
+  <img className="block dark:hidden" src="/images/data-grid-wrap-text.png" alt="A table with long notes that continue on several lines" />
+  <img className="hidden dark:block" src="/images/data-grid-wrap-text-dark.png" alt="A table with long notes that continue on several lines" />
+</Frame>
+
+**View > Columns > Reset Columns** puts everything back.
+
+## Copy rows
+
+Click a cell and press `Cmd+C` to copy it. To copy whole rows, select them by their row numbers and press `Cmd+Shift+C`. Use `Cmd+Option+C` if you want the column names too. You can paste the result into a spreadsheet.
+
+For anything else, right-click and look in **Copy Special**. That's where you'll find JSON, CSV, Markdown and `INSERT` statements. **IN Clause** gives you `('a', 'b', 'c')` to use in a query.
+
+To copy one column, right-click its header and choose **Copy Column Values**.
+
+<Warning>
+You can copy 50,000 rows at a time. If you select more, the rest is left out without a message. [Export](/mac/export) the table instead.
+</Warning>
+
+## Add up a few numbers
+
+Select some cells and look at the bottom of the window. You'll see their sum, average and count. Click it for the lowest and highest value. Only the rows you've loaded count.
+
+## See new data
+
+The table doesn't change on its own when someone else adds a row. Press `Cmd+R` to load it again.
+
+If you're waiting for something to arrive, turn on **Data > Auto Refresh** and pick how often to check. It only runs for the tab you're looking at, and waits while you have unsaved changes. It turns itself off if a refresh fails.
+
+If someone changes the table's columns while you have it open, you'll see **The Structure of "Customer" Changed**. Click **Reload**.
+
+## Compare all your tables
+
+Right-click **Tables** in the sidebar and choose **Show All Tables**. You get a list with the size and number of rows of each table, which you can sort.
+
+## If something looks odd
+
+### A long text or file is cut off
+
+TablePro leaves large values on the server until you need them. Click or copy the cell and it's loaded. The limit is 64 KB, and you can change it with **Large Value Limit** on the connection's **Advanced** tab.
+
+### There's a small box in the text
+
+The box marks a character that you normally can't see, such as `ZWSP` for a zero-width space. They're a common reason why a value doesn't match your query. To hide the boxes, turn off **Show invisible characters** in **Settings > Data**.
+
+### Sorting gives an error
+
+Some databases can't sort by pictures, JSON or shapes. Click another column. If it happens as soon as you open a table, set **Default sort** to **No sorting (engine order)** in **Settings > Data**.
+
+When you're ready to change something, read [Edit rows](/mac/edit) next.

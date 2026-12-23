@@ -1,0 +1,74 @@
+---
+title: Table health
+description: Find unused indexes, bloated tables and other problems, and fix them
+---
+
+Databases collect problems over time, like an index that nobody uses or an ID column that's about to run out. TablePro can look for these on PostgreSQL, MySQL and MariaDB.
+
+Choose **Database > Server > Table Health**. The check only reads, so you can run it on a live database.
+
+<Frame caption="Select a finding to see how to fix it">
+  <img className="block dark:hidden" src="/images/table-health.png" alt="The list of checks, with findings on the right and the SQL for one of them below" />
+  <img className="hidden dark:block" src="/images/table-health-dark.png" alt="The list of checks, with findings on the right and the SQL for one of them below" />
+</Frame>
+
+Select a finding to see what's wrong and the SQL that fixes it. Click **Open in Editor** to get that SQL in a query tab. TablePro doesn't run it for you.
+
+After you've fixed something, press `Cmd+R` to check again.
+
+## What it looks for
+
+| Finding | What it means | PostgreSQL | MySQL, MariaDB |
+|---|---|:---:|:---:|
+| **Bloated Tables** | Deleted rows still take up space | Yes | No |
+| **Reclaimable Space** | At least 100 MB in the file is empty | No | Yes |
+| **Unused Indexes** | Nothing has read the index, but every write has to update it | Yes | Yes |
+| **Redundant Indexes** | Another index already does the same job | Yes | Yes |
+| **Invalid Indexes** | Building the index was interrupted | Yes | No |
+| **Tables Without a Primary Key** | You can't point at a single row | Yes | Yes |
+| **Foreign Keys Without an Index** | Deletes and joins are slow | Yes | No |
+| **Sequences Near Their Limit**, **AUTO_INCREMENT Near Its Limit** | 75% of the numbers are used. When they run out, inserts fail | Yes | Yes |
+| **Transaction ID Wraparound** | Old rows need a vacuum. If you wait too long, the database stops accepting writes | Yes | No |
+| **Stale Statistics** | The database plans queries with old numbers | Yes | No |
+
+## Before you drop an unused index
+
+"Unused" only means since the server started counting. The note above the list says when that was. An index for a monthly report looks unused for most of the month.
+
+If you're on a PostgreSQL standby, it can't tell. Check on the primary.
+
+## Before you run a fix
+
+- `VACUUM` and anything with `CONCURRENTLY` can't run inside a transaction. Set the [commit mode](/mac/transactions) to auto first.
+- Making an ID column larger builds the whole table again. Do that when it's quiet.
+- For a missing primary key, replace `column_name` in the SQL with the right column.
+
+## Hide what you don't want to fix
+
+Right-click a finding and choose **Ignore**. To see it again, turn on **Show Ignored**.
+
+Findings that are gone move to **Resolved**. New ones are marked **New** the first time they show up.
+
+## Share the findings
+
+Click **Export…** to save the list as a file. To hand over the SQL, choose **Save Fix Script…**.
+
+## Run maintenance on a table
+
+You can also clean up a single table without looking for problems first. Right-click it, choose **Maintenance** and pick what to run. You'll see the SQL before it does.
+
+| Database | What you can run |
+|---|---|
+| PostgreSQL | `VACUUM`, `ANALYZE`, `REINDEX`, `CLUSTER` |
+| MySQL, MariaDB | `OPTIMIZE TABLE`, `ANALYZE TABLE`, `CHECK TABLE`, `REPAIR TABLE` |
+| TiDB, Databend, OceanBase 4.2.2 and later | `ANALYZE TABLE` |
+| SQLite | `VACUUM`, `ANALYZE`, `REINDEX`, an integrity check |
+| DynamoDB | Point-in-time recovery, deletion protection, streams and other settings |
+
+<Warning>
+`VACUUM` with **FULL** locks the table until it's done. Nobody can read or write it in the meantime.
+</Warning>
+
+## If a check is skipped
+
+Select it to see why. On MySQL and MariaDB, the unused index check needs `performance_schema`, which MariaDB turns off by default. Set `performance_schema=ON` and restart the server.

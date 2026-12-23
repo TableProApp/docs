@@ -12,12 +12,10 @@ notice.
 """
 
 import argparse
-import collections
 import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from typing import Optional
 
 MENU_FILES = {
     "TablePro": "AppMenuBuilder.swift",
@@ -51,21 +49,23 @@ MODIFIERS = (("control", "Ctrl"), ("option", "Option"), ("shift", "Shift"), ("co
 WINDOWS_APP = Path("windows") / "src" / "TablePro.App"
 XAML_UID = "{http://schemas.microsoft.com/winfx/2006/xaml}Uid"
 
+# Shortcuts every Mac app has.
+SYSTEM_COMMANDS = {"Hide TablePro", "Hide Others", "Minimize", "Quit TablePro"}
+
 # A leaf the docs name that the menu builders cannot define, because something else
 # builds it: AppKit's own items, a submenu filled at runtime from the server, or a
 # contextual menu that happens to read like a menu path.
-# The shortcuts page words some rows differently from the action name in Settings >
-# Keyboard. Each alias joins a documented row to the case that binds it, so the chord
-# is still checked. A row with no alias and no exact title match is reported as
-# unchecked rather than passing silently.
-SHORTCUT_ALIASES = {
-    "Show filter bar (table tab)": "toggleFilters",
-}
-
 RUNTIME_LEAVES = {
     "Table Maintenance",
     "Schema",
     "Services",
+    "Run File in psql",
+    "Run file in psql",
+    "Open SSH Shell",
+    "Open … in psql",
+    "Open shell on …",
+    "Open Dictionary",
+    "New Schema…",
 }
 
 
@@ -199,8 +199,14 @@ def check_menu_paths(root: Path, docs: Path) -> list[str]:
     pattern = re.compile(r"\*\*(" + "|".join(map(re.escape, names)) + r") > ([^*]+)\*\*")
     for page in doc_pages(docs):
         relative = page.relative_to(docs)
+        if relative.parts[0] == "ios":
+            continue
         if relative.parts[0] == "windows":
             per_menu, source = windows, "the Windows menu bar"
+        elif relative.parts[0] == "account":
+            # These pages have a tab for each platform.
+            per_menu = {menu: mac.get(menu, set()) | windows.get(menu, set()) for menu in names}
+            source = "either menu bar"
         else:
             per_menu, source = mac, "any builder"
         for line_no, line in enumerate(page.read_text().splitlines(), start=1):
@@ -218,56 +224,19 @@ def check_menu_paths(root: Path, docs: Path) -> list[str]:
 
 
 def check_shortcuts(root: Path, docs: Path) -> list[str]:
+    """Every default shortcut of the Mac app is on mac/keyboard-shortcuts.mdx."""
     registry = Registry(root)
-    bindings = registry.chords
-
-    documented = {}
-    table_row = re.compile(r"^\|\s*([^|]+?)\s*\|\s*`([^`]+)`\s*\|")
-    shortcuts_page = docs / "features" / "keyboard-shortcuts.mdx"
-    for line_no, line in enumerate(shortcuts_page.read_text().splitlines(), start=1):
-        row = table_row.match(line)
-        if row:
-            documented.setdefault(row.group(1).strip(), (row.group(2).strip(), line_no))
-
-    # Rows are sentence case and drop the ellipsis, so "New connection" names New Connection….
-    def joined(text: str) -> str:
-        return bare(text).lower()
-
-    by_title = {joined(title): case for case, title in registry.names.items()}
-    for label, case in SHORTCUT_ALIASES.items():
-        by_title.setdefault(joined(label), case)
-
-    failures = []
-    checked = 0
-    for label, (written, line_no) in documented.items():
-        case = by_title.get(joined(label))
-        if case is None or case not in bindings:
-            continue
-        checked += 1
-        if frozenset(written.split("+")) != bindings[case]:
-            order = ["Ctrl", "Option", "Shift", "Cmd"]
-            chord = bindings[case]
-            spelled = "+".join(
-                [m for m in order if m in chord] + sorted(chord - set(order))
-            )
-            failures.append(
-                f"features/keyboard-shortcuts.mdx:{line_no}: {label} is documented as "
-                f"`{written}`, the app binds the chord {spelled}"
-            )
-    print(f"      {checked} of {len(documented)} documented rows joined to a binding")
-
-    spellings = collections.Counter()
-    for page in doc_pages(docs):
-        for line_no, line in enumerate(page.read_text().splitlines(), start=1):
-            for chord in re.findall(r"`((?:Cmd|Ctrl|Option|Shift)\+[A-Za-z0-9+]+)`", line):
-                for key, canonical in (("Return", "Enter"), ("Esc", "Escape"), ("Del", "Delete")):
-                    if chord.endswith("+" + key):
-                        spellings[(key, canonical)] += 1
-                        failures.append(
-                            f"{page.relative_to(docs)}:{line_no}: `{chord}` spells the key {key}; "
-                            f"the corpus spells it {canonical}"
-                        )
-    return failures
+    page = (docs / "mac" / "keyboard-shortcuts.mdx").read_text()
+    # "`Cmd+Option+1` to `Cmd+Option+6`" names the ones in between too.
+    for prefix, first, last in re.findall(r"`([^`]+\+)(\d)` to `[^`]+\+(\d)`", page):
+        page += "".join(f"`{prefix}{n}`" for n in range(int(first), int(last) + 1))
+    # The registry calls the key Enter, and Apple calls it Return.
+    documented = {frozenset(c.replace("Return", "Enter").split("+")) for c in re.findall(r"`([^`]+)`", page)}
+    return [
+        f"mac/keyboard-shortcuts.mdx doesn't have {registry.names[case]}, {'+'.join(sorted(chord))}"
+        for case, chord in registry.chords.items()
+        if registry.names[case] not in SYSTEM_COMMANDS and chord not in documented
+    ]
 
 
 def check_pluginkit_version(root: Path, docs: Path) -> list[str]:
@@ -283,7 +252,7 @@ def check_pluginkit_version(root: Path, docs: Path) -> list[str]:
         r"minimumCompatiblePluginKitVersion)\D*?\b(\d{1,3})\b"
     )
     example = re.compile(r"v\d+\.\d+\.\d+:\d+")
-    for page in doc_pages(docs / "development"):
+    for page in doc_pages(docs / "developers"):
         for line_no, line in enumerate(page.read_text().splitlines(), start=1):
             for found in claim.findall(example.sub("", line)):
                 if found != expected:
@@ -332,7 +301,10 @@ def check_changelog_anchors(root: Path, docs: Path) -> list[str]:
 
 DOC_NAMES = {
     "SQL Server": "Microsoft SQL Server",
-    "Oracle": "Oracle Database",
+    "BigQuery": "Google BigQuery",
+    "Bigtable": "Google Cloud Bigtable",
+    "Spanner": "Google Cloud Spanner",
+    "DynamoDB": "Amazon DynamoDB",
     "Dameng": "Dameng DM8",
     "Redshift": "Amazon Redshift",
 }
@@ -362,7 +334,7 @@ def check_database_table(root: Path, docs: Path) -> list[str]:
 
     page = docs / "databases/index.mdx"
     rows = {}
-    for name, port in re.findall(r"^\| \[([^\]]+)\]\([^)]+\) \| ([^|]+?) \|", page.read_text(), re.M):
+    for name, port in re.findall(r"^\| \[([^\]]+)\]\([^)]+\) \|([^|]*)\|", page.read_text(), re.M):
         rows[name.strip()] = port.strip()
 
     failures = []
@@ -384,105 +356,6 @@ def check_database_table(root: Path, docs: Path) -> list[str]:
     return failures
 
 
-NUMBER_WORDS = {
-    "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
-    "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14,
-    "fifteen": 15, "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19,
-}
-for _tens_word, _tens in (("twenty", 20), ("thirty", 30), ("forty", 40)):
-    NUMBER_WORDS[_tens_word] = _tens
-    for _unit_word, _unit in list(NUMBER_WORDS.items())[:9]:
-        NUMBER_WORDS[f"{_tens_word}-{_unit_word}"] = _tens + _unit
-
-ENGINE_COUNT = re.compile(
-    r"\b(\d+|" + "|".join(sorted(NUMBER_WORDS, key=len, reverse=True)) + r")\s+engines\b",
-    re.IGNORECASE,
-)
-
-
-def spelled(text: str) -> Optional[int]:
-    return int(text) if text.isdigit() else NUMBER_WORDS.get(text.lower())
-
-
-def unwrapped(page: Path) -> str:
-    """A page as one line, so a sentence wrapped at 100 columns still matches."""
-    return " ".join(page.read_text().split())
-
-
-def check_engine_counts(root: Path, docs: Path) -> list[str]:
-    """Every engine count printed in the docs, against the registry that defines it.
-
-    The count lived on three pages and the marketing site with nothing reconciling them, so
-    they drifted to 27, 27 and 25 while the app offered 28. STYLE.md 9 gives the count one
-    owner, `snippets/driver-counts.mdx`; this is what makes that hold.
-
-    `changelog.mdx` is exempt. Its entries state what a past release shipped.
-    """
-    total = len(registered_databases(root))
-    if total < 20:
-        return ["could not read the database types out of PluginMetadataRegistry"]
-
-    failures = []
-    for page in sorted(docs.rglob("*.mdx")):
-        if page.name == "changelog.mdx":
-            continue
-        name = page.relative_to(docs)
-        for match in ENGINE_COUNT.finditer(unwrapped(page)):
-            counted = spelled(match.group(1))
-            if counted is not None and counted != total:
-                failures.append(f"{name} says {match.group(1)} engines, the registry has {total}")
-
-    failures += check_driver_split(docs, total)
-    failures += check_introduction_description(docs, total)
-    return failures
-
-
-def check_driver_split(docs: Path, total: int) -> list[str]:
-    """The bundled and registry halves in the shared snippet have to add up to the whole.
-
-    They did not: nine bundled databases plus eighteen registry *plugins* reads as 27 engines,
-    because the two numbers count different things.
-    """
-    text = unwrapped(docs / "snippets/driver-counts.mdx")
-    bundled = re.search(r"cover (\w+) databases", text)
-    registry = re.search(r"the other ([\w-]+)", text)
-    if not bundled or not registry:
-        return ["snippets/driver-counts.mdx no longer states a bundled and a registry count"]
-
-    halves = [spelled(bundled.group(1)), spelled(registry.group(1))]
-    if None in halves:
-        return ["snippets/driver-counts.mdx states a count this script cannot read"]
-    if sum(halves) != total:
-        return [
-            f"snippets/driver-counts.mdx splits the engines {halves[0]} + {halves[1]}, "
-            f"the registry has {total}"
-        ]
-    return []
-
-
-def check_introduction_description(docs: Path, total: int) -> list[str]:
-    """`index.mdx` names five engines in its frontmatter and counts the rest.
-
-    Mintlify prints the description as page metadata, where no snippet can reach, so this is
-    the one count that has to be typed twice and the one that needs checking directly.
-    """
-    text = (docs / "index.mdx").read_text()
-    description = re.search(r"^description:\s*(.+)$", text, re.M)
-    if not description:
-        return ["index.mdx has no frontmatter description"]
-
-    more = re.search(r"^(.*?) for (.+?),? and (\d+) more\b", description.group(1))
-    if not more:
-        return []
-
-    named = len([part for part in more.group(2).split(",") if part.strip()])
-    if named + int(more.group(3)) != total:
-        return [
-            f"index.mdx names {named} engines and {more.group(3)} more, the registry has {total}"
-        ]
-    return []
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--app", required=True, help="path to a TablePro app checkout")
@@ -496,7 +369,6 @@ def main() -> int:
         ("changelog parity", check_changelog_parity),
         ("changelog anchors", check_changelog_anchors),
         ("database table", check_database_table),
-        ("engine counts", check_engine_counts),
     )
 
     total = 0

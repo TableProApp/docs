@@ -1,0 +1,75 @@
+---
+title: Safe Mode
+description: Make TablePro ask before it changes your data, or stop it from changing anything
+---
+
+It's easy to run an `UPDATE` in the wrong window. Safe Mode is there for the databases where that would hurt. Each connection has its own setting.
+
+## Turn it on
+
+Click the shield in the toolbar and choose a level.
+
+<Frame caption="The icon in the toolbar shows the current level">
+  <img className="block dark:hidden" src="/images/safe-mode-toolbar-badge.png" alt="The Safe Mode menu in the toolbar with Off, Ask First, Ask with Touch ID or Password and Read-Only" />
+  <img className="hidden dark:block" src="/images/safe-mode-toolbar-badge-dark.png" alt="The Safe Mode menu in the toolbar with Off, Ask First, Ask with Touch ID or Password and Read-Only" />
+</Frame>
+
+- **Off** runs everything right away. That's fine for a database on your own Mac.
+- **Ask First** shows you the SQL and waits for you to click **Run**. Use it for a database you share with others.
+- **Ask with Touch ID or Password** also wants your fingerprint or your Mac's password. That's harder to click through without reading.
+- **Read-Only** refuses every change. Use it for a database you only look things up in.
+
+You'll find the same choices on the **Safety** tab of the connection form. If you set **Environment** to **Production** on a new connection, it starts on **Ask First**.
+
+<Frame caption="You see the whole statement before it runs">
+  <img className="block dark:hidden" src="/images/safe-mode-confirmation.png" alt="A dialog titled Run 1 Statement That Changes Data, showing the whole UPDATE statement" />
+  <img className="hidden dark:block" src="/images/safe-mode-confirmation-dark.png" alt="A dialog titled Run 1 Statement That Changes Data, showing the whole UPDATE statement" />
+</Frame>
+
+Normally you're only asked about changes. If you want to approve reads too, turn on **Ask for Every Statement** in the same menu. The form calls it **Ask for every statement, not only changes**.
+
+Even with Safe Mode off, TablePro asks before the statements that do the most damage: `DROP`, `TRUNCATE`, and a `DELETE` without a `WHERE`.
+
+<Warning>
+An `UPDATE` without a `WHERE` isn't one of them. With Safe Mode off, it changes every row without asking.
+</Warning>
+
+## What it covers
+
+Safe Mode applies to everything you do in TablePro, not only the SQL you type: saving edited rows, changing a table, importing, and what the [AI assistant](/mac/ai) or [other AI apps](/mac/ai-clients) want to run.
+
+You can always browse, export and back up. Those don't change anything. On **Read-Only**, commands that do, such as importing or dropping a table, are dimmed or gone from the menus.
+
+Two things aren't covered: ending someone's session in the [server dashboard](/mac/dashboard) and sending a [live message](/mac/live-messages). They work even on **Read-Only**.
+
+## What counts as a read
+
+TablePro treats a statement as a read only if it's sure. If it can't tell, it counts as a change. A few things may surprise you:
+
+- `EXPLAIN ANALYZE` really runs the statement, so for a `DELETE` it counts as a change.
+- A MySQL statement with a `/*! … */` comment counts as a change, because the server runs what's inside.
+- In MongoDB, only a single plain call such as `db.orders.find({…})` is a read. A script with variables or a loop counts as a change.
+
+A `SELECT` can also call a function that changes data. On **Read-Only**, PostgreSQL, MySQL, MariaDB, SQLite, DuckDB and ClickHouse refuse that themselves. Oracle, Dameng, OceanBase and older MySQL servers can't, so TablePro blocks a query there if it calls a function it doesn't know.
+
+## You can't choose a lower level
+
+Something is holding it up. The menu tells you which:
+
+- Your organization has set a minimum. See [Manage company computers](/account/manage-computers).
+- An assistant conversation that may run SQL is open. It needs at least **Ask First**.
+- The connection can't be changed at all, such as a Beancount ledger, Cloudflare R2 SQL, or a [read-only copy](/mac/remote-files) of a SQLite file.
+
+## It still says read-only
+
+If Safe Mode is off and you can't save, the database is refusing. The message then comes from the server. You're probably connected to a replica, so connect to the primary instead, or your login isn't allowed to write.
+
+On MySQL you can check with:
+
+```sql inline
+SHOW VARIABLES LIKE '%read_only%';
+```
+
+## Don't rely on it alone
+
+Safe Mode protects you from your own mistakes in TablePro. It doesn't protect the database from anyone else, or from another app using the same login. When it really matters, ask for a login that isn't allowed to write.

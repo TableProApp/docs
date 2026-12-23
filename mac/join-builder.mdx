@@ -1,0 +1,34 @@
+---
+title: Build a join
+description: Pick tables and columns, and let TablePro write the query
+---
+
+If you don't feel like looking up which columns connect two tables, let TablePro do it. It uses the foreign keys.
+
+1. Choose **Database > Build Join Query…**.
+2. Pick the tables.
+3. Under each table, pick the columns you want.
+4. Click **Open in Query Tab**.
+
+<Frame caption="Three tables, and the query so far">
+  <img className="block dark:hidden" src="/images/join-builder.png" alt="The join builder with three tables, two joins and the SQL below" />
+  <img className="hidden dark:block" src="/images/join-builder-dark.png" alt="The join builder with three tables, two joins and the SQL below" />
+</Frame>
+
+You can also select tables in the sidebar or the [ER diagram](/mac/er-diagram) first.
+
+If two tables are only connected through a third one, TablePro adds that one for you.
+
+## Change the joins
+
+**Inner Join** leaves out rows without a match. To keep them, choose **Left Join**. For example, use it to include customers who've never ordered anything.
+
+If there's more than one foreign key between two tables, choose the right one under **On**. An order might have both a billing and a shipping address.
+
+Click **Add Filter** to add a condition.
+
+## If you get far too many rows
+
+Look for `CROSS JOIN` in the query. That means there's no foreign key between those tables, so every row is combined with every other row. Take the table out, or write the condition yourself.
+
+This only works on databases with [foreign keys](/mac/er-diagram#if-there-are-no-lines).

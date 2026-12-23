@@ -1,50 +1,34 @@
 ---
-title: Submit to the directory
-description: List an integration on tablepro.app/integrations with one pull request to the registry
+title: Submit an integration
+description: Get your integration listed on tablepro.app/integrations
 ---
 
-A listing is one folder in [TableProApp/integrations](https://github.com/TableProApp/integrations):
-an `integration.json` manifest, a 512x512 `icon.png` and up to four screenshots. If you publish the
-integration, open the pull request yourself. If you only use it, open a
-[**Suggest an integration**](https://github.com/TableProApp/integrations/issues/new?template=suggest-integration.yml)
-issue instead, and the maintainers ask the author before listing it.
+The list is a repository, [TableProApp/integrations](https://github.com/TableProApp/integrations). You add a folder with a pull request.
+
+If it isn't yours, [suggest it](https://github.com/TableProApp/integrations/issues/new?template=suggest-integration.yml) instead. We then ask its author.
 
 ## Before you start
 
-- You own the repository, belong to the organization that owns it, or are a
-  [major contributor](/developers/listing-policy#rules). Anyone else needs the owner's consent in a
-  comment on the pull request.
-- The integration calls only the surfaces on [Build an integration](/developers#pick-a-surface),
-  finds TablePro by bundle ID, and reads none of
-  [TablePro's private files](/developers/listing-policy#rules).
-- The repository has a `LICENSE` file with an SPDX license, or the entry is closed source and shows
-  a **Closed source** label.
-- The product name follows `<Name> for TablePro`, and the icon is your own. The
-  [brand guidelines](https://tablepro.app/brand#naming) list the name forms.
-- It works with the current TablePro release.
+- You own the repository, or you're one of its [main contributors](/developers/listing-policy#rules).
+- It only uses [what these docs describe](/developers#pick-a-surface), and doesn't read TablePro's own files.
+- It has a `LICENSE` file, or you say that it's closed source.
+- It's called `<Name> for TablePro`, and has its own icon. See the [brand guidelines](https://tablepro.app/brand#naming).
+- It works with the current version of TablePro.
 
-## Add the entry
+## Add your integration
 
 <Steps>
-  <Step title="Fork the registry">
-    Fork [TableProApp/integrations](https://github.com/TableProApp/integrations) and create
-    `integrations/<slug>/`. The slug is 2 to 40 characters of lowercase words joined by hyphens,
-    without `tablepro`. It becomes the page address, `tablepro.app/integrations/<slug>`, and never
-    changes after the first merge.
+  <Step title="Fork the repository">
+    Fork [TableProApp/integrations](https://github.com/TableProApp/integrations) and create the folder `integrations/<slug>/`. The slug has 2 to 40 lowercase letters, digits and hyphens, and not `tablepro`. It's part of the address of your page, so you can't change it later.
   </Step>
-  <Step title="Write the manifest">
-    Add `integration.json`. Start from the [sample](#sample-manifest), from a listed entry like
-    yours, or from the
-    [test fixtures](https://github.com/TableProApp/integrations/tree/main/scripts/tests/fixtures/integrations).
-    Keep the `$schema` line: an editor that reads JSON Schema completes and checks every field.
+  <Step title="Write integration.json">
+    Copy the [example](#example) and change it. Keep the line with `$schema`, so your editor can help you.
   </Step>
-  <Step title="Add the images">
-    `icon.png` is a 512x512 PNG of at most 512 KB. SVG is refused. Screenshots are optional: up to
-    four 1600x1000 PNGs of at most 1 MB each, named `screenshot-1.png` upward without gaps, and each
-    listed under `screenshots` with alt text.
+  <Step title="Add your images">
+    `icon.png` has 512×512 pixels and up to 512 KB. If you like, add up to four screenshots: `screenshot-1.png` and so on, with 1600×1000 pixels and up to 1 MB each.
   </Step>
-  <Step title="Run the validator">
-    From the root of your fork, with Python 3.10 or later:
+  <Step title="Check it">
+    You need Python 3.10 or later. The one from Xcode is too old, so use `brew install python`.
 
     ```bash
     python3 -m venv .venv
@@ -52,24 +36,14 @@ issue instead, and the maintainers ask the author before listing it.
     .venv/bin/python scripts/validate.py
     ```
 
-    <Warning>
-      The `/usr/bin/python3` that Xcode and its command line tools install is 3.9, and the pinned
-      requirements do not install on it. Install a newer Python, for example with
-      `brew install python`, and create the environment with that one.
-    </Warning>
-
-    <Check>The summary line reports `0 errors`.</Check>
+    The last line should say `0 errors`. The checks that need the internet only run on GitHub.
   </Step>
-  <Step title="Open the pull request">
-    One entry per pull request, titled `feat(<slug>): add <Name>`. Fill in the checklist in the
-    template, and link the owner's consent comment if you need one.
+  <Step title="Open a pull request">
+    Call it `feat(<slug>): add <Name>`, with one integration in each. If you're not the owner, link to the comment where they agree.
   </Step>
 </Steps>
 
-## Sample manifest
-
-A fictional launcher command that lists connections over AppleScript and opens one with a
-`tablepro://` link. It passes the validator as written.
+## Example
 
 ```json integrations/example-launcher/integration.json
 {
@@ -114,10 +88,7 @@ A fictional launcher command that lists connections over AppleScript and opens o
 }
 ```
 
-## Manifest fields
-
-[`schema/integration.schema.json`](https://github.com/TableProApp/integrations/blob/main/schema/integration.schema.json)
-is the full reference. This table covers what it leaves to you.
+## Fields
 
 | Field | What to put |
 | --- | --- |
@@ -140,7 +111,7 @@ is the full reference. This table covers what it leaves to you.
 | `keywords` | Optional. Up to eight lowercase search terms |
 | `addedAt`, `lastVerifiedAt` | Today's date, as `YYYY-MM-DD` |
 
-Both numeric IDs come from the GitHub API:
+You get the two IDs from GitHub:
 
 ```bash
 gh api users/<login> --jq .id
@@ -149,8 +120,7 @@ gh api repos/<owner>/<repo> --jq .id
 
 ### Disclosures
 
-The entry page shows these under **What it uses**. The listing policy treats a wrong one as a
-violation.
+People see these on your page, so they have to be right.
 
 | Field | What to put |
 | --- | --- |
@@ -162,43 +132,19 @@ violation.
 | `account` | `true` when it needs an account with a service other than TablePro and the host. Then `links.privacy` is required |
 | `payment` | `free`, `optional` or `paid`. The last two require `paymentNote` |
 
-## What the checks look at
+## If the check fails
 
-Every pull request runs **Registry Gate**, the one required check. A failure appears as an
-annotation on the line in **Files changed**, and the run summary lists each error. Push a fix to
-the same branch. The checks cover:
+**Registry Gate** runs for every pull request. You see each error at its line, under **Files changed**. Fix it and push again. It looks at:
 
-- The manifest against the schema, and the text: normalized to NFC, with no emoji and no invisible
-  characters.
-- The name and slug, against reserved words and the other entries.
-- The folder: only the manifest, the icon and the listed screenshots, at the right sizes. An icon
-  that looks like the TablePro app icon fails.
-- Every link: `https`, no IP address or URL shortener, and it answers.
-- The GitHub IDs: `githubId` belongs to the login, `repoId` is the repository in `repo`, and that
-  repository is public and not archived.
-- The license GitHub detects in the repository, against `license`. In a monorepo, or when GitHub
-  cannot identify the license, a maintainer checks it by hand.
-- Who opened the pull request. Anyone other than the publisher, the repository owner or a public
-  member of its organization gets a **needs owner consent** label, which a maintainer removes once
-  the owner consents or your commits show you are a major contributor.
-- The install target: the store page, release, formula or cask has to exist.
-- The source: CI fetches the repository and searches its text files for the paths of TablePro's
-  private files. A match fails the check with its file and line. A fetch that fails leaves only a
-  warning.
-- The scope: one entry folder per pull request, and no file outside it.
+- the JSON and the text, which can't have emoji or invisible characters
+- the name, the icon and the size of the images
+- whether links work and use `https`
+- whether the GitHub IDs, the license and the store page are right
+- whether your code reads TablePro's own files
+- whether you're allowed to submit it. If not, you get the label **needs owner consent** until the owner agrees
 
-Run without flags, the validator skips every check that needs the network: the GitHub IDs, the
-license, who opened the pull request, links answering, the install target and the source scan. CI
-runs them all.
+## Change or remove it
 
-## Change or remove an entry
+Change the files and open another pull request. Only we can change `slug`, `addedAt`, `tier`, `lastVerifiedAt` and the two IDs. If you rename your repository, change `source.repo` and keep `repoId`.
 
-To update an entry, change the files in its folder and open a pull request. The same checks run.
-`slug` and `addedAt` never change. `tier`, `compliance`, `lastVerifiedAt`, `source.repoId` and
-`publisher.githubId` change only in a maintainer's pull request, so after a repository rename,
-update `source.repo` and keep `repoId`.
-
-To take an entry down, open a
-[**Request removal or archive**](https://github.com/TableProApp/integrations/issues/new?template=request-removal.yml)
-issue. A pull request that deletes the folder fails the checks. An archived entry keeps its page
-with a notice. A removed one answers 410 Gone, and its slug is never used again.
+To remove it, [open an issue](https://github.com/TableProApp/integrations/issues/new?template=request-removal.yml).

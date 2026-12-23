@@ -1,0 +1,127 @@
+---
+title: Write a driver plugin
+description: Add a database to the Mac app
+---
+
+A driver is a Swift bundle that connects to a database and lists its tables. TablePro does the rest: the form, the sidebar, the grid, the editor, import and export.
+
+<Warning>
+TablePro only loads plugins we've signed. You can [test yours](/developers/test-plugin) in a build you've made yourself. For others to use it, it has to be [part of our repository](#publish-it).
+</Warning>
+
+Start with a copy of a plugin that works. [`SurrealDBDriverPlugin`](https://github.com/TableProApp/TablePro/tree/main/apple/Plugins/SurrealDBDriverPlugin) is a small one that uses HTTP and no C library.
+
+## The bundle
+
+Create a bundle target with `WRAPPER_EXTENSION = tableplugin` that links TableProPluginKit. Set `INFOPLIST_KEY_NSPrincipalClass` to your class.
+
+| In Info.plist | What it is |
+|-----|---------|
+| `TableProPluginKitVersion` | The version of PluginKit you've built it with, now 53. TablePro loads 19 and later |
+| `TableProProvidesDatabaseTypeIds` | The IDs of your databases. Without it, the plugin slows down every launch |
+| `CFBundleShortVersionString` | The version people see |
+| `CFBundleVersion` | The build number. If there are two copies, the higher one is used |
+
+## The plugin
+
+Your class says what the database is called and creates connections. These nine are required:
+
+```swift
+final class SurrealDBPlugin: NSObject, TableProPlugin, DriverPlugin {
+    static let pluginName = "SurrealDB Driver"
+    static let pluginVersion = "1.0.0"
+    static let pluginDescription = "SurrealDB driver over the HTTP RPC protocol with SurrealQL"
+    static let capabilities: [PluginCapability] = [.databaseDriver]
+
+    static let databaseTypeId = "SurrealDB"
+    static let databaseDisplayName = "SurrealDB"
+    static let iconName = "surrealdb-icon"
+    static let defaultPort = 8000
+
+    func createDriver(config: DriverConnectionConfig) -> any PluginDatabaseDriver {
+        SurrealDBPluginDriver(config: config)
+    }
+}
+```
+
+Everything else has a default, such as the SQL dialect, the URL schemes, the colors and what the database can do. The full list is in [`DriverPlugin.swift`](https://github.com/TableProApp/TablePro/blob/main/apple/Plugins/TableProPluginKit/DriverPlugin.swift).
+
+`DriverConnectionConfig` has the host, user, password and SSL settings. Your own fields from `additionalConnectionFields` are in `additionalFields`. TablePro also puts `connectTimeoutSeconds`, `connectTimeoutMilliseconds` and `queryTimeoutSeconds` there, so don't use these names.
+
+- For a number with a decimal point, use a `.text` field. `.number` only takes whole numbers from 0.
+- If the server sends you to another address, call `openForward(host, port)`, so it also works through an SSH tunnel.
+- If you sign in again later, use `config.passwordForNewSignIn()`. Some passwords expire.
+- Only set `schemaSwitchScopesUnqualifiedNames` if `switchSchema` really changes where the server looks for tables.
+
+## The connection
+
+| Group | Methods |
+|-------|---------|
+| Lifecycle | `connect()`, `disconnect()` |
+| Queries | `execute(query:)` |
+| Schema | `fetchTables(schema:)`, `fetchColumns(table:schema:)`, `fetchIndexes(table:schema:)`, `fetchForeignKeys(table:schema:)`, `fetchTableDDL(table:schema:)`, `fetchViewDefinition(view:schema:)`, `fetchTableMetadata(table:schema:)` |
+| Databases | `fetchDatabases()`, `fetchDatabaseMetadata(_:)` |
+
+These twelve are required. Check whether the defaults for these fit your database:
+
+| Method | What the default does |
+|---|---|
+| `ping()` | Runs `SELECT 1` |
+| Transactions | Run `BEGIN`, `COMMIT` and `ROLLBACK` |
+| `sessionTransactionState()` | Says `.unknown`. Only say something else if the server told you. If you say `.idle` and it isn't, TablePro can commit someone's work |
+| `fetchAllColumns`, `fetchAllForeignKeys` | One request for each table. Use a single query if you can |
+| `quoteIdentifier`, `escapeStringLiteral`, `executeParameterized`, `streamRows` | Normal SQL |
+| `windowedStatement` | Uses the dialect's `LIMIT`. Change it if it depends on the server's version |
+
+**If a statement can do more than it looks like,** for example because it's a script, write the versions with `context:` too, and refuse every change while `context.readOnly` is true.
+
+**If your database has no SQL,** write `buildBrowseQuery`, `buildFilteredQuery` and `generateRowWrites`, and use the ones with `schema:` if it has schemas. Set `rowIndex` for every change you write. If you can't write a value, throw `PluginRowWriteRefusal`, or it's lost without a message.
+
+**If tables have no typed columns,** return a `PluginCreateTableFormSpec`. **New Table…** then shows your form.
+
+## Do more
+
+Add any of these protocols:
+
+| Protocol | What people get |
+|----------|---------------------------|
+| `PluginDiagnosticProvider` | Better messages when connecting fails |
+| `PluginProcedureFunctionSupport` | Procedures and functions |
+| `PluginRoutineDebugging` | The debugger |
+| `PluginPrincipalManagement` | Users & Roles |
+| `PluginTableAccess` | A table's owner and permissions |
+| `PluginStorageParts` | Partitions and their size |
+| `PluginLiveMessaging` | Live messages |
+| `PluginDefaultSortProvider` | Another order when a table opens |
+| `PluginBrowseFilterProvider` | Another way to filter the sidebar |
+| `SettablePlugin` | A page in **Settings > Plugins** |
+
+## File formats
+
+For an export format, use `ExportFormatPlugin` and the key `TableProProvidesExportFormatIds`. For an import format, use `ImportFormatPlugin` and `TableProProvidesImportFormatIds`. To open a file in its own window, use `DocumentInspectorPlugin`. `CSVExportPlugin` and `CSVImportPlugin` are good examples.
+
+## Publish it
+
+Open a pull request in [TableProApp/TablePro](https://github.com/TableProApp/TablePro) with
+
+1. your plugin in `apple/Plugins/`
+2. its target in `apple/project.yml`, also under `RegistryPlugins`
+3. its name in `.github/plugin-registry.json`
+4. a constant for it in `DatabaseType`, and an entry in `PluginMetadataRegistry`. Without the entry, it isn't in the list of databases
+
+It comes out with the next release of the app. People get it when they choose your database.
+
+## Change PluginKit
+
+Plugins that people have installed keep working with a new version of the app, as long as PluginKit only gets new things with a default. These two break them:
+
+- **Removing something,** even if nothing uses it. Leave it there.
+- **Adding a parameter to a public function,** even with a default value. Add a second function, and mark the old one `@_disfavoredOverload`.
+
+This compares your PluginKit with the last one that was released:
+
+```bash inline
+apple/scripts/check-pluginkit-abi.sh
+```
+
+The full rules are in [plugin-system.md](https://github.com/TableProApp/TablePro/blob/main/.claude/rules/plugin-system.md).

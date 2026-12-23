@@ -1,0 +1,77 @@
+---
+title: Apple Shortcuts
+description: Run a query or add rows from the Shortcuts app
+---
+
+With the Shortcuts app you can put a number from your database in a notification, or save something to a table with one click. In Shortcuts, look under **Apps > TablePro**.
+
+| Action | What it does | Mac | iPhone, iPad |
+|---|---|:---:|:---:|
+| **Open Connection** | Opens a connection | Yes | Yes |
+| **Run Query** | Runs one statement and passes on the result | Yes | No |
+| **Add Row to Table** | Adds one row | Yes | Yes |
+| **Add Rows to Table** | Adds many rows, also from a file | Yes | Yes |
+
+You need macOS 14 or later. On macOS 13, use [AppleScript](/developers/applescript). For iPhone and iPad, see [Shortcuts and widgets](/ios/shortcuts).
+
+## Show a number from your database
+
+1. Create a shortcut and add **Run Query**.
+2. Enter a query, such as `SELECT count(*) FROM orders`.
+3. Choose the connection.
+4. Set **Result** to **First Value**.
+5. Add **Show Notification** and use the result.
+
+**Result** decides what the next action gets:
+
+- **First Value** is one value, as text.
+- **Rows** is a list. Use it with **Repeat with Each** and **Get Dictionary Value**.
+- **CSV** and **JSON** are files.
+
+You get up to 500 rows, or 10,000 if you raise **Row Limit**. A query stops after 30 seconds.
+
+## Add a row
+
+1. Add a **Dictionary** action with the names of your columns and their values.
+2. Add **Add Row to Table** and use the dictionary under **Row (JSON or CSV)**.
+3. Choose the connection and the table.
+
+Columns you leave out get their default.
+
+For several rows, use **Add Rows to Table** with a list, or with a CSV or JSON file. The first line of a CSV has to be the column names. You can add 10,000 rows at a time. If one row fails, none are added, unless your database has no transactions.
+
+Put very large numbers in quotes in JSON, or the last digits may change.
+
+## Ask Siri
+
+- "Open Shop in TablePro"
+- "Run a query in TablePro"
+- "Add a row in TablePro"
+
+## What a shortcut may do
+
+It follows the **External Clients** setting on the connection's **Safety** tab, and [Safe Mode](/mac/safe-mode). TablePro always asks before a shortcut deletes a table.
+
+Your Mac has to be unlocked when it runs a query or adds rows.
+
+## If it doesn't work
+
+### External access is disabled for this connection
+
+**External Clients** is **Blocked**. Change it to **Read Only** or **Read & Write**.
+
+### A transaction is open on this connection
+
+Commit or roll back in your query tab first. If a startup command such as `BEGIN` opened it, take that out of the connection.
+
+### A column doesn't exist
+
+A name in your dictionary or file isn't in the table. Upper and lower case don't matter, but spelling does.
+
+### Check the server's SSH host key first
+
+A shortcut can't show you that question. Open the connection in TablePro once.
+
+### Some rows were already written
+
+Your database has no transactions, so the rows before the error stayed. Don't run the shortcut again with the same data, or you'll have them twice.

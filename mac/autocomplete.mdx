@@ -1,0 +1,59 @@
+---
+title: Autocomplete
+description: Let TablePro fill in tables, columns and joins while you type
+---
+
+Suggestions appear while you type. Press `Return` or `Tab` to take one, or `Escape` to close the list.
+
+<Frame caption="Columns that start with c">
+  <img className="block dark:hidden" src="/images/autocomplete.png" alt="A list below the cursor with columns that start with c" />
+  <img className="hidden dark:block" src="/images/autocomplete-dark.png" alt="A list below the cursor with columns that start with c" />
+</Frame>
+
+If nothing appears, press `Ctrl+Space`. That's useful after `WHERE`, where TablePro waits until you've typed a letter.
+
+## Write FROM first
+
+TablePro can only suggest the right columns if it knows the table. Write this first:
+
+```sql inline
+SELECT  FROM Customer c;
+```
+
+Then go back to the space after `SELECT` and type `c.` to see the columns of Customer. The same works for subqueries and `WITH`.
+
+## Joins
+
+After `ON`, the first suggestion is the whole condition, taken from your foreign keys:
+
+```sql inline
+SELECT * FROM Invoice i JOIN Customer c ON i.CustomerId = c.CustomerId;
+```
+
+## Enum values
+
+If a column only allows certain values, press `Ctrl+Space` after `=` and pick one. They're quoted for you.
+
+## Saved queries
+
+Give a [saved query](/mac/saved-queries) a keyword such as `dau`. Type it in the editor and the whole query is inserted.
+
+## Tables in another schema
+
+Type the schema and a dot, such as `payroll.`, to see its tables. Without a schema, you get the tables of the one you're in.
+
+## MongoDB
+
+After `db.` you get your collections, and then the methods. Inside `{ }` you get the fields, including ones like `address.city`. TablePro learns them from a few documents, so a rare field may be missing.
+
+## Upper or lower case
+
+Keywords follow the way you type: `sel` gives you `select` and `SEL` gives you `SELECT`. To always get the same, change **Keyword case** in **Settings > Editor**.
+
+For names of tables and columns, use **Identifier Case** on the connection's **Advanced** tab. This is mostly useful for Snowflake and Oracle, where all names are in capitals. TablePro adds quotes when a name needs them.
+
+## If a new table isn't suggested
+
+You created it somewhere else, so TablePro doesn't know about it yet. Press `Cmd+R`.
+
+In very large files, suggestions only look at the part around your cursor.

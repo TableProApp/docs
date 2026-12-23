@@ -1,0 +1,149 @@
+---
+title: Connect
+description: Add a connection, reach a server through SSH, and keep your connections in order
+---
+
+Choose **New Connection…** in the main menu:
+
+1. Pick your database under **Driver**.
+2. Enter the **Host**. The port is already filled in.
+3. Enter your username and password. MySQL and MariaDB also need the name of a database.
+4. Click **Test**, then **Connect**.
+
+<Frame caption="A PostgreSQL connection through SSH">
+  <img src="/images/linux-connect-dialog.png" alt="The connection window with PostgreSQL and an SSH tunnel" />
+</Frame>
+
+If you have an address such as `postgresql://app@db.example.com/shop`, paste it into **Connection URL** at the top. That fills in the rest.
+
+Your password goes into your desktop's keyring. With **Remember Password** off, TablePro asks each time.
+
+## Which databases work
+
+| Database | Default port | Good to know |
+|---|---|---|
+| PostgreSQL | 5432 | 10 or newer |
+| MySQL | 3306 | 8.0 or newer |
+| MariaDB | 3306 | 10.11 or newer. Choose **MySQL** as the driver |
+| SQL Server | 1433 | 2017 or newer |
+| ClickHouse | 8123 | Uses the HTTP port |
+| Cassandra, ScyllaDB | 9042 | |
+| Redis | 6379 | You can look at keys, but only change them with commands |
+| MongoDB | 27017 | 7.0 or newer |
+| SQLite, DuckDB | | You open a file |
+
+The [exact versions we test](https://github.com/TableProApp/TablePro/blob/main/linux/README.md#supported-servers) are on GitHub. There are no plugins for more databases on Linux. The [Mac](/mac/install) has many more.
+
+## Limits
+
+- Redis Cluster and Sentinel don't work.
+- Redshift, CockroachDB, TiDB, OceanBase and Databend might work with the PostgreSQL or MySQL driver, but we don't test them.
+- SSH is the only kind of tunnel. There's no SOCKS, Cloudflare or cloud sign-in as on the Mac.
+- Binary, array, spatial and composite values can't be edited in a table. Use a query.
+
+## Open a database file
+
+Open a SQLite file from Files, or from the terminal:
+
+```bash inline
+tablepro app.sqlite3 sales.duckdb
+```
+
+To make a new one, choose SQLite or DuckDB as the driver and click **New Database…**.
+
+If the file is on a network drive, TablePro asks whether to open it read-only. Choose that, unless you're sure nobody else is writing to it.
+
+A DuckDB database can't read your other files, such as a CSV, until you turn on **Allow File Access**. Only do that for a database you trust.
+
+## Connect through SSH
+
+If you can only reach the database from another server, turn on **Use SSH Tunnel**. Enter that server under **Host or alias**, and the database's address, as seen from there, under **Host** at the top.
+
+If you use names from your `~/.ssh/config`, just enter the name. The user, key and port come from there. Your SSH agent works too. For several servers, use **Jump hosts**, such as `me@first.example.com,me@second.example.com`.
+
+The first time, you'll see the server's fingerprint. Compare it with the one you were given and click **Trust and Connect**.
+
+MongoDB with several hosts or a seed list can't go through SSH.
+
+## Encrypt the connection
+
+Under **Security**, set **Encryption** to **Verify full**. That's the safest, because it also checks that you're talking to the right server. If your company has its own certificates, choose the file under **CA certificate**.
+
+| Mode | What it does |
+|---|---|
+| **Disable** | Not encrypted |
+| **Prefer** | Encrypted if the server can. For PostgreSQL, MySQL and MariaDB |
+| **Require** | Always encrypted, but doesn't check who answers |
+| **Verify full** | Encrypted, and checks the server |
+| **Strict** | The newer kind for SQL Server 2022 and later |
+
+PostgreSQL and MySQL start with **Prefer**, and SQL Server with **Verify full**. The others aren't encrypted until you change it.
+
+## MongoDB Atlas and replica sets
+
+For an address with `mongodb+srv://`, turn on **DNS Seed List**. For a replica set, list the other servers under **Other Hosts** and enter its name under **Replica Set**.
+
+If your user was created in another database, often `admin`, enter that under **Authentication Database**.
+
+## SQL Server with Kerberos
+
+1. Set **Method** to **Windows (Kerberos)**.
+2. Get a ticket in the terminal:
+
+```bash inline
+kinit you@EXAMPLE.COM
+```
+
+3. Connect. Use the server's full name as the host, not its IP address.
+
+## Bring your connections over
+
+Choose **Import from Another App…** in the main menu. It works with TablePlus, DBeaver, DataGrip, Beekeeper Studio, DBX and Navicat. For Navicat, export an `.ncx` file first.
+
+If the other app keeps its passwords in the keyring, they stay there, and you enter them once here.
+
+To move connections between two computers with TablePro, use **Export Connections…** and **Import Connections…** in the main menu. Passwords aren't in the file. There's no [sync](/account/sync) on Linux.
+
+## Keep them in order
+
+Right-click a connection to give it a color or tags, add it to your favorites, or put it in a group.
+
+If you work for several clients, put their connections in projects and only see one at a time:
+
+1. Click the button at the top of the list and choose **New Project…**.
+2. Right-click a connection and choose **Move to Project**.
+3. Choose the project with the button at the top.
+
+Your history, saved queries and AI apps then only see this project too. If you delete a project, its connections stay.
+
+## Several databases at once
+
+A window can have several connections open, each with its own tabs. The tab you're in tells you which one you're using.
+
+On PostgreSQL and SQL Server, right-click the connection in the sidebar and choose **Open Database…** to open another database next to it. For a second window, press `Ctrl+Shift+N`.
+
+## Other options
+
+| Option | What it does |
+|---|---|
+| **Safe Mode** | Asks before changes. See [Safe Mode](/linux/safe-mode) |
+| **External Clients** | What AI apps and the command line may do. See [AI and MCP](/linux/ai#what-they-may-do) |
+| **AI Assistant** | Whether the assistant may use this connection |
+| **Custom Query Timeout** | Seconds until a query is canceled, only for this connection |
+| **Unix Socket** | For PostgreSQL and MySQL on this computer |
+| **Require Channel Binding** | Extra protection when you sign in to PostgreSQL. The server has to support it |
+
+## Delete a connection
+
+Right-click it and choose **Delete…**. Its passwords and its saved queries are deleted too, and you can't undo that.
+
+## Flatpak connections
+
+The Flatpak version is more closed off from your computer:
+
+- **Passwords** are stored in the app's own encrypted file. If they can't be saved, see [Troubleshooting](/linux/troubleshooting#tablepro-keeps-asking-for-passwords).
+- **SSH** uses your `~/.ssh` folder, but not `/etc/ssh`. A `ProxyCommand` that needs a program from your computer doesn't work. A key on a security stick only works through the SSH agent.
+- **Certificates** installed on your computer aren't seen. Choose the file under **CA certificate**.
+- **Kerberos** only sees tickets in the KCM cache.
+
+If one of these is a problem, use the [.deb or .rpm](/linux/install).

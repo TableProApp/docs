@@ -1,0 +1,142 @@
+---
+title: Connection file format
+description: Write .tablepro files yourself, and let connections get their password from somewhere else
+---
+
+A `.tablepro` file is JSON. It can have connections, their groups, tags and projects, and saved queries. You can [export one](/account/share-connections) from the app to see an example, or create your own.
+
+```json
+{
+  "formatVersion": 2,
+  "exportedAt": "2026-10-10T09:00:00Z",
+  "appVersion": "0.80.0",
+  "connections": [
+    {
+      "ref": "c1",
+      "name": "Orders",
+      "host": "db.example.com",
+      "port": 5432,
+      "database": "orders",
+      "username": "app",
+      "type": "PostgreSQL",
+      "groupRef": "g2",
+      "tagNames": ["production"]
+    }
+  ],
+  "groups": [
+    { "ref": "g1", "name": "Client A", "color": "Blue" },
+    { "ref": "g2", "name": "Production", "parentRef": "g1" }
+  ],
+  "tags": [{ "name": "production", "color": "Red" }],
+  "queryFolders": [{ "ref": "f1", "name": "Reports", "connectionRef": "c1" }],
+  "savedQueries": [
+    { "ref": "q1", "name": "Daily active users", "sql": "SELECT …", "keyword": "dau", "folderRef": "f1", "connectionRef": "c1" },
+    { "ref": "q2", "name": "Locks", "sql": "SELECT …" }
+  ]
+}
+```
+
+These are required. Text can be empty where it doesn't apply:
+
+- **In the file:** `formatVersion`, `exportedAt`, `appVersion`, `connections`
+- **In each connection:** `ref`, `name`, `host`, `port`, `database`, `username`, `type`
+
+A `ref` connects things inside the file, for example a connection with its group. Each one has to be unique, and has to exist where you use it.
+
+## Everything a file can have
+
+| Key | Fields |
+|---|---|
+| `connections` | The ones above, and `color`, `iconName`, `groupRef`, `projectRef`, `tagNames`, `credentialProfileRef`, `sshConfig`, `sslConfig`, `tunnelCommand`, `safeModeLevel`, `aiPolicy`, `startupCommands`, `connectTimeoutSeconds`, `queryTimeoutSeconds`, `redisDatabase`, `localOnly`, `additionalFields` |
+| `groups` | `ref`, `name`, `color`, `iconName`, `parentRef`, `projectRef` |
+| `projects` | `ref`, `id`, `name`, `color`, `iconName` |
+| `tags` | `name`, `color` |
+| `credentialProfiles` | `ref`, `name`, `username`, `passwordMode` (`stored`, `prompt` or `pgpass`), `secureFieldIds` |
+| `queryFolders` | `ref`, `name`, `parentRef`, `connectionRef` |
+| `savedQueries` | `ref`, `name`, `sql`, `keyword`, `folderRef`, `connectionRef` |
+| `credentials` | Passwords, only in an [encrypted file](#encrypted-files) |
+
+- `additionalFields` has the settings of one database.
+- A folder or query without a `connectionRef` is there for all connections.
+- Set `projectRef` on a group at the top, or on a connection without a group.
+- Groups and folders can be 32 levels deep.
+- Write paths with `~/`, so they work for others.
+
+External Clients, masking rules and Manual Commit aren't in the file. Everyone sets those themselves.
+
+### SSH and SSL
+
+| Object | Required | Optional |
+|---|---|---|
+| `sshConfig` | `enabled`, `host`, `username`, `authMethod`, `privateKeyPath`, `agentSocketPath` | `port`, `jumpHosts`, `totpMode`, `totpAlgorithm`, `totpDigits`, `totpPeriod`, `remoteFilePath`, `remoteFileAccess` |
+| `jumpHosts` | `host`, `username`, `authMethod`, `privateKeyPath` | `port` |
+| `sslConfig` | `mode` | `caCertificatePath`, `clientCertificatePath`, `clientKeyPath` |
+| `tunnelCommand` | `method` | `command`, `executablePath`, `kubernetesNamespace`, `kubernetesResource`, `kubernetesContext`, `awsTargetKind`, `awsTarget`, `awsTagKey`, `awsTagValue`, `awsProfile`, `awsRegion` |
+
+Even an empty `sshConfig` needs all its required fields, or the import fails.
+
+### Version 1
+
+Older versions of TablePro only read `formatVersion` 1. It has no `ref`s, projects, nested groups or saved queries. A connection has `groupName`, `tagNames` and `credentialProfileName` instead. The app writes this version when the file doesn't need more.
+
+## Use environment variables
+
+<Info>
+This needs [Pro](/account/plans).
+</Info>
+
+```json inline
+{ "host": "${DB_HOST}", "username": "$DB_USER" }
+```
+
+TablePro reads them when it connects, and asks for permission the first time. Apps you open from the Dock don't get the variables from your shell. Run `launchctl setenv DB_HOST db.example.com`, or open TablePro from a terminal.
+
+## Encrypted files
+
+If you export with passwords, the file is encrypted. Passwords in a file that isn't are ignored.
+
+| Bytes | What it is |
+|---|---|
+| 4 | `TPRO` |
+| 1 | Version, `1` |
+| 32 | Salt |
+| 12 | Nonce |
+| The rest | The JSON, encrypted with AES-256-GCM |
+| Last 16 | Tag |
+
+The key comes from the passphrase, with PBKDF2-HMAC-SHA256 and 600,000 rounds. `credentials` has one entry for each connection's `ref`, with `password`, `sshPassword`, `keyPassphrase`, `sslClientKeyPassphrase`, `totpSecret` or `pluginSecureFields`.
+
+## Get passwords from somewhere else
+
+If a script creates your connections, it can also say where each password comes from. Quit TablePro, and add `passwordSource` to the connection in `~/Library/Application Support/TablePro/connections.json`. If TablePro is open, it doesn't see your change and overwrites it later. This isn't part of a `.tablepro` file, and it isn't synced.
+
+```json
+{ "passwordSource": { "kind": "file", "path": "~/.config/tablepro/secrets/feature-x.pw" } }
+{ "passwordSource": { "kind": "env", "variable": "STAGING_DB_PASSWORD" } }
+{ "passwordSource": { "kind": "command", "shell": "op read op://vault/feature-x/password" } }
+{ "passwordSource": { "kind": "command", "shell": "aws rds generate-db-auth-token --hostname {host} --port {port} --username {user}", "reuseSeconds": 600 } }
+{ "passwordSource": { "kind": "onePassword", "reference": "op://vault/feature-x/password" } }
+{ "passwordSource": { "kind": "vault", "path": "secret/data/staging/db", "field": "password" } }
+{ "passwordSource": { "kind": "awsSecretsManager", "secretId": "prod/db", "jsonKey": "password" } }
+{ "passwordSource": { "kind": "vaultDatabaseRole", "mount": "database", "role": "readonly" } }
+{ "passwordSource": { "kind": "vaultDatabaseRole", "address": "https://vault.example.com:8200", "mount": "database", "role": "readonly",
+                      "auth": { "method": "approle", "roleId": "8f1c…", "secretIdPath": "~/.vault/secret-id" } } }
+```
+
+| `kind` | Where the password comes from | What you need |
+|---|---|---|
+| `file` | A file. Spaces and line breaks at both ends are ignored | Make it readable only for you, with `chmod 600` |
+| `env` | An environment variable. Spaces at both ends are ignored | The variable has to be set for the app, not only in your shell |
+| `command` | What a command prints. You can use `{host}`, `{port}`, `{user}` and `{database}`. `reuseSeconds` keeps it for 1 to 86,400 seconds | |
+| `onePassword` | 1Password | `op`, signed in |
+| `vault` | One field in Vault | `vault`, `VAULT_ADDR` and `VAULT_TOKEN` |
+| `awsSecretsManager` | AWS Secrets Manager. `jsonKey` picks one field | `aws` |
+| `vaultDatabaseRole` | A user name and password that Vault creates. `auth.method` is `token`, `approle` or `oidc` | See [Vault](/mac/secret-manager#let-vault-create-the-database-user) |
+
+A command can take 30 seconds. Command line tools have to be in your `PATH`, `/usr/local/bin` or `/opt/homebrew/bin`.
+
+To try it, open the connection's form and click **Test Source**. If TablePro asks for a password instead, there's a mistake in `passwordSource`.
+
+### Your connections file was changed outside TablePro
+
+After you or a script has edited `connections.json`, TablePro doesn't run any password source until you confirm it. Open the connection and save it once.

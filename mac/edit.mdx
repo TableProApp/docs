@@ -1,0 +1,125 @@
+---
+title: Edit rows
+description: Change, add and delete rows, and check the SQL before you save
+---
+
+You can change data right in the table. Nothing reaches the database until you press `Cmd+S`.
+
+## Change a cell
+
+1. Double-click a cell and type the new value.
+2. Press `Return`, or `Tab` to go to the next cell.
+3. Press `Cmd+S` to save.
+
+<Frame caption="Changes that haven't been saved yet">
+  <img className="block dark:hidden" src="/images/change-tracking.png" alt="A table with two changed cells, a row to delete and a new row" />
+  <img className="hidden dark:block" src="/images/change-tracking-dark.png" alt="A table with two changed cells, a row to delete and a new row" />
+</Frame>
+
+Until you save, a changed value is underlined and a row you're deleting is crossed out. The bar at the bottom counts your changes. Click **Review** there to read the SQL, or press `Cmd+Shift+P`.
+
+`Cmd+Z` undoes one step at a time. **Discard** drops everything.
+
+### Dates, lists and other types
+
+Dates open a calendar. Columns with fixed choices show a list, and yes-or-no columns a checkbox. A [foreign key](/mac/foreign-keys) lets you search for the row you mean. For JSON and pictures, see [View JSON, images and long text](/mac/values).
+
+<Frame caption="A date with a time zone">
+  <img className="block dark:hidden" src="/images/date-picker-editor.png" alt="A date and time field below a cell, with the time zone in its header" />
+  <img className="hidden dark:block" src="/images/date-picker-editor-dark.png" alt="A date and time field below a cell, with the time zone in its header" />
+</Frame>
+
+### Empty, NULL and default
+
+An empty text isn't the same as no value. Right-click the cell and open **Set Value**:
+
+- **No Value (NULL)**, or `Cmd+Option+N`
+- **Empty**
+- **Default** lets the database fill it in.
+
+You can also insert the current time or a new UUID there, where it makes sense for the column.
+
+In date and number columns, deleting what's in the cell gives you NULL.
+
+## Change many cells at once
+
+Select the cells, right-click and choose **Set Value > Set Cells to Value…**.
+
+To fill a whole column, right-click its header and choose **Fill Column…**. This changes the rows you've loaded, not the rest of the table. For all of them, write an `UPDATE`.
+
+You can also copy a value, select several cells and press `Cmd+V`.
+
+### Find and replace
+
+Press `Cmd+Option+F`, type what to find and what to put there, and click **Replace All**. This also only covers loaded rows. Nothing is saved until you press `Cmd+S`.
+
+## Add a row
+
+Click **Add Row**, press `Cmd+Shift+N`, or double-click below the last row. Cells that say **Required** need a value. Columns the database fills in, such as an ID that counts up, say **DEFAULT**. Leave those alone.
+
+To start from an existing row, select it and press `Cmd+Shift+D`. The copy gets its own ID when you save.
+
+You can also paste rows from a spreadsheet or another table. Click a row number first, then press `Cmd+V`.
+
+For many rows at once, [import a file](/mac/import).
+
+## Delete rows
+
+1. Select the rows by their row numbers.
+2. Press `Delete`.
+3. Press `Cmd+S` and confirm.
+
+If you change your mind before saving, right-click the row and choose **Undo Delete**.
+
+### Other tables point to these rows
+
+TablePro tells you what happens to them before you save:
+
+- They're deleted too.
+- They lose their link.
+- They stop you from deleting anything.
+
+Click **Show** to look at them first. Your changes wait.
+
+If TablePro says it couldn't count them, the table was too big to check in five seconds.
+
+## Documents
+
+On MongoDB and Firestore you can edit a whole document. Right-click it and choose **Edit Document…**. **Remove Field** takes a field out, which isn't the same as setting it to NULL.
+
+## When you save
+
+If your database has transactions, either all your changes are saved or none. If something fails, you see the database's message and your changes are still there. Fix the value and save again.
+
+ClickHouse, Cassandra and others without transactions keep whatever worked before the error. You'll see **Save Incomplete**. Refresh with `Cmd+R` before you try again.
+
+If you want to go back after saving, see [Undo a saved change](/mac/undo).
+
+## If you can't edit
+
+### The table is read-only
+
+Point at a cell to see the reason. It's usually one of these:
+
+- [Safe Mode](/mac/safe-mode) is on **Read-Only** for this connection.
+- It's a materialized view, a sequence or an external table.
+- It's a view that combines several tables, or that leaves out the primary key.
+- Your database doesn't allow changes to views here. PostgreSQL, MySQL, MariaDB and SQL Server do.
+
+### The results of a query are read-only
+
+You can edit results that come from one table and include its primary key. With a `JOIN`, a `UNION`, a `WITH` or a subquery after `FROM`, you can't. Open the table from the sidebar instead.
+
+A column you've renamed with `AS` can't be changed, but the others can.
+
+### One column can't be changed
+
+The database fills it in itself, such as a calculated column or some kinds of ID.
+
+### Saving stops because a row wasn't found
+
+Someone else changed or deleted it. Refresh and look at it again.
+
+### Saving stops because more than one row matches
+
+The table has no primary key, and two rows are the same. TablePro can't tell which one you mean. Change it with a query, or [add a primary key](/mac/change-table).

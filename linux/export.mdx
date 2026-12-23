@@ -1,0 +1,63 @@
+---
+title: Export and import
+description: Save rows to a file, load a CSV, or move a whole database
+---
+
+## Save rows to a file
+
+1. Open a table or run a query.
+2. Press `Ctrl+Shift+E`.
+3. Choose a format, such as CSV or Excel.
+4. For a table, choose **Current Page** or **Entire Table**. For a query, choose **Shown Rows** or **All Rows**.
+
+Your filter applies to a table. **All Rows** runs the query again, so you get more than the 10,000 on screen.
+
+You can also save as JSON, Markdown, HTML, XML, or from a table as SQL.
+
+### If Excel puts everything in one column
+
+Excel expects semicolons in many countries. Under **CSV Options**, set **Delimiter** to a semicolon and **Decimal separator** to a comma. Or save it as Excel right away.
+
+### If the file goes to someone else
+
+Text that starts with `=` can run as a formula in Excel. Turn on **Sanitize Formula-Like Values** if you don't know where the data came from.
+
+### If you need to tell NULL from empty text
+
+Turn off **Convert NULL to Empty**. Otherwise both look the same in the file.
+
+## Import a CSV file
+
+1. Right-click the table and choose **Import CSV…**.
+2. Choose the file and check the delimiter.
+3. Match the columns. **Skip** leaves one out.
+4. Click **Import**.
+
+This adds rows to a table you already have. If a line is wrong, nothing is imported. On ClickHouse, Cassandra, ScyllaDB and MongoDB, the rows before it stay.
+
+The file has to be UTF-8 and smaller than 64 MB. For an Excel file, save it as CSV first.
+
+## Save a whole database
+
+Open the menu with three dots and choose **Export Database…**. You get one `.sql` file with the tables and, if you want, the rows.
+
+It works on PostgreSQL, MySQL, MariaDB, SQL Server, ClickHouse, SQLite and DuckDB.
+
+It's good for moving a database, but it isn't a full backup:
+
+- Users and permissions aren't in it. Neither are policies on PostgreSQL or events on MySQL.
+- Tables are read one after the other. If someone changes data in the meantime, they may not fit together.
+
+If you see **Exported with Warnings**, read them. Something couldn't be included.
+
+For a complete backup, use the database's own tool, such as `pg_dump`, `mysqldump` or `mongodump`. You can run it in a [terminal tab](/linux/terminal).
+
+## Load a SQL file
+
+1. Create an empty database and open it.
+2. Open the menu with three dots and choose **Import SQL File…**.
+3. Pick a `.sql` or `.sql.gz` file.
+4. Turn on **Run as One Transaction**, if it's there. Then an error undoes everything.
+5. Click **Import**.
+
+A file from `pg_dump` works, unless you made it with `-Fc`. Use `pg_restore` for that. Commands of `psql`, such as `\connect`, don't work either.

@@ -1,0 +1,42 @@
+---
+title: Give the assistant more tools
+description: Let TablePro's assistant use another MCP server
+---
+
+If your team has an MCP server for tickets, documentation or deployments, TablePro's assistant can use it. You could ask why a customer's order failed, and it can look at the ticket and the row together.
+
+This is about TablePro using another server. To let other apps use TablePro, see [Connect Claude, Cursor and other apps](/mac/ai-clients).
+
+## Add a server
+
+1. Open **Settings > AI** and click **Outside MCP Servers**.
+2. Click **+** and enter a name, the address and the token.
+3. Click **Test** to see whether it answers.
+4. Under **Allowed On**, tick the connections it may be used with.
+5. Click **Add**.
+
+<Frame caption="One server, allowed on two connections">
+  <img className="block dark:hidden" src="/images/mcp-outside-servers.png" alt="The list of outside servers, with one server and its address" />
+  <img className="hidden dark:block" src="/images/mcp-outside-servers-dark.png" alt="The list of outside servers, with one server and its address" />
+</Frame>
+
+Start a new conversation to use it.
+
+The server needs an HTTP address and a token. If it isn't on your Mac, the address has to start with `https://`. Servers that run as a program on your Mac don't work here.
+
+## What it gets to see
+
+Each time the assistant wants to use the server, you see what's going to be sent and choose **Run** or **Reject**. **Always Allow** doesn't change that for outside servers. TablePro can't check what they do.
+
+<Warning>
+Whatever the server sends back is read by the AI. A server you don't trust could try to mislead it.
+</Warning>
+
+You can see past calls in **TablePro > MCP Activity…**. Servers and tokens stay on this Mac and don't sync.
+
+## If the tools don't show up
+
+- Start a new conversation.
+- Check that the connection is ticked under **Allowed On**.
+- Double-click the server and click **Test**. If a server doesn't answer, the chat doesn't tell you.
+- **Claude Agent** can't use outside servers. Choose another provider.

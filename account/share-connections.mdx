@@ -1,0 +1,94 @@
+---
+title: Share connections
+description: Give your connections to someone else, with a file, a link or a shared folder
+---
+
+Which way is best depends on how often it changes:
+
+| | Good for | Passwords | Plan |
+|---|---|---|---|
+| [A file](#send-a-file) | Sending something once | Only if you encrypt it | Free, encrypted with Pro |
+| [A link](#send-a-link) | One connection, in a chat | No | Free |
+| [A shared folder](#share-a-folder) | A list your team keeps in Git or Dropbox | No | Pro |
+| [The Team Library](/account/team) | A team without a shared folder | Yes | Team |
+
+For your own computers, use [sync](/account/sync). Links and folders only work on a Mac.
+
+## Send a file
+
+<Tabs>
+  <Tab title="Mac">
+    1. Select the connections, right-click and choose **Share > Export to File…**.
+    2. To include passwords, turn on **Encrypt with Password**. You're then asked for a password for the file. This needs Pro.
+    3. Click **Export**.
+
+    Your saved queries for these connections are included, unless you turn off **Include Saved Queries**.
+  </Tab>
+  <Tab title="Windows">
+    Choose **File > Export connections...**. The file doesn't have any passwords.
+  </Tab>
+  <Tab title="Linux">
+    Choose **Export Connections…** in the main menu. The file doesn't have any passwords.
+  </Tab>
+  <Tab title="iPhone and iPad">
+    Tap **•••** above the list and choose **Export Connections**.
+  </Tab>
+</Tabs>
+
+<Warning>
+**Copy Connection String** is different. It copies your password too, for everyone to read.
+</Warning>
+
+## Open a file
+
+On a Mac, double-click it. On Windows, choose **File > Import connections...**, and on Linux **Import Connections…** in the main menu.
+
+The files of the Mac app end in `.tablepro`, and the ones from Windows and Linux in `.json`. The two are different, so a Mac can't open a file from Windows or Linux, or the other way round. Between a Mac and Windows, use [TablePro Sync](/account/sync).
+
+You see what's in it before anything is added. If you already have a connection, you can add it **As Copy**, **Replace** yours, or choose **Keep Existing, Add Queries**.
+
+Afterwards, enter the passwords. If a file has SQL or commands that run when you connect, TablePro asks whether you want them. If you don't know the sender, click **Import Without Commands**.
+
+Some settings aren't taken over because they'd run something on your Mac or use your own sign-ins, such as scripts, AWS profiles and `~/.pgpass`. Set them again.
+
+## Send a link
+
+Right-click a connection and choose **Share > Copy TablePro Link**. The other person clicks it, checks the details and enters the password. They need TablePro on a Mac.
+
+## Share a folder
+
+Put your files in a folder that everyone has, such as a Git repository or Dropbox.
+
+- **With the Team plan,** right-click your connections and choose **Share > Publish to Team Catalog…**. Choose the folder the first time.
+- **Without it,** export the files there yourself.
+
+Everyone else goes to **Settings > Connections > Linked Folders** and clicks **Add Folder…**. This needs Pro.
+
+<Frame caption="A folder with three connections">
+  <img className="block dark:hidden" src="/images/linked-folders-settings.png" alt="A linked folder and the number of connections in it" />
+  <img className="hidden dark:block" src="/images/linked-folders-settings-dark.png" alt="A linked folder and the number of connections in it" />
+</Frame>
+
+The connections appear in the list and change when the files do. You can't edit them there. Each person enters their own passwords.
+
+If a file can't be read, it may be encrypted. Export it again without a password.
+
+### Use different values for each person
+
+In a file, you can write `$DB_USER` or `${DB_HOST}` instead of a value. TablePro takes it from your environment and asks the first time. This needs Pro.
+
+Apps on a Mac don't see what's in your shell. Set the value with this, then restart TablePro:
+
+```bash inline
+launchctl setenv DB_USER anna
+```
+
+## The first time you open a shared connection
+
+A connection from someone else could use the sign-ins on your Mac, such as an AWS profile or an SSH key. TablePro asks before it does that, once for each server. Check that you know the server.
+
+## From another app or AWS
+
+See [Switch from another app](/mac/switch) and [Amazon RDS](/mac/aws).
+
+To make these files with a script, see [Connection file format](/developers/connection-file).

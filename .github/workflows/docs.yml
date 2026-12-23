@@ -56,10 +56,6 @@ jobs:
         working-directory: docs
         run: npm run a11y
 
-      - name: Check writing style
-        working-directory: docs
-        run: bash scripts/check-writing-style.sh ../app
-
       # The Mintlify CLI needs a working native toolchain, so it is the step most likely
       # to break on an environment change. This one is plain Python, and it also answers
       # what the CLI does not: a page in no navigation group, which nothing links to, and

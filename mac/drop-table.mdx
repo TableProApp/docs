@@ -1,0 +1,61 @@
+---
+title: Rename, empty or drop a table
+description: What each one does, and when it happens
+---
+
+## Rename
+
+Right-click the table, choose **Rename**, type the new name and press `Return`. It changes on the server right away.
+
+Your open tabs, saved filters and favorites keep working with the new name. Queries you've written don't change, so look through those yourself.
+
+<Frame caption="Type the new name and press Return">
+  <img className="block dark:hidden" src="/images/rename-table.png" alt="A table in the sidebar with its name in an edit field" />
+  <img className="hidden dark:block" src="/images/rename-table-dark.png" alt="A table in the sidebar with its name in an edit field" />
+</Frame>
+
+If there's no **Rename** in the menu, your database can't do it. See [How databases differ](/databases/differences#renaming).
+
+## Delete all rows
+
+1. Right-click the table and choose **Delete All Rows…**.
+2. Click **Delete All Rows**.
+3. Press `Cmd+S`.
+
+The table stays, without its rows. On MySQL and MariaDB, the next new row starts at 1 again.
+
+## Drop a table
+
+1. Right-click the table and choose **Delete Table…**.
+2. Click **Drop**.
+3. Press `Cmd+S`.
+
+<Frame caption="Nothing is dropped yet">
+  <img className="block dark:hidden" src="/images/drop-table-dialog.png" alt="The question before a table is dropped, with options for foreign keys and Cascade" />
+  <img className="hidden dark:block" src="/images/drop-table-dialog-dark.png" alt="The question before a table is dropped, with options for foreign keys and Cascade" />
+</Frame>
+
+<Warning>
+You can't undo this after you've saved. [Make a backup](/mac/backup) if you're not sure.
+</Warning>
+
+Until you press `Cmd+S`, the table is only marked. To take it back, choose the same command again. `Cmd+Shift+P` shows what will run.
+
+To drop several tables, `Cmd`-click them first.
+
+### Another table depends on it
+
+The database refuses to drop a table that others point to. You have two options in the dialog:
+
+- **Ignore foreign key checks** drops the table anyway. The others now point to something that's gone.
+- **Cascade** also removes whatever depends on the table.
+
+With **Delete All Rows…**, **Cascade** empties the other tables too. Be careful with that one.
+
+Which options you get depends on your database.
+
+## If you do it in SQL
+
+You can also run `DROP TABLE` or `ALTER TABLE … RENAME TO` in a query tab. The sidebar follows. Tabs of a dropped table close, and its saved filters and settings are removed.
+
+On PostgreSQL and SQL Server, include the schema, such as `public.orders`. Otherwise TablePro can't be sure which table you mean, and leaves its tabs and settings as they are.

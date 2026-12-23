@@ -1,0 +1,93 @@
+---
+title: Save and share queries
+description: Keep the queries you use often, and share them with your team
+---
+
+## Save a query
+
+1. Press `Cmd+D`.
+2. Give it a name.
+3. If you like, choose a folder and a keyword.
+4. Click **Save**.
+
+<Frame caption="Save a query">
+  <img className="block dark:hidden" src="/images/sql-favorite-create.png" alt="The sheet for a new saved query, with a name, a keyword and a checkbox for Global" />
+  <img className="hidden dark:block" src="/images/sql-favorite-create-dark.png" alt="The sheet for a new saved query, with a name, a keyword and a checkbox for Global" />
+</Frame>
+
+Turn on **Global** to use it with all connections. Otherwise it belongs to this one, and is deleted together with it.
+
+To find it again, press `Ctrl+Cmd+2`. Double-click it to put it in the editor. Right-click it to run it in a new tab, edit it or move it to a folder.
+
+## Use a keyword
+
+With a keyword such as `dau`, you don't have to look for the query. Type `dau` in the editor and press `Return`.
+
+<Frame caption="Type the keyword and press Return">
+  <img className="block dark:hidden" src="/images/sql-favorite-keyword.png" alt="The keyword in the list of suggestions, with a star" />
+  <img className="hidden dark:block" src="/images/sql-favorite-keyword-dark.png" alt="The keyword in the list of suggestions, with a star" />
+</Frame>
+
+You can leave fields to fill in:
+
+```sql inline
+UPDATE ${1:orders} SET status = ${2:'shipped'} WHERE id = ${3};
+```
+
+`Tab` goes to the next field. For a list to choose from, write `${1|ASC,DESC|}`. `${0}` is where the cursor ends up.
+
+## Get back an earlier version
+
+Right-click the query and choose **Show History**. Pick a version and click **Restore This Version**. TablePro keeps 50 of them on this Mac.
+
+## Share a folder of SQL files
+
+If your team keeps its queries in Git, link that folder:
+
+1. In the Queries sidebar, click **+** and choose **Link a Folder…**.
+2. Choose the folder.
+
+The files show up for every connection. Click one to open it, and `Cmd+S` saves it back to the file.
+
+You can give a file a name and a keyword with comments at the very top:
+
+```sql
+-- @name: Active users
+-- @keyword: dau
+-- @description: Users from the last 24 hours
+SELECT * FROM users WHERE last_seen > NOW() - INTERVAL 24 HOUR;
+```
+
+### Work with Git
+
+If the folder is in a Git repository, a letter shows which files have changed: **M** for modified, **U** for new, **A** for added, **R** for renamed and **!** for a conflict.
+
+- Right-click the folder for **Commit…**, **Pull** and **Push**.
+- Right-click a file for **Show History** and **Discard Changes…**. You can't undo discarding.
+
+<Frame caption="Earlier versions of a file, from Git">
+  <img className="block dark:hidden" src="/images/linked-file-history.png" alt="Three commits of a file, with the differences next to them" />
+  <img className="hidden dark:block" src="/images/linked-file-history-dark.png" alt="Three commits of a file, with the differences next to them" />
+</Frame>
+
+TablePro uses the Git on your Mac, with your settings. It never overwrites someone's work: if **Pull** can't add the new commits on top of yours, it stops. Finish that in your usual Git app.
+
+<Warning>
+A repository can contain scripts that run when you commit or pull. Only link folders you trust.
+</Warning>
+
+If you don't see the letters, install Git with `xcode-select --install`.
+
+## Share with your team in TablePro
+
+With a Team plan, your team has a **Team Library** in the Queries sidebar. Owners and admins right-click an empty spot and choose **Publish Saved Queries to Team…**.
+
+If two people changed the same query, choose **Resolve Team Library Conflicts…** in the same menu. See [Work as a team](/account/team).
+
+To send one query to anyone, right-click it and choose **Share…**. That gives you a [link](/account/share-results).
+
+## Keep tables and databases at hand
+
+Point at a table in the sidebar and click its star. It then stays under **Favorites** at the top. For a database, choose **Database > Favorite Database**, or right-click it to say whether it's production or staging.
+
+The clock at the bottom of the sidebar shows only the tables you've used lately. To clear them, right-click **Recent** and choose **Clear Recent Tables**.

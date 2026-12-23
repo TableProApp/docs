@@ -1,0 +1,45 @@
+---
+title: Install a driver
+description: Add support for more databases to TablePro on the Mac
+---
+
+When you choose a database that needs a driver, click **Install and Continue**. The form opens when it's done. You don't have to restart.
+
+If you open a saved connection and its driver is missing, for example on a new Mac, click **Install Driver**.
+
+To see all of them, go to **Settings > Plugins**.
+
+<Frame caption="Plugins in the settings">
+  <img className="block dark:hidden" src="/images/settings-extensions.png" alt="The list of plugins in the settings" />
+  <img className="hidden dark:block" src="/images/settings-extensions-dark.png" alt="The list of plugins in the settings" />
+</Frame>
+
+Export to Parquet is a download too. Choose **Install Parquet Export…** in the list of formats.
+
+## Without internet
+
+Copy the `.tableplugin` or `.zip` file to your Mac and drag it onto **Settings > Plugins**, or click **Install from File…**. TablePro only accepts plugins signed by us.
+
+If you already have a newer version, uninstall that first.
+
+## Updates
+
+When TablePro is updated, it updates the drivers too, the next time you open it. If one is in use, you see "Updates when TablePro relaunches".
+
+If a plugin is under **Couldn't Load**, click it to see why:
+
+| Button | What it means |
+|---|---|
+| **Update Now** | There's a version that works. Click to install it |
+| **Check for Updates…** | You need a newer TablePro |
+| **Try Again** | There's no matching version yet, or you're offline |
+
+See [A plugin won't install or load](/mac/troubleshooting) if that doesn't help.
+
+## Remove a driver
+
+Click it under **Settings > Plugins**, then **Uninstall…**. TablePro has to restart to finish. Your connections stay, but you can't open them until you install the driver again.
+
+## Turn on more features
+
+Some features are turned off until you need them. You'll find them under **Modules** in the same place: the [debugger](/mac/debugger), [live messages](/mac/live-messages), the [terminal](/mac/terminal) and [Compare & Sync](/mac/compare).

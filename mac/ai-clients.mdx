@@ -1,0 +1,136 @@
+---
+title: Connect Claude, Cursor and other apps
+description: Let AI apps use the connections you've saved in TablePro
+---
+
+Apps like Claude Code and Cursor can work with your databases through TablePro. They never see your passwords, and you decide which connections they can use.
+
+## Connect an app
+
+1. Open **Settings > AI** and turn on **MCP server**.
+2. Click **Connect a Client…**.
+3. Click **Install** next to your app.
+4. Restart the app, or start a new session in it. Select its row to see which one it needs.
+
+<Frame caption="Apps on your Mac come first">
+  <img className="block dark:hidden" src="/images/mcp-connect-client.png" alt="The list of apps, each with a status and a button" />
+  <img className="hidden dark:block" src="/images/mcp-connect-client-dark.png" alt="The list of apps, each with a status and a button" />
+</Frame>
+
+Now ask the app to list your TablePro connections. The row says **Connected** once it's worked.
+
+The first time an app wants to use a connection, TablePro asks you. If you click **Don't Allow**, it can't ask again for a minute.
+
+This works with Claude Desktop, Claude Code, ChatGPT, Codex CLI, Cursor, Visual Studio Code, Devin Desktop, Zed, Gemini CLI, GitHub Copilot CLI, opencode, Cline, Goose, LM Studio, Kiro, Warp, Junie, JetBrains AI Assistant and Raycast. ChatGPT Classic can't use it, because it only reaches servers on the internet.
+
+## Connect another app
+
+If the app can start a program for its MCP servers, add this to its settings:
+
+```json
+{
+  "mcpServers": {
+    "tablepro": {
+      "command": "/Applications/TablePro.app/Contents/MacOS/tablepro-mcp"
+    }
+  }
+}
+```
+
+If it can only use an address, create a token:
+
+1. In **Settings > AI**, click **Tokens** and then **+**.
+2. Choose what the token can do, and for which connections.
+3. Under **Client**, choose your app, or **Other Client** for the address and the header.
+4. Copy the result into the app. You can't see the token again later.
+
+A token is also the way to give an app less access. An app you connect with **Install** can read and change data, within the limits below.
+
+## Decide what apps can do
+
+Each connection has its own setting. Open its form, click **Safety** and look under **External Clients**:
+
+- **Blocked** hides the connection from other apps.
+- **Read Only** lets them read.
+- **Read & Write** also lets them change rows.
+
+[Safe Mode](/mac/safe-mode) applies too, and TablePro always asks before anything is deleted for good. A connection where the AI **Policy** is **Never** can't be used at all.
+
+If a [project](/mac/projects) is open, apps only see the connections in it.
+
+### How often you're asked
+
+Under **Approval** in **Settings > AI**:
+
+<Frame caption="The settings for other apps">
+  <img className="block dark:hidden" src="/images/mcp-settings.png" alt="The MCP Server and Access sections of the AI settings" />
+  <img className="hidden dark:block" src="/images/mcp-settings-dark.png" alt="The MCP Server and Access sections of the AI settings" />
+</Frame>
+
+- **Ask Every Time** asks for every request.
+- **Ask Once for Each Connection** remembers your answer for each app. To take one back, click **Approved connections** and then **Forget**.
+- **Allow Without Asking** is for a Mac where nobody's there to answer.
+
+### Limit how much is read
+
+**Default row limit**, **Maximum row limit** and **Query timeout** are on the same page. They also count for TablePro's own assistant.
+
+## See what apps have done
+
+Choose **TablePro > MCP Activity…**. You can see who asked for what, and when. Queries aren't stored word for word, only a fingerprint of them. Entries are kept for 90 days, and you can export the newest 1,000 that match your filter.
+
+**Connected Clients** shows who's connected now. **Disconnect** cancels what an app is doing. If it has its own token, that stops working too. Apps you connected with **Install** can come back, so remove them in **Connect a Client…** instead.
+
+If you see **Couldn't Save the Revocation**, the token works again after a restart. Try again.
+
+## Use an app that only lists connections
+
+A launcher such as [Raycast](/mac/raycast) may want to show connections that are off limits for AI, so you can open them. Turn on **Allow apps to list connections hidden from AI**, then tick it for the launcher when you pair it. It still can't query them.
+
+## If it doesn't work
+
+### The app doesn't see any tools
+
+Restart it. If you've just connected it, it hasn't read its settings yet.
+
+### The TablePro MCP server is turned off
+
+Turn on **MCP server** in **Settings > AI**.
+
+### The server couldn't start
+
+The reason is under **Status** in **Settings > AI**. If the port is taken, TablePro picks another one, and only apps with a token need the new address.
+
+### Update shows up next to an app
+
+The app still points to an old copy of TablePro. Click **Update**.
+
+### One project only
+
+Claude Code only has TablePro in one project. Click **Install** to add it to all of them.
+
+### Can't read settings
+
+The app's settings file has a mistake in it, so TablePro leaves it alone. Fix the file, or right-click the row and choose **Copy Configuration**.
+
+### Install is dimmed
+
+You're running TablePro from the disk image. Move it to Applications and open it from there.
+
+### This connection is read only for external clients
+
+Change **External Clients** on the connection's **Safety** tab.
+
+### A connection is missing
+
+It's **Blocked**, its AI **Policy** is **Never**, it's in another project, or the app's token doesn't include it.
+
+### Too many failed attempts
+
+After five wrong tokens in a minute, everyone is locked out for five minutes. Wait, or restart TablePro.
+
+### You want your old settings file back
+
+Before TablePro changes an app's settings, it saves the old file next to it with `.tablepro-backup` at the end.
+
+If you're building something yourself, see [MCP for developers](/developers/mcp-protocol).

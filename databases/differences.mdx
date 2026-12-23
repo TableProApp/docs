@@ -1,0 +1,61 @@
+---
+title: How databases differ
+description: What you can and can't do in TablePro with each kind of database
+---
+
+Most things work the same whatever you're connected to. This page lists the ones that don't.
+
+## Changing tables
+
+| Database | In the Structure view you can |
+|---|---|
+| MySQL, MariaDB, TiDB, OceanBase, PostgreSQL, PGlite, KingbaseES, SQL Server, DuckDB, Dameng | Change everything |
+| SQLite, libSQL files | Change everything except the primary key. Some changes build the table again |
+| Oracle | Change everything except the primary key |
+| Turso, Cloudflare D1 | Change columns and indexes. For types, defaults and foreign keys, you get a script to run yourself |
+| Snowflake | Change columns and the primary key. You can remove a default, but not set one |
+| Databend, Teradata, Trino, Presto | Change columns |
+| ClickHouse | Change columns, and drop indexes. Add an index with `ALTER TABLE … ADD INDEX` |
+| Cassandra, ScyllaDB | Add and drop columns |
+| MongoDB | Rename and remove fields |
+| DynamoDB | Add and drop indexes |
+
+All the others only let you look.
+
+## Renaming
+
+| Database | Tables | Databases | Schemas |
+|---|:---:|:---:|:---:|
+| PostgreSQL, KingbaseES, Redshift, CockroachDB | Yes | Yes | Yes |
+| PGlite, Snowflake | Yes | No | Yes |
+| ClickHouse | Yes | Yes | No |
+| MySQL, MariaDB, TiDB, OceanBase, Databend, SQL Server, Oracle, DuckDB, BigQuery, Teradata | Yes | No | No |
+| SQLite, libSQL, Cloudflare D1, Dameng, MongoDB | Yes, but not views | No | No |
+| Trino, Presto | Depends on the connector | No | Yes |
+
+The others can't rename anything.
+
+## Comments
+
+| Database | You can comment on |
+|---|---|
+| PostgreSQL, PGlite, KingbaseES | Tables, all kinds of views, foreign tables |
+| Redshift, SQL Server, Oracle, DuckDB, Snowflake, Trino, SAP HANA, BigQuery, Teradata | Tables and views |
+| MySQL, MariaDB, TiDB, OceanBase, Databend, CockroachDB, Dameng, Cassandra, ClickHouse 23.9 and later | Tables |
+
+## Query timeout
+
+The [query timeout](/mac/settings#query-timeout) stops a query that takes too long. On these databases, it works differently:
+
+| Database | What happens |
+|---|---|
+| SQL Server | It only ends the wait for a lock. A slow query goes on |
+| Oracle | The connection is closed, and an open transaction is lost |
+| MySQL before 5.7.8 | It only stops a `SELECT` |
+| Redis, Snowflake, Teradata, Trino, Presto | It does nothing. Stop the query yourself |
+
+## Functions on a read-only connection
+
+A function can change data even when you call it from a `SELECT`. PostgreSQL and MySQL 5.6 and later refuse that themselves. On databases that don't, TablePro stops a query with a function it doesn't know when [Safe Mode](/mac/safe-mode) is on **Read-Only**. That's the case for Oracle, Dameng, OceanBase, SurrealDB and older MySQL.
+
+If you need the function, change Safe Mode for that connection.

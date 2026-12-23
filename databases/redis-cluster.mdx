@@ -1,0 +1,64 @@
+---
+title: Redis Sentinel and Cluster
+description: Connect to Redis with more than one server
+---
+
+Choose the kind of setup under **Connection Mode**.
+
+## Sentinel
+
+1. Set **Connection Mode** to **Sentinel**.
+2. Enter one or more Sentinels under **Sentinel Nodes**. The port is `26379`.
+3. Enter the **Primary Group Name**. It's after `sentinel monitor` in `sentinel.conf`, and usually `mymaster`.
+
+**Username** and **Password** are for Redis itself. If the Sentinels have their own, use **Sentinel Username** and **Sentinel Password**.
+
+When another server becomes the primary, TablePro moves there by itself.
+
+This doesn't work through SSH or another tunnel. Connect to one of the data servers directly, in **Standalone** mode.
+
+## Cluster
+
+1. Set **Connection Mode** to **Cluster**.
+2. Enter one or more servers under **Cluster Seed Nodes**. TablePro finds the others.
+
+You see the keys of all servers together. A few things are different:
+
+- **There's only `db0`** in most clusters.
+- **A command with several keys,** such as `RENAME`, only works if they're on the same server. Give them a common part in curly brackets: `{user:42}:cart` and `{user:42}:orders`.
+- **Changes are saved one by one.** If one fails, the ones before it stay.
+- **Through a tunnel,** TablePro only reaches the first server, so you don't see all keys.
+
+## Errors
+
+### This server is part of a Redis Cluster
+
+Set **Connection Mode** to **Cluster**.
+
+### This is a Redis Sentinel, not a data node
+
+Set **Connection Mode** to **Sentinel**.
+
+### This server is not running in cluster mode
+
+Set **Connection Mode** to **Standalone**.
+
+### No Sentinel monitors a primary group named "…"
+
+The message lists the names that exist. Enter one of them.
+
+### Could not reach any Sentinel
+
+Check the addresses, the port and the firewall.
+
+### Sentinel … refused the request
+
+Enter **Sentinel Username** and **Sentinel Password**.
+
+### … needs every key in the same hash slot
+
+Use curly brackets, as shown above.
+
+### The cluster is moving slot … between shards
+
+Wait a moment and try again.

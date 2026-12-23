@@ -1,0 +1,44 @@
+---
+title: Jump to a table
+description: Open a table, a saved query or a database by typing part of its name
+---
+
+Press `Cmd+Shift+O`, type a few letters and press `Return`. You don't need the whole name: `usr` finds `users` and `user_settings`.
+
+<Frame caption="Type part of a name">
+  <img className="block dark:hidden" src="/images/quick-switcher.png" alt="A search field with matching tables below it" />
+  <img className="hidden dark:block" src="/images/quick-switcher-dark.png" alt="A search field with matching tables below it" />
+</Frame>
+
+Before you type, you see what you opened last.
+
+`Cmd+Return` opens it in a new tab. Right-click a result to open its structure or copy its name.
+
+## Search for something else
+
+| Press | To search |
+|---|---|
+| `Cmd+1` | Everything in this database |
+| `Cmd+2` | Tables and views |
+| `Cmd+3` | Databases and schemas |
+| `Cmd+4` | Saved queries and ones you've run, from all open connections |
+| `Cmd+5` | Tables from all open connections |
+
+A query opens in the editor. It doesn't run.
+
+## The same name in several schemas
+
+Type the schema and a dot. `payroll.time` finds `timesheet` in `payroll`, and `payroll.` lists everything in there.
+
+<Frame caption="One name, three schemas">
+  <img className="block dark:hidden" src="/images/quick-switcher-other-schemas.png" alt="The table timesheet, found in three schemas" />
+  <img className="hidden dark:block" src="/images/quick-switcher-other-schemas-dark.png" alt="The table timesheet, found in three schemas" />
+</Frame>
+
+## If you can't find it
+
+- It's in another database. Press `Cmd+3` and switch first.
+- Its schema is hidden. Choose **View > Clear Schema Filter**.
+- It's a system table. Those are only listed for the schema you're in.
+- There are more than 200 matches. Type a bit more.
+- It was just created. Close the search and open it again.

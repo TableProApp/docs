@@ -1,0 +1,127 @@
+---
+title: Vim keys
+description: Which Vim commands work in the SQL editor
+---
+
+Go to **Settings > Editor** and choose **Vim** under **Key bindings**. The mode is shown at the bottom of the editor.
+
+<Frame caption="Normal mode">
+  <img className="block dark:hidden" src="/images/vim-mode-badge.png" alt="NORMAL at the bottom of the SQL editor" />
+  <img className="hidden dark:block" src="/images/vim-mode-badge-dark.png" alt="NORMAL at the bottom of the SQL editor" />
+</Frame>
+
+Vim only works in the SQL editor. Everywhere else, and for all shortcuts with `Cmd`, nothing changes.
+
+There's no `.vimrc`. Commands you can't find here don't do anything.
+
+## Command line
+
+| Command | What it does |
+|---|---|
+| `:w` | Runs the query |
+| `:q` | Closes the tab |
+| `:tabn`, `:tabp` | Next or previous tab. `:tabn 3` goes to the third |
+
+To go to line 10, press `10G`. `:10` doesn't work.
+
+## Move
+
+You can put a number in front, such as `3w`.
+
+| Keys | Goes to |
+|---|---|
+| `h` `j` `k` `l` | Left, down, up, right |
+| `w` `b` `e` `ge` | Next word, previous word, end of the word, end of the previous word |
+| `W` `B` `E` `gE` | The same, but only spaces separate words |
+| `0` `^` `$` | Start of the line, first character, end of the line |
+| `gg` `G` | First line, last line |
+| `5G` `50%` | Line 5, halfway down |
+| `Return` `+` `-` | Start of the next or previous line |
+| `H` `M` `L` | Top, middle or bottom of what you see |
+| `%` | Matching bracket |
+| `f` `F` `t` `T` | To or just before a character. `;` and `,` repeat it |
+| `(` `)` `{` `}` | Previous or next sentence, previous or next empty line |
+| `[[` `]]` | Previous or next `{` at the start of a line |
+| `Ctrl+D` `Ctrl+U` | Half a page down or up |
+| `Ctrl+F` `Ctrl+B` | A page down or up |
+| `gt` `gT` | Next or previous tab |
+
+## Edit
+
+| Keys | What it does |
+|---|---|
+| `i` `a` `I` `A` `o` `O` | Start typing |
+| `gi` | Continue typing where you stopped |
+| `d` `c` `y` | Delete, change or copy, followed by a movement: `dw`, `c$`, `y}` |
+| `dd` `cc` `yy` | The same for the whole line |
+| `D` `C` `Y` | To the end of the line. `Y` copies the whole line |
+| `x` `X` `s` `S` | Delete a character, or replace a character or line |
+| `r` `R` | Replace one character, or keep replacing |
+| `p` `P` | Paste after or before |
+| `J` `gJ` | Join two lines, with or without a space |
+| `>>` `<<` | Indent more or less |
+| `~` `gu` `gU` `g~` | Change upper and lower case |
+| `Ctrl+A` `Ctrl+X` | Add 1 to a number, or subtract 1 |
+| `.` | Do the last change again |
+| `u` `Ctrl+R` | Undo, redo |
+| `U` | Undo everything on this line |
+
+What you copy or delete also goes to the Mac's clipboard.
+
+## Text objects
+
+After `d`, `c` or `y`, or in visual mode. `i` is inside and `a` includes what's around it.
+
+| Keys | What it means |
+|---|---|
+| `iw` `iW` | Word |
+| `i"` `i'` `` i` `` | Text in quotes |
+| `i(` `i{` `i[` `i<` | Text in brackets. `ib` and `iB` work too |
+| `it` | HTML tag |
+| `ip` | Paragraph |
+
+`ci'` is handy in SQL: it replaces the value between two quotes.
+
+## Select
+
+`v` selects characters and `V` lines. Then:
+
+| Keys | What it does |
+|---|---|
+| `d` `c` `y` `p` | Delete, change, copy, or replace with what you copied |
+| `u` `U` `~` | Lower case, upper case, switch |
+| `r` | Replace every character |
+| `J` | Join the lines |
+| `I` `A` | Type before or after the selection |
+| `o` | Go to the other end |
+| `gv` | Select the same text again |
+
+You can't select a block with `Ctrl+V`, and `>` and `<` only work in normal mode.
+
+## Search
+
+| Keys | What it does |
+|---|---|
+| `/` `?` | Search forward or back |
+| `n` `N` | Next or previous match |
+| `*` `#` | Search for the word you're on |
+
+This finds exactly what you type, with upper and lower case. It isn't a regular expression.
+
+## Registers, marks and macros
+
+| Keys | What it does |
+|---|---|
+| `"ayy` `"ap` | Copy to register `a`, paste from it. `"A` adds to it |
+| `"0` | What you last copied |
+| `"1` to `"9` | What you last deleted |
+| `"_d` | Delete without changing the clipboard |
+| `ma` `` `a `` `'a` | Set mark `a`, go to it, go to its line |
+| ` `` ` `''` | Back to where you were |
+| `qa` `q` `@a` `@@` | Record a macro, stop, play it, play it again |
+
+## Ctrl keys
+
+In normal mode, all other combinations of `Ctrl` and a letter do nothing. A shortcut like that from **Settings > Keyboard** doesn't work here either.
+
+While you're typing, `Ctrl+W` deletes the previous word, `Ctrl+U` deletes to the start of the line, and `Ctrl+T` and `Ctrl+D` indent more or less.
