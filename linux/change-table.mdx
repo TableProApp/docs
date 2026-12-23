@@ -16,12 +16,12 @@ On ClickHouse, write the statement in a [query tab](/linux/query). MongoDB makes
 
 1. Open the table and click **Structure** at the bottom.
 2. Change what you need under **Columns**, **Indexes** or **Foreign Keys**.
-3. Look at **SQL Preview**.
+3. Open **Changes** to see the SQL that will run.
 4. Press `Ctrl+S`.
 
-If you'd lose data, or the save could stop halfway, TablePro tells you what will happen. Click **Apply** if that's what you want.
+Most changes are saved right away. If you'd lose data, or the save could stop halfway, TablePro first tells you what will happen. Click **Save 1 Change** if that's what you want. The number is how many changes you've made.
 
-On MySQL, MariaDB, ClickHouse, Cassandra and ScyllaDB, each statement counts on its own. If the third one fails, the first two stay.
+A save can stop halfway on MySQL, MariaDB, ClickHouse, Cassandra and ScyllaDB, because each statement counts on its own there. If the third one fails, the first two stay.
 
 To rename a table, use a query:
 
@@ -41,7 +41,7 @@ An index with a condition or an expression needs a query as well.
 | SQL Server, DuckDB | Turning auto increment on or off for a column you already have |
 | SQLite | Comments. For some changes, TablePro builds the table again and copies the rows |
 
-On MySQL and MariaDB, **Options** lets you change the character set. **Convert existing columns** also rewrites the text you already have, which can take a while.
+On MySQL and MariaDB, **Options** lets you change the character set. **Convert Existing Columns** also rewrites the text you already have, which can take a while.
 
 ## Empty or delete a table
 

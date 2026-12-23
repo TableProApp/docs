@@ -14,7 +14,7 @@ tablepro query -c Shop "SELECT * FROM Customer LIMIT 5"
 `Shop` is the name of a connection you've saved. The command comes with the app, but it needs two things first:
 
 1. Open TablePro and turn on **Preferences > AI > Enable MCP Server**.
-2. Edit the connection and look under **Options**. The command can't find a connection where **External Clients** is **Blocked** or **AI Assistant** is **Never**.
+2. Edit the connection and look under **Options**. The command can't find a connection where **MCP Clients** is **Blocked** or **AI Assistant** is **Never**.
 
 With Flatpak, write `flatpak run app.tablepro.TablePro` instead of `tablepro`. An alias saves you some typing:
 
@@ -61,7 +61,7 @@ tablepro export -c Shop --format csv --limit 1000 Customer > customers.csv
 
 ## Change data
 
-At first, commands can only read. To change that, edit the connection and set **External Clients** to **Read & Write**. You then confirm each change in TablePro.
+At first, commands can only read. To change that, edit the connection and set **MCP Clients** to **Read & Write**. You then confirm each change in TablePro.
 
 ## Open something in the app
 
