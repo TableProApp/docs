@@ -22,7 +22,9 @@ Nothing changes in your database until step 3.
 | Undo, redo | `Ctrl+Z`, `Ctrl+Shift+Z` |
 | Throw all changes away | Click **Discard** |
 
-You can't undo after you've saved. New rows you delete before saving are gone right away.
+You can't undo a save, and you can't get back changes you threw away. New rows you delete before saving are gone right away.
+
+If you refresh the table while changes are waiting, TablePro asks what to do with them. **Save** writes them first and then reads the table again.
 
 ## When a save fails
 
