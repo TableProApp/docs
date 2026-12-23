@@ -45,9 +45,9 @@ You get the same question when you close the tab or the window.
 
 Usually nothing is saved if one row is refused, for example because a required value is missing. Your changes are still there, so correct the row and save again.
 
-MongoDB, ClickHouse and Cassandra work differently: rows before the refused one are already saved. The message says **Save incomplete**.
+MongoDB, ClickHouse and Cassandra work differently: rows before the refused one are already saved. The message then says **Save incomplete**. It says the same if you lose the connection during a save, because TablePro can't tell whether it went through.
 
-You get the same message if you lose the connection during a save, because TablePro can't tell whether it went through. You can't save again until you've loaded the rows again. Press `F5` and choose **Don't save** to see what's in the table now, then make the changes that are missing.
+After **Save incomplete**, look at the table before you save again. Press `F5` and choose **Don't save** to see what's in it now, then make the changes that are missing.
 
 ## Paste from a spreadsheet
 
