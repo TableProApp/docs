@@ -175,7 +175,19 @@ If another app opens the link instead, run `open -b com.TablePro "mysql://…"`.
 
 ## Copy a connection string
 
-Right-click a connection and choose **Copy Connection String**. For databases that aren't in the table above, you get an address that TablePro can't read back.
+On a Mac, right-click a connection and choose **Share > Copy Connection String**. Your passwords are in it as plain text, so think twice before you paste it into a chat.
+
+To leave them out, open the connection to edit it, click **•••** and choose **Copy URL**.
+
+An address can't describe every connection. You won't find either command for:
+
+- A database that isn't in [the table above](#databases).
+- A connection through Cloudflare Tunnel, Cloud SQL Auth Proxy or a tunnel command.
+- Redis Sentinel or Redis Cluster.
+- A database file or a socket on an SSH server, or an SSH server you reach through a jump host.
+- A libSQL file, or a libSQL server without HTTPS.
+
+To pass one of those on, [export it to a file](/account/share-connections#send-a-file). The settings for Cloudflare Tunnel and Cloud SQL Auth Proxy aren't in the file, so the other person sets those up themselves.
 
 ## If it can't be read
 
