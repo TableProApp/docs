@@ -60,7 +60,7 @@ Conditions can't be put in groups. If you need "A and B, or C", click **SQL** at
 (Country = 'Brazil' AND SupportRepId = 4) OR Company IS NOT NULL
 ```
 
-Write one condition, without a semicolon or a comment. The other conditions aren't used while you're in **SQL**.
+Write one condition, without a semicolon or a comment. If the database doesn't understand it, click **Edit Filter** next to the error to correct it. The other conditions aren't used while you're in **SQL**.
 
 MongoDB has **Raw Filter** instead, which takes a filter document such as `{"customer.country": "US"}`. etcd, DynamoDB, Memcached, Weaviate and InfluxDB only have conditions.
 
