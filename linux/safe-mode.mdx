@@ -9,10 +9,13 @@ It's easy to run an `UPDATE` in the wrong window. Safe Mode is there for the dat
 
 Open the connection and click the padlock in the header, or choose **Safe Mode** in the session menu if the window is too narrow to show it. You can also set it under **Options** when you create or edit a connection.
 
-- **Confirm Writes** shows you the SQL before anything changes, and waits for you to agree. It's a good choice for a production database you sometimes need to edit.
-- **Read-Only** refuses every change. Use it for a database you only look things up in.
+Then choose how careful TablePro should be:
 
-With Safe Mode off, TablePro still asks before the statements that do the most damage: `DROP`, `TRUNCATE`, and an `UPDATE` or `DELETE` without a `WHERE`.
+- **Ask First** shows you the SQL before anything changes, and waits for you to agree. It's a good choice for a production database you sometimes need to edit.
+- **Read-Only** refuses every change. Use it for a database you only look things up in.
+- **Off** lets you change things without asking. A new connection starts with this.
+
+Even with **Off**, TablePro asks before the statements that do the most damage: `DROP`, `TRUNCATE`, and an `UPDATE` or `DELETE` without a `WHERE`.
 
 ## Don't rely on it alone
 
