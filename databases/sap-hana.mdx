@@ -45,7 +45,7 @@ A connection string looks like this: `hdb://user:password@host:443/SCHEMA`. Writ
 - **There are no transactions.** Every statement is saved right away. If a script fails in the middle, check what has already run.
 - **You can look at a table's structure, but not change it.** Use `ALTER TABLE`.
 - **Procedures and triggers aren't in the sidebar.** Look in `SYS.PROCEDURES` and `SYS.TRIGGERS`.
-- **"Matches pattern" in the filter** only looks for the text. Use `LIKE_REGEXPR` in a query.
+- **The filter has no patterns.** Click **SQL** in the filter bar and write `NAME LIKE_REGEXPR '^A'` instead.
 - **An empty date** shows as `0000-00-00`. That's a value in HANA, not `NULL`.
 - **Locations** show as hex. Use `shape.ST_AsWKT()`.
 - **A value over 64 MB** is cut off in the grid. An export stops there.
