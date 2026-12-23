@@ -37,7 +37,7 @@ You can turn on **Vim mode** in the settings. There, `:w` runs the query and `:q
 
 ## Several results
 
-A script with several `SELECT`s has a list of results above the rows. If a statement fails, click **Go to Error** to see where.
+A script with several `SELECT`s has a list of results above the rows. If a statement fails, click **Go to error** to see where.
 
 What happens to the rest of the script depends on your database. You can decide it yourself under **Settings > Data > When a statement fails**.
 
@@ -60,7 +60,7 @@ Each tab has its own connection to the server. A transaction or a temporary tabl
 
 ## Find out why a query is slow
 
-Choose **Query > Explain Plan**. You'll see the steps the database takes, and which ones cost the most. That's possible on PostgreSQL, MySQL, SQL Server and SQLite.
+Choose **Query > Explain plan**. You'll see the steps the database takes, and which ones cost the most. That's possible on PostgreSQL, MySQL, SQL Server and SQLite.
 
 <Warning>
 An actual plan runs the query. If it's a `DELETE`, the rows are gone.
@@ -81,13 +81,13 @@ You can look at the settings here, but not change them. PostgreSQL, MySQL and SQ
 1. Choose **Query > Save query...**.
 2. Give it a name, and a **Keyword** if you like.
 
-It's saved with this connection. **View > Show saved queries** brings up the list. If you gave it a keyword, just type that in the editor. Use `${1:name}` for parts you want to fill in, and `Tab` to go from one to the next.
+It's saved with this connection. **View > Saved queries** brings up the list. If you gave it a keyword, just type that in the editor. Use `${1:name}` for parts you want to fill in, and `Tab` to go from one to the next.
 
 `Ctrl+S` does something else: it saves the tab as a file on your PC. If another program changes the file, TablePro asks which version to keep.
 
 ## Find an old query
 
-Choose **View > Show query history**, and type a few words to search. Double-click a query to open it.
+Choose **View > Query history**, and type a few words to search. Double-click a query to open it.
 
 <Frame caption="Queries you ran before">
   <img className="block dark:hidden" src="/images/windows-query-history.png" alt="The history next to a query tab" />

@@ -11,7 +11,7 @@ import WindowsPreview from "/snippets/windows-preview.mdx";
 
 You need an account with Anthropic or OpenAI, or a model on your own computer.
 
-1. Go to **Settings > AI assistant** and choose a **Provider**.
+1. Go to **Settings > Assistant** and choose a **Provider**.
 2. Paste your **API key** and click **Save key**.
 3. Pick a **Model**.
 
@@ -19,21 +19,32 @@ For Ollama, choose **Ollama or compatible server**. It doesn't need a key.
 
 ## Ask something
 
-Choose **View > Show AI assistant** and type your question. **Insert in editor** puts the SQL it suggests in your query tab.
+Choose **View > Assistant** and type your question. **Insert in editor** puts the SQL it suggests in your query tab.
 
 With a query in the editor, you can also choose **Explain with AI**, **Review with AI** or **Optimize with AI** from the **Query** menu. When a query fails, **Fix with AI** suggests a correction.
 
 Conversations are gone when you close TablePro.
 
-## Agent mode
+## Choose what it may do
 
-Turn on **Agent mode** to let the assistant look things up itself. It can list your tables, read rows and run queries, so it can answer "which customers haven't ordered this year?" and not only write the query for it.
+The button under the question box shows what the assistant may do. Click it to change that:
 
-It reads without asking you each time. Changing data is off at first. To allow it, edit the connection and set **External clients** to **Read and write**. TablePro then shows you each change, with the connection it's for, before it runs.
+| Permission | What the assistant can do |
+|---|---|
+| **Schema only** | Knows how your tables are built, and writes SQL for you to run. This is how it starts |
+| **Full access** | Also reads rows and runs queries itself, so it can answer "which customers haven't ordered this year?" |
 
-The assistant can also use your other saved connections, for example to compare two databases. What you chose under **AI assistant** there decides:
+Changing it starts a new conversation.
 
-| Setting of the other connection | In Agent mode |
+### Let it change data
+
+With **Full access**, the assistant reads without asking you each time, but it can't change anything yet. To allow that, edit the connection and set **External clients** to **Read and write**. TablePro then shows you each change, with the connection it's for, before it runs.
+
+### Your other connections
+
+**Full access** also covers your other saved connections, so you can have it compare two databases. What you chose under **Assistant** in the options of each one decides:
+
+| Setting of the other connection | With Full access |
 |---|---|
 | **Ask each time** | TablePro asks before the assistant uses it. This is how it starts |
 | **Always allow** | The assistant uses it without asking |
@@ -41,13 +52,11 @@ The assistant can also use your other saved connections, for example to compare 
 
 A connection where **External clients** is **Blocked** is hidden from it too.
 
-If you switch to another provider in Agent mode, a new conversation starts, so the new provider doesn't get rows from the old one.
-
 ## What's sent
 
-Your provider gets your question, the SQL in the editor, and the structure of the tables it needs. In Agent mode it also gets the rows the assistant reads, and the names and addresses of your connections, except the hidden ones.
+Your provider gets your question, the SQL in the editor, and the structure of the tables it needs. With **Full access** it also gets the rows the assistant reads, and the names and addresses of your connections, except the hidden ones. If you then switch to another provider, a new conversation starts, so the new one doesn't get rows from the old one.
 
-The first time you ask about a connection, TablePro asks whether that's OK. Your answer counts until you disconnect. To choose for good, edit the connection and change **AI assistant** under **Options** to **Always allow** or **Never**.
+The first time you ask about a connection, TablePro asks whether that's OK. Your answer counts until you disconnect. To choose for good, edit the connection and change **Assistant** under **Options** to **Always allow** or **Never**.
 
 **Never** also hides the connection from other AI apps and from the [`tablepro` command](/windows/command-line).
 
@@ -69,7 +78,7 @@ What they may do depends on **External clients** in each connection's options:
 | **Read only** | They can read, but not change anything. This is how it starts |
 | **Read and write** | They can also change data, and you confirm each change |
 
-They don't see a connection where **AI assistant** is **Never** either. With **Ask each time**, TablePro asks you about its own assistant, but not about these apps.
+They don't see a connection where **Assistant** is **Never** either. With **Ask each time**, TablePro asks you about its own assistant, but not about these apps.
 
 If you're in a [project](/windows/connections#projects), they only see the connections in it.
 
