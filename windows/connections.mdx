@@ -7,16 +7,17 @@ import WindowsPreview from "/snippets/windows-preview.mdx";
 
 <WindowsPreview />
 
-Press `Ctrl+N`, pick your database and fill in the form:
+Press `Ctrl+N` and pick your database. If you have an address such as `postgresql://app@db.example.com/shop`, copy it and press `Ctrl+V` on the Connections page instead. TablePro fills in the form for you.
 
 1. Enter the **Host**. Leave the port as it is, unless yours is different.
-2. Enter your user name and password.
-3. Enter the **Database**. MySQL needs one. For the others, you can often leave it empty.
-4. Click **Test**. If it says "Connected. These settings work.", click **Connect**.
+2. Enter your user name and password. The password goes into Windows Credential Manager, not into a file.
+3. Enter the **Database**. If the empty box says "Optional", the server can choose one for you. MySQL always needs a name.
+4. Click **Test**, and stop it with **Cancel test** if it takes too long.
+5. When it says "Connected. These settings work.", click **Connect**.
 
-The password goes into Windows Credential Manager, not into a file.
+If the test fails, the reason appears above the buttons. When the encryption is the problem, there's often a button under it that takes you to the setting to change.
 
-If you have an address such as `postgresql://app@db.example.com/shop`, copy it and press `Ctrl+V` on the Connections page. TablePro fills in the form for you.
+If you close the form before saving, TablePro asks what to do with your changes.
 
 ## Which databases work
 
