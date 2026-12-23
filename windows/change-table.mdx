@@ -45,9 +45,9 @@ ALTER TABLE Customer RENAME TO Client;
 
 ## Empty or delete a table
 
-Right-click the table and choose **Truncate...** to delete all its rows, or **Drop...** to delete the table itself. Nothing happens until you click **Save**, so you can still change your mind.
+Right-click the table and choose **Truncate...** to delete all its rows, or **Drop...** to delete the table itself. If other tables point to it, the database may refuse. Remove those foreign keys first.
 
-If other tables point to it, the database may refuse. Remove those foreign keys first.
+You confirm it, and then it [waits for **Save**](#save-or-take-back-a-drop).
 
 ## Create a schema or a database
 
@@ -59,8 +59,26 @@ If the name or an option won't work, **Create** is dimmed and a message says why
 
 **New schema...** is only there on PostgreSQL, SQL Server and DuckDB.
 
+## Delete a schema or a database
+
+Right-click it in the tree and choose **Drop schema**, **Drop database** or **Drop keyspace**. If the database isn't in the tree, click the name of the current one above the tree and look under **Drop database** there. You can't drop the one you're in.
+
+Everything in it goes too. For a schema that isn't empty, tick **Cascade**. On SQL Server that box isn't there, so drop its tables first.
+
+You confirm it, and then it waits for **Save** like a table does.
+
+## Save or take back a drop
+
+Nothing you truncate or drop is gone until you save. The row is marked in the tree, and a bar above your tab lists everything that's waiting.
+
+1. Check the list. To take one thing back, right-click it and choose **Cancel drop** or **Cancel truncate**. **Discard** takes back all of it.
+2. Click **Save**. TablePro shows you the SQL.
+3. Click **Execute**.
+
+If you close the window first, TablePro asks whether to save.
+
 <Warning>
-Dropping a database or a schema doesn't wait for **Save**. When you confirm it, everything in it is deleted.
+You can't undo this after **Execute**. Databases go last, so if the server refuses to drop one, the tables and schemas before it are already gone.
 </Warning>
 
 ## Change a function or a trigger
