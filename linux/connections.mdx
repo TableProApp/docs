@@ -5,18 +5,17 @@ description: Add a connection, reach a server through SSH, and keep your connect
 
 Choose **New Connection…** in the main menu:
 
-1. Pick your database under **Driver**.
+1. Pick your type of database.
 2. Enter the **Host**. The port is already filled in.
 3. Enter your username and password. MySQL and MariaDB also need the name of a database.
-4. Click **Test**, then **Connect**.
+4. Click **Test Connection** at the bottom. If it doesn't work, the reason appears right there. Sometimes there's also a button that takes you to the setting to change.
+5. Click **Connect**.
 
-<Frame caption="A PostgreSQL connection through SSH">
-  <img src="/images/linux-connect-dialog.png" alt="The connection window with PostgreSQL and an SSH tunnel" />
-</Frame>
-
-If you have an address such as `postgresql://app@db.example.com/shop`, paste it into **Connection URL** at the top. That fills in the rest.
+If you have an address such as `postgresql://app@db.example.com/shop`, you can skip the first three steps. Paste it into **Connection URL**, above the list of databases, and press `Enter`.
 
 Your password goes into your desktop's keyring. With **Remember Password** off, TablePro asks each time.
+
+Everything else can wait. When you need it, it's on three pages you open from the form: **Network** for encryption and SSH, **Safety** for what may be changed and by whom, and **Advanced** for the query timeout. Below each name, the form shows how that page is set now.
 
 ## Which databases work
 
@@ -24,7 +23,7 @@ Your password goes into your desktop's keyring. With **Remember Password** off, 
 |---|---|---|
 | PostgreSQL | 5432 | 10 or newer |
 | MySQL | 3306 | 8.0 or newer |
-| MariaDB | 3306 | 10.11 or newer. Choose **MySQL** as the driver |
+| MariaDB | 3306 | 10.11 or newer. Choose **MySQL** |
 | SQL Server | 1433 | 2017 or newer |
 | ClickHouse | 8123 | Uses the HTTP port |
 | Cassandra, ScyllaDB | 9042 | |
@@ -49,15 +48,15 @@ Open a SQLite file from Files, or from the terminal:
 tablepro app.sqlite3 sales.duckdb
 ```
 
-To make a new one, choose SQLite or DuckDB as the driver and click **New Database…**.
+To make a new one, start a new connection, pick SQLite or DuckDB, and click **New Database…**.
 
 If the file is on a network drive, TablePro asks whether to open it read-only. Choose that, unless you're sure nobody else is writing to it.
 
-A DuckDB database can't read your other files, such as a CSV, until you turn on **Allow File Access**. Only do that for a database you trust.
+A DuckDB database can't read your other files, such as a CSV, until you open **Safety** in the connection and turn on **Allow File Access**. Only do that for a database you trust.
 
 ## Connect through SSH
 
-If you can only reach the database from another server, turn on **Use SSH Tunnel**. Enter that server under **Host or alias**, and the database's address, as seen from there, under **Host** at the top.
+Sometimes you can only reach the database from another server. Open **Network** in the connection and turn on **Use SSH Tunnel**. Under **Host or alias**, enter the server you go through. The **Host** on the form stays the database's address, as that server sees it.
 
 If you use names from your `~/.ssh/config`, just enter the name. The user, key and port come from there. Your SSH agent works too. For several servers, use **Jump hosts**, such as `me@first.example.com,me@second.example.com`.
 
@@ -67,7 +66,7 @@ MongoDB with several hosts or a seed list can't go through SSH.
 
 ## Encrypt the connection
 
-Under **Security**, set **Encryption** to **Verify full**. That's the safest, because it also checks that you're talking to the right server. If your company has its own certificates, choose the file under **CA certificate**.
+Open **Network** in the connection and set **Encryption** to **Verify full**. That's the safest, because it also checks that you're talking to the right server. If your company has its own certificates, open **Certificates** below it and choose the file under **CA certificate**.
 
 | Mode | What it does |
 |---|---|
@@ -81,9 +80,11 @@ PostgreSQL and MySQL start with **Prefer**, and SQL Server with **Verify full**.
 
 ## MongoDB Atlas and replica sets
 
-For an address with `mongodb+srv://`, turn on **DNS Seed List**. For a replica set, list the other servers under **Other Hosts** and enter its name under **Replica Set**.
+For an address with `mongodb+srv://`, turn on **DNS Seed List**. It finds the servers for you.
 
-If your user was created in another database, often `admin`, enter that under **Authentication Database**.
+For a replica set, open **Network**. List the other servers under **Other hosts** and enter the set's name under **Replica set**.
+
+If your user was created in another database, often `admin`, enter that under **Authentication database**.
 
 ## SQL Server with Kerberos
 
@@ -106,7 +107,7 @@ To move connections between two computers with TablePro, use **Export Connection
 
 ## Keep them in order
 
-Right-click a connection to give it a color or tags, add it to your favorites, or put it in a group.
+Under **Appearance** in the form, you give a connection a color, an icon and tags, and choose its group. If all you want is another color, tag or group, right-click the connection in the list. That's also where you make the first group, with **Move to Group > New Group…**, or add the connection to your favorites.
 
 If you work for several clients, put their connections in projects and only see one at a time:
 
@@ -126,14 +127,16 @@ On PostgreSQL and SQL Server, right-click the connection in the sidebar and choo
 
 ## Other options
 
-| Option | What it does |
-|---|---|
-| **Safe Mode** | Asks before changes. See [Safe Mode](/linux/safe-mode) |
-| **External Clients** | What AI apps and the command line may do. See [AI and MCP](/linux/ai#what-they-may-do) |
-| **AI Assistant** | Whether the assistant may use this connection. **Never** keeps other AI apps and the command line away too |
-| **Custom Query Timeout** | Seconds until a query is canceled, only for this connection |
-| **Unix Socket** | For PostgreSQL and MySQL on this computer |
-| **Require Channel Binding** | Extra protection when you sign in to PostgreSQL. The server has to support it |
+Right-click a connection and choose **Edit…** to change these:
+
+| Option | Where | What it does |
+|---|---|---|
+| **Unix Socket** | On the form | For PostgreSQL and MySQL on this computer |
+| **Require Channel Binding** | **Network** | Extra protection when you sign in to PostgreSQL. The server has to support it |
+| **Safe Mode** | **Safety** | Asks before changes. See [Safe Mode](/linux/safe-mode) |
+| **MCP Clients** | **Safety** | What AI apps and the command line may do. See [AI and MCP](/linux/ai#what-they-may-do) |
+| **AI Assistant** | **Safety** | Whether the assistant may use this connection. **Never** keeps other AI apps and the command line away too. You only see this once you've set up the assistant |
+| **Custom Query Timeout** | **Advanced** | Seconds until a query is stopped, only for this connection |
 
 ## Delete a connection
 

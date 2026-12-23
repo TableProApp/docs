@@ -8,7 +8,7 @@ description: Ask an assistant about your database, or let another AI app use it
 You need an account with Anthropic or OpenAI, or a model on your own computer.
 
 1. Open **Preferences > AI** and choose a **Provider**.
-2. Paste your **API Key**.
+2. Paste your **API key**.
 3. Pick a **Model**.
 
 For Ollama, choose **Ollama or Compatible Server**. It doesn't need a key.
@@ -27,7 +27,7 @@ Conversations are gone when you close the window.
 
 Your provider gets your question, the SQL in the editor, and the structure of the tables in it. It doesn't get any rows. With **Fix with AI**, it also gets the error, which can contain a value from your data.
 
-The first time you ask about a connection, TablePro asks whether that's OK. Your answer counts until you disconnect. To choose for good, edit the connection and change **AI Assistant** under **Options** to **Allow** or **Never**.
+The first time you ask about a connection, TablePro asks whether that's OK. Your answer counts until you disconnect. To choose for good, edit the connection, open **Safety** and set **AI Assistant** to **Allow** or **Never**.
 
 **Never** also hides the connection from other AI apps and from the [`tablepro` command](/linux/command-line).
 
@@ -56,7 +56,7 @@ claude mcp add --scope user --transport http tablepro http://127.0.0.1:23508/mcp
 
 ## What they may do
 
-Edit a connection and look for **External Clients** under **Options**:
+Edit a connection, open **Safety** and choose what you want under **MCP Clients**:
 
 | Setting | What it means |
 |---|---|
