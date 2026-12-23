@@ -69,7 +69,14 @@ None of this changes your data. In the result of a query, the same menu is calle
 
 ## Copy rows
 
-`Ctrl+C` copies the selected cell or rows. Right-click and choose **Copy As** for CSV, JSON, Markdown, `INSERT` statements or a list for `IN`.
+`Ctrl+C` copies the selected cell or rows. For another format, right-click and open **Copy As**. It's sorted by where you want to paste:
+
+- **For a Spreadsheet**: tab-separated rows or CSV, with or without the column names
+- **For Code**: JSON
+- **For a Document**: Markdown or a plain text table
+- **For SQL**: `INSERT` statements, or a list for `IN`
+
+To copy the name of a column, right-click its header and choose **Copy Column Name**. For the whole table, [save it to a file](/linux/export#save-rows-to-a-file) instead.
 
 ## Draw a diagram
 
@@ -81,7 +88,7 @@ Click one in the sidebar to read its code. **Open in Editor** puts it in a query
 
 ## Redis
 
-You see the keys of one database, up to 5,000. If there are more, search: `user:*` finds all keys that start with `user:`. Click a key to see what's in it. To change it, use a command in a [query tab](/linux/query#redis-and-mongodb).
+You see the keys of one database, up to 5,000. If there are more, search: `user:*` finds all keys that start with `user:`. Click a key to see what's in it, and **Export Rows…** to save that to a file. To change it, use a command in a [query tab](/linux/query#redis-and-mongodb).
 
 ## Tabs
 
