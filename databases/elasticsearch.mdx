@@ -47,7 +47,7 @@ POST /products/_bulk
 { "delete": { "_id": "2" } }
 ```
 
-A bulk request isn't a transaction. If some documents can't be saved, you see how many and why, and the others stay saved.
+A bulk request isn't a transaction. If some documents can't be saved, the run stops there and shows which ones failed, with the reasons for the first five. The others stay saved.
 
 Mappings also change with a request. You can't import files.
 
