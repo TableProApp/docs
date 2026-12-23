@@ -98,7 +98,10 @@ Add `+ssh`. The SSH server comes first, then the database:
 
 ```
 postgresql+ssh://deploy@bastion.example.com:22/user:password@10.0.0.5:5432/shop
+rediss+ssh://deploy@bastion.example.com/default:password@10.0.0.6:6379
 ```
+
+SSH encrypts the way to the SSH server. From there to the database, it's up to the address: `rediss+ssh://` is encrypted, `redis+ssh://` isn't. For databases without an encrypted address, add `sslmode`.
 
 | Setting | What it does |
 |---|---|
@@ -110,7 +113,7 @@ postgresql+ssh://deploy@bastion.example.com:22/user:password@10.0.0.5:5432/shop
 You can only paste these. They don't work as a link.
 
 <Warning>
-With `+ssh`, an encrypted address such as `rediss+ssh://` doesn't turn on encryption to the database. Add `sslmode=require`.
+In TablePro 0.93 beta 1 and older, `rediss+ssh://` and other encrypted addresses with `+ssh` aren't encrypted from the SSH server to the database. Add `sslmode=require` there, and check **SSL Mode** in connections you've already imported.
 </Warning>
 
 ## Unix socket

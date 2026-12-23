@@ -36,11 +36,18 @@ An `UPDATE` without a `WHERE` isn't one of them. With Safe Mode off, it changes 
 
 ## What it covers
 
-Safe Mode applies to everything you do in TablePro, not only the SQL you type: saving edited rows, changing a table, importing, and what the [AI assistant](/mac/ai) or [other AI apps](/mac/ai-clients) want to run.
+Safe Mode applies to everything you do in TablePro, not only the SQL you type:
 
-You can always browse, export and back up. Those don't change anything. On **Read-Only**, commands that do, such as importing or dropping a table, are dimmed or gone from the menus.
+- saving edited rows, changing a table and importing
+- ending a session or stopping a query in the [server dashboard](/mac/dashboard)
+- sending a [live message](/mac/live-messages)
+- what the [AI assistant](/mac/ai) or [other AI apps](/mac/ai-clients) want to run
 
-Two things aren't covered: ending someone's session in the [server dashboard](/mac/dashboard) and sending a [live message](/mac/live-messages). They work even on **Read-Only**.
+You can always browse, export and back up. Those don't change anything. On **Read-Only**, commands that do are dimmed or gone from the menus.
+
+<Warning>
+In TablePro 0.93 beta 1 and older, you can still end sessions, stop queries and send live messages on **Read-Only**.
+</Warning>
 
 ## What counts as a read
 

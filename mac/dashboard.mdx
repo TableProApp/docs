@@ -19,9 +19,7 @@ You can see who's connected, how busy the server is, and which queries have been
 
 If that doesn't help, click **Terminate Session**. It closes the whole connection, and the server undoes whatever that session hadn't committed.
 
-<Warning>
-Both work even if Safe Mode is on **Read-Only**. TablePro asks you to confirm, but it doesn't check Safe Mode.
-</Warning>
+TablePro asks before it does either. If [Safe Mode](/mac/safe-mode) is on **Read-Only**, both buttons are dimmed.
 
 Some servers can only do one of the two. MongoDB can cancel a query but not close a session. MySQL before 5.0, Oracle before 18c, SQL Server and ClickHouse only have **Terminate Session**. On ClickHouse, that stops the query and leaves the connection open.
 
