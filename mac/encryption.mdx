@@ -36,7 +36,9 @@ A few databases treat **Preferred** differently or always encrypt. [TLS by datab
 
 ## If the server wants a certificate from you
 
-Some servers only let in computers that have their own certificate. Choose yours under **Client Certificates**, together with its key.
+Some servers only let in computers that have their own certificate. Whoever runs the server gives you two files, the certificate and its key. Choose both under **Client Certificates**.
+
+SQL Server and Teradata don't have these fields, because TablePro can't sign in to them that way.
 
 ## Behind a tunnel
 
