@@ -68,6 +68,12 @@ It can also be your **SSL Mode**. Some clients can't do **Preferred** or **Verif
 
 A command that [fetches the password](/mac/secret-manager) isn't run for the client. Neither is an AWS sign-in. TablePro uses the password in your Keychain, or the one you typed.
 
-## When you close the tab
+## Close a terminal
 
-Whatever is still running stops. Let long jobs finish first. Terminal tabs don't come back after you quit.
+Closing the tab stops what's running in it, and so does closing the window or quitting TablePro. If a command, a script or a statement is still going, TablePro asks first.
+
+It doesn't ask when the shell or client is only waiting for you to type. You'd still lose a transaction you left open in `psql`, or a job you put in the background with `&`, so finish those first.
+
+For a shell on a server, TablePro can't see whether anything is running there, so it always asks.
+
+Terminal tabs don't come back after you quit.
