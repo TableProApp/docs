@@ -20,9 +20,17 @@ A query tab takes the same JavaScript as `mongosh`, with a few differences.
 
 If a collection has a dot, a space or the name of a method, write `db.getCollection("my.orders")`.
 
-<Warning>
-`dropIndexes()` always drops all indexes except the one on `_id`, even if you give it a name. To drop one, use `dropIndex("email_1")`.
-</Warning>
+### Drop indexes
+
+`dropIndex` drops one index, and `dropIndexes` drops the ones in a list. Name them, or give the keys they're on:
+
+```javascript
+db.users.dropIndex("email_1");
+db.users.dropIndex({ email: 1 });
+db.users.dropIndexes(["email_1", "age_1"]);
+```
+
+With nothing in the parentheses, `dropIndexes()` drops every index except the one on `_id`.
 
 ## Scripts
 
