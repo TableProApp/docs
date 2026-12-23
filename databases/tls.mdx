@@ -26,7 +26,7 @@ For etcd, use **TLS Mode** on the **Advanced** tab. A remote DuckDB server has i
 
 ## Verify Identity without a CA certificate
 
-If you leave the CA certificate empty, these check the server against the certificates your Mac already trusts: PostgreSQL, Redshift, CockroachDB, KingbaseES, ClickHouse, Trino, Presto, SQL Server, SAP HANA, Dameng, Kafka and Qdrant. The others need the file.
+If you leave the CA certificate empty, these check the server against the certificates your Mac already trusts: PostgreSQL, Redshift, CockroachDB, KingbaseES, ClickHouse, Trino, Presto, SQL Server, SAP HANA, Dameng, Kafka, Qdrant and InfluxDB. The others need the file.
 
 For PostgreSQL and its relatives, a `~/.postgresql/root.crt` file is used instead if you have one.
 
@@ -50,4 +50,4 @@ Most databases can check a certificate through a tunnel, as long as **Host** is 
 |---|---|
 | SQL Server, Cassandra | **Verify CA** |
 | Teradata | **Preferred** |
-| InfluxDB, Qdrant | **Required (skip verify)** |
+| Qdrant | **Required (skip verify)** |

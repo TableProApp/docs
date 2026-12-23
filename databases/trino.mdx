@@ -34,7 +34,7 @@ That depends on what's behind the catalog. If you see `NOT_SUPPORTED`, the catal
 - **There are no transactions,** so each change is saved right away.
 - **If two rows are the same,** TablePro doesn't change either of them. Use a query.
 - **When you create a table,** the primary key and indexes you enter aren't used. Trino doesn't have them.
-- **You can't change Allow NULL** for a column that exists.
+- **An existing column can start to allow `NULL`,** if the catalog supports it. Trino has no way to forbid `NULL` again, and in Presto you can't change this here at all.
 
 You can't import files. The [query timeout](/databases/differences#query-timeout) doesn't work either, so click **Stop** if a query takes too long.
 

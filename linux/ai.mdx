@@ -27,7 +27,9 @@ Conversations are gone when you close the window.
 
 Your provider gets your question, the SQL in the editor, and the structure of the tables in it. It doesn't get any rows. With **Fix with AI**, it also gets the error, which can contain a value from your data.
 
-The first time you ask about a connection, TablePro asks whether that's OK. To always or never allow it, edit the connection and change **AI Assistant** under **Options**.
+The first time you ask about a connection, TablePro asks whether that's OK. Your answer counts until you disconnect. To choose for good, edit the connection and change **AI Assistant** under **Options** to **Allow** or **Never**.
+
+**Never** also hides the connection from other AI apps and from the [`tablepro` command](/linux/command-line).
 
 ## Let another AI app use your databases
 
@@ -61,6 +63,8 @@ Edit a connection and look for **External Clients** under **Options**:
 | **Blocked** | They don't see this connection |
 | **Read Only** | They can read your rows, but not change anything. This is how it starts |
 | **Read & Write** | They can also change data. You confirm each change by clicking **Run** |
+
+They don't see a connection where **AI Assistant** is **Never** either. With **Ask Each Time**, TablePro asks you about its own assistant, but not about these apps.
 
 If you're in a [project](/linux/connections#keep-them-in-order), they only see the connections in it. Everything they run is in your [history](/linux/query#find-an-old-query). The [list of tools](/developers/mcp-tools) shows everything they can do.
 

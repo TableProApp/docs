@@ -36,11 +36,22 @@ You also create and change collections this way, and import files. A search retu
 
 ## API keys
 
-**Database > Server > Users & Roles** lists your keys, and you can delete them there. Don't create one there: Typesense shows a new key only once, and TablePro doesn't show it to you. Send a request instead:
+Choose **Database > Server > Users & Roles** to see your keys and delete the ones you don't need. Typesense can't change a key, so create a new one instead.
+
+To create a key that can search every collection:
+
+1. Click **+** below the list.
+2. Enter a name that says what the key is for, and click **Create User**.
+3. Click **Save**, then **Save Changes**.
+4. Click **Copy** next to the new key.
+
+Don't click **Done** before you've copied it. Typesense shows a key only once, and TablePro doesn't keep it.
+
+For a key that can do something else, or only in some collections, send a request. The key is the `value` in the answer:
 
 ```http
 POST /keys
-{ "description": "Search only", "actions": ["documents:search"], "collections": ["*"] }
+{ "description": "Import books", "actions": ["documents:import"], "collections": ["books"] }
 ```
 
 ## If something goes wrong
