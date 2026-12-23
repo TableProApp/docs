@@ -47,11 +47,14 @@ For more than about a thousand rows, [import a CSV file](/windows/export#import-
 
 ## Edit the result of a query
 
-That works too, if your query is a `SELECT` from one table and includes its primary key. If not, TablePro tells you why.
+Edit it like a table, if your query is one `SELECT` from one table and includes its whole primary key.
 
 ## If you can't edit
 
-- **The table has no primary key.** TablePro can't tell the rows apart. Use an `UPDATE` instead.
+Press `F2` on the cell, and a message beside it says why. These are the usual reasons in a table:
+
+- **It has no primary key.** TablePro can't tell the rows apart, so use an `UPDATE` instead. It says this about every SAP HANA table, since it can't read their keys.
 - **The connection is read only.** Check its [Safe Mode](/windows/safe-mode).
-- **It's SAP HANA or Redis.** Use a query.
-- **The table's columns changed.** Press `F5` to load it again.
+- **Its columns changed.** Press `F5` to load it again.
+
+You can't edit Redis keys in the grid. Change them with a command in a query tab.
