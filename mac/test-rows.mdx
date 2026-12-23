@@ -50,6 +50,8 @@ Click **Open in Query Editor** to get the `INSERT` statements in a new tab inste
 
 ## If you stop it, or it fails
 
-Click **Stop** and the rows are taken out again. On a database without transactions, the ones that are already in stay.
+Either way, the rows are taken out again. On a database without transactions, the ones that are already in stay, and TablePro tells you how many.
 
-If the connection drops right at the end, TablePro may not know whether the rows were saved. Look in the table before you try again.
+If it failed and no rows were added, click **Try Again**. To change something first, click **Edit Settings**.
+
+If the connection drops right at the end, TablePro may not know whether the rows were saved. Look in the table before you run it again.
