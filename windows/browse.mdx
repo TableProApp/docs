@@ -7,16 +7,26 @@ import WindowsPreview from "/snippets/windows-preview.mdx";
 
 <WindowsPreview />
 
-Click a table in the tree on the left to see its rows. If the list is long, press `Ctrl+P` and type part of the name.
+Click a table in the tree on the left to see its rows. If you know its name, press `Ctrl+P` and type part of it.
 
 <Frame caption="A table and its rows">
   <img className="block dark:hidden" src="/images/windows-data-grid.png" alt="A table with its rows, and the tree on the left" />
   <img className="hidden dark:block" src="/images/windows-data-grid-dark.png" alt="A table with its rows, and the tree on the left" />
 </Frame>
 
-If a folder has more than 500 tables, only the first 500 are listed. Searching finds the others. For Redis, you see up to 5,000 keys.
+The table of the tab you're in is marked in the tree, as long as its folder is open. The line above the tree says where that table is. Click a schema there to jump to it.
 
-The tree marks the table of the tab you're in, as long as its folder is open. The line above the tree says where that table is. Click a schema there to jump to it.
+When a name is too long for the tree, it ends in "…". Point at it to read the whole name.
+
+### When a table isn't in the tree
+
+A folder lists its first 500 tables. `Ctrl+P` finds the others too. On Redis, you see up to 5,000 keys.
+
+If TablePro can't read the tables, a message above the tree says why. Click **Try again** once you've fixed it, for example when the server is back or you've been given access.
+
+If the database has no tables yet, the tree says that it's empty. On most databases, you can [create the first one](/windows/change-table#create-a-table) right there.
+
+### Find anything by name
 
 `Ctrl+Shift+O` opens the command palette, where you'll find tables, saved queries, connections, commands and settings by typing a few letters.
 
