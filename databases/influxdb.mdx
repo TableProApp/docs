@@ -13,7 +13,7 @@ TablePro works with InfluxDB 2 and 3. Version 1 isn't supported.
 
 Enter the host and a **Token**. The port is `8086` for version 2 and `8181` for version 3. If your token belongs to several organizations, enter the **Organization**.
 
-By default, nothing is encrypted. If you choose an **SSL Mode**, **Verify Identity** only works with certificates your Mac already trusts. For your own, add the CA to Keychain Access first.
+By default, nothing is encrypted. For a server on the internet, set **SSL Mode** to **Verify Identity**. If your server's certificate comes from a CA of your own, choose that CA's file under **CA Certificate**. Leave **Skip TLS Verification** on the **Advanced** tab off, or nothing is checked.
 
 ## Browse
 

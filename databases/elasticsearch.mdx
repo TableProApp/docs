@@ -38,7 +38,18 @@ GET /products/_search
 
 You see the documents as a table, and everything else as JSON. For several requests at once, put a `;` between them.
 
-`_bulk` and `_msearch` don't work here. To change mappings, use a request. You can't import files, and there are no transactions.
+To add or change many documents in one go, use `_bulk`. Keep each JSON object on its own line:
+
+```http
+POST /products/_bulk
+{ "index": { "_id": "1" } }
+{ "title": "Espresso cup", "price": 9 }
+{ "delete": { "_id": "2" } }
+```
+
+A bulk request isn't a transaction. If one document can't be saved, the others still are, and the answer has `"errors": true` with the reason next to that document.
+
+Mappings also change with a request. You can't import files.
 
 ## If something goes wrong
 
