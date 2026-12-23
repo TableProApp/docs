@@ -44,7 +44,9 @@ If you change a condition, the table stays as it is until you press `Return` or 
 | in list, not in list | `Brazil, France, India` |
 | has no value (NULL), has a value | |
 | is empty, is not empty | Also counts NULL as empty |
-| matches pattern (regex) | `^\+55` |
+| matches pattern (regex) | `^\+55` finds numbers that start with `+55` |
+
+SQL Server, SQLite and a few others have no patterns, so you won't find **matches pattern** there. [Filter operators](/databases/filter-operators) lists what each database can't do.
 
 **contains** and the ones like it ignore upper and lower case, and **equals** doesn't. To change that, open the menu with the comparisons and choose **Match Case**. On MySQL, MariaDB, SQL Server and SQLite the database decides, so it's dimmed there.
 

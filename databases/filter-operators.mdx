@@ -7,9 +7,9 @@ On SQL databases, you can use every condition in the [filter bar](/mac/filter). 
 
 ## Matches pattern
 
-A pattern uses the rules of your database, so `\d` may work in one and not in another.
+A pattern is a regular expression, such as `^A` for everything that starts with A. Your database reads it by its own rules, so `\d` may work in one and not in another.
 
-SQL Server, SQLite, libSQL, Turso, Cloudflare D1, SAP HANA and Beancount don't have patterns. There, TablePro looks for the text itself. `^A` then finds rows with `^A` in them, not the ones that start with A.
+SQL Server, SQLite, libSQL, Turso, Cloudflare D1, SAP HANA, Teradata, Beancount, Cassandra and ScyllaDB can't filter by a pattern, so it isn't in the menu there. Use **starts with**, **ends with** or **contains** instead. If you saved a filter with a pattern before, the table opens without it. Click **Apply** and TablePro tells you why.
 
 ## Conditions that don't work
 

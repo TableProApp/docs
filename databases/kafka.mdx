@@ -35,9 +35,21 @@ CONSUME "orders" FROM TIME "2026-08-01T00:00:00Z" LIMIT 100
 CONSUME "orders" PARTITION (0, 2) FROM OLDEST LIMIT 50
 ```
 
-You can read up to 50,000 at once. Without `LIMIT`, you get 100.
+You can show up to 50,000 at once. Without `LIMIT`, you get 100.
 
 To see messages as they arrive, open a [live tab](/mac/live-messages).
+
+### Export messages
+
+Right-click the topic in the sidebar and choose **Export…**. The file has every message the topic holds at that moment, one partition after another. What arrives while it's running isn't included.
+
+To export only a part, run a `CONSUME` with `LIMIT ALL` and choose **File > Export > Export Results…**. This exports everything since the first of August, even though the grid stops at 50,000 or earlier:
+
+```text
+CONSUME "orders" FROM TIME "2026-08-01T00:00:00Z" LIMIT ALL
+```
+
+On the tab of a topic, **Export Results…** only has the messages of the page you're on.
 
 ### Avro and Protobuf
 
@@ -66,7 +78,6 @@ If you leave out `VALUE`, you send an empty message. On a compacted topic, that 
 
 ## Things to watch
 
-- **An export only has the newest 100 messages** of a topic. To get more, export the result of a `CONSUME`.
 - **The number of messages is an estimate,** and too high on compacted topics.
 - **You can delete a topic,** but not create one, change its settings or reset a group.
 
