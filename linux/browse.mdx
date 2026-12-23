@@ -15,27 +15,35 @@ If you can't find a table, it may be in a schema that isn't listed. Click **Sche
 
 - Click a column header to sort, and again to turn it around.
 - `Alt+Page Down` and `Alt+Page Up` go to the next and previous page.
-- A page has 1,000 rows. You can change that at the bottom.
+- A page has 1,000 rows. For more or fewer, open **More Actions**, the menu with three dots at the bottom, and choose a size under **Rows per Page**.
 
 Large tables aren't counted by themselves. Click **Count Rows** if you want the number, or if you want to go to the last page.
 
 ## Filter
 
-Press `Ctrl+F` and type a condition, as you'd write it after `WHERE`:
+The quickest way is to right-click a value. **Filter by Value** shows only the rows that have it, and **Exclude Value** hides them.
+
+For anything else, set up rules:
+
+1. Press `Ctrl+F` and click **Add Rule**.
+2. Choose a column, a comparison and a value.
+3. Click **Apply**.
+
+Once you have two rules, choose whether a row has to fit all of them (**Match All**) or only one (**Match Any**).
+
+If you'd rather write SQL, click **SQL** and type a condition, as you'd write it after `WHERE`:
 
 ```sql inline
 Country = 'Brazil' AND Company IS NOT NULL
 ```
 
-If you'd rather not write SQL, open **Or use the rule editor**, click **Add Rule** and choose a column, a comparison and a value. Then click **Apply**.
+Rules and a typed condition work together, so you'll see both if you've used both. The next filter you open starts with the one you chose last.
 
-The quickest way is often to right-click a value and choose **Filter by Value** or **Exclude Value**.
+TablePro remembers the filter of each table. If rows seem to be missing, press `Ctrl+F` and click **Clear All**.
 
-TablePro remembers the filter of each table. If rows seem to be missing, click **Clear All**.
+**is empty** finds `NULL`, but not empty text. For that, type `Company = ''` under **SQL**.
 
-**is empty** finds `NULL`, but not empty text. For that, type `Company = ''`.
-
-Cassandra and ScyllaDB can only filter in some ways. You can't search for part of a text on Cassandra, for example. On MongoDB, type a query document instead, such as `{ "status": "paid" }`.
+On MongoDB, **SQL** is called **Document**, and you type a query document such as `{ "status": "paid" }`. Cassandra and ScyllaDB can only filter in some ways: a row always has to fit every rule, and on Cassandra you can't search for part of a text, for example.
 
 ## Look at a value or a row
 
@@ -47,9 +55,15 @@ Select several rows to see the sum and average of a column at the bottom. **JSON
 
 ## Arrange the columns
 
-Right-click a header to hide a column or make it fit. `Alt+Left` and `Alt+Right` move it. **Wrap Text** shows long values on several lines.
+Right-click a header to hide a column or make it fit. `Alt+Left` and `Alt+Right` move it.
 
-With **Highlight Rules…** you can color rows, for example all unpaid orders in red. That only changes what you see.
+The rest is in **More Actions** at the bottom:
+
+- **Columns…** brings hidden columns back.
+- **Highlight Rules…** colors rows, for example all unpaid orders in red.
+- **Wrap Text** shows long values on several lines.
+
+None of this changes your data. In the result of a query, the same menu is called **View Options**.
 
 ## Copy rows
 
