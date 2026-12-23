@@ -103,9 +103,13 @@ On an iPad, touch and hold a connection and choose **Open in New Window** to see
 
 ## If it doesn't connect
 
+Read the message first: it says what went wrong. For a wrong password or address, tap **Edit Connection**, correct it and tap **Save**. TablePro then connects by itself. If the problem was somewhere else, solve it there and tap **Try Again**.
+
 ### Local Network Access Required
 
-Go to **Settings > Privacy & Security > Local Network** on your device and turn on TablePro. If it's already on, restart the device.
+iOS doesn't let TablePro reach your own network. Tap **Open Settings** and turn on **Local Network**, then go back and tap **Try Again**. If it's already on, restart the device.
+
+You also get **Open Settings** when a server on your network takes too long to answer, because iOS may be the reason.
 
 ### Connection refused
 
@@ -121,4 +125,6 @@ Maybe the server was set up again, but someone could also be pretending to be it
 
 ### Connection lost
 
-Tap **Reconnect**. A transaction you hadn't committed is gone.
+Your tables, rows and query results stay on the screen, so you can still read and copy them. A page that was loading when the connection dropped shows an error until you're back. To load or change anything, tap **Reconnect** in the bar at the top. If the server has a new password or address, tap **Edit Connection** there instead.
+
+A transaction you hadn't committed is gone.
