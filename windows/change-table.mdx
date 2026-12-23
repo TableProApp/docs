@@ -51,7 +51,13 @@ If other tables point to it, the database may refuse. Remove those foreign keys 
 
 ## Create a schema or a database
 
-Right-click in the tree and choose **New schema...** or **New database...**. Schemas exist on PostgreSQL, SQL Server and DuckDB.
+1. Right-click in the tree and choose **New schema...** or **New database...**. On Cassandra and ScyllaDB it's **New keyspace...**.
+2. Type a name and change any options you need. TablePro shows you the SQL as you type.
+3. Press `Enter` or click **Create**. It's created right away.
+
+If the name or an option won't work, **Create** is dimmed and a message says why.
+
+**New schema...** is only there on PostgreSQL, SQL Server and DuckDB.
 
 <Warning>
 Dropping a database or a schema doesn't wait for **Save**. When you confirm it, everything in it is deleted.
