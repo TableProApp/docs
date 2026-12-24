@@ -45,7 +45,9 @@ If two rules fit the same column, the one higher in the list is used. You can't 
 
 ## Where it applies
 
-The value is hidden in the table, in query results, when you copy or export, in shared links, and in everything an AI assistant or a script gets from TablePro.
+The value is hidden in the table, in query results, in exports and shared links, and in everything an AI assistant or a script gets from TablePro.
+
+It's hidden when you copy, too. An `INSERT` statement gets the mask in place of the value. An `UPDATE` statement leaves the column out, because running it would write the mask over the real value. If the hidden column is needed to find the row, as when the table has no primary key, you can't copy the row as `UPDATE`.
 
 Three things still use the real values: [backups](/mac/backup), [copying to another database](/mac/copy) and [comparing two databases](/mac/compare).
 
