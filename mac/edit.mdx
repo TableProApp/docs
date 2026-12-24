@@ -20,11 +20,13 @@ Until you save, a changed value is underlined and a row you're deleting is cross
 
 `Cmd+Z` undoes one step at a time. **Discard** in the bar drops everything.
 
-### Check the SQL before you save
+### Check your changes before you save
 
-Click **Review** in the bar, or choose **Data > Review Changes** (`Cmd+Shift+P`). You see each statement that saving will run, and you can save from there.
+Click **Review** in the bar, or choose **Data > Review Changes** (`Cmd+Shift+P`). On the left you see each row you've added, edited or deleted, in the order it will be saved. On the right is all the SQL that saving will run.
 
-If TablePro can't write the SQL for your changes, it tells you why instead. Fix that, then review again.
+Click a row to see only that one. An edited row shows the old and the new value side by side, with its own SQL below. If the same SQL writes several rows, such as rows you're deleting, TablePro says how many.
+
+Press **Save Changes** if it looks right, or **Cancel** to keep editing. If TablePro can't write the SQL for your changes, it tells you why instead of listing them. Fix that, then review again.
 
 ### Dates, lists and other types
 
