@@ -31,8 +31,6 @@ A wrong number, name or link is the only thing you fix in place.
 
 If you move or remove a page, add a redirect in `docs.json`. The apps link to these pages.
 
-The Windows app isn't released. Its pages start with the `windows-preview` snippet until it is.
-
 ## Checks
 
 ```bash
