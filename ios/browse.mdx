@@ -15,12 +15,14 @@ In a wide window, as on an iPad, you get a table. In a narrow one, as on an iPho
 ## Find a row
 
 - **Search** looks in all columns, except those with binary data. Tap the search key on the keyboard to start.
-- **Filter** shows only the rows that meet your conditions. Tap **Add Condition**, choose a column, a comparison and a value, then tap **Apply**.
+- **Filter** shows only the rows that meet your conditions. Tap **Add Condition**, choose a column and an operator, enter a value and tap **Apply**.
 - **Sort** by tapping a column's name. With cards, use **More > Sort By**.
+
+The operators are plain words, such as **contains**, **greater than** and **has no value (NULL)**. To look for a pattern, choose **matches pattern (LIKE)**: `%` stands for any text and `_` for one character, so `A%n` finds both Aaron and Alan.
 
 With several conditions, choose whether all or any of them have to match. Turn off **Use This Condition** to try the filter without one of them, or tap **Remove Condition** to drop it. If [Safe Mode](/ios/security#safe-mode) is off, you can also write the condition yourself under **SQL**.
 
-If you see **No Matching Rows**, the table isn't empty: your filter or your search hides the rows. Tap **Clear Filter** or **Clear Search** to get them back, or **Edit Filter** to change a condition.
+If you see **No Matching Rows**, the table isn't empty: your filter or your search hides the rows. Tap **Clear Filter** or **Clear Search** to get them back, or **Edit Filter…** to change a condition.
 
 At the bottom, you go to the next page. Tap the page number to go to a certain page or to show more rows at once. On MySQL and some others, sort the table first if you want to be sure that no row is missing between two pages.
 
@@ -30,7 +32,7 @@ Tap it. In a wide window, the row opens beside the table and is highlighted ther
 
 To go to the next row, swipe or use the arrows at the bottom.
 
-Long values are cut off until you tap **Load full value**. JSON can be shown as a tree.
+Long values are cut off until you tap **Load Full Value**. JSON can be shown as a tree.
 
 <Frame caption="JSON as text and as a tree">
   <img className="block dark:hidden" src="/images/ios-json-viewer.png" alt="JSON as text, and the same JSON as a tree" />
@@ -85,10 +87,10 @@ Tap **+**. Each column uses its default until you enter something. To save empty
 
 | To delete | Do this |
 |---|---|
-| One row | Touch and hold it, then tap **Delete Row** |
+| One row | Touch and hold it, then tap **Delete Row…** |
 | Several rows | Tap **More > Select Rows**, choose them and tap **Delete** |
-| All rows in a table | Touch and hold the table in the list, then tap **Truncate Table** |
-| The table itself | Touch and hold it in the list, then tap **Drop Table** |
+| All the rows, but not the table | Touch and hold the table in the list, then tap **Delete All Rows…** |
+| The table itself | Touch and hold it in the list, then tap **Drop Table…** |
 
 You can't undo any of these, so TablePro asks first. Check that the question names what you meant: for a row, the table and the value of its key, and for a whole table, the database and the schema it's in.
 
