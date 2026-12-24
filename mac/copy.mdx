@@ -85,6 +85,10 @@ Your PostgreSQL table uses something that the other database doesn't have, such 
 
 A column gets its default from a sequence in another schema, and sequences outside the table's schema aren't copied. Create it on the other side first.
 
+### The formula of a computed column could not be read
+
+On SQL Server you need one more permission to copy a table with a computed column. See [how to get it](/mac/compare#the-expression-of-a-computed-column-could-not-be-read).
+
 ### A foreign key refuses a row
 
 The row points to one that isn't on the other side. Either you didn't copy that table, or a filter left the row out.
