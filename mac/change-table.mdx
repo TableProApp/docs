@@ -64,7 +64,7 @@ You can't turn an existing column into a generated one. Remove it and add it aga
 
 ### Column order
 
-Drag a row by its number, or right-click it and choose **Move Column Up** or **Move Column Down**. Save your other changes first.
+Save your other changes first. Then drag a row by its number, or right-click it and choose **Move Column Up** or **Move Column Down**. If the menu has neither, point at a row number to see why.
 
 On MySQL, MariaDB, ClickHouse and Oracle this happens right away. SQLite has to build the table again, so you confirm it first. On PostgreSQL you get a script to run yourself. Read it, because it drops the old table at the end.
 
