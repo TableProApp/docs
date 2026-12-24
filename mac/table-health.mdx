@@ -55,7 +55,11 @@ Click **Export…** to save the list as a file. To hand over the SQL, choose **S
 
 ## Run maintenance on a table
 
-You can also clean up a single table without looking for problems first. Right-click it, choose **Maintenance** and pick what to run. You'll see the SQL before it does.
+You can also clean up a single table without looking for problems first:
+
+1. Right-click it, choose **Maintenance** and pick what to run.
+2. Check the SQL.
+3. Click the button that runs it, such as **Run VACUUM**.
 
 | Database | What you can run |
 |---|---|
@@ -68,6 +72,10 @@ You can also clean up a single table without looking for problems first. Right-c
 <Warning>
 `VACUUM` with **FULL** locks the table until it's done. Nobody can read or write it in the meantime.
 </Warning>
+
+A large table can take hours. Click **Continue in Background** and go on working. A message at the top of the window shows that it's still running, and later whether it worked.
+
+**Stop** ends it on the server, but asks first. A MySQL table that uses MyISAM can be damaged if you stop `OPTIMIZE TABLE` or `REPAIR TABLE` halfway. Run `REPAIR TABLE` on it again before you use it.
 
 ## If a check is skipped
 
