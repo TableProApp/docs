@@ -3,7 +3,9 @@ title: Browse and edit rows
 description: Look through a table and change what's in it
 ---
 
-Tap a table under **Objects** to see its rows. The database and the schema are under its name, so you can tell two copies of a table apart. An iPhone shows each row as a card, and an iPad as a table. You can switch under **More**.
+Tap a table under **Objects** to see its rows. The database and the schema are under its name, so you can tell two copies of a table apart.
+
+In a wide window, as on an iPad, you get a table. In a narrow one, as on an iPhone, each row is a card. If you'd rather have the other, choose **Grid** or **Cards** under **More**. TablePro remembers it.
 
 <Frame caption="Rows as a table on an iPhone">
   <img className="block dark:hidden" src="/images/ios-row-grid.png" alt="A table on an iPhone, with the first column fixed" />
@@ -24,7 +26,9 @@ At the bottom, you go to the next page. Tap the page number to go to a certain p
 
 ## Look at a row
 
-Tap it. Swipe to go to the next one.
+Tap it. In a wide window, the row opens beside the table and is highlighted there, so you can tap one row after another without losing your place. The button at the top closes it. In a narrow window, the row gets the whole screen, and the back button returns you to the table.
+
+To go to the next row, swipe or use the arrows at the bottom.
 
 Long values are cut off until you tap **Load full value**. JSON can be shown as a tree.
 
@@ -56,10 +60,10 @@ Double-tap either one to open the row.
 ## Change a row
 
 1. Open the row and tap **Edit**.
-2. Change what you need.
-3. Tap **Save**.
+2. Change what you need. If you tap another row before you've saved, TablePro asks whether to discard your changes.
+3. Tap the **Save** button at the bottom. It says how many changes you've made.
 
-There's no undo after that.
+You can't undo a change once it's saved.
 
 A number, date or JSON you leave empty is saved as `NULL`. Text you leave empty is saved as empty text. Use the **NULL** button if you want `NULL` there.
 
