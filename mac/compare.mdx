@@ -74,6 +74,14 @@ You can't compare MongoDB, Firebase, Bigtable, Qdrant, Databend, StarRocks, Clou
 
 TablePro wasn't allowed to read the definition. On MySQL you need the `SHOW VIEW` privilege for views.
 
+### The expression of a computed column could not be read
+
+SQL Server only shows a formula to someone with the `VIEW DEFINITION` permission on the table. Without it, TablePro compares everything else about the column, but it won't create the column on the other side, because it would come out empty. Ask your administrator to run this:
+
+```sql
+GRANT VIEW DEFINITION ON dbo.Invoice TO reporting;
+```
+
 ### A function or trigger only shows up on one side
 
 On MySQL, functions you have no `EXECUTE` privilege for don't show up at all, and neither do triggers without the `TRIGGER` privilege. Compare with a user that has both.
