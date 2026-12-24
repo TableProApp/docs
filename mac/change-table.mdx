@@ -37,7 +37,9 @@ On MySQL, MariaDB and Oracle, each statement takes effect on its own. If the thi
 
 ## Columns
 
-Click **+** below the list to add a column, or **−** to remove the selected one. To copy a column, press `Cmd+Shift+D`.
+Click **+** below the list to add a column, or **−** to remove the selected one. `Cmd+Shift+D` adds a second one just like it.
+
+To use columns somewhere else, select them and open **Edit > Copy Special**. **Copy Name** gives you a list of their names, and **Copy Definition** the SQL that describes them. If **Copy Definition** is dimmed, as it is on SQLite and SQL Server, take the SQL from [**DDL**](#see-the-create-table-statement).
 
 To set the type, open the list in the **Type** cell or type it yourself, such as `VARCHAR(255)`. Your own [enums and other types](/mac/views#types) are in the list too.
 
