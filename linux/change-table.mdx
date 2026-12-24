@@ -51,16 +51,38 @@ On MySQL and MariaDB, **Options** lets you change the character set. **Convert E
 
 ## Empty or delete a table
 
-Right-click the table in the sidebar. **Truncate Table…** deletes all its rows, and **Drop Table…** deletes the table itself. You can't undo either.
+1. Right-click the table in the sidebar and choose **Truncate Table…** to delete all its rows, or **Drop Table…** to delete the table itself. On MongoDB, **Delete All Documents…** empties a collection.
+2. Confirm. The table is still there, and its name in the sidebar is marked. A bar above the tabs lists everything that's waiting.
+3. Click **Save** in that bar.
+
+Nothing changes in your database until step 3. You can choose several tables first and save them together. **Preview SQL…** shows what will run. `Ctrl+S` saves them too, unless the tab in front has changes of its own or is a query.
+
+Changed your mind? Right-click the table again and choose **Cancel Drop** or **Cancel Truncate**, or click **Discard** in the bar to keep all of them. Once it's saved, you can't undo it.
+
+If you close the connection while something is waiting, TablePro asks whether to save it.
+
+If other tables point to the table, the database may refuse. Remove those foreign keys first. On PostgreSQL, you can turn on **Cascade** when you empty a table, and the tables that point to it are emptied too.
 
 If you already have its structure open, **Drop Table…** is also in the **⋮** menu at the bottom.
 
-If other tables point to it, the database may refuse. Remove those foreign keys first.
-
 To delete a view or a function, use a query.
 
-## Create a schema or a database
+### If the save fails
 
-Right-click the connection in the sidebar. If the database has both, as PostgreSQL does, open **New** and choose **New Schema…** or **New Database…**. Otherwise, the one it has is right there in the menu, such as **New Database…** on MySQL or **New Keyspace…** on Cassandra and ScyllaDB.
+Everything keeps waiting, so you can fix the problem and save again. On most databases, either all the tables are changed or none.
 
-**Drop Database…**, further down in the same menu, deletes a database with everything in it.
+On MySQL, MariaDB, ClickHouse, Cassandra and ScyllaDB, each statement counts on its own, so some tables can already be gone.
+
+If TablePro can't tell how far a save got, for example because the connection was lost, it says **Save Result Unknown** and turns **Save** off. Look at your tables, then click **Discard** and choose again what's left to do.
+
+## Create or delete a schema or a database
+
+Right-click the connection in the sidebar. If the database has both, as PostgreSQL does, open **New** and choose **New Schema…** or **New Database…**. Otherwise, the one it has is right there in the menu, such as **New Database…** on MySQL or **New Keyspace…** on Cassandra and ScyllaDB. TablePro creates it right away.
+
+To delete a schema, right-click it and choose **Drop Schema…**. If it still has tables, turn on **Cascade** to delete them too. If you don't see that option, delete the tables first.
+
+To delete a database with everything in it, right-click it and choose **Drop Database…**, or **Drop Keyspace…** on Cassandra and ScyllaDB. On PostgreSQL and SQL Server, right-click the connection instead, and pick the database.
+
+Both wait for **Save** in the same bar as your tables, and run after them.
+
+If the database is open next to the connection, TablePro closes it when you save, and asks first if something in it isn't saved.
