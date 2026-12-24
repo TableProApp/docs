@@ -33,11 +33,17 @@ You've rewritten a query and want to know if it still gives the same rows:
 
 1. Run the old query and pin its result.
 2. Run the new one.
-3. Choose **Query > Results > Compare Result With…** and pick the pinned one.
+3. Choose **Query > Results > Compare Result With…**.
 
-You'll see which rows are only in one of them, and which values changed. Under **Key columns**, choose what identifies a row, such as the ID. Without that, a row with one different value counts as two different rows.
+A window opens with the rows that differ, and their numbers under its title. The menus in its toolbar change what you see:
 
-You can also compare with a pinned result from another tab, even from another server.
+| Menu | What you choose |
+|---|---|
+| **Compare With** | The other result. It can be a pinned one from another tab, even from another server |
+| **Key Columns** | What identifies a row, such as the ID. Without a key, a row with one different value counts as two different rows |
+| **Show** | Which rows to list, such as only the changed ones |
+
+Each menu shows its current choice instead of its name. Point at it to see what it does.
 
 ## See all rows
 
