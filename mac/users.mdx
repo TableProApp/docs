@@ -31,11 +31,15 @@ A box is only ticked if the user got that privilege directly. Look at **Effectiv
 
 ## Give a user the same access as someone else
 
-Right-click the user who needs the access, choose **Copy Privileges From…**, and pick who to copy from. TablePro adds the privileges that are missing. It doesn't take any away.
+1. Select the user who needs the access.
+2. Open the **Actions** menu (the `...` button) below the list and choose **Copy Privileges From…**.
+3. Pick who to copy from.
+
+TablePro adds the privileges that are missing. It doesn't take any away.
 
 ## Change a password, or stop someone from signing in
 
-Right-click the user and choose **Change Password…**. If several users are selected, that command isn't in the menu, so select one first. The password doesn't show up in your query history.
+Select the user and choose **Change Password…** from the **Actions** menu below the list. You can only do this for one user at a time. The password doesn't show up in your query history.
 
 To keep someone out without removing them, select them, open **Attributes** and turn off **Can log in**. To change which roles they belong to, click **Edit…** next to **Member of**. You can't do either on MySQL and MariaDB.
 
