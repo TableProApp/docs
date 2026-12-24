@@ -6,8 +6,8 @@ description: Copy tables, or a whole database, to another server or another kind
 You can copy tables from one connection straight to another, without a file in between. The other side can even be a different kind of database, such as MySQL to PostgreSQL.
 
 1. Right-click a table and choose **Copy To…**. To copy several, `Cmd`-click them first.
-2. Choose the connection, database and schema to copy to.
-3. Choose what to copy: the structure, the data, or both.
+2. Choose what to copy: **Structure and data**, **Structure only** or **Data only**.
+3. Click **Choose Target…**, then pick the connection, database and schema to copy to. If the connection isn't open yet, TablePro opens it.
 4. Click **Continue** and check the plan.
 5. Click **Copy**.
 
@@ -15,9 +15,11 @@ Nothing is written until you click **Copy**. The plan shows the SQL that will ru
 
 If the connection you want is dimmed, it's set to read-only.
 
+If TablePro says these two databases can't be copied to each other, you can still [copy only the rows](#copy-only-the-rows).
+
 ## If the table is already there
 
-Choose what happens to tables with the same name:
+**If it exists** decides what happens to tables with the same name:
 
 - **Skip it** leaves the other table alone. This is the safe choice.
 - **Replace it** deletes the other table and creates it again.
@@ -63,13 +65,22 @@ SQLite and DuckDB can't do this. Copy the file instead.
 
 ## Copy only the rows
 
-MongoDB, Redis and other databases without SQL copy rows into a table that already exists. Open both connections first, then choose **Copy To…** as usual. Pick the table on the other side and match the columns.
+**Rows only, into existing tables** copies between any two connections, even from MongoDB to MySQL. It doesn't create anything, so the other side needs a table with the same name first. For MongoDB, Redis and other databases without SQL, this is the only choice you'll see.
 
-If you need this between two SQL databases, choose **Copy Rows Instead…** when TablePro offers it.
+1. Right-click a table and choose **Copy To…**, then choose **Rows only, into existing tables**.
+2. Click **Choose Target…** and pick a different connection from the one you're copying from.
+3. Tick the tables. Next to each one you see how many columns have the same name on the other side. To match the others, click **Columns…**.
+4. Click **Copy**. There's no plan this time, so the rows are written right away.
+
+If your tables are in several schemas, you copy one schema at a time. Choose it under **From schema**.
+
+New rows are added to what's already in the table. To empty the table first, turn on **Delete existing rows first**.
+
+Leave **Wrap each table in a transaction** on. If a table fails halfway, its rows are taken back, as long as the other database supports transactions. Tables that were already done stay.
 
 ## If a copy fails or you stop it
 
-**On error** decides what's kept. **Stop and roll back** undoes the rows, **Stop and keep what ran** leaves them, and **Skip and continue** goes on with the next table.
+When there's a plan, **On error** decides what's kept. **Stop and roll back** undoes the rows, **Stop and keep what ran** leaves them, and **Skip and continue** goes on with the next table.
 
 The result shows how many rows each table really got.
 
