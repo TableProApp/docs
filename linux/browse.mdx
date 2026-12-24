@@ -6,7 +6,8 @@ description: Find a table, look through its rows, and only see the ones you need
 Click a table in the sidebar to see its rows. To find one quickly, press `Ctrl+Shift+O` and type part of its name. `Enter` opens it, and `Ctrl+Enter` opens its structure instead. The same search also finds saved queries and ones you ran before.
 
 <Frame caption="A table and its rows">
-  <img src="/images/linux-data-grid.png" alt="A table with its rows, and the list of tables on the left" />
+  <img className="block dark:hidden" src="/images/linux-data-grid.png" alt="A table with its rows, and the list of tables on the left" />
+  <img className="hidden dark:block" src="/images/linux-data-grid-dark.png" alt="A table with its rows, and the list of tables on the left" />
 </Frame>
 
 If you can't find a table, it may be in a schema that isn't listed. Click **Schemas** at the bottom of the sidebar and tick it. On MySQL and ClickHouse, the button is called **Databases**.
