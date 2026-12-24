@@ -117,7 +117,9 @@ A new character set only counts for columns you add later. To change the text yo
 
 ## See the CREATE TABLE statement
 
-Click **DDL**. To leave out the owner and the permissions, turn off **View > Include Owner and Privileges**.
+Click **DDL**. On PostgreSQL, the statement comes with the owner and the permissions. If you only want the table, turn off **View > Include Owner and Privileges**.
+
+**Couldn't Reload the Definition** above the text means that you still see the version from before, and the message says why. Click **Try Again**.
 
 ## Who can use the table
 
@@ -125,7 +127,7 @@ On PostgreSQL, **Privileges** lists who can read or change the table. To change 
 
 ## ClickHouse parts
 
-ClickHouse tables have a **Parts** tab. You can merge parts with **Optimize**, or drop or detach a partition.
+ClickHouse tables have a **Parts** tab, where you can merge parts and drop or detach a partition. [ClickHouse](/databases/clickhouse#partitions-and-parts) explains what each button does.
 
 ## If you can't edit something
 
