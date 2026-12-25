@@ -48,7 +48,9 @@ Open a SQLite file from Files, or from the terminal:
 tablepro app.sqlite3 sales.duckdb
 ```
 
-To make a new one, start a new connection, pick SQLite or DuckDB, and click **New Database…**.
+To make a new one, or to keep a file in your list, start a new connection and pick SQLite or DuckDB. Then click **New Database…** or **Choose…**.
+
+A SQLite file encrypted with SQLCipher asks for its key when you open it. For a new file, enter one under **Encryption key** and the file is encrypted from the start. See [encrypted files](/databases/sqlite#open-an-encrypted-file).
 
 If the file is on a network drive, TablePro asks whether to open it read-only. Choose that, unless you're sure nobody else is writing to it.
 
