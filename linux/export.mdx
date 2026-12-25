@@ -9,8 +9,11 @@ description: Save rows to a file, load a CSV, or move a whole database
 2. Press `Ctrl+Shift+E`.
 3. Choose a format, such as CSV or Excel.
 4. For a table, choose **Current Page** or **Entire Table**. For a query, choose **Shown Rows** or **All Rows**.
+5. Click **Export…** and pick a place for the file.
 
 Your filter applies to a table. **All Rows** runs the query again, so you get more than the 10,000 on screen.
+
+You can keep working while a large file is written. A message at the bottom tells you when it's done, or that it didn't work. **Details** in that message says why.
 
 You can also save as JSON, Markdown, HTML, XML, or from a table as SQL.
 
@@ -39,7 +42,11 @@ The file has to be UTF-8 and smaller than 64 MB. For an Excel file, save it as C
 
 ## Save a whole database
 
-Open the menu with three dots and choose **Export Database…**. You get one `.sql` file with the tables and, if you want, the rows.
+1. Open the menu with three dots and choose **Export Database…**.
+2. If you only want the tables without their rows, turn off **Include Rows**.
+3. Click **Export…** and pick a place for the file.
+
+You get one `.sql` file. If the message at the end says "with warnings", something couldn't be included. Click **Details** to see what.
 
 It works on PostgreSQL, MySQL, MariaDB, SQL Server, ClickHouse, SQLite and DuckDB.
 
@@ -47,8 +54,6 @@ It's good for moving a database, but it isn't a full backup:
 
 - Users and permissions aren't in it. Neither are policies on PostgreSQL or events on MySQL.
 - Tables are read one after the other. If someone changes data in the meantime, they may not fit together.
-
-If you see **Exported with Warnings**, read them. Something couldn't be included.
 
 For a complete backup, use the database's own tool, such as `pg_dump`, `mysqldump` or `mongodump`. You can run it in a [terminal tab](/linux/terminal).
 

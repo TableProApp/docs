@@ -12,7 +12,7 @@ Choose **Database > Server > Table Health**. The check only reads, so you can ru
   <img className="hidden dark:block" src="/images/table-health-dark.png" alt="The list of checks, with findings on the right and the SQL for one of them below" />
 </Frame>
 
-Select a finding to see what's wrong and the SQL that fixes it. Click **Open in Editor** to get that SQL in a query tab. TablePro doesn't run it for you.
+Select a finding to see what's wrong and the SQL that fixes it. Click **Open in New Tab** to read that SQL, change it if you need to, and run it. TablePro doesn't run it for you.
 
 After you've fixed something, press `Cmd+R` to check again.
 
@@ -45,9 +45,9 @@ If you're on a PostgreSQL standby, it can't tell. Check on the primary.
 
 ## Hide what you don't want to fix
 
-Right-click a finding and choose **Ignore**. To see it again, turn on **Show Ignored**.
+Select a finding and click **Ignore** below the list. It stays hidden when you check again. To bring it back, turn on **Show Ignored**, select it and click **Stop Ignoring**.
 
-Findings that are gone move to **Resolved**. New ones are marked **New** the first time they show up.
+Findings that are gone move to **Resolved**, where **Clear Resolved** empties the list. New ones are marked **New** the first time they show up.
 
 ## Share the findings
 
@@ -55,7 +55,11 @@ Click **Export…** to save the list as a file. To hand over the SQL, choose **S
 
 ## Run maintenance on a table
 
-You can also clean up a single table without looking for problems first. Right-click it, choose **Maintenance** and pick what to run. You'll see the SQL before it does.
+You can also clean up a single table without looking for problems first:
+
+1. Right-click it, choose **Maintenance** and pick what to run.
+2. Check the SQL.
+3. Click the button that runs it, such as **Run VACUUM**.
 
 | Database | What you can run |
 |---|---|
@@ -68,6 +72,10 @@ You can also clean up a single table without looking for problems first. Right-c
 <Warning>
 `VACUUM` with **FULL** locks the table until it's done. Nobody can read or write it in the meantime.
 </Warning>
+
+A large table can take hours. Click **Continue in Background** and go on working. A message at the top of the window shows that it's still running, and later whether it worked.
+
+**Stop** ends it on the server, but asks first. A MySQL table that uses MyISAM can be damaged if you stop `OPTIMIZE TABLE` or `REPAIR TABLE` halfway. Run `REPAIR TABLE` on it again before you use it.
 
 ## If a check is skipped
 

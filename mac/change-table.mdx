@@ -18,16 +18,18 @@ When you're done, press `Cmd+S`.
 
 ## Check the SQL before you save
 
-Press `Cmd+Shift+P` to see what's going to run.
+Click **Review** in the bar below, or choose **Data > Review Changes** (`Cmd+Shift+P`). You see each statement that's going to run. Click **Save Changes** to run them.
 
 <Frame caption="The SQL that Save Changes will run">
   <img className="block dark:hidden" src="/images/schema-change-preview.png" alt="The preview with two ALTER TABLE statements and a Save Changes button" />
   <img className="hidden dark:block" src="/images/schema-change-preview-dark.png" alt="The preview with two ALTER TABLE statements and a Save Changes button" />
 </Frame>
 
-If a change can lose data or lock the table, such as removing a column or changing its type, TablePro always asks first.
+If your database can't make one of the changes, you see the reason instead of the SQL. Take that change back, then review again.
 
-To take back the last step, press `Cmd+Z`. To drop all of them, click **Discard** in the bar below.
+If a change can lose data or lock the table, such as removing a column or changing its type, TablePro always asks before it runs.
+
+To take back the last step, press `Cmd+Z`. To drop all of them, click **Discard** in the bar.
 
 <Warning>
 On MySQL, MariaDB and Oracle, each statement takes effect on its own. If the third one fails, the first two stay. Refresh with `Cmd+R` before you try again, so you don't run them twice.
@@ -35,7 +37,9 @@ On MySQL, MariaDB and Oracle, each statement takes effect on its own. If the thi
 
 ## Columns
 
-Click **+** below the list to add a column, or **−** to remove the selected one. To copy a column, press `Cmd+Shift+D`.
+Click **+** below the list to add a column, or **−** to remove the selected one. `Cmd+Shift+D` adds a second one just like it.
+
+To use columns somewhere else, select them and open **Edit > Copy Special**. **Copy Name** gives you a list of their names, and **Copy Definition** the SQL that describes them. If **Copy Definition** is dimmed, as it is on SQLite and SQL Server, take the SQL from [**DDL**](#see-the-create-table-statement).
 
 To set the type, open the list in the **Type** cell or type it yourself, such as `VARCHAR(255)`. Your own [enums and other types](/mac/views#types) are in the list too.
 
@@ -62,7 +66,7 @@ You can't turn an existing column into a generated one. Remove it and add it aga
 
 ### Column order
 
-Drag a row by its number, or right-click it and choose **Move Column Up** or **Move Column Down**. Save your other changes first.
+Save your other changes first. Then drag a column by its row number, or select it and choose **Move Column Up** or **Move Column Down** from the **Actions** menu below the list. If you can't move it, point at a row number to see why.
 
 On MySQL, MariaDB, ClickHouse and Oracle this happens right away. SQLite has to build the table again, so you confirm it first. On PostgreSQL you get a script to run yourself. Read it, because it drops the old table at the end.
 
@@ -115,7 +119,9 @@ A new character set only counts for columns you add later. To change the text yo
 
 ## See the CREATE TABLE statement
 
-Click **DDL**. To leave out the owner and the permissions, turn off **View > Include Owner and Privileges**.
+Click **DDL**. On PostgreSQL, the statement comes with the owner and the permissions. If you only want the table, turn off **View > Include Owner and Privileges**.
+
+**Couldn't Reload the Definition** above the text means that you still see the version from before, and the message says why. Click **Try Again**.
 
 ## Who can use the table
 
@@ -123,7 +129,7 @@ On PostgreSQL, **Privileges** lists who can read or change the table. To change 
 
 ## ClickHouse parts
 
-ClickHouse tables have a **Parts** tab. You can merge parts with **Optimize**, or drop or detach a partition.
+ClickHouse tables have a **Parts** tab, where you can merge parts and drop or detach a partition. [ClickHouse](/databases/clickhouse#partitions-and-parts) explains what each button does.
 
 ## If you can't edit something
 

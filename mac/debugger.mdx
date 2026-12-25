@@ -47,7 +47,9 @@ You see the variables below. PostgreSQL doesn't show records there, so add a `RA
 
 ## Stop without saving
 
-Click **Stop** and the changes are undone. An error does the same. If a PostgreSQL procedure has already run its own `COMMIT`, that part stays.
+Click **Stop** and the changes are undone. If a PostgreSQL procedure has already run its own `COMMIT`, that part stays.
+
+An error in the function undoes them too. You see the server's message above the code, and **Copy Error** copies all of it. Once you've fixed the function, click **Debug Again**. Your arguments are still filled in.
 
 If TablePro can't stop it on the server, the message says how to do it yourself.
 

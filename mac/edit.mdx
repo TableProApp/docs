@@ -16,13 +16,27 @@ You can change data right in the table. Nothing reaches the database until you p
   <img className="hidden dark:block" src="/images/change-tracking-dark.png" alt="A table with two changed cells, a row to delete and a new row" />
 </Frame>
 
-Until you save, a changed value is underlined and a row you're deleting is crossed out. The bar at the bottom counts your changes. Click **Review** there to read the SQL, or press `Cmd+Shift+P`.
+Until you save, a changed value is underlined and a row you're deleting is crossed out. The bar at the bottom counts your changes.
 
-`Cmd+Z` undoes one step at a time. **Discard** drops everything.
+`Cmd+Z` undoes one step at a time. **Discard** in the bar drops everything.
+
+### Check your changes before you save
+
+Click **Review** in the bar, or choose **Data > Review Changes** (`Cmd+Shift+P`). On the left you see each row you've added, edited or deleted, in the order it will be saved. On the right is all the SQL that saving will run.
+
+Click a row to see only that one. An edited row shows the old and the new value side by side, with its own SQL below. If the same SQL writes several rows, such as rows you're deleting, TablePro says how many.
+
+Press **Save Changes** if it looks right, or **Cancel** to keep editing. If TablePro can't write the SQL for your changes, it tells you why instead of listing them. Fix that, then review again.
 
 ### Dates, lists and other types
 
-Dates open a calendar. Columns with fixed choices show a list, and yes-or-no columns a checkbox. A [foreign key](/mac/foreign-keys) lets you search for the row you mean. For JSON and pictures, see [View JSON, images and long text](/mac/values).
+Some cells have two small arrows on the right. Click them, or select the cell and press `Option+Return`, to choose a value instead of typing it:
+
+- **A date or time** has a field for each part, such as the month or the hour.
+- **A column with fixed choices**, or with yes and no, shows them in a menu.
+- **A MySQL or MariaDB `SET`** has a checkbox for every choice. Tick all the ones you want, then click **Done**. A warning sign means the table doesn't list that value as a choice.
+
+A foreign key [lets you search for the row you mean](/mac/foreign-keys#choose-a-row-by-its-name). For JSON and pictures, see [View JSON, images and long text](/mac/values).
 
 <Frame caption="A date with a time zone">
   <img className="block dark:hidden" src="/images/date-picker-editor.png" alt="A date and time field below a cell, with the time zone in its header" />
@@ -69,7 +83,7 @@ For many rows at once, [import a file](/mac/import).
 2. Press `Delete`.
 3. Press `Cmd+S` and confirm.
 
-If you change your mind before saving, right-click the row and choose **Undo Delete**.
+Until you save, the rows are still there. To keep some of them after all, select them and choose **Data > Undo Delete**.
 
 ### Other tables point to these rows
 

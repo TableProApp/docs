@@ -35,16 +35,20 @@ Choose this at the bottom of the chat:
 
 You start on **Schema Only**. For most questions that's enough: it writes the query, and you run it.
 
-Above that, you see every query before it runs, including a plain `SELECT`. Click **Run** or **Reject**.
+On the other two, the assistant shows you each query and waits, even for a plain `SELECT`:
+
+- **Run** runs this one.
+- **Reject** doesn't, and tells the assistant you said no.
+- **Always Allow** runs it, and later queries on this connection skip this question. The line above the buttons names what you're allowing and where. [Safe Mode](#safe-mode-still-counts) can still ask before a change.
 
 <Frame caption="Nothing runs until you say so">
   <img className="block dark:hidden" src="/images/ai-chat-tool-approval.png" alt="An UPDATE in the chat, waiting for Run, Always Allow or Reject" />
   <img className="hidden dark:block" src="/images/ai-chat-tool-approval-dark.png" alt="An UPDATE in the chat, waiting for Run, Always Allow or Reject" />
 </Frame>
 
-**Always Allow** stops asking for that kind of step on this connection. To take it back, open the connection's form, click **Safety** and then **Forget**.
+If you change your mind about **Always Allow**, open the connection's form, click **Safety**, and then **Forget** next to **Run a Query**.
 
-Anything that deletes a table or empties it asks you every time.
+There's no **Always Allow** for anything that deletes a table or empties it. You're asked every time.
 
 If you click **Stop Generating** while the database is busy with a change, the change still finishes. Check before you run it again.
 

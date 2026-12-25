@@ -87,26 +87,29 @@ tablepro://settings/<pane>
 tablepro://settings/<pane>/<page>
 ```
 
-| Pane | Pane id | Page ids |
-|---|---|---|
-| General | `general` | `software-update`, `command-line-tool` |
-| Appearance | `appearance` | `themes` |
-| Notifications | `notifications` | |
-| Editor | `editor` | `sql-formatting` |
-| Data | `data` | `filters`, `query-history`, `data-rewind` |
-| Keyboard | `keyboard` | |
-| Connections | `connections` | `credential-profiles`, `ssh-profiles`, `linked-folders`, `trusted-links` |
-| AI | `ai` | `slash-commands`, `outside-servers`, `approvals`, `tokens` |
-| Plugins | `plugins` | A plugin's bundle ID, as its page shows it |
-| Sync | `sync` | |
-| Account | `account` | `features`, `encryption`, `devices`, `teams`, `offline` |
+On a Mac, a pane can have pages of its own. On Windows, the link opens the pane and ignores the rest.
+
+| Pane id | Opens on a Mac | Opens on Windows | Page ids, on a Mac |
+|---|---|---|---|
+| `general` | General | General | `software-update`, `command-line-tool` |
+| `appearance` | Appearance | Appearance | `themes` |
+| `notifications` | Notifications | Notifications | |
+| `editor` | Editor | Editor | `sql-formatting` |
+| `data` | Data | Data | `filters`, `query-history`, `data-rewind` |
+| `keyboard` | Keyboard | Editor | |
+| `connections` | Connections | Settings | `credential-profiles`, `ssh-profiles`, `linked-folders`, `trusted-links` |
+| `ai` | AI | Assistant | `slash-commands`, `outside-servers`, `approvals`, `tokens` |
+| `mcp` | AI | MCP server | |
+| `plugins` | Plugins | Settings | A plugin's bundle ID, as its page shows it |
+| `sync` | Sync | Sync | |
+| `account` | Account | Account | `features`, `encryption`, `devices`, `teams`, `offline` |
 
 ```bash
 open "tablepro://settings/ai/tokens"
 open "tablepro://settings/plugins/com.TablePro.CSVExportPlugin"
 ```
 
-These stay the same when a page gets a new name. If TablePro doesn't know the page, it opens the closest one. Some older names still work: `sidebar`, `profiles`, `mcp` and `license`.
+These stay the same when a page gets a new name. The older `license` still opens Account, and on a Mac `sidebar` and `profiles` still work too. If TablePro doesn't know the page, it opens the closest one.
 
 ## Pair your app
 
@@ -147,4 +150,4 @@ TablePro starts in the background if it isn't open. If **MCP server** is off in 
 
 A link with a mistake in it is ignored without a message: a wrong ID, a missing parameter, a query that's too long, or `.` or `..` as part of the path. Open Console and look for the subsystem `com.TablePro` to see why.
 
-If the link is fine but something else is wrong, you see **Couldn't Connect**, **Couldn't Open the Link** or **Couldn't Pair** with the reason.
+If the link is fine but something else is wrong, you see the reason under **Couldn't Connect to “Billing”**, with your connection's name, or under **Couldn't Open the Link** or **Couldn't Pair**.

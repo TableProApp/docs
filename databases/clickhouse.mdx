@@ -15,15 +15,21 @@ For ClickHouse Cloud, use port `8443`. TablePro then turns on encryption by itse
 
 ## Partitions and parts
 
-Open a table and choose the **Parts** tab. You see how much space each part takes, and you can merge, detach or drop them.
+Open a table, click **Structure** and choose the **Parts** tab. You see every part, its partition and how much space it takes.
 
 <Frame caption="The Parts tab of a table">
   <img className="block dark:hidden" src="/images/clickhouse-parts-tab.png" alt="The parts of a table with their sizes" />
   <img className="hidden dark:block" src="/images/clickhouse-parts-tab-dark.png" alt="The parts of a table with their sizes" />
 </Frame>
 
+- **Optimize** merges the parts of the table. A big table can take a while.
+- **Detach Partition** takes a partition out of the table but keeps its rows on the server. To bring it back, run `ALTER TABLE … ATTACH PARTITION`.
+- **Drop Partition** deletes a partition.
+
+For the last two, select any part of the partition first. They take the whole partition, not only that part, and they run as soon as you confirm.
+
 <Warning>
-**Drop Partition** deletes the rows in it. You can't undo that.
+**Drop Partition** deletes every row in the partition. You can't undo that.
 </Warning>
 
 ## Edit rows

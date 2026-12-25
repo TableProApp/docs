@@ -7,9 +7,9 @@ description: Save rows to a file, or load one into a table
 
 1. Touch and hold the table and choose **Export…**.
 2. Choose a format and tap **Export**.
-3. Choose where to save or send the file. Then tap **Done**.
+3. Tap **Share** and choose where to save or send the file.
 
-TablePro deletes its own copy after that, so save the file first.
+TablePro deletes its own copy when you close the sheet, so save the file first.
 
 You can also start from an open table with **More > Export…**. Your filter then applies. For a query, use **Export Results…**, and for everything, **More > Export Database…** in the list of tables.
 
@@ -25,9 +25,13 @@ An SQL file deletes each table before it creates it again. If you'll load it int
 
 If Excel puts everything in one column, set **Delimiter** to a semicolon, or choose Excel as the format.
 
-### Just copy a few rows
+### Copy or share a few rows
 
-Choose **More > Copy Page**, or select rows and tap **Copy**. The text is only there for 60 seconds, and only on this device.
+Touch and hold a row, then choose **Copy as** or **Share as** and a format. **More** has the same two menus for the whole page, and they work for the results of a query too.
+
+To copy only certain rows, choose **More > Select Rows**, pick them and tap **Copy**.
+
+What you copy can be pasted for 60 seconds, and only on this device.
 
 ## Import a file
 
@@ -40,9 +44,9 @@ You can import CSV, TSV, JSON and Excel files into any database except MongoDB a
 
 To make a new table from the file, start from the list of tables with **More > Import…** and choose **New table**.
 
-Another app can also send a file to TablePro with the share button.
+Another app can also send a file to TablePro with the share button. Choose the connection it should go into. If you have none yet, tap **New Connection…** there, and the file waits for you.
 
-If a row is wrong, nothing is imported. You can change that under **On error**. If some rows are already in the table, choose **Update** or **Insert, Skip Existing** under **Import as**.
+If a row is wrong, nothing is imported. Tap **Change Options** to go back, with the same file and everything you chose. To leave out the rows that fail, change **On error**. If some rows are already in the table, choose **Update** or **Insert, Skip Existing** under **Import as**.
 
 <Warning>
 **Delete existing rows first** empties the table before the import. TablePro remembers this switch, so check it every time.
@@ -58,6 +62,8 @@ An export or import keeps running. If iOS stops it, there's no half-finished fil
 
 ## Move your connections
 
-**More > Export Connections** in the list of connections makes a `.tablepro` file. Turn on **Include passwords** to add them, protected by a passphrase. Nobody can open the file without it, not even you.
+1. In the list of connections, choose **More > Export Connections…**.
+2. To add your passwords, turn on **Include Passwords** and enter a passphrase. Nobody can open the file without it, not even you.
+3. Tap **Export**, then **Share**, and choose where the file should go.
 
-It has the connections of the [project](/mac/projects) you're in. Open the file on another device to add them there.
+The `.tablepro` file has the connections of the [project](/mac/projects) you're in. Open it on another device, choose the ones you want and tap **Import**.

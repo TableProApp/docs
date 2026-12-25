@@ -67,7 +67,7 @@ Some other text is hidden too, because a value could be in it: error messages of
 | `switch_database` | `connection_id`, `database` | `status` (`switched`), `connection_id`, `current_database` |
 | `switch_schema` | `connection_id`, `schema` | `status` (`switched`), `connection_id`, `current_schema` |
 
-You can't `disconnect` while something's running, a transaction is open or there are unsaved changes.
+You can't `disconnect` while something's running, a transaction is open or there are unsaved changes. An open SSH shell always counts as running, because TablePro can't see what it's doing on the server.
 
 `switch_database` and `switch_schema` change what the person sees. To run just one statement somewhere else, use `database` or `schema` in that tool.
 

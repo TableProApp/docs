@@ -11,7 +11,9 @@ When a connection fails, the window shows the error from the server. Click **Det
 
 ### Connection refused
 
-TablePro reached the computer, but no database answered on that port. Check that the server is running and that the port is right. If the database is on another computer, it may only accept connections from itself. That's a setting on the server.
+TablePro reached the computer, but no database answered on that port. Check the port first, then whether the database is running. If you connect through SSH, you can [open a shell on the server](/mac/terminal#the-database-is-down) from the same window and start it there.
+
+A database on another computer may also accept connections only from itself. That's a setting on the server.
 
 ### The connection times out
 

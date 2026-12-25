@@ -58,7 +58,7 @@ Only the columns in your file change. A file with `CustomerId` and `Email` updat
 Turn on **Delete existing rows before import**.
 
 <Warning>
-This empties the table first. If the import fails halfway, you only get the old rows back when **On error** is set to **Stop and Rollback** and your database supports transactions for that table.
+This empties the table first. If the import fails halfway, you only get the old rows back when **On error** is set to **Stop and Roll Back** and your database supports transactions for that table.
 </Warning>
 
 ## Import several files at once
@@ -93,7 +93,7 @@ SQL Server files run in batches, split at each `GO`. TablePro doesn't undo these
 
 **On error** decides what happens:
 
-- **Stop and Rollback** stops at the first problem and undoes the import. This is the default.
+- **Stop and Roll Back** stops at the first problem and undoes the import. This is the default.
 - **Stop and Commit** stops at the first problem and keeps what's already in.
 - **Skip and Continue** leaves out what doesn't work and goes on. You get a list at the end, and **Save Report…** saves it as a CSV.
 
@@ -102,8 +102,8 @@ Not everything can be undone. On MySQL and MariaDB, creating or dropping a table
 If you click **Stop**, TablePro finishes the current step and then asks whether to keep the work or undo it.
 
 <Frame caption="You decide after you've clicked Stop">
-  <img className="block dark:hidden" src="/images/import-stop.png" alt="The Stop Import question, with buttons to roll back, commit or continue" />
-  <img className="hidden dark:block" src="/images/import-stop-dark.png" alt="The Stop Import question, with buttons to roll back, commit or continue" />
+  <img className="block dark:hidden" src="/images/import-stop.png" alt="The Stop Import question, with buttons to commit, roll back or cancel" />
+  <img className="hidden dark:block" src="/images/import-stop-dark.png" alt="The Stop Import question, with buttons to commit, roll back or cancel" />
 </Frame>
 
 ## Common problems

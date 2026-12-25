@@ -31,7 +31,9 @@ For your own computers, use [sync](/account/sync). Links and folders only work o
     Choose **Export Connections…** in the main menu. The file doesn't have any passwords.
   </Tab>
   <Tab title="iPhone and iPad">
-    Tap **•••** above the list and choose **Export Connections**.
+    1. Tap **•••** above the list and choose **Export Connections…**.
+    2. To include passwords, turn on **Include Passwords** and enter a passphrase.
+    3. Tap **Export**, then **Share**.
   </Tab>
 </Tabs>
 
@@ -85,7 +87,9 @@ launchctl setenv DB_USER anna
 
 ## The first time you open a shared connection
 
-A connection from someone else could use the sign-ins on your Mac, such as an AWS profile or an SSH key. TablePro asks before it does that, once for each server. Check that you know the server.
+Someone else chose the server, and the connection may sign in there with something of yours, such as an AWS profile or an SSH key. TablePro asks before it does that, once for each server. Agree only if you know the server.
+
+On a Mac, the same question covers [everything else it wants to use](/mac/connection-form#when-tablepro-asks-before-it-connects), such as environment variables.
 
 ## From another app or AWS
 

@@ -77,9 +77,16 @@ Under **Approval** in **Settings > AI**:
 
 ## See what apps have done
 
-Choose **TablePro > MCP Activity…**. You can see who asked for what, and when. Queries aren't stored word for word, only a fingerprint of them. Entries are kept for 90 days, and you can export the newest 1,000 that match your filter.
+Choose **TablePro > MCP Activity…** to see who asked for what, and when. Select an entry for its details, or press `Cmd+C` to copy them. Queries aren't stored word for word, only a fingerprint of them.
 
-**Connected Clients** shows who's connected now. **Disconnect** cancels what an app is doing. If it has its own token, that stops working too. Apps you connected with **Install** can come back, so remove them in **Connect a Client…** instead.
+Entries are kept for 90 days. To keep them longer, export them. One export holds the newest 1,000 that match your filter.
+
+Click **Connected Clients** to see who's connected now. If the server is off, you can turn it on from there.
+
+To stop an app, select it and click **Disconnect**. What happens next depends on how you connected it:
+
+- **With its own token**: the token stops working, so the app needs a new one to come back.
+- **With Install**: its running requests are cancelled, but it can send new ones right away. To keep it out, click **Connect a Client…** and remove TablePro from it.
 
 If you see **Couldn't Save the Revocation**, the token works again after a restart. Try again.
 
@@ -95,11 +102,11 @@ Restart it. If you've just connected it, it hasn't read its settings yet.
 
 ### The TablePro MCP server is turned off
 
-Turn on **MCP server** in **Settings > AI**.
+Turn on **MCP server** in **Settings > AI**, or click **Turn On MCP Server** in the **Connect a Client** window.
 
 ### The server couldn't start
 
-The reason is under **Status** in **Settings > AI**. If the port is taken, TablePro picks another one, and only apps with a token need the new address.
+**Settings > AI** shows the reason under **Status**, and so does **Connected Clients** in **TablePro > MCP Activity…**. Click **Try Again** in either place. If the port is taken, TablePro picks another one, and only apps with a token need the new address.
 
 ### Update shows up next to an app
 

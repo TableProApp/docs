@@ -36,11 +36,28 @@ Read the output to see whether it worked. `psql` goes on after an error, and sti
 
 Press `Ctrl+Cmd+T` for a normal shell on your Mac.
 
-If your connection uses SSH, choose **Database > Open SSH Shell** to get one on the server. You don't have to sign in again. It stays open even when the database is down, so you can restart it from there.
+If your connection uses [SSH](/mac/ssh), choose **Database > Open SSH Shell** to get one on the server. While you're connected, you don't have to sign in again.
+
+## The database is down
+
+If your connection uses SSH and the database doesn't answer, you can still get to the server and restart it.
+
+1. In the window that says what went wrong, click **Open SSH Shell**. TablePro signs in to the server as it does when you connect, but doesn't run your [pre-connect script](/mac/connection-form#run-something-before-you-connect).
+2. Do what you need to do on the server.
+3. Click **Try Again** or **Reconnect** above the shell. Once you're connected, the shell moves to a tab of its own.
+
+Click **Close Shell** if you're done and the database still isn't back.
+
+## When a program ends
+
+Everything it printed stays in the tab, so you can scroll up, copy or search for an error. A bar below it says how the program ended. Click **Reopen** to start it again in the same tab, or **Close Tab**. If you ran a script, the first button is **Run Again**.
+
+A client or a shell on a server also ends when you disconnect.
 
 ## Useful keys
 
-- `Cmd+F` finds text in what's on screen and above.
+- `Cmd+F` finds text in what's on screen and above. `Cmd+G` and `Cmd+Shift+G` go from one match to the next.
+- `Cmd+E` finds the text you selected.
 - `Cmd+Option+K` clears the terminal.
 - `Cmd`-click opens a link.
 - Hold `Option` while you drag to select a block.
@@ -68,6 +85,12 @@ It can also be your **SSL Mode**. Some clients can't do **Preferred** or **Verif
 
 A command that [fetches the password](/mac/secret-manager) isn't run for the client. Neither is an AWS sign-in. TablePro uses the password in your Keychain, or the one you typed.
 
-## When you close the tab
+## Close a terminal
 
-Whatever is still running stops. Let long jobs finish first. Terminal tabs don't come back after you quit.
+Closing the tab stops what's running in it, and so does closing the window or quitting TablePro. If a command, a script or a statement is still going, TablePro asks first.
+
+It doesn't ask when the shell or client is only waiting for you to type. You'd still lose a transaction you left open in `psql`, or a job you put in the background with `&`, so finish those first.
+
+For a shell on a server, TablePro can't see whether anything is running there, so it always asks.
+
+Terminal tabs don't come back after you quit.

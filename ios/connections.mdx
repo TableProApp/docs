@@ -5,21 +5,25 @@ description: Add a connection on your iPhone or iPad
 
 1. Tap **+** and choose your database.
 2. Enter the host, username, password and the name of the database.
-3. Tap **Test Connection**.
+3. Tap **Test Connection** at the bottom. The answer appears right above the button.
 4. Tap **Save**.
 
 Then tap the connection to open it.
 
-The host starts as `127.0.0.1`, which is your phone itself. For a database on your computer, enter the computer's address, such as `192.168.1.20`.
+If the database runs on your computer, the host is the computer's address, such as `192.168.1.20`. `127.0.0.1` would be your phone itself.
 
 The first time you connect to something on your own network, iOS asks whether TablePro may do that. Tap **Allow**.
 
 ## Open a SQLite or DuckDB file
 
-Choose SQLite or DuckDB and tap **Open Database File**.
+Choose SQLite or DuckDB and tap **Open Database File…**.
 
 - With SQLite, TablePro makes its own copy. Your original doesn't change.
 - With DuckDB, you work in the original file.
+
+If a SQLite file is encrypted with SQLCipher, enter its key under **Encryption Key**. If you leave it empty, TablePro asks when you open the file, and keeps the key once it works. The same key opens the file [on your Mac](/databases/sqlite#open-an-encrypted-file).
+
+To make an encrypted file, tap **Create New Database…** and enter a key before you save. Without the key nobody can open the file, so keep a copy somewhere safe.
 
 **In-Memory Database** for DuckDB is only for trying things out. Everything is gone when you close it.
 
@@ -39,15 +43,16 @@ Under **Connect Using**, choose whether you were given a **Service Name** or a *
 
 Choose an **SSL Mode**. **Verify Identity** is the safest, because it also checks that you're talking to the right server. SQL Server only has **Required**.
 
-If you were given certificates, choose the files or paste them. For a `.p12` file, use **Import PKCS#12**. A key with a passphrase has to be in a `.p12`.
+If you were given certificates, choose the files or paste them. For a `.p12` file, use **Import PKCS#12…**. A key with a passphrase has to be in a `.p12`.
 
 ## Connect through SSH
 
 If you can only reach the database from another server:
 
-1. Turn on **SSH Tunnel** and enter that server.
+1. Tap **SSH Tunnel**, turn it on and enter that server.
 2. Choose a password or a private key. You can pick a key file or paste the key.
 3. If the server asks for a code, choose one under **TOTP**. TablePro can make the code for you or ask each time.
+4. Go back and check the database's host. It's now the address as that server sees it, so `127.0.0.1` means the server itself. TablePro fills that in if the host was empty.
 
 The first time, compare the server's fingerprint with the one you were given and tap **Trust**.
 
@@ -86,22 +91,30 @@ A SQL Server connection with Microsoft Entra ID can only be made on the Mac. Aft
 | Edit a connection, or make it a favorite | Swipe right |
 | Delete it | Swipe left |
 | Rename, copy or move it | Touch and hold it |
+| Change many at once | Tap **Edit** at the top |
 | Sort the list | **More > Sort By** |
-| Change many at once | **Edit** at the top |
+| Add or change a tag | **More > Manage Tags…** |
+| Add, rename or reorder projects | **More > Manage Projects…** |
 
-Groups, tags, colors and [projects](/mac/projects) work as on the Mac.
+Groups, tags and colors work as on the Mac. So do [projects](/mac/projects): once you have one, tap the title at the top to choose which connections you see. **Settings** then moves into **More**.
 
 ## Switch database or disconnect
 
-Tap the title at the top. There you'll find the other databases and schemas, **Connection Info** and **Disconnect**. If you just go back to the list, the connection stays open.
+Tap the title at the top. The line under it says which database and schema you're in, and the menu has the others, **Connection Info** and **Disconnect**. If you just go back to the list, the connection stays open.
+
+If the database you land in has no tables, the empty list has buttons to switch to another one, run a SQL file or import data.
 
 On an iPad, touch and hold a connection and choose **Open in New Window** to see two side by side.
 
 ## If it doesn't connect
 
+Read the message first: it says what went wrong. For a wrong password or address, tap **Edit Connection…**, correct it and tap **Save**. TablePro then connects by itself. If the problem was somewhere else, solve it there and tap **Try Again**.
+
 ### Local Network Access Required
 
-Go to **Settings > Privacy & Security > Local Network** on your device and turn on TablePro. If it's already on, restart the device.
+iOS doesn't let TablePro reach your own network. Tap **Open Settings** and turn on **Local Network**, then go back and tap **Try Again**. If it's already on, restart the device.
+
+You also get **Open Settings** when a server on your network takes too long to answer, because iOS may be the reason.
 
 ### Connection refused
 
@@ -117,4 +130,6 @@ Maybe the server was set up again, but someone could also be pretending to be it
 
 ### Connection lost
 
-Tap **Reconnect**. A transaction you hadn't committed is gone.
+Your tables, rows and query results stay on the screen, so you can still read and copy them. A page that was loading when the connection dropped shows an error until you're back. To load or change anything, tap **Reconnect** in the bar at the top. If the server has a new password or address, tap **Edit Connection…** there instead.
+
+A transaction you hadn't committed is gone.

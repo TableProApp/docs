@@ -20,7 +20,7 @@ The tool has to be installed on your computer:
 |---|---|
 | PostgreSQL | `psql` |
 | MySQL, MariaDB | `mysql` or `mariadb` |
-| SQLite | `sqlite3` |
+| SQLite | `sqlite3`. It can't read an [encrypted file](/databases/sqlite#open-an-encrypted-file) |
 | Redis | `redis-cli` |
 | MongoDB | `mongosh` |
 | ClickHouse | `clickhouse-client` |
@@ -29,7 +29,7 @@ The tool has to be installed on your computer:
 For an ordinary shell, press `` Ctrl+` ``.
 
 <Warning>
-[Safe Mode](/linux/safe-mode) can't see what you type here. With **Confirm Writes**, TablePro asks once when the tab opens.
+[Safe Mode](/linux/safe-mode) can't see what you type here. With **Ask First**, TablePro asks once when the tab opens.
 </Warning>
 
 ## Run a script with the database's own tool

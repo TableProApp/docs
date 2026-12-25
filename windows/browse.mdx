@@ -3,20 +3,34 @@ title: Browse and filter a table
 description: Find a table, look through its rows, and only see the ones you need
 ---
 
-import WindowsPreview from "/snippets/windows-preview.mdx";
-
-<WindowsPreview />
-
-Click a table in the tree on the left to see its rows. If the list is long, press `Ctrl+P` and type part of the name.
+Click a table in the tree on the left to see its rows. If you know its name, press `Ctrl+P` and type part of it.
 
 <Frame caption="A table and its rows">
   <img className="block dark:hidden" src="/images/windows-data-grid.png" alt="A table with its rows, and the tree on the left" />
   <img className="hidden dark:block" src="/images/windows-data-grid-dark.png" alt="A table with its rows, and the tree on the left" />
 </Frame>
 
-If a folder has more than 500 tables, only the first 500 are listed. Searching finds the others. For Redis, you see up to 5,000 keys.
+The table of the tab you're in is marked in the tree, as long as its folder is open. The line above the tree says where that table is. Click a schema there to jump to it.
 
-`Ctrl+Shift+O` opens the command palette, where you'll find tables, saved queries, connections and commands by typing a few letters.
+When a name is too long for the tree, it ends in "…". Point at it to read the whole name.
+
+### When a table isn't in the tree
+
+A folder lists its first 500 tables. `Ctrl+P` finds the others too. On Redis, you see up to 5,000 keys.
+
+If TablePro can't read the tables, a message above the tree says why. Click **Try again** once you've fixed it, for example when the server is back or you've been given access.
+
+If the database has no tables yet, the tree says that it's empty. On most databases, you can [create the first one](/windows/change-table#create-a-table) right there.
+
+### Find anything by name
+
+`Ctrl+Shift+O` opens the command palette, where you'll find tables, saved queries, connections, commands and settings by typing a few letters.
+
+### Make room
+
+`Ctrl+B`, or the button at the left of the title bar, hides the tree and brings it back. Drag the tree's edge to make it wider.
+
+In a narrow window, the tree opens over your tabs instead of beside them, and closes when you pick a table. The query history, your saved queries and the assistant do the same on the right.
 
 ## Go through the rows
 
@@ -89,13 +103,16 @@ This works for all of them on PostgreSQL, SQL Server and MySQL. On SQLite you se
 
 ## Tabs
 
+The tabs of all your open connections are in the title bar. Right-click one to duplicate it, move it to its own window, or close the others.
+
 | You want to | Do this |
 |---|---|
-| Open a table next to the one you have | Right-click it and choose **Open in new tab** |
+| Open a table next to the one you have | Right-click it in the tree and choose **Open in new tab** |
 | Close a tab, or bring it back | `Ctrl+W`, `Ctrl+Shift+T` |
-| Go to the next tab | `Ctrl+Tab` |
-| Give it a name | `F2` |
-| Put it in its own window | **File > Move tab to new window** |
+| Go to the next or previous tab | `Ctrl+Tab`, `Ctrl+Shift+Tab` |
+| Give a query tab a name | `F2` |
+
+A duplicate starts without the changes you haven't saved. They stay in the first tab, and so does its file.
 
 When you start TablePro again, your tabs are back, with everything you hadn't saved.
 

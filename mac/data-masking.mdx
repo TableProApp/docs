@@ -45,13 +45,21 @@ If two rules fit the same column, the one higher in the list is used. You can't 
 
 ## Where it applies
 
-The value is hidden in the table, in query results, when you copy or export, in shared links, and in everything an AI assistant or a script gets from TablePro.
+The value is hidden in the table, in query results, in exports and shared links, and in everything an AI assistant or a script gets from TablePro.
+
+It's hidden when you copy, too. An `INSERT` statement gets the mask in place of the value. An `UPDATE` statement leaves the column out, because running it would write the mask over the real value. If the hidden column is needed to find the row, as when the table has no primary key, you can't copy the row as `UPDATE`.
 
 Three things still use the real values: [backups](/mac/backup), [copying to another database](/mac/copy) and [comparing two databases](/mac/compare).
 
 ## See or edit the real value
 
-You can't edit a table while one of its columns is hidden. Right-click the column's header and choose **Reveal Masked Values…**. TablePro asks for Touch ID or your password, then shows that tab without masks until you close it.
+You can't edit a table while one of its columns is hidden. To show the values:
+
+1. Click a cell in the hidden column.
+2. Choose **Data > Column > Reveal Masked Values…**. It's also in the menu when you right-click the header.
+3. Use Touch ID or enter your password.
+
+The whole tab stays without masks until you close it.
 
 ## Masking and AI
 

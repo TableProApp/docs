@@ -18,11 +18,11 @@ If a query tab is open, you see the database this query runs in. Switching only 
 
 The buttons next to it depend on what's open. A table has **Filter** and **Add Row**, a query has **Run** and **Stop**, and **Save Changes** appears when there's something to save. Point at a button to see what it does. On macOS 13 and 14, buttons you can't use are dimmed instead of hidden.
 
-To add more, such as **Refresh** or **Export**, choose **View > Customize Toolbar…** and drag them in.
+To add more, choose **View > Customize Toolbar…** and drag them in. There's **Refresh**, **Export** and a button that opens the [assistant](/mac/ai-ask), among others.
 
 ## The sidebar
 
-The buttons at the top switch between four lists:
+The sidebar has four lists. Switch between them with the buttons at the top:
 
 | List | Shortcut |
 |---|---|
@@ -31,9 +31,11 @@ The buttons at the top switch between four lists:
 | [History](/mac/history) | `Ctrl+Cmd+3` |
 | [Search in all tables](/mac/search) | `Ctrl+Cmd+4` |
 
-With the button next to the filter field at the bottom, you decide what's in the list, such as comments, row counts, system databases, or **Show All Databases**.
+To do something with a table or a saved query, right-click it. Or select it and open the **Actions** menu (the `...` button) at the bottom, which has the same commands.
 
-If you've changed something with another app, press `Cmd+R` to see it.
+For tables, that menu also decides what's in the list. Under **View Options** you can show comments, row counts, system databases, or every database on the server.
+
+The list doesn't notice changes you make with another app. Press `Cmd+R` to load it again.
 
 ## Find a table
 
@@ -84,6 +86,6 @@ This works on PostgreSQL, MySQL, MariaDB, SQL Server and SQLite.
 
 ## Close something that's still running
 
-If you close a window or quit during an import, a query or a backup, TablePro shows you what's running and asks first. A restore you stop halfway can leave the database half restored.
+If an import, a query, a backup, [maintenance](/mac/table-health#run-maintenance-on-a-table) or a command in a [terminal](/mac/terminal#close-a-terminal) is running when you close a window or quit, TablePro lists it and asks first. A restore you stop halfway can leave the database half restored.
 
 It also asks about rows you haven't saved and [transactions](/mac/transactions) you haven't committed.

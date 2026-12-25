@@ -29,7 +29,7 @@ Click the worst one and read its details on the right. These are common causes:
 - **It expected 10 rows and got 100,000.** The database's statistics are out of date. Run [`ANALYZE`](/mac/table-health#run-maintenance-on-a-table) on the table.
 - **It sorts a lot of rows.** An index in the right order can save it the work.
 
-**Tree** shows the same steps as a list, with a bar for the metric you choose. **Raw** shows the text from the database.
+**Tree** shows the same steps as a list, with a bar for the metric you choose. If the list is long, click a step and choose **View > Collapse All**, then open only the part you're after. **Raw** shows the text from the database.
 
 <Frame caption="The same plan as a list">
   <img className="block dark:hidden" src="/images/explain-tree.png" alt="The steps of a plan as a list, with bars for the cost of each one" />
@@ -57,9 +57,11 @@ You'll see whether it's faster or slower, and which steps changed. This works as
 
 Plans are kept until they take up 100 MB. Click the pin to keep one for good. Plans over 2 MB, and plans of queries with [parameters](/mac/parameters), aren't kept.
 
-## Save a plan as a picture
+## Show a plan to someone else
 
-In **Diagram**, click the export button for a PNG. Right-click a step to copy its details.
+For a picture of the whole plan, click the export button in **Diagram**. You get a PNG.
+
+For a single step, select it and open the `...` menu at the top of the inspector. **Copy Node Details** copies everything about the step, and **Copy Operation** only its name, such as `Seq Scan`.
 
 ## Which databases have plans
 

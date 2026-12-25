@@ -26,7 +26,7 @@ You'll find the same choices on the **Safety** tab of the connection form. If yo
   <img className="hidden dark:block" src="/images/safe-mode-confirmation-dark.png" alt="A dialog titled Run 1 Statement That Changes Data, showing the whole UPDATE statement" />
 </Frame>
 
-Normally you're only asked about changes. If you want to approve reads too, turn on **Ask for Every Statement** in the same menu. The form calls it **Ask for every statement, not only changes**.
+Normally you're only asked about changes. To approve reads too, turn on **Ask for Every Statement**, in the menu or in the form. TablePro then also asks when you open a table. If you cancel, nothing is read and the tab stays empty until you click **Load Table**.
 
 Even with Safe Mode off, TablePro asks before the statements that do the most damage: `DROP`, `TRUNCATE`, and a `DELETE` without a `WHERE`.
 

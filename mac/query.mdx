@@ -76,14 +76,14 @@ You can [change how it looks](/mac/formatter). Redis, etcd, SurrealDB and Kafka 
 
 ### Fold a block
 
-Move the pointer next to the line numbers and click an arrow to fold a statement, a subquery or a block. Click it again to open it.
+To fold a statement, a subquery or a block, move the pointer next to the line numbers and click the arrow. Click it again to open it. From the keyboard, `Cmd+Option+Left` folds and opens the block you're in.
 
 <Frame caption="A folded statement">
   <img className="block dark:hidden" src="/images/code-folding.png" alt="A CREATE TABLE folded to one line, with the number of lines in it" />
   <img className="hidden dark:block" src="/images/code-folding-dark.png" alt="A CREATE TABLE folded to one line, with the number of lines in it" />
 </Frame>
 
-`Cmd+Option+Left` folds the block you're in. **Fold All** and **Unfold All** are in the **Query** menu.
+To fold the whole script at once, choose **Query > Code Folding > Fold All**. **Unfold All** is in the same menu.
 
 ## Get back an earlier version
 
@@ -112,9 +112,13 @@ It marks a character you can't normally see. Choose **Query > Remove Invisible C
   <img className="hidden dark:block" src="/images/invisible-characters-dark.png" alt="A query with boxes such as ZWSP and BS in it" />
 </Frame>
 
-### The error is cut off
+### The query fails
 
-Click **Show Details** next to it. **Copy** gives you the whole text. If you've [set up AI](/mac/ai), **Fix with AI** suggests a correction.
+The database's message takes the place of the rows. Click **Show in Editor** to select the statement it's about, which helps in a long script. If you've [set up AI](/mac/ai), **Fix with AI** suggests a correction.
+
+A long message is cut off. **Show Details** has all of it, and **Copy** there takes it with you.
+
+If you ran a query before this one, its rows can still be there under the error. Then you'll also see **Showing the previous result.** Those rows don't come from the query that failed.
 
 ### The error offers to change a setting
 

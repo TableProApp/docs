@@ -28,22 +28,22 @@ Some databases need more than a password, such as an AWS secret key or a Snowfla
 
 ## Save an SSH server
 
-On the **Network** tab, open the **SSH Profile** menu and choose **Save These as a Profile…**. The profile keeps the server, how you sign in, your verification code settings and any jump hosts.
+Open a connection that already goes through the server. On the **Network** tab, open the **SSH Profile** menu and choose **Save These as a Profile…**. The profile opens with everything filled in: the server, how you sign in, your verification code settings and any jump hosts.
+
+Give it a name. If you want to check the server by itself, without a database, click **Test Connection**. Then click **Add**, and you're back in the connection, which uses the profile now.
 
 <Frame caption="Choose the profile in every connection that uses this server">
   <img className="block dark:hidden" src="/images/ssh-tunnel-config.png" alt="The Network tab with an SSH profile called Production bastion chosen" />
   <img className="hidden dark:block" src="/images/ssh-tunnel-config-dark.png" alt="The Network tab with an SSH profile called Production bastion chosen" />
 </Frame>
 
-When you edit an SSH profile you can click **Test Connection** to check the server by itself, without a database.
-
 ## Change or delete a profile
 
-All your profiles are in **Settings > Connections**, under **Credential Profiles** and **SSH Profiles**. Each one shows how many connections use it.
+If you have a connection open that uses the profile, choose **Edit Profile…** from its **Credentials** or **SSH Profile** menu. **Save** and **Back** both return you to the connection, and what you'd typed there is still there.
 
-A change reaches all of them the next time they connect.
+To see all your profiles, go to **Settings > Connections** and open **Credential Profiles** or **SSH Profiles**. Each one shows how many connections use it.
 
-If you delete a profile, nothing stops working. TablePro copies the login into each connection that used it.
+A change reaches all of those connections the next time they connect. If you delete a profile, they keep working, because TablePro copies the login into each of them.
 
 ## On your other Macs
 

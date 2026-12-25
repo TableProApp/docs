@@ -3,7 +3,9 @@ title: Browse and edit rows
 description: Look through a table and change what's in it
 ---
 
-Tap a table under **Objects** to see its rows. An iPhone shows each row as a card, and an iPad as a table. You can switch under **More**.
+Tap a table under **Objects** to see its rows. The database and the schema are under its name, so you can tell two copies of a table apart.
+
+In a wide window, as on an iPad, you get a table. In a narrow one, as on an iPhone, each row is a card. If you'd rather have the other, choose **Grid** or **Cards** under **More**. TablePro remembers it.
 
 <Frame caption="Rows as a table on an iPhone">
   <img className="block dark:hidden" src="/images/ios-row-grid.png" alt="A table on an iPhone, with the first column fixed" />
@@ -13,18 +15,26 @@ Tap a table under **Objects** to see its rows. An iPhone shows each row as a car
 ## Find a row
 
 - **Search** looks in all columns, except those with binary data. Tap the search key on the keyboard to start.
-- **Filter** gives you conditions. Tap **Add Condition**, choose a column, a comparison and a value, then tap **Apply**.
+- **Filter** shows only the rows that meet your conditions. Tap **Add Condition**, choose a column and an operator, enter a value and tap **Apply**.
 - **Sort** by tapping a column's name. With cards, use **More > Sort By**.
 
-With several conditions, choose whether all or any of them have to match. If [Safe Mode](/ios/security#safe-mode) is off, you can also write the condition yourself under **SQL**.
+The operators are plain words, such as **contains**, **greater than** and **has no value (NULL)**. To look for a pattern, choose **matches pattern (LIKE)**: `%` stands for any text and `_` for one character, so `A%n` finds both Aaron and Alan.
+
+With several conditions, choose whether all or any of them have to match. Turn off **Use This Condition** to try the filter without one of them, or tap **Remove Condition** to drop it. If [Safe Mode](/ios/security#safe-mode) is off, you can also write the condition yourself under **SQL**.
+
+If you see **No Matching Rows**, the table isn't empty: your filter or your search hides the rows. Tap **Clear Filter** or **Clear Search** to get them back, or **Edit Filter…** to change a condition.
 
 At the bottom, you go to the next page. Tap the page number to go to a certain page or to show more rows at once. On MySQL and some others, sort the table first if you want to be sure that no row is missing between two pages.
 
 ## Look at a row
 
-Tap it. Swipe to go to the next one.
+Tap it. If there's room for both, as on an iPad on its side, the row opens beside the table and is highlighted there, so you can tap one row after another without losing your place. The button at the top closes it.
 
-Long values are cut off until you tap **Load full value**. JSON can be shown as a tree.
+On an iPhone, in a narrow window or with very large text, the row takes the place of the table, and the back button returns you to it. If you turn the iPad or resize the window, it stays open, with anything you've typed.
+
+To go to the next row, swipe or use the arrows at the bottom.
+
+Long values are cut off until you tap **Load Full Value**. JSON can be shown as a tree.
 
 <Frame caption="JSON as text and as a tree">
   <img className="block dark:hidden" src="/images/ios-json-viewer.png" alt="JSON as text, and the same JSON as a tree" />
@@ -34,19 +44,30 @@ Long values are cut off until you tap **Load full value**. JSON can be shown as 
 If a value points to another table, tap the link below it. **Open Table** takes you there.
 
 <Frame caption="Follow a link to another table">
-  <img className="block dark:hidden" src="/images/ios-foreign-key-preview.png" alt="A customer with a link to an employee" />
-  <img className="hidden dark:block" src="/images/ios-foreign-key-preview-dark.png" alt="A customer with a link to an employee" />
+  <img className="block dark:hidden" src="/images/ios-foreign-key-preview.png" alt="An invoice with a link to its customer, and that customer in a preview" />
+  <img className="hidden dark:block" src="/images/ios-foreign-key-preview-dark.png" alt="An invoice with a link to its customer, and that customer in a preview" />
 </Frame>
 
-To copy a value, touch and hold it. **Share** sends the whole row as text, JSON, CSV or SQL.
+To copy a value, touch and hold it. For the whole row, tap the share button and choose a format under **Copy as** or **Share as**.
+
+### With VoiceOver
+
+Choose **More > Grid** to go through a table value by value. Touch a value to hear its column and what's in it, and swipe to go to the next one. Each row starts with its key and its number, such as "id 42, row 3".
+
+Swipe up or down for the actions:
+
+- **On a value:** copy it, or copy the column's name.
+- **On a row:** share or copy it, look at a row it points to, or delete it.
+
+Double-tap either one to open the row.
 
 ## Change a row
 
 1. Open the row and tap **Edit**.
-2. Change what you need.
-3. Tap **Save**.
+2. Change what you need. If you tap another row before you've saved, TablePro asks whether to discard your changes.
+3. Tap the **Save** button at the bottom. It says how many changes you've made.
 
-There's no undo after that.
+You can't undo a change once it's saved.
 
 A number, date or JSON you leave empty is saved as `NULL`. Text you leave empty is saved as empty text. Use the **NULL** button if you want `NULL` there.
 
@@ -62,15 +83,18 @@ Someone else has changed or deleted this row. Load the table again to see how it
 
 ## Add a row
 
-Tap **+**. Each column uses its default until you enter something. To save empty text, tap the label next to the field and choose **Empty String**.
+Tap **+**, or **More > Add Row…** in a narrow window on an iPad. Each column uses its default until you enter something. To save empty text, tap the label next to the field and choose **Empty String**.
 
 ## Delete
 
-- **One row:** touch and hold it, then tap **Delete Row**.
-- **Several rows:** tap **More > Select Rows**, choose them and tap **Delete**.
-- **All rows, or the table:** touch and hold the table in the list, and choose **Truncate Table** or **Drop Table**.
+| To delete | Do this |
+|---|---|
+| One row | Touch and hold it, then tap **Delete Row…**. If it's open beside the table, **Data > Delete Row…** in the iPad's menu bar works too |
+| Several rows | Tap **More > Select Rows**, choose them and tap **Delete** |
+| All the rows, but not the table | Touch and hold the table in the list, then tap **Delete All Rows…** |
+| The table itself | Touch and hold it in the list, then tap **Drop Table…** |
 
-You can't undo any of these.
+You can't undo any of these, so TablePro asks first. Check that the question names what you meant: for a row, the table and the value of its key, and for a whole table, the database and the schema it's in.
 
 ## See how a table is built
 
@@ -78,6 +102,6 @@ Switch from **Data** to **Structure** at the top for the columns, indexes and fo
 
 ## If the rows disappear
 
-**Results Cleared** means that your device ran out of memory. Tap **Reload** and show fewer rows per page.
+**Results Cleared** means that your device ran out of memory. Tap **Try Again**, then show fewer rows per page.
 
 For Redis, you see up to about 100,000 keys, and you can't filter them. Use a command such as `SCAN` in a query for the others.

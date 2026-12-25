@@ -20,20 +20,17 @@ The first time you open TablePro, a short guide helps you get started. If you us
 
 You can open the guide again later with **Setup Guide** in the main menu.
 
-To connect to your own database, choose **New Connection…** in the main menu and pick yours under **Driver**. Fill in where it is and how you sign in. If you have a connection URL, paste it into **Connection URL** at the top and the rest is filled in for you.
+To connect to your own database, choose **New Connection…** in the main menu and pick the type of database. Then enter where it is and how you sign in. If you have a connection URL, paste it above the list of databases instead, and the form is filled in for you.
 
-<Frame caption="Setting up a PostgreSQL connection">
-  <img src="/images/linux-connect-dialog.png" alt="The connection dialog with PostgreSQL chosen and an SSH tunnel turned on" />
-</Frame>
-
-Click **Test** to check that it works, then **Connect**.
+Click **Test Connection** at the bottom to check that it works, then **Connect**.
 
 ## Look around
 
 Your tables are in the sidebar. Click one to see its rows.
 
 <Frame caption="A table in the Linux app">
-  <img src="/images/linux-data-grid.png" alt="TablePro on Linux with a sidebar of tables and one table open" />
+  <img className="block dark:hidden" src="/images/linux-data-grid.png" alt="TablePro on Linux with a sidebar of tables and one table open" />
+  <img className="hidden dark:block" src="/images/linux-data-grid-dark.png" alt="TablePro on Linux with a sidebar of tables and one table open" />
 </Frame>
 
 To change a value, select a cell and press `F2`. Your change waits until you press `Ctrl+S`, so you can still undo it with `Ctrl+Z`.

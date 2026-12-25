@@ -30,11 +30,13 @@ Click **JSON** to see the row as one document. You can open a foreign key there 
   <img className="hidden dark:block" src="/images/row-as-json-dark.png" alt="A track as JSON, with its album opened below it" />
 </Frame>
 
-With no row selected, the inspector shows the size of the table and your server's version.
+With no row selected, the inspector is about the table: its size, if the database reports one, and the version of the database you're connected to.
 
 ## JSON
 
-**Text** is where you edit. **Tree** lets you open and close parts and filter them. Right-click a line in the tree to copy its key or its path, such as `$.user.emails[0]`.
+**Text** is where you edit. **Tree** lets you open and close parts and filter them.
+
+To use a part of the tree in a query, select its line and open **Edit > Copy Special**. **Copy Key Path** gives you its path, such as `$.user.emails[0]`, and **Copy Key** only the name.
 
 If a text column contains JSON, right-click its header and choose **Display As > JSON**.
 

@@ -3,8 +3,6 @@ title: Connection settings
 description: What each field of a connection does
 ---
 
-import LocalCredentialConsent from "/snippets/local-credential-consent.mdx";
-
 Right-click a connection and choose **Edit…** to see its settings. This page explains all of them. If you just want to connect, start with [Connect to a database](/mac/connections).
 
 <Frame caption="The settings of a PostgreSQL connection">
@@ -97,7 +95,7 @@ scutil --nc start "Office VPN"
 until nc -z "$TABLEPRO_HOST" "$TABLEPRO_PORT"; do sleep 1; done
 ```
 
-When you connect, TablePro shows you the script. Click **Run Script**. If it fails, TablePro doesn't connect and shows you why.
+Every time you connect, TablePro [shows you the script](#when-tablepro-asks-before-it-connects) and runs it once you agree. If it fails, TablePro doesn't connect and shows you why.
 
 Scripts have 10 seconds. If yours needs longer, enter up to 300 under **Timeout**.
 
@@ -126,9 +124,24 @@ Next to it, the `...` menu copies the connection as a URL without the password, 
 
 To save a new connection without connecting, press `Cmd+S`.
 
-## Sign-ins from this Mac
+## When TablePro asks before it connects
 
-<LocalCredentialConsent />
+Some connections use more of your Mac than a server and a password. You see what one wants before it connects:
+
+| It wants to | You're asked when |
+|---|---|
+| Sign in with credentials from this Mac | It uses something like your AWS profile, Google account, Kerberos ticket or `~/.pgpass`. For a [linked folder](/account/share-connections#share-a-folder) or your [team](/account/team), also an SSH key, the SSH agent, an SSH profile or a database file |
+| Send environment variables | A field has a name such as `$DB_USER` instead of a value |
+| Run a script | It has a [Pre-Connect Script](#run-something-before-you-connect) |
+| Load SQLite extensions | The [extensions](/databases/sqlite-extensions) weren't added on this Mac |
+
+If you open a connection that wants more than one of these, they're all in one list, with the scripts and files in full. **Allow and Connect** agrees to everything on it. **Cancel** agrees to nothing, and TablePro doesn't connect.
+
+Check the server and where the connection came from. If you got it from someone else, they chose both the server and what it asks for.
+
+You're asked about a script every time. The rest is remembered on this Mac, until the connection goes to another server or wants something new. What you entered yourself in the connection's settings isn't asked about.
+
+TablePro never agrees for you. If it can't connect again on its own because of a question, open the connection yourself.
 
 ## Connection health
 
@@ -140,4 +153,6 @@ Each check is a small query. If your database charges per query, or goes to slee
 
 ### Your saved sign-in is gone
 
-Someone deleted the profile this connection used. Click **Enter Credentials Here** and type the username and password. For an SSH profile, click **Switch to Inline Configuration**.
+The form says the profile isn't on this Mac. It was deleted, or it's only on another Mac of yours. This can happen with a credential profile and with an SSH profile.
+
+Choose a different profile from the menu. Or click **Enter Here** and fill in the sign-in for this connection alone.

@@ -60,7 +60,7 @@ Conditions can't be put in groups. If you need "A and B, or C", click **SQL** at
 (Country = 'Brazil' AND SupportRepId = 4) OR Company IS NOT NULL
 ```
 
-Write one condition, without a semicolon or a comment. The other conditions aren't used while you're in **SQL**.
+Write one condition, without a semicolon or a comment. If the database doesn't understand it, click **Edit Filter** next to the error to correct it. The other conditions aren't used while you're in **SQL**.
 
 MongoDB has **Raw Filter** instead, which takes a filter document such as `{"customer.country": "US"}`. etcd, DynamoDB, Memcached, Weaviate and InfluxDB only have conditions.
 
@@ -74,11 +74,15 @@ TablePro remembers the filter of each table, and uses it again when you come bac
 
 ## Save a filter for other tables
 
-In the `...` menu, choose **Save Filter…** and enter a name. You can use it on every table that has the same columns.
+1. Build the filter, then choose **Save Filter…** in the bar's `...` menu.
+2. Enter a name and click **Save**.
+3. Open another table's filter bar, choose the name in the `...` menu, and click **Apply**.
+
+If a filter doesn't fit the table you're in, the menu says why after its name, such as `Brazil (no column “Country”)`. You can still choose it and pick another column.
 
 ## See the query
 
-Choose **Preview Query** in the `...` menu to see the SQL behind your filter. You can copy it to a query tab.
+Choose **Preview Query** in the `...` menu to see your conditions as the database gets them. Click **Copy** if you want to use them in a query tab.
 
 An export made with **Export Results…** follows your filter. **Export Tables…** exports the whole table.
 
