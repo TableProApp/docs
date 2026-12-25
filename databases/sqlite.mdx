@@ -27,6 +27,34 @@ macOS protects the last two. Turn on TablePro in **System Settings > Privacy & S
 
 If the file is on a server, see [Open a file on a server](/mac/remote-files).
 
+## Open an encrypted file
+
+On the Mac, TablePro opens files encrypted with SQLCipher. Open the file like any other, and it asks for the key. If the connection is in your list, turn on **Remember in Keychain** so you don't have to type it again.
+
+You can also enter the key in the connection, under **Encryption Key**. That's how you make a new encrypted file: click **New…**, and enter a key before you connect.
+
+The key is usually a passphrase. If your app uses a raw key, enter it as `x'2DD29CA8…'`, with all 64 digits.
+
+Files from every version of SQLCipher open, as long as your app didn't change the page size or other cipher settings. If the file's name has no ending such as `.db`, TablePro can't tell what it is, so type its path in the connection.
+
+<Warning>
+Nobody can open the file without its key, and TablePro can't recover it. Keep a copy somewhere safe.
+</Warning>
+
+### Change the key
+
+1. Run `PRAGMA rekey = 'new key';` in a query tab.
+2. Disconnect, and enter the new key in the connection.
+3. Delete the statement from your [query history](/mac/history#delete-history), because it shows the key.
+
+### Make a backup
+
+**File > Back Up Database…** and **Restore Database…** don't work with an encrypted file. Run this in a query tab instead. The copy has the same key:
+
+```sql
+VACUUM INTO '/Users/you/Desktop/backup.db';
+```
+
 ## Work with several files
 
 You can use tables from other files in the same query:
@@ -42,6 +70,8 @@ SELECT users.email, audit.events.action
 FROM users
 JOIN audit.events ON audit.events.user_id = users.id;
 ```
+
+If the main file is encrypted, an attached one opens if it has the same key or isn't encrypted.
 
 You can edit its rows. To change its tables, import or export, open that file on its own.
 
@@ -65,7 +95,9 @@ The file was moved, or macOS doesn't allow TablePro to read that folder. See [th
 
 ### file is not a database
 
-It's encrypted, or something else entirely. Run `file name.db` in Terminal to find out. TablePro can't open encrypted files, so decrypt them first with `sqlcipher`.
+On Linux, Windows and iOS, the file may be encrypted. Only the Mac app opens [encrypted files](#open-an-encrypted-file).
+
+On the Mac, it's about a file under **Attached Databases**, when the main file isn't encrypted. That file is encrypted, or isn't a SQLite database at all. Open it on its own to find out.
 
 ### no such module: …
 
