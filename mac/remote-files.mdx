@@ -25,6 +25,12 @@ Your changes are saved to the live file right away. If you only want to look, se
 
 If another program is writing to the file while it's downloaded, the copy may be damaged. That can't happen if the server has `sqlite3` 3.27 or later, because TablePro then takes a proper snapshot.
 
+## If the file is encrypted
+
+Choose **As a Read-Only Copy**, and TablePro asks for [the key](/databases/sqlite#open-an-encrypted-file). **On the Server** doesn't work, because the server's SQLite can't read the file.
+
+It can't take a snapshot either. Connect while no other program is writing to the file, or the copy may be damaged.
+
 ## Some changes are refused
 
 With **On the Server**, the server's own version of SQLite runs your statements, and it may be old. Dropping a column needs SQLite 3.35, for example. To see which version it has:
