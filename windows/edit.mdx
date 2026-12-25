@@ -55,6 +55,13 @@ For more than about a thousand rows, [import a CSV file](/windows/export#import-
 
 Edit it like a table, if your query is one `SELECT` from one table and includes its whole primary key.
 
+You can't copy a row as a new one if it holds a value that can differ from the stored one:
+
+- **MySQL and MariaDB:** `FLOAT` and `TIMESTAMP`
+- **PostgreSQL:** everything except text, enums, whole numbers, `numeric`, booleans, UUIDs, JSON and `bytea`
+
+Open the table from the sidebar and copy the row there.
+
 ## If you can't edit
 
 Press `F2` on the cell, and a message beside it says why. These are the usual reasons in a table:
