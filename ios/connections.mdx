@@ -21,6 +21,10 @@ Choose SQLite or DuckDB and tap **Open Database File…**.
 - With SQLite, TablePro makes its own copy. Your original doesn't change.
 - With DuckDB, you work in the original file.
 
+If a SQLite file is encrypted with SQLCipher, enter its key under **Encryption Key**. If you leave it empty, TablePro asks when you open the file, and keeps the key once it works. The same key opens the file [on your Mac](/databases/sqlite#open-an-encrypted-file).
+
+To make an encrypted file, tap **Create New Database…** and enter a key before you save. Without the key nobody can open the file, so keep a copy somewhere safe.
+
 **In-Memory Database** for DuckDB is only for trying things out. Everything is gone when you close it.
 
 ## MongoDB
