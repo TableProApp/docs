@@ -63,7 +63,7 @@ This empties the table first. If the import fails halfway, you only get the old 
 
 ## Import several files at once
 
-Choose several files, or a whole folder. Each file goes into the table with the same name, or into a new one.
+Choose several files, or a whole folder. Each file goes into the table with the same name, or into a new one. The order of the list doesn't matter: if `Album` has a foreign key to `Artist`, `Artist.csv` is imported first.
 
 <Frame caption="Each file has its own table">
   <img className="block dark:hidden" src="/images/import-several-files.png" alt="Three files in a list, each with the table it goes into" />
