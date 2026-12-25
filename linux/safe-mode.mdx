@@ -15,7 +15,7 @@ Then choose how careful TablePro should be:
 - **Read-Only** refuses every change. Use it for a database you only look things up in.
 - **Off** lets you change things without asking. A new connection starts with this.
 
-Even with **Off**, TablePro asks before the statements that do the most damage: `DROP`, `TRUNCATE`, and an `UPDATE` or `DELETE` without a `WHERE`.
+Even with **Off**, TablePro asks before the things that do the most damage: `DROP`, `TRUNCATE`, an `UPDATE` or `DELETE` without a `WHERE`, and [ending someone's session](/linux/query#stop-a-query-that-hangs).
 
 ## Don't rely on it alone
 
