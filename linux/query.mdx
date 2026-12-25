@@ -73,6 +73,18 @@ Two buttons appear, and nothing is final until you click **Commit**. If you clic
 
 Write `EXPLAIN` in front of it and run it. You'll see the steps as rows. There's no diagram on Linux.
 
+## Stop a query that hangs
+
+A query that never finishes may be waiting for someone else's. Open the menu with three dots and choose **Server Processes** to see who's connected, what they're running and for how long. The list refreshes every five seconds.
+
+1. Select a session to read its query below the list. The one that's been doing the same thing the longest is at the top.
+2. Click **Stop Query**. The session stays connected.
+3. If it still hangs, click **Terminate Session**. TablePro shows whose session it is, so you can check that it's the right one, and asks even if [Safe Mode](/linux/safe-mode) is off. The connection closes, and the server undoes whatever the session hadn't committed.
+
+If a button is dimmed, point at it to see why. On a read-only connection you can look, but not stop anything.
+
+PostgreSQL, MySQL, MariaDB and SQL Server have the list. SQL Server can only terminate a session. If the list is shorter or emptier than you expect, your login isn't allowed to see other people's sessions. Ask your administrator for the `pg_read_all_stats` role on PostgreSQL, or the `PROCESS` privilege on MySQL.
+
 ## Save a query
 
 Choose **Save as Saved Query…** in the editor's menu and give it a name. Then click **Saved Queries** at the top of the sidebar to see the queries of this connection, and click one to open it in a new tab. For the queries of every connection, open the menu with three dots and choose **Saved Queries**.
