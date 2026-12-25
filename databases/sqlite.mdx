@@ -29,9 +29,9 @@ If the file is on a server, see [Open a file on a server](/mac/remote-files).
 
 ## Open an encrypted file
 
-TablePro opens files encrypted with SQLCipher on the Mac, [iPhone and iPad](/ios/connections#open-a-sqlite-or-duckdb-file). On the Mac, open the file like any other, and it asks for the key. If the connection is in your list, turn on **Remember in Keychain** so you don't have to type it again.
+Open a file encrypted with SQLCipher like any other, and TablePro asks for the key. That works on the Mac, [Windows](/windows/connections#open-a-database-file), [iPhone and iPad](/ios/connections#open-a-sqlite-or-duckdb-file). If the connection is in your list, turn on **Remember in Keychain**, or **Save it in Credential Manager** on Windows, so you don't have to type the key again.
 
-You can also enter the key in the connection, under **Encryption Key**. That's how you make a new encrypted file: click **New…**, and enter a key before you connect.
+You can also enter the key in the connection, under **Encryption Key**. That's how you make a new encrypted file: click **New…**, or **New file...** on Windows, and enter a key before you connect.
 
 The key is usually a passphrase. If your app uses a raw key, enter it as `x'2DD29CA8…'`, with all 64 digits.
 
@@ -45,15 +45,17 @@ Nobody can open the file without its key, and TablePro can't recover it. Keep a 
 
 1. Run `PRAGMA rekey = 'new key';` in a query tab.
 2. Disconnect, and enter the new key in the connection.
-3. Delete the statement from your [query history](/mac/history#delete-history), because it shows the key.
+3. On the Mac, delete the statement from your [query history](/mac/history#delete-history), because it shows the key. Windows doesn't keep it.
 
 ### Make a backup
 
-**File > Back Up Database…** and **Restore Database…** don't work with an encrypted file. Run this in a query tab instead. The copy has the same key:
+Run this in a query tab. The copy has the same key:
 
 ```sql
 VACUUM INTO '/Users/you/Desktop/backup.db';
 ```
+
+On Windows, use a path such as `C:\Users\you\Desktop\backup.db`. On the Mac, **File > Back Up Database…** and **Restore Database…** don't work with an encrypted file.
 
 ## Work with several files
 
@@ -95,9 +97,9 @@ The file was moved, or macOS doesn't allow TablePro to read that folder. See [th
 
 ### file is not a database
 
-On Linux and Windows, the file may be encrypted. [Encrypted files](#open-an-encrypted-file) only open on the Mac, iPhone and iPad.
+On Linux, the file may be encrypted. [Encrypted files](#open-an-encrypted-file) only open on the Mac, Windows, iPhone and iPad.
 
-On the Mac, it's about a file under **Attached Databases**, when the main file isn't encrypted. That file is encrypted, or isn't a SQLite database at all. Open it on its own to find out.
+On the Mac and Windows, it's about a file you attached, when the main file isn't encrypted. That file is encrypted, or isn't a SQLite database at all. Open it on its own to find out.
 
 ### no such module: …
 
