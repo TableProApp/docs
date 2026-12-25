@@ -9,7 +9,7 @@ You can set these for all computers, and people can't change them. Settings for 
 |---|:---:|:---:|:---:|
 | Which server people sign in to | Yes | Yes | Yes |
 | How they can sync | Yes | Yes | |
-| Usage data | Yes | Not needed | Yes |
+| Usage data | Yes | Yes | Yes |
 | Updates | Yes | Yes | With apt, dnf or Flatpak |
 | Lowest Safe Mode level | Yes | | |
 | Installing drivers | Yes | | |
@@ -120,6 +120,7 @@ They write these values under `SOFTWARE\Policies\TablePro\TablePro`, for the com
 | `AccountServerURL` | `REG_SZ` | The server people sign in to |
 | `AllowOtherAccountServers` | `REG_DWORD` | `0` only allows that server |
 | `PersonalSyncProvider` | A key with one value for each | `off`, `tablepro-sync` or both |
+| `UsageDataAllowed` | `REG_DWORD` | `0` turns [usage data](/account/usage-data) off |
 | `UpdateChecksAllowed` | `REG_DWORD` | `0` stops the check of an app that isn't from the Microsoft Store. The Store has its own policies |
 
 ## Linux
