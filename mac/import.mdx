@@ -31,7 +31,11 @@ TablePro remembers how you matched a table, and uses that the next time.
 
 ### Create a new table
 
-TablePro suggests a type for each column. For CSV and Excel, it only looks at the first 200 rows, so check the types if later rows are different. You can change the names, types, primary key and defaults before the table is created, or untick a column to leave it out.
+TablePro suggests a type for each column. A column only becomes a number if that doesn't change any value in it. ZIP codes like `02134`, phone numbers like `+84901234567` and very long account numbers stay text, so you don't lose a zero, a plus sign or the last digits.
+
+For CSV and Excel, the suggestion comes from the first 200 rows. If a value like `02134` only turns up later in the file, choose a text type for that column yourself.
+
+Before you click **Import**, you can change the names, types, primary key and defaults, or untick a column to leave it out.
 
 ### Update rows that already exist
 
