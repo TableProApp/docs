@@ -133,9 +133,11 @@ Without `schema`, it looks for tables everywhere, but for columns only in the cu
 
 ### `browse_table`
 
-A filter is `{ column, operator, value, second_value, case_sensitive }`. `second_value` is for `BETWEEN`. The operators are in the tool's schema. `logic` is `and` or `or`. A sort is `{ column, direction }`, with `ascending` or `descending`.
+A filter is `{ column, operator, value, second_value, case_sensitive }`. `second_value` is for `BETWEEN`. The operators are in the tool's schema. `logic` is `and` or `or`.
 
-You only get the columns you ask for, in that order. Some databases can't skip rows, such as Cloudflare R2 SQL, and refuse `offset`.
+You only get the columns you ask for, in that order.
+
+To read a table page by page, raise `offset` by `limit` each time and always send a `sort`. A sort is `{ column, direction }`, with `ascending` or `descending`. Rows with the same value follow in the order of the primary key, so no row is on two pages. If the table has no primary key, sort by enough columns to tell its rows apart. Some databases can't skip rows, such as Cloudflare R2 SQL, and refuse `offset`.
 
 ### `count_rows`
 
