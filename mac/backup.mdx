@@ -82,6 +82,12 @@ Some users aren't allowed to list the databases. You can still back up the one y
 
 `pg_dump` can't back up a PostgreSQL server that's newer than itself, and `pg_restore` can't read a file from a newer `pg_dump`. Install the version in the message. With Homebrew, that's `brew install postgresql@17`, for example.
 
+### GTID_PURGED cannot be changed
+
+The file holds the transaction history of the whole MySQL server it came from, and a server that already has that history refuses it. Older versions of TablePro made backups like this, and `mysqldump` does too when you run it yourself.
+
+Back up the database again and restore the new file. If the original database is gone, open the file in a text editor and delete the statement that starts with `SET @@GLOBAL.GTID_PURGED`, up to its semicolon.
+
 ### SSL Mode can't be checked through a tunnel
 
 The tools connect to your Mac's end of the tunnel, so they can't match the server's name. Choose a lower [**SSL Mode**](/mac/encryption) for the connection. It's still encrypted.
