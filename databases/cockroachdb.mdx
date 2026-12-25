@@ -28,6 +28,18 @@ If it doesn't connect, that last value is usually what's missing.
 
 ## What's different from PostgreSQL
 
+On a Mac:
+
 - You can look at a table's structure, but you need SQL to change it.
 - **Back Up Database…** isn't available. Use CockroachDB's `BACKUP` and `RESTORE`.
 - There's nothing to clean up, so there's no maintenance menu.
+
+### On Linux and Windows
+
+Choose **PostgreSQL** as the type and change the port to `26257`. You can edit rows and change tables as on PostgreSQL, apart from this:
+
+- Each change to a table is final as soon as it runs. If you save three and the last one fails, TablePro tells you the first two stayed.
+- In a query, creating or changing a table also commits the transaction you have open. You can't roll it back afterwards.
+- The number of rows shown for a large table comes from CockroachDB's statistics, so it can lag behind. Run `ANALYZE` on the table to refresh it.
+- You can load a `.sql` file, but not export the whole database to one. Use `BACKUP` instead, or export the tables you need.
+- For a query plan, write `EXPLAIN` in front of the query and run it. **Explain plan** on Windows doesn't work here.
