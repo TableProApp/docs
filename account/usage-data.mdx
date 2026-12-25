@@ -10,9 +10,9 @@ We use this to see how many people use TablePro and which databases matter. It n
 | App | Where | At first |
 |---|---|---|
 | Mac | **Settings > General > Privacy > Share usage data** | On |
+| Windows, after 0.1.1 | **Settings > General > Privacy > Share usage data** | On |
 | Linux | **Preferences > General > Privacy > Share Usage Data** | On |
 | iPhone and iPad | **Settings > Privacy > Share Usage Data** | Off until you agree |
-| Windows | It doesn't send any | |
 
 Your organization can turn it off for everyone. See [Manage company computers](/account/manage-computers).
 
@@ -23,21 +23,29 @@ Your organization can turn it off for everyone. See [Manage company computers](/
 | `app_opened` | Once a day | Kinds of databases, number of open connections |
 | `connection_attempted`, `connection_succeeded` | The first time ever | Kind of database |
 | `first_query_executed` | The first time ever | Kind of database |
-| `feature_gate_shown` | You open something that needs a plan. Mac only | Which feature, and why |
+| `feature_gate_shown` | You open something that needs a plan. Mac and Windows only | Which feature, and why |
 | `upgrade_clicked` | You click to buy | Where you clicked |
 | `signed_in`, `signed_out` | You sign in or out | How you signed in |
 | `support_ask_shown`, `support_ask_answered` | TablePro asks you to buy a license | Your answer |
 
-The iPhone app only sends the first four. On a Mac and an iPhone, each event also has the app version, the system and its version, the model, screen size, language and time zone.
+The iPhone app only sends the first four.
+
+Each event also says which system it comes from:
+
+- **Mac and iPhone:** the app version, the system and its version, the model, screen size, language and time zone.
+- **Windows:** the app version and the Windows version. Once you sign in, also the type of processor and the language Windows is set to.
+- **Linux:** the system and its version. Once you sign in, also the app version, the type of processor and the language of the app.
 
 It goes to PostHog in the EU, at `eu.i.posthog.com`. PostHog sees your IP address and uses it to find your country and city.
 
-Until you sign in, events belong to a random number. On a Mac and Linux, they belong to your account after that. When you sign out, you get a new number.
+Until you sign in, events belong to a random number. On a computer, they belong to your account after that. When you sign out, you get a new number. The Windows app never sends an account from your company's own server.
 
-On Linux, the number is in `telemetry.json` in the [app's folder](/linux/files).
+The number is in `telemetry.json`, in the app's folder on [Windows](/windows/settings#your-files) and [Linux](/linux/files).
 
 ## Older versions
 
 Before 0.86.0, the Mac app sent one report a day to `api.tablepro.app`. It had a code for your Mac, the app and system versions, the language, the kinds and number of open connections, the dates of your first connection, and whether you had a license. The same switch turned it off. Older iPhone apps sent the same kind of report, and only if you agreed.
 
 Up to 0.81, the Mac app checked for updates at `raw.githubusercontent.com`.
+
+The Windows app sent no usage data up to version 0.1.1.
