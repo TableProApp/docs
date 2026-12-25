@@ -35,6 +35,10 @@ There are no plugins for more databases on Windows. The [Mac](/mac/install) has 
 
 Double-click a SQLite or DuckDB file in File Explorer, or press `Ctrl+O`. It isn't added to your connections, so you can't save queries with it. To use it more often, add it with `Ctrl+N`.
 
+If a SQLite file is encrypted with SQLCipher, TablePro asks for its key. If the file is in your connections, tick **Save it in Credential Manager** and you only type the key once. You can also enter it under **Encryption key** when you add the file.
+
+To make an encrypted file, press `Ctrl+N`, choose SQLite, click **New file...**, and enter a key before you connect. Without the key nobody can open the file, so [keep a copy somewhere safe](/databases/sqlite#open-an-encrypted-file).
+
 DuckDB can't read other files, such as a CSV, until you turn on **Allow file access** under **Options**. Only do that for a database you trust.
 
 ## Connect through SSH

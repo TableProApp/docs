@@ -29,15 +29,19 @@ If the file is on a server, see [Open a file on a server](/mac/remote-files).
 
 ## Open an encrypted file
 
-TablePro opens files encrypted with SQLCipher on the Mac, on Linux, and on [iPhone and iPad](/ios/connections#open-a-sqlite-or-duckdb-file). Open the file like any other, and it asks for the key.
+Open a file encrypted with SQLCipher like any other, and TablePro asks for the key. This works in every TablePro app. For iPhone and iPad, see [Open a SQLite or DuckDB file](/ios/connections#open-a-sqlite-or-duckdb-file).
 
-If the connection is in your list, TablePro can remember the key for you. When it asks, turn on **Remember in Keychain** on the Mac, or **Remember Encryption Key** on Linux.
+If the connection is in your list, TablePro can remember the key for you. When it asks, turn on the option to keep it:
 
-To make a new encrypted file, start a new connection and click **New…**, or **New Database…** on Linux. Then enter a key under **Encryption Key** before you connect.
+- **Mac:** **Remember in Keychain**
+- **Windows:** **Save it in Credential Manager**
+- **Linux:** **Remember Encryption Key**
+
+To make a new encrypted file, start a new connection and click **New…** on the Mac, **New file...** on Windows, or **New Database…** on Linux. Then enter a key under **Encryption Key** before you connect.
 
 The key is usually a passphrase. If your app uses a raw key, enter it as `x'2DD29CA8…'`, with all 64 digits.
 
-Files from every version of SQLCipher open, as long as your app didn't change the page size or other cipher settings. If the file's name has no ending such as `.db`, TablePro can't tell what it is. Add a connection for it instead: on the Mac, type its path there, and on Linux, pick the file with **Choose…**.
+Files from every version of SQLCipher open, as long as your app didn't change the page size or other cipher settings. If the file's name has no ending such as `.db`, TablePro can't tell what it is. Add a connection for it instead: on the Mac and Windows, type its path there, and on Linux, pick the file with **Choose…**.
 
 <Warning>
 Nobody can open the file without its key, and TablePro can't recover it. Keep a copy somewhere safe.
@@ -47,11 +51,11 @@ Nobody can open the file without its key, and TablePro can't recover it. Keep a 
 
 1. Run `PRAGMA rekey = 'new key';` in a query tab.
 2. Disconnect, and connect again with the new key.
-3. On the Mac, delete the statement from your [query history](/mac/history#delete-history), because it shows the key. On Linux, the history doesn't keep it.
+3. On the Mac, delete the statement from your [query history](/mac/history#delete-history), because it shows the key. On Windows and Linux, the history doesn't keep it.
 
 ### Make a backup
 
-Run this in a query tab, with a path of your own. The copy has the same key:
+Run this in a query tab, with a path of your own, such as `C:\Users\you\Desktop\backup.db` on Windows. The copy has the same key:
 
 ```sql
 VACUUM INTO '/Users/you/Desktop/backup.db';
@@ -99,9 +103,7 @@ The file was moved, or macOS doesn't allow TablePro to read that folder. See [th
 
 ### file is not a database
 
-On Windows, the file may be encrypted. [Encrypted files](#open-an-encrypted-file) only open on the Mac, Linux, iPhone and iPad.
-
-On the Mac, it's about a file under **Attached Databases**, when the main file isn't encrypted. That file is encrypted, or isn't a SQLite database at all. Open it on its own to find out.
+This is about a file you attached, when the main file isn't encrypted. The attached file is encrypted, or isn't a SQLite database at all. Open it on its own to find out.
 
 ### no such module: …
 
