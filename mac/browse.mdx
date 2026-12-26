@@ -51,6 +51,8 @@ The bottom right corner of the window tells you which page you're on. Click the 
   <img className="hidden dark:block" src="/images/data-grid-dark.png" alt="The Track table with page controls in the bottom right corner" />
 </Frame>
 
+When you sort, rows with the same value, such as all the tracks of one genre, follow in the order of the primary key. If every row has its own key, you'll find each one on exactly one page. If the table has no primary key, or rows can share one, as in ClickHouse, a row can be on two pages and another on none. Sort by enough columns to tell the rows apart.
+
 When a table is very large, the total starts with `~`. Counting millions of rows can take a while, so TablePro shows the database's estimate. Click the total and choose **Count Rows Exactly** if you need the real number.
 
 ## Work with a wide table
@@ -110,6 +112,10 @@ TablePro leaves large values on the server until you need them. Click or copy th
 ### There's a small box in the text
 
 The box marks a character that you normally can't see, such as `ZWSP` for a zero-width space. They're a common reason why a value doesn't match your query. To hide the boxes, turn off **Show invisible characters** in **Settings > Data**.
+
+### Sorting a large table is slow
+
+On PostgreSQL, this can happen even if the column has an index, when a large part of the rows has the same value or none. PostgreSQL reads all of those rows to put them in the order of the primary key. [Add an index](/mac/change-table#indexes) on the column and the key together, such as `GenreId, TrackId`, and the first pages are fast again.
 
 ### Sorting gives an error
 
