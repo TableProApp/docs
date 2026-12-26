@@ -71,6 +71,18 @@ On Windows and Linux, commit soon after you change something in a transaction. I
 
 The Mac also has a separate type called **Turso**. Choose **libSQL / Turso** instead, because it can do more, such as triggers and renaming tables.
 
+## The server cut the result short
+
+You may see this on Windows and Linux when you open a table or run a query. A text value in the result isn't valid UTF-8, so the server can't send it. That's common in a file made from older data in another encoding, such as Latin-1.
+
+To see the rows, run a query that reads the column as bytes:
+
+```sql
+SELECT ArtistId, CAST(Name AS BLOB) FROM Artist;
+```
+
+If your statement changes data, check whether it did. The change may already be saved.
+
 ## If you can't connect
 
 ### The token is refused
