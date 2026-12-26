@@ -30,6 +30,8 @@ If your server is called something like `SQL01\SALES`, enter that whole name as 
 
 If you enter any other port, TablePro goes straight to it and doesn't ask. If the instance itself uses port `1433`, enter only `SQL01` as the host.
 
+In a connection string, write the backslash as `%5C`, as in `sqlserver://user:password@SQL01%5CSALES/shop`. The port means the same there.
+
 Through an SSH tunnel or a proxy, TablePro can't ask. Get the port from your administrator and enter it.
 
 ### Azure SQL
