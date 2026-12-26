@@ -26,7 +26,7 @@ Click **Test Connection** to check that everything is right, then click **Connec
 
 ## Connect to a cloud database
 
-Services like RDS, Neon and Supabase need an encrypted connection. Open the **Network** tab and set **SSL Mode** to **Verify Identity**, which also makes sure you're talking to your own server. If your provider gave you a CA certificate, choose it there.
+Copy the connection string from your provider's dashboard and paste it as above. Then check the encryption, because services like RDS, Neon and Supabase need it. Open the **Network** tab and set **SSL Mode** to **Verify Identity**, which also makes sure you're talking to your own server. If your provider gave you a CA certificate, choose it there.
 
 <Frame caption="SSL settings on the Network tab">
   <img className="block dark:hidden" src="/images/connection-ssl-settings.png" alt="The Network tab with SSL Mode and fields for certificates" />
@@ -36,6 +36,22 @@ Services like RDS, Neon and Supabase need an encrypted connection. Open the **Ne
 <Warning>
 Don't rely on the default, **Preferred**, for a server on the internet. It uses encryption when the server offers it, but connects without it when the server doesn't.
 </Warning>
+
+### Supabase
+
+Supabase gives you several connection strings. The direct one, with a host like `db.abcdefgh.supabase.co`, only works if your network has IPv6 or your project has Supabase's IPv4 add-on. If you're not sure, use the session pooler, which doesn't need IPv6:
+
+1. In the Supabase dashboard, click **Connect** at the top.
+2. Choose **Session pooler** and copy the string.
+3. Paste it into TablePro. The username looks like `postgres.abcdefgh`, with your project's ID after the dot. Keep all of it.
+
+### Neon
+
+Neon puts a database to sleep after about 5 minutes without a query, and you don't pay for computing while it sleeps. You can leave TablePro open: it doesn't run queries on a Neon connection you aren't using. When you come back, the first query takes a little longer while the database wakes up. Your tabs and unsaved edits stay as they were.
+
+Two things do keep the database awake, so finish them before you step away: a transaction you haven't committed, and an open list of server processes, which refreshes itself.
+
+On the Mac, that's how it works while **Check open connections** is set to **Automatic** or **Only when used**. See [Databases that sleep](/mac/reconnect#databases-that-sleep-or-charge-by-the-query).
 
 ## Connect to a private server
 
@@ -60,6 +76,10 @@ If your provider asks for an extra option, such as `--cluster=my-cluster`, enter
 ### Connection refused
 
 TablePro reached the computer, but PostgreSQL didn't answer. Check that the server is running and that the port is right. If it's on another machine, look at `listen_addresses` in `postgresql.conf`. By default PostgreSQL only accepts connections from the computer it runs on.
+
+### TablePro couldn't reach db.….supabase.co
+
+Your network probably has no IPv6, and that's the only kind of address this host has without the IPv4 add-on. Use the [session pooler](#supabase) instead.
 
 ### FATAL: password authentication failed for user "…"
 
