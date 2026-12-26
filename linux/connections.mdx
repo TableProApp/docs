@@ -22,6 +22,7 @@ Everything else can wait. When you need it, it's on three pages you open from th
 | Database | Default port | Good to know |
 |---|---|---|
 | PostgreSQL | 5432 | 10 or newer |
+| CockroachDB | 26257 | 25.4 or 26.4. Choose **PostgreSQL** and change the port. [What's different](/databases/cockroachdb#on-linux-and-windows) |
 | MySQL | 3306 | 8.0 or newer |
 | MariaDB | 3306 | 10.11 or newer. Choose **MySQL** |
 | SQL Server | 1433 | 2017 or newer |
@@ -37,7 +38,7 @@ The [exact versions we test](https://github.com/TableProApp/TablePro/blob/main/l
 ## Limits
 
 - Redis Cluster and Sentinel don't work.
-- Redshift, CockroachDB, TiDB, OceanBase and Databend might work with the PostgreSQL or MySQL driver, but we don't test them.
+- Redshift, TiDB, OceanBase and Databend might work with the PostgreSQL or MySQL driver, but we don't test them.
 - SSH is the only kind of tunnel. There's no SOCKS, Cloudflare or cloud sign-in as on the Mac.
 - Binary, array, spatial and composite values can't be edited in a table. Use a query.
 
@@ -126,9 +127,13 @@ To rename, reorder or delete your projects, choose **Manage Projects…** in the
 
 ## Several databases at once
 
-A window can have several connections open, each with its own tabs. The tab you're in tells you which one you're using.
+A window can have several connections open, each with its own tabs. The tab you're in tells you which one you're using. For a second window, press `Ctrl+Shift+N`.
 
-On PostgreSQL and SQL Server, right-click the connection in the sidebar and choose **Open Database…** to open another database next to it. For a second window, press `Ctrl+Shift+N`.
+An open connection also shows the other databases on its server, so you don't need a connection for each one. On PostgreSQL and SQL Server they're listed under the connection in the sidebar, and the one you connected to says **Active**. Click another to open it. Its schemas and tables appear below it, and it gets tabs of its own. When you're done with it, click the eject button on its row.
+
+Databases that belong to the server itself, such as `postgres` or `master`, aren't listed. To see them, right-click a database and choose **Show System Databases**.
+
+On MySQL, MariaDB, ClickHouse and MongoDB there's nothing to open: the tables of every database are already in the sidebar.
 
 ## Other options
 

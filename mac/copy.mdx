@@ -74,9 +74,15 @@ SQLite and DuckDB can't do this. Copy the file instead.
 
 If your tables are in several schemas, you copy one schema at a time. Choose it under **From schema**.
 
-New rows are added to what's already in the table. To empty the table first, turn on **Delete existing rows first**.
+You can tick the tables in any order. If `Album` has a foreign key to `Artist`, TablePro copies the artists first.
 
-Leave **Wrap each table in a transaction** on. If a table fails halfway, its rows are taken back, as long as the other database supports transactions. Tables that were already done stay.
+Your rows are added to what's already there. To start with empty tables instead, turn on **Delete existing rows first**. Tables linked by foreign keys are then all emptied before the first row is copied, because `Artist` can't be emptied while albums still point to it.
+
+Leave **Wrap each table in a transaction** on. If a table fails halfway, its rows are taken back, and tables that were already done stay. Linked tables that were emptied together also succeed or fail together, so a failure in `Album` brings back the old artists too.
+
+<Warning>
+Without that option, or on a database without transactions such as Cloudflare D1, nothing brings deleted rows back. If the copy stops at `Artist`, `Album` is already empty.
+</Warning>
 
 ## If a copy fails or you stop it
 
@@ -103,6 +109,8 @@ On SQL Server you need one more permission to copy a table with a computed colum
 ### A foreign key refuses a row
 
 The row points to one that isn't on the other side. Either you didn't copy that table, or a filter left the row out.
+
+If the message says a parent row can't be deleted, a table you didn't tick still points to those rows. Tick that table too, or turn off **Delete existing rows first**. MySQL can also refuse to empty a table that points to itself, such as `Employee` with its `ReportsTo` column. Empty that one yourself before you copy.
 
 ### Redshift refuses a column
 

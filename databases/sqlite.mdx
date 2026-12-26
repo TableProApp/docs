@@ -55,13 +55,15 @@ Nobody can open the file without its key, and TablePro can't recover it. Keep a 
 
 ### Make a backup
 
-Run this in a query tab, with a path of your own, such as `C:\Users\you\Desktop\backup.db` on Windows. The copy has the same key:
+The copy is encrypted with the same key, so keep the key for as long as you keep the copy.
+
+On Linux, [choose **Back Up Database…**](/linux/export#back-up-a-sqlite-database) from the menu with three dots.
+
+On the Mac and Windows, run this in a query tab, with a path of your own, such as `C:\Users\you\Desktop\backup.db` on Windows. On the Mac, **File > Back Up Database…** and **Restore Database…** don't work with an encrypted file.
 
 ```sql
 VACUUM INTO '/Users/you/Desktop/backup.db';
 ```
-
-On the Mac, **File > Back Up Database…** and **Restore Database…** don't work with an encrypted file.
 
 ## Work with several files
 

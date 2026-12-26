@@ -51,7 +51,19 @@ If you sort, only the keys that are already loaded are sorted.
 
 To change a hash or a list, use a command such as `HSET user:42 name "Luís"`.
 
-When you add a list, a set or a sorted set in the table, your text becomes its only entry. Add the others with `RPUSH`, `SADD` or `ZADD`.
+## Add or copy a key
+
+Add a row, enter a name and choose a **Type**. What you type under **Value** becomes the key's content. For anything other than a string, write it the way the table shows it:
+
+| Type | Value |
+|---|---|
+| Hash | `{"name":"Luís","city":"Porto"}` |
+| List or set | `["first","second"]` |
+| Sorted set | `[["first","1"],["second","2.5"]]`, each entry with its score |
+
+If you type plain text instead, it becomes the only entry.
+
+To copy a key, duplicate its row and give the copy a new name. If the table can't show the whole value, because it's long or has binary entries, TablePro doesn't save the copy. Use `COPY user:42 user:43` instead, which needs Redis 6.2 or later.
 
 <Warning>
 **Delete All Rows…** on a database in the sidebar deletes every key in it.
