@@ -21,7 +21,7 @@ You see the SQL while you work. On ClickHouse, MongoDB and SAP HANA there's no f
 
 Read the SQL before step 4, especially if you're removing a column or making it shorter. TablePro warns you if data would be lost.
 
-On MySQL, ClickHouse and Cassandra, each statement counts on its own. If the third one fails, the first two stay.
+On CockroachDB, MySQL, ClickHouse and Cassandra, each statement counts on its own. If the third one fails, the first two stay.
 
 To rename a table, use a query:
 
@@ -37,7 +37,7 @@ ALTER TABLE Customer RENAME TO Client;
 | Cassandra | Changing the type of a column. You can only rename key columns |
 | DuckDB | Foreign keys on a table you already have |
 | SQL Server | Turning a column into an identity column, or back |
-| SQLite | Comments. For some changes, TablePro builds the table again and copies the rows |
+| SQLite, libSQL | Comments. For some changes, TablePro builds the table again and copies the rows |
 
 ## Empty or delete a table
 
@@ -88,6 +88,7 @@ Right-click it and choose **Maintenance**. TablePro shows you the statement, and
 | Database | What you can run |
 |---|---|
 | PostgreSQL | **Vacuum...**, **Analyze...**, **Rebuild indexes...**, **Cluster...** |
+| CockroachDB | **Analyze...** |
 | MySQL | **Optimize...**, **Analyze...**, **Check...**, **Repair...** |
 | SQLite | **Vacuum...**, **Analyze...**, **Rebuild indexes...**, **Integrity check...** |
 

@@ -71,7 +71,15 @@ Two buttons appear, and nothing is final until you click **Commit**. If you clic
 
 ## Find out why a query is slow
 
-Write `EXPLAIN` in front of it and run it. You'll see the steps as rows. There's no diagram on Linux.
+Before a database runs your query, it decides how: which index to use, which table to read first. On PostgreSQL, put the cursor in the query and press `Ctrl+Alt+E`, or choose **Explain Query** in the editor's menu, to see that plan. The query itself doesn't run, so this is safe for an `UPDATE` too.
+
+You get the steps as a tree. The one that takes the most work is marked **Costliest**, and the bars show each step's share. Click a step to read its details on the right. If it says `Seq Scan` and expects only a few rows, the database reads a whole table to find them, and an [index](/linux/change-table) on the column in your `WHERE` usually helps.
+
+The numbers are the database's guesses. To compare how many rows it expects from each step, choose **Estimated Rows** above the tree. **Raw** shows the plan as PostgreSQL sent it.
+
+If you've started a [transaction](#transactions), the plan counts the tables and indexes you've added in it. An error in the query stops the transaction, just as it does when you run it.
+
+On other databases, write `EXPLAIN` in front of the query and run it. You'll get the steps as rows, if the database has that command.
 
 ## Save a query
 

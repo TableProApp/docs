@@ -42,7 +42,14 @@ Copy the cells there and press `Ctrl+V` here. They become new rows, and TablePro
 
 ## Edit the result of a query
 
-That works too, if your query is a `SELECT` from one table and includes its primary key.
+Edit it like a table, if your query is one `SELECT` from one table and includes its whole primary key.
+
+**Duplicate** stays off while the result holds a value that can differ from the stored one:
+
+- **MySQL and MariaDB:** `FLOAT` and `TIMESTAMP`
+- **PostgreSQL:** everything except text, enums, whole numbers, `numeric`, booleans, UUIDs, JSON and `bytea`
+
+Open the table from the sidebar and duplicate the row there.
 
 ## If you can't edit
 

@@ -42,20 +42,35 @@ The file has to be UTF-8 and smaller than 64 MB. For an Excel file, save it as C
 
 ## Save a whole database
 
+How you do it depends on what the file is for. To move a database somewhere else, export it as SQL. To have a copy to go back to, back it up.
+
+### Export as SQL
+
 1. Open the menu with three dots and choose **Export Database…**.
 2. If you only want the tables without their rows, turn off **Include Rows**.
 3. Click **Export…** and pick a place for the file.
 
 You get one `.sql` file. If the message at the end says "with warnings", something couldn't be included. Click **Details** to see what.
 
-It works on PostgreSQL, MySQL, MariaDB, SQL Server, ClickHouse, SQLite and DuckDB.
-
-It's good for moving a database, but it isn't a full backup:
+It works on PostgreSQL, MySQL, MariaDB, SQL Server, ClickHouse, SQLite, libSQL and DuckDB. Don't rely on it as your backup:
 
 - Users and permissions aren't in it. Neither are policies on PostgreSQL or events on MySQL.
 - Tables are read one after the other. If someone changes data in the meantime, they may not fit together.
 
-For a complete backup, use the database's own tool, such as `pg_dump`, `mysqldump` or `mongodump`. You can run it in a [terminal tab](/linux/terminal).
+### Back up a SQLite database
+
+1. Open the menu with three dots and choose **Back Up Database…**.
+2. Pick a place for the copy.
+
+The copy is a complete database as it was at one moment, even if another program is using the file. If your file is encrypted, the copy is too, with the same key. To go back to it, open it like any other SQLite file.
+
+You can keep working while a large database is copied. If saving a change says that the file is locked, try again once the backup is done.
+
+If you choose an older backup to replace, it stays until the new one is complete. So nothing is lost if you stop halfway or the disk fills up.
+
+### Back up any other database
+
+Use the database's own tool, such as `pg_dump`, `mysqldump` or `mongodump`. You can run it in a [terminal tab](/linux/terminal).
 
 ## Load a SQL file
 

@@ -34,13 +34,31 @@ For the last two, select any part of the partition first. They take the whole pa
 
 ## Edit rows
 
-You can edit in the grid, but ClickHouse isn't made for it. Each change rewrites part of the table, so a save can take a while.
+You can edit in the grid, but ClickHouse isn't made for it. Each change rewrites part of the table, so a save can take a while. You can't undo it, and there are no transactions.
 
-- You can't change a column that belongs to the sorting key.
-- If two rows are exactly the same, you can't change only one of them. You can delete both.
-- Tables without parts, such as `Memory`, and materialized views can't be edited.
+These can't be edited:
 
-There's no undo and there are no transactions.
+- A column that belongs to the sorting key
+- Tables without parts, such as `Memory`, and materialized views
+
+ClickHouse has no key that belongs to one row only, so TablePro refuses a save when several rows match:
+
+- **On the Mac,** that's rows that are exactly the same. You can still delete all of them together.
+- **On Linux and Windows,** that's rows with the same sorting key, even if the other columns differ.
+
+### The hour that comes twice
+
+In the night the clocks go back, two rows an hour apart can show the same time.
+
+- **On Linux and Windows,** edit them in the table. In the result of a query, TablePro can't tell which of the two you mean and refuses the save.
+- **On the Mac, iPhone and iPad,** don't edit or delete these rows in the grid. ClickHouse takes the time for the first of the two. If you pick the second and the other columns are the same, the first one changes. If they differ, the save is refused.
+
+On those three, use SQL and name the row by its Unix time, which is different for the two:
+
+```sql
+SELECT toUnixTimestamp(ts), * FROM visits;
+ALTER TABLE visits UPDATE hits = 5 WHERE toUnixTimestamp(ts) = 1730613600;
+```
 
 ## Things to watch
 

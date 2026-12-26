@@ -27,7 +27,7 @@ With the keyboard, `Tab` goes to the next field, and `Up` and `Down` go to anoth
 
 Most changes are saved right away. If you'd lose data, or the save could stop halfway, TablePro first tells you what will happen. Click **Save 1 Change** if that's what you want. The number is how many changes you've made.
 
-A save can stop halfway on MySQL, MariaDB, ClickHouse, Cassandra and ScyllaDB, because each statement counts on its own there. If the third one fails, the first two stay.
+On CockroachDB, MySQL, MariaDB, ClickHouse, Cassandra and ScyllaDB, a save can stop halfway, because each statement counts on its own. If the third one fails, the first two stay.
 
 To rename a table, use a query:
 
@@ -45,7 +45,7 @@ An index with a condition or an expression needs a query as well.
 | Cassandra, ScyllaDB | Changing the type of a column, and new indexes. You can only rename key columns |
 | DuckDB | Foreign keys on a table you already have |
 | SQL Server, DuckDB | Turning auto increment on or off for a column you already have |
-| SQLite | Comments. For some changes, TablePro builds the table again and copies the rows |
+| SQLite, libSQL | Comments. For some changes, TablePro builds the table again and copies the rows |
 
 On MySQL and MariaDB, **Options** lets you change the character set. **Convert Existing Columns** also rewrites the text you already have, which can take a while.
 
@@ -71,7 +71,7 @@ To delete a view or a function, use a query.
 
 Everything keeps waiting, so you can fix the problem and save again. On most databases, either all the tables are changed or none.
 
-On MySQL, MariaDB, ClickHouse, Cassandra and ScyllaDB, each statement counts on its own, so some tables can already be gone.
+On CockroachDB, MySQL, MariaDB, ClickHouse, Cassandra and ScyllaDB, each statement counts on its own, so some tables can already be gone.
 
 If TablePro can't tell how far a save got, for example because the connection was lost, it says **Save Result Unknown** and turns **Save** off. Look at your tables, then click **Discard** and choose again what's left to do.
 

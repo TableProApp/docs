@@ -44,12 +44,14 @@ For very large tables, TablePro shows an estimate such as "about 2,000,000 rows"
 
 1. Press `Ctrl+Shift+F`.
 2. Pick a column and how to compare it, such as **contains** or **greater than**.
-3. Type a value and press `Enter`.
+3. Type a value and press `Enter`. A day is enough for a date: `2024-01-31`.
 
 <Frame caption="Tracks with GenreId 5">
   <img className="block dark:hidden" src="/images/windows-table-filter.png" alt="The filter bar with GenreId equals 5, and 12 rows below" />
   <img className="hidden dark:block" src="/images/windows-table-filter-dark.png" alt="The filter bar with GenreId equals 5, and 12 rows below" />
 </Frame>
+
+A day on its own means midnight. If the column has a time zone, it's midnight in UTC, so type the time and zone for your own: `2024-01-31 00:00:00+07:00`.
 
 Click **+** to add another condition, then choose **Match all** or **Match any**. You can also right-click a cell and choose **Filter**.
 

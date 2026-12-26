@@ -1,6 +1,6 @@
 ---
 title: libSQL and Turso
-description: Connect to Turso, a libSQL server or a local file
+description: Connect to Turso, a libSQL server or a local file on a Mac, and to a server on Windows and Linux
 ---
 
 import RegistryPlugin from "/snippets/registry-plugin.mdx";
@@ -14,44 +14,84 @@ import RegistryPlugin from "/snippets/registry-plugin.mdx";
 
 ## Connect to Turso
 
-1. Get the address and a token:
+First get the address and a token:
 
-   ```bash
-   turso db show my-database --url
-   turso db tokens create my-database
-   ```
+```bash
+turso db show my-database --url
+turso db tokens create my-database
+```
 
-2. Set **Connection Mode** to **Remote**.
-3. Paste both into **Database URL** and **API Token**.
+<Tabs>
+  <Tab title="Mac">
+    1. Set **Connection Mode** to **Remote**.
+    2. Paste the address into **Database URL** and the token into **API Token**.
+  </Tab>
+  <Tab title="Windows and Linux">
+    1. Choose **libSQL**.
+    2. Enter the name from the address as the **Host**, without `libsql://`, such as `my-database-anna.turso.io`. Leave the port at 443.
+    3. Paste the token into **Password**. Leave the user name and the database empty.
 
-For your own server, the address is usually `http://localhost:8080`. If it doesn't need a token, leave that empty.
+    We tested this with our own libSQL server, not with Turso's service. If Turso doesn't work for you, [tell us](https://github.com/TableProApp/TablePro/issues).
+  </Tab>
+</Tabs>
 
-## Open a file
+## Connect to your own server
+
+A libSQL server you start yourself usually listens on port 8080 without encryption.
+
+- **Mac:** set **Connection Mode** to **Remote** and enter `http://localhost:8080`.
+- **Windows and Linux:** enter `localhost` as the **Host** and `8080` as the port.
+
+If the server doesn't need a token, leave that empty.
+
+## Open a file on a Mac
 
 Set **Connection Mode** to **Local File** and choose the file. If it doesn't exist, TablePro creates it. You can also [attach other files](/databases/sqlite#work-with-several-files) and [load extensions](/databases/sqlite-extensions).
+
+An encrypted file doesn't open, and TablePro doesn't sync a file with Turso.
 
 <Warning>
 Don't open the local copy of a Turso database while the app that syncs it is running. The file could be damaged.
 </Warning>
 
+On Windows and Linux, open the file as [SQLite](/databases/sqlite).
+
 ## What's different from SQLite
 
-Most of it works as with [SQLite](/databases/sqlite). On a server:
+Most of it works as with [SQLite](/databases/sqlite). On a server, one connection is one database, so add another connection for the next one. The rest depends on your platform:
 
-- **There are no transactions.** Each statement is final right away, and `BEGIN` fails.
-- **Some changes to a table need a script.** You can add, rename and remove columns right away. For a column's type or a foreign key, TablePro writes a script, and you run it yourself. Read it first, because the table is deleted and created again.
-- **One connection is one database.** Add another connection for the next one.
-- **You can't import a file.** Use the Turso CLI.
+| | Mac | Windows and Linux |
+|---|---|---|
+| Transactions | None. Each statement is final right away, and `BEGIN` fails | Yes. A save goes through completely or not at all |
+| Change a column's type or a foreign key | TablePro writes a script, and you run it yourself. Read it first, because the table is deleted and created again | TablePro builds the table again when you save |
+| Load a SQL file | Use the Turso CLI | Yes |
+| Edit the results of a query | If they come from one table | No. Edit the table instead |
 
-There's also a separate type called **Turso**. Choose **libSQL / Turso** instead, because it can do more, such as triggers and renaming tables.
+On Windows and Linux, commit soon after you change something in a transaction. If another program waits five seconds to write, the server undoes your transaction and lets the other one go first.
 
-Encrypted files don't open. A file isn't synced with Turso either.
+The Mac also has a separate type called **Turso**. Choose **libSQL / Turso** instead, because it can do more, such as triggers and renaming tables.
+
+## The server cut the result short
+
+You may see this on Windows and Linux when you open a table or run a query. A text value in the result isn't valid UTF-8, so the server can't send it. That's common in a file made from older data in another encoding, such as Latin-1.
+
+To see the rows, run a query that reads the column as bytes:
+
+```sql
+SELECT ArtistId, CAST(Name AS BLOB) FROM Artist;
+```
+
+If your statement changes data, check whether it did. The change may already be saved.
 
 ## If you can't connect
 
+### The token is refused
+
+It may have expired, or belong to another database. Create a new one with `turso db tokens create`.
+
 ### Failed to connect to libSQL database
 
-The token may have expired, so create a new one. Then check the address. It ends after the name of the server, without a path.
+This is what a Mac says for most problems. Try a new token first. Then check the address. It ends after the name of the server, without a path.
 
 ### Rate limited. Retry after … seconds.
 

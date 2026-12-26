@@ -10,7 +10,7 @@ Click a table in the sidebar to see its rows. To find one quickly, press `Ctrl+S
   <img className="hidden dark:block" src="/images/linux-data-grid-dark.png" alt="A table with its rows, and the list of tables on the left" />
 </Frame>
 
-If you can't find a table, it may be in a schema that isn't listed. Click **Schemas** at the bottom of the sidebar and tick it. On MySQL and ClickHouse, the button is called **Databases**.
+If you can't find a table, it may be in a schema that isn't listed. Click **Schemas** at the bottom of the sidebar and tick it. On MySQL and ClickHouse, the button is called **Databases**. On PostgreSQL and SQL Server, the table can also be in [another database](/linux/connections#several-databases-at-once), which you open in the sidebar first.
 
 ## Go through the rows
 
@@ -29,8 +29,10 @@ The quickest way is to right-click a value. **Filter by Value** shows only the r
 For anything else, set up rules:
 
 1. Press `Ctrl+F` and click **Add Rule**.
-2. Choose a column, a comparison and a value.
+2. Choose a column, a comparison and a value. A day is enough for a date: `2024-01-31`.
 3. Click **Apply**.
+
+A day on its own means midnight. If the column has a time zone, it's midnight in UTC, so type the time and zone for your own: `2024-01-31 00:00:00+07:00`.
 
 Once you have two rules, choose whether a row has to fit all of them (**Match All**) or at least one (**Match Any**).
 
