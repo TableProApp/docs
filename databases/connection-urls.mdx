@@ -62,7 +62,7 @@ If your username or password has a special character, write it as a code, or the
 | Kafka | `kafka://` | No |
 | Neo4j | `neo4j://`, `bolt://`, encrypted `neo4j+s://`, `bolt+s://`, without a check `neo4j+ssc://`, `bolt+ssc://` | No |
 
-You can also paste a JDBC address such as `jdbc:postgresql://…`. For SQL Server, put the settings after a `?`, not after semicolons. For Oracle, only `jdbc:oracle:thin://` works, not the form with an `@`.
+You can also paste a JDBC address such as `jdbc:postgresql://…`. For SQL Server, put the settings after a `?`, not after semicolons, and see how to write [a server with a backslash in its name](/databases/mssql#a-server-with-a-backslash-in-its-name). For Oracle, only `jdbc:oracle:thin://` works, not the form with an `@`.
 
 The others, such as BigQuery, Snowflake, DynamoDB and Elasticsearch, don't have one. Use the form.
 

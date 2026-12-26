@@ -11,7 +11,7 @@ TablePro works with SQL Server 2012 and later, and with Azure SQL.
 
 ## Connect
 
-Enter the host, username and password. The port is `1433`.
+Enter the host, username and password. Leave the port at `1433` unless your administrator gave you another one.
 
 <Frame caption="The SQL Server connection form">
   <img className="block dark:hidden" src="/images/mssql-connection-form.png" alt="The connection form for SQL Server" />
@@ -24,7 +24,15 @@ Or paste a connection string. The ones with semicolons, as in `Server=…;Databa
 sqlserver://user:password@db.example.com:1433/shop
 ```
 
-If your server has a name with a backslash, such as `SQL01\SALES`, enter `SQL01` as the host and ask your administrator for the port.
+### A server with a backslash in its name
+
+If your server is called something like `SQL01\SALES`, enter that whole name as the host and leave the port at `1433`. `SALES` is a named instance, and TablePro asks `SQL01` which port it uses each time you connect.
+
+If you enter any other port, TablePro goes straight to it and doesn't ask. If the instance itself uses port `1433`, enter only `SQL01` as the host.
+
+In a connection string, write the backslash as `%5C`, as in `sqlserver://user:password@SQL01%5CSALES/shop`. Leave the port out there: TablePro goes straight to any port you write, even `1433`.
+
+Through an SSH tunnel or a proxy, TablePro can't ask. Get the port from your administrator and enter it.
 
 ### Azure SQL
 
@@ -75,6 +83,12 @@ For scripts with `GO`, see [SQL Server scripts](/databases/sql-server-scripts).
 Nothing answers there. In SQL Server Configuration Manager, check that TCP/IP is turned on. Then check the firewall. For Azure, add your address to the server's firewall rules.
 
 If the message says that the login failed, the server may only allow Windows accounts. An administrator can change that under **Server Properties > Security**.
+
+### The server did not say which port the instance uses
+
+Check the name after the backslash first. If it's right, the server isn't answering the question. On the server, SQL Server Browser has to be running, and the firewall has to allow UDP port `1434`. If you can't change that, ask which port the instance uses and enter it. If the answer is `1433`, enter only the part before the backslash as the host.
+
+If the message says that the instance does not accept TCP/IP connections, turn on TCP/IP for it in SQL Server Configuration Manager, then restart the instance.
 
 ### The SQL Server Kerberos service principal name is not registered
 
