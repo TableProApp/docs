@@ -85,7 +85,7 @@ TablePro reached the computer, but PostgreSQL didn't answer. Check that the serv
 
 ### A db.….supabase.co host can't be reached
 
-The Mac, Linux and Windows apps tell you what to do about this one. The iPhone and iPad app only shows the network error. It has three common causes:
+On the Mac, Linux and Windows, TablePro usually explains this error and points you to the session pooler. Sometimes you only see that the connection timed out, because some networks drop IPv6 without saying so. The iPhone and iPad app always shows the plain network error. The causes are the same:
 
 - **The project is paused.** Supabase pauses free projects nobody has used for a week. Open the project in the Supabase dashboard and click **Resume project**.
 - **Your network has no IPv6.** Without the IPv4 add-on, that's the only kind of address this host has. Use the [session pooler](#supabase) instead.
