@@ -67,7 +67,7 @@ This empties the table first. If the import fails halfway, you only get the old 
 
 ## Import several files at once
 
-Choose several files, or a whole folder. Each file goes into the table with the same name, or into a new one.
+Choose several files, or a whole folder. Each file goes into the table with the same name, or into a new one. If `Album` has a foreign key to `Artist`, `Artist.csv` is imported first, wherever it is in the list.
 
 <Frame caption="Each file has its own table">
   <img className="block dark:hidden" src="/images/import-several-files.png" alt="Three files in a list, each with the table it goes into" />
@@ -75,6 +75,14 @@ Choose several files, or a whole folder. Each file goes into the table with the 
 </Frame>
 
 Click **Edit…** next to a file to check its columns. Files in subfolders and SQL files are left out. You can only add rows this way, so update existing rows one file at a time.
+
+### Replace the rows of linked tables
+
+A database won't empty `Artist` while albums still point to it. So with **Delete existing rows before import** on, TablePro empties `Album` and `Artist` before the first file goes in, and fills them again artists first.
+
+That only happens when it can be undone. Keep **Wrap in transaction** on, and set **On error** to **Stop and Roll Back** or **Stop and Commit**. If a file fails while an emptied table is still waiting for its own file, everything is rolled back and the old rows return, even with **Stop and Commit**.
+
+With **Skip and Continue**, without **Wrap in transaction**, or on a database without transactions, each file empties only its own table when its turn comes. The database can then refuse to empty `Artist`. Its old rows stay, and its file isn't imported.
 
 ## Run a SQL file
 
