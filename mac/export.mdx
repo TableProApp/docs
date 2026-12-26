@@ -14,7 +14,7 @@ There are two ways to export, and they don't give you the same rows:
 2. Press `Cmd+Option+Shift+E`, or right-click a row and choose **Export Results…**.
 3. Choose a format and click **Export**.
 
-If the tab only loaded part of a long result, TablePro runs the query again and exports all of it.
+If the tab only loaded part of a long result, TablePro runs the query again and exports all of it. It doesn't do that for a query with [parameters](/mac/parameters) or one that may change data, such as a procedure. You then get the rows you see, so click the row count below the result and choose **Fetch All Rows** first.
 
 One filter doesn't make it into the file: values you've ticked off in a column of a query result. That only hides rows on screen. Put the condition in your `WHERE` instead.
 

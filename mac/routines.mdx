@@ -1,6 +1,6 @@
 ---
 title: Functions and triggers
-description: Read the functions, procedures and triggers in your database
+description: Read, run and change the functions, procedures and triggers in your database
 ---
 
 Open a schema in the sidebar and you'll find **Functions**, **Procedures** and **Triggers** below its tables. Double-click one to read it.
@@ -15,6 +15,30 @@ If a section isn't there, the database has none.
 PostgreSQL can have several functions with the same name. You'll see their arguments too, so you can tell them apart.
 
 To find one by name, press `Cmd+Shift+O` and start typing.
+
+## Run a function or procedure
+
+This works on PostgreSQL, MySQL, MariaDB and SQL Server.
+
+1. Right-click it in the sidebar and choose **Run Routine…**.
+2. Type a value for each argument, without quotes. Tick **NULL** to pass no value, or **Default** to use the one the function comes with.
+3. Click **Run**.
+
+The call opens in a new query tab, so you can see what ran. Your values are in the fields below it. To run it again, change one and press `Cmd+Shift+Return`. That runs the whole tab, which matters for a procedure whose call is more than one statement.
+
+It runs like any SQL you type: [Safe Mode](/mac/safe-mode) asks first, and the call is in your [history](/mac/history) without the values. What a procedure hands back through `OUT` or `OUTPUT` arguments comes as a result of its own, with the return code on SQL Server.
+
+<Warning>
+With **Manual Commit** on, a procedure waits for your commit, but a function doesn't. It runs as a `SELECT`, which never opens a transaction, so what it changes is saved right away unless one is already open.
+</Warning>
+
+A few things to know:
+
+- On MySQL and MariaDB you only see the first result of a procedure that returns several. TablePro tells you when there were more.
+- SQL Server doesn't say which arguments have a default. If you tick **Default** and there's none, the server refuses the call.
+- A PostgreSQL procedure with its own `COMMIT` fails while **Manual Commit** is on.
+
+If **Run Routine…** isn't in the menu, the function can't be called on its own. That's the case for trigger functions, for PostgreSQL functions with an `anyelement` or `record` argument, and for SQL Server aggregates.
 
 ## Change a function
 
