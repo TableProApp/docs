@@ -52,7 +52,7 @@ How you do it depends on what the file is for. To move a database somewhere else
 
 You get one `.sql` file. If the message at the end says "with warnings", something couldn't be included. Click **Details** to see what.
 
-It works on PostgreSQL, MySQL, MariaDB, SQL Server, ClickHouse, SQLite and DuckDB. Don't rely on it as your backup:
+It works on PostgreSQL, MySQL, MariaDB, SQL Server, ClickHouse, SQLite, libSQL and DuckDB. Don't rely on it as your backup:
 
 - Users and permissions aren't in it. Neither are policies on PostgreSQL or events on MySQL.
 - Tables are read one after the other. If someone changes data in the meantime, they may not fit together.
