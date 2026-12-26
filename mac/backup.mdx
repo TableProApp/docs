@@ -84,9 +84,12 @@ Some users aren't allowed to list the databases. You can still back up the one y
 
 ### GTID_PURGED cannot be changed
 
-The file holds the transaction history of the whole MySQL server it came from, and a server that already has that history refuses it. Older versions of TablePro made backups like this, and `mysqldump` does too when you run it yourself.
+Back up the database again and restore the new file. The old one holds the transaction history of the whole MySQL server, and a server that already has that history refuses it. Backups from older versions of TablePro can be like this, and so can ones you make yourself with `mysqldump`.
 
-Back up the database again and restore the new file. If the original database is gone, open the file in a text editor and delete the statement that starts with `SET @@GLOBAL.GTID_PURGED`, up to its semicolon.
+If the original database is gone, make a copy of the backup, open it in a text editor and delete these statements:
+
+- The one that starts with `SET @@GLOBAL.GTID_PURGED`, up to its semicolon. It can run over several lines.
+- All three that mention `SQL_LOG_BIN`: two near the top and one near the end. If you leave them in, the restore works but the server's replicas never get the data.
 
 ### SSL Mode can't be checked through a tunnel
 
