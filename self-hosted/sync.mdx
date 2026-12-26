@@ -9,16 +9,17 @@ Your server stores two things. The Team Library belongs to a team. TablePro Sync
 
 | | On the server |
 |---|---|
-| Shared connections and queries of a team | Readable for anyone who can open the database |
+| Connections, folders and queries of a team that encrypts its library | Locked with the team's key |
+| The same, of a team that doesn't | Readable for anyone who can open the database |
 | Passwords of a team | Locked with the team's key |
 | Everything a person syncs: connections, passwords, settings, query history | Locked with that person's keys |
 
-For locked data, you see how many items there are, their size and when they changed. You can't read them, and you can't recover them either.
+For locked data, you see how many items there are, their size, when they changed and who changed them. You can't read them, and you can't recover them either.
 
 ## Before you invite everyone
 
 - **Check your license.** `license status` should list `service_sync` and `team_library`.
-- **Check the versions.** People need TablePro 0.89.0 (beta.6) or later, and the server 0.6.0 or later.
+- **Check the versions.** People need TablePro 0.89.0 (beta.6) or later, and the server 0.6.0 or later. To encrypt a Team Library, use the newest version of both.
 - **Decide what may be stored.** See the switches below.
 - **Tell people about the recovery key.** See [below](#what-to-tell-people).
 - **To make everyone use it,** set `PersonalSyncProvider` to `tablepro-sync` on [all computers](/account/manage-computers). They still see what will be uploaded and have to agree.
@@ -39,6 +40,32 @@ If you turn one off, the server deletes that data right away. Each Mac keeps its
 
 Every change is in **Server > Audit log**.
 
+## Encrypted Team Libraries
+
+The owner of a team [encrypts its library](/account/team#encrypt-the-library) in the app. You can't do it for them, and nobody can turn it off again. First, open it to your teams with [`SEALED_LIBRARY_TEAMS`](/self-hosted/settings#team-library).
+
+For such a team, you can't do these things anymore:
+
+- read its connections and queries, in the database or on the website
+- delete a single item on the website. The team's owner, admins and editors do that in the app
+- see the names of deleted items in the audit log
+- get the library back if nobody in the team has the key anymore
+
+You still manage its members and roles, delete the team, make backups, and see who changed what kind of item and when. The number of items can be too high, because it includes deleted ones.
+
+What was in the library before stays in your old backups.
+
+### Make it the rule
+
+Owners and admins find two settings under **Server > Sync**:
+
+| Setting | What it does |
+|---|---|
+| **Encrypt new teams** | A new team's library is encrypted from the start. This is on until you turn it off, for example while some computers still have an older version |
+| **Require encryption** | Asks the owners of all other teams to encrypt their library by a date you choose. After that, people can still open a library that isn't encrypted and delete items in it, but not add or change any |
+
+Neither one changes a team that's already encrypted. You can't forbid encryption.
+
 ## What to tell people
 
 **Keep your recovery key.** You get it once. Put it in your password manager. If you lose it and your computer, your synced data is gone, and we can't help.
@@ -49,12 +76,14 @@ Every change is in **Server > Audit log**.
 
 The steps are in [Recovery key](/account/recovery-key).
 
-### Passwords of a team
+### Teams
 
-People can only open them after an owner or admin has [confirmed them](/account/team#share-passwords).
+People can't open an encrypted library or a team's passwords until an owner or admin has [confirmed them](/account/team#confirm-each-person). Each team should have two people who can do that. If only one has the key and loses it, the library is gone.
+
+When a team turns on encryption, the server emails everyone who can't open the library anymore, if you've [set up email](/self-hosted/settings#email). If you haven't, tell them to update TablePro and to ask to be confirmed.
 
 ### A lost Mac
 
-Its owner removes it in TablePro on another computer, with their passkey and recovery key. You can't do it on the website if they use TablePro Sync. If they have no other computer, they sign in on a new one, click **Use Recovery Key…** and then remove the lost Mac.
+Its owner removes it in TablePro on another computer, with their passkey and recovery key. You can't do it on the website if they have a recovery key. If they have no other computer, they sign in on a new one, click **Use Recovery Key…** and then remove the lost Mac.
 
 Don't remove the person for this. They'd lose their place in every team, and their synced data is deleted after 30 days.

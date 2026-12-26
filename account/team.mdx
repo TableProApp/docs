@@ -10,7 +10,7 @@ With the [Team plan](/account/plans), everyone with a seat gets Pro and can use 
 1. Open your team and click **Invite people…**.
 2. Enter an email address, choose a role and turn on **Give a seat**.
 
-They click the link in the email, sign in and choose **Accept invitation**. The link works for 7 days. Then they sign in to TablePro with the same account. If nothing happens there, click **Refresh** next to the plan.
+They click the link in the email, sign in and choose **Accept invitation**. The link works for 7 days. Then they sign in to TablePro with the same account. If nothing happens there, click **Refresh** next to the plan. After that, [confirm them](#confirm-each-person), so they can open what your team shares.
 
 | Role | What they can do |
 |---|---|
@@ -21,11 +21,108 @@ They click the link in the email, sign in and choose **Accept invitation**. The 
 
 Someone without a seat is in the team, but can't use the library. The owner doesn't need one to pay and manage.
 
+## Confirm each person
+
+Your team has its own key. It locks the passwords you share, and the whole library once that's [encrypted](#encrypt-the-library). We don't have this key, so an owner or admin passes it on to each new person.
+
+**Create the key.** The owner needs a [recovery key](/account/recovery-key) first. Then they go to **Settings > Account > Teams**, open the team and click **Create Team Keys**. On Windows, everything about your team's key is under **Settings > Sync > Team keys**.
+
+**Confirm someone:**
+
+1. The new person sets up a recovery key under **Settings > Account > End-to-End Encryption**. Then they open the team under **Settings > Account > Teams** and click **Show My Words…**. On Windows, the recovery key is under **Settings > Sync > End-to-end encryption**.
+2. They read the six words to an owner or admin, in person or on a call.
+3. The owner or admin opens the team, clicks **Confirm…** next to their name and checks that the words are the same.
+
+Until then, someone in a team with an encrypted library sees "Waiting for an owner or admin to confirm you" instead of the connections and queries. If the library isn't encrypted, they see them, but have to enter the passwords themselves.
+
+If someone's keys change later, for example after a reset, compare the words again.
+
+<Warning>
+**Accept Without Comparing** skips that check. If someone else has taken over the account, they get all your team's passwords, and the whole library if it's encrypted.
+</Warning>
+
+Confirm at least one admin too. If the owner is the only one with the key and loses it, [nobody can open the library](#nobody-can-open-the-library-anymore), and we can't help.
+
+## Encrypt the library
+
+When the library is encrypted, its connections, folders and queries are locked on your computer before they're sent. Only people an owner or admin has confirmed can open them. We can't, but we [still see a few things](/account/privacy#team-library), such as how many items there are.
+
+Only the team's owner can turn it on, in TablePro on a Mac or on Windows, and they need a seat for it. A new team needs it before anyone shares something for the first time.
+
+You can't turn it off again. The website then no longer shows what's in the library, and you can't search it or delete items there.
+
+### Turn it on
+
+First, ask everyone to update TablePro on all their computers, and [confirm each person](#confirm-each-person). Then:
+
+<Tabs>
+  <Tab title="Mac">
+    1. Go to **Settings > Account > Teams**, open the team and click **Turn On…**.
+    2. Take care of everything under **Fix First**.
+    3. Look at **Who Loses This Library**. If you've helped someone in the meantime, click **Check Again**.
+    4. Click **Turn On**, or [**Turn On Anyway**](#turn-on-anyway) if someone is listed. Confirm that it's you if you're asked.
+  </Tab>
+  <Tab title="Windows">
+    1. Go to **Settings > Sync > Team keys**, open the team and click **Turn on...**.
+    2. Take care of everything under **Fix these first**, then click **Check again**.
+    3. Look at the list of people who lose the library.
+    4. Click **Turn on**, or [**Turn on anyway**](#turn-on-anyway) if someone is listed. Confirm that it's you if you're asked.
+  </Tab>
+</Tabs>
+
+You can't start while
+
+- the team has no key, or you haven't been confirmed yourself
+- the team's key has to be changed, or a computer has stopped using it
+- this computer has changes that aren't uploaded yet, or conflicts
+- an item is too large, which means more than about 760 KB
+
+### Turn on anyway
+
+TablePro lists everyone who would lose the library, and why:
+
+- they haven't set up a recovery key
+- nobody has confirmed them
+- they only sign in with a license key, not with their account
+- they've used an older version of TablePro on a Mac or Windows computer in the last 30 days
+
+You don't have to wait for them. Click **Turn On Anyway**, and they get the library back as soon as that's fixed. They also get an email that says what to do.
+
+### Keep or remove an item
+
+Your computer encrypts the items it already had by itself. It asks about an item if the server's copy is different, or if this computer never had it. That can be a change a teammate made just before you started.
+
+- **Keep** encrypts it the way it's shown, for the whole team.
+- **Remove** deletes it for the whole team. You can't undo that.
+
+Read the server or the SQL before you keep something, and remove what you don't recognize. Someone who controls the server could have added it, so that you pass it on to your team. On Windows, click **Review items...** to see the list.
+
+### Pause and go on later
+
+Everyone can keep working while the library is being encrypted. It goes on as long as TablePro is open, also when you close the settings. Until it's done, the server can still read the items that are left.
+
+Click **Pause** to stop and **Resume** to go on. If you quit TablePro in between, nothing is lost. Click **Resume** the next time. You can also do that on another of your approved computers, but it asks you about more items, because it can't always compare them.
+
+### What the others see
+
+| They use | What they see |
+|---|---|
+| The newest version, and they're confirmed | Everything, as before |
+| The newest version, but they aren't confirmed | "Waiting for an owner or admin to confirm you" |
+| The newest version, with only a license key | A message that asks them to sign in with their account |
+| An older version, from 0.89 | The team is gone until they update. Changes they haven't sent yet aren't lost |
+| 0.88 | The library as it was. Their changes wait until they update |
+| Before 0.88 | "Update TablePro to open this team's library." |
+
+An older version also can't finish [changing someone's keys](/account/recovery-key#update-tablepro-to-finish-changing-your-keys).
+
 ## Share a connection
 
-Right-click it and choose **Share > Publish to Team Library…**. On Windows, it's **Publish to Team Library**. Everyone sees it under **Team Library** in their list, and has to approve it once.
+Right-click it and choose **Share > Publish to Team Library…**. On Windows, it's **Publish to Team Library**. Your team sees it under **Team Library** in their list, and each person has to approve it once.
 
-To change it for everyone, right-click it there and choose **Edit…**.
+If nobody has shared anything yet, TablePro asks for [encryption](#encrypt-the-library) first. The owner has to turn it on.
+
+To change a connection for everyone, right-click it there and choose **Edit…**.
 
 Some things aren't shared: SQL that runs when you connect, passwords of SSH keys, and the keys themselves. Each person needs their own copy of a key file. On Windows, team connections that use a [tunnel command](/mac/tunnel-command) don't open yet.
 
@@ -33,21 +130,7 @@ If your team already shares a folder or a Git repository, you can use [Team Cata
 
 ## Share passwords
 
-Passwords are locked with a key that only your team has. We can't read them. Before that works, each person has to be confirmed once.
-
-**Create the key.** The team's owner goes to **Settings > Account > Teams**, opens the team and clicks **Create Team Keys**. They need a [recovery key](/account/recovery-key) of their own first.
-
-**Confirm someone:**
-
-1. The new person sets up a recovery key under **Settings > Account > End-to-End Encryption** and then opens the team under **Settings > Account > Teams** and clicks **Show My Words…**. On Windows, the words are under **Settings > Sync > Team keys**.
-2. They read the six words to an owner or admin, in person or on a call.
-3. The owner or admin clicks **Confirm…** next to their name and checks that the words are the same.
-
-Until then, they can see the connections but have to enter the passwords themselves.
-
-<Warning>
-**Accept Without Comparing** skips the check. If someone else has taken over the account, they get all your team's passwords.
-</Warning>
+A connection's password is shared together with it. It's always locked with your team's key, even if the library isn't encrypted, so we can't read it. Only people you've [confirmed](#confirm-each-person) can use it.
 
 If you don't want to share passwords at all, turn off **Password sync** under **Team settings > Policies**. We then delete the ones we have.
 
@@ -64,10 +147,34 @@ You see **1 Team Library conflict**. Click **Resolve…**, compare the two, and 
 ## When someone leaves
 
 1. Remove them at [account.tablepro.app](https://account.tablepro.app), or turn off their seat. The library disappears from their computer within a day, or after 14 days at the latest if it's offline.
-2. In TablePro, open the team under **Settings > Account > Teams**. **Credentials to Rotate** lists the passwords this person could read. Change them on your servers.
-3. If the team key has to be changed too, click **Rotate Team Key…**.
+2. In TablePro, open the team under **Settings > Account > Teams**. If it says that a team key rotation is due, click **Rotate Team Key…**. New passwords wait until then, and so does every change to an encrypted library.
+3. **Credentials to Rotate** lists the passwords this person could read. Change them on your servers.
 
-If nobody on the team can open the key anymore, the owner can click **Start Over…** to create a new one. All shared passwords have to be entered again.
+With the new key, they can't open anything you add or change from now on. They still know what they've already seen, and may have a copy of it.
+
+## Nobody can open the library anymore
+
+This happens if the only person with the team's key leaves, or loses it. We don't have the key, so we can't open the library either.
+
+**If an editor or a member can still open it,** the owner makes that person an admin. They can then confirm the owner.
+
+**If nobody can,** the owner opens the team and clicks **Start Over…**. Do it on the computer with the newest copy of the library, because that's what your team gets back:
+
+- What's on this computer is sent again with a new key.
+- What others changed after this computer's copy is lost.
+- What this computer doesn't have can't be opened by anyone. Click **Remove…** afterwards to delete it.
+
+If this computer has no copy, an encrypted library is gone. If the library wasn't encrypted, you only lose the shared passwords.
+
+When you start over, compare the six words of everyone who should get the new key. You can also [confirm them](#confirm-each-person) later. All shared passwords have to be entered again.
+
+## The server says the library is no longer encrypted
+
+That's normal after the server was restored from an old backup. TablePro sends nothing to this team until the owner opens it and clicks **Turn On Again…**. Your changes stay on your computer until then. If nobody restored the server, ask the person who runs it before you go on.
+
+The owner is then asked about more items than the first time. [Keep only what you recognize](#keep-or-remove-an-item).
+
+If items are missing after a restore, an owner or admin sees them under **Missing on the Server** in the team's settings. Click **Send Again** to share the copy on this computer. On Windows, it's **Send again...**.
 
 ## Leave a team or end it
 
