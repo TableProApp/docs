@@ -125,6 +125,12 @@ Everything that was saved on the server after the backup is lost there. Macs tha
 
 If someone sees **Your Keys Could Not Be Restored**, they have to sign out and use their [recovery key](/account/recovery-key). If a team's key can't be restored, create a new team and share the connections again.
 
+### Teams with an encrypted library
+
+If the backup is from before the team encrypted its library, the server has the old, readable items again. TablePro notices this and sends nothing to the team until its owner [turns on encryption again](/account/team#the-server-says-the-library-is-no-longer-encrypted). Tell the owners that you've restored the server, because TablePro warns them.
+
+If the backup is from later, computers send back what they still have. Some items can be missing, for example if the person who changed them last has left. The team's owner or an admin finds them under **Missing on the Server** in the team's settings and clicks **Send Again**.
+
 ### The restore check
 
 The server also notices most restores itself. It can't if you go back to a storage snapshot, or if there's a pooler such as PgBouncer or RDS Proxy in between. So always run the command.

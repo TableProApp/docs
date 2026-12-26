@@ -34,11 +34,39 @@ If you let the assistant run queries, it sees their results too. For each connec
 
 If you turn on suggestions while you type, your query is sent each time you pause. You're not asked each time, but it only starts once you've allowed AI for that connection.
 
-## Shared results and teams
+## Shared results
 
-For a shared link, we store the rows, the query and the title. Columns you remove never leave your computer. Of a masked column, we only get what the mask leaves, such as the last 4 digits of a card.
+For a shared link, we store the rows, the query and the title, and we can read them. That's also true if your team's library is encrypted. Columns you remove never leave your computer. Of a masked column, we only get what the mask leaves, such as the last 4 digits of a card.
 
-In a Team Library, we can read the connections and queries, but not the passwords. They're locked with a key only your team has.
+## Team Library
+
+It depends on whether your team's owner has [encrypted the library](/account/team#encrypt-the-library):
+
+| | Encrypted | Not encrypted |
+|---|---|---|
+| Connections, folders and queries | Only people an owner or admin has confirmed can read them. We can't | We can read them |
+| Passwords | We can't read them | We can't read them |
+
+Even if it's encrypted, we see
+
+- how many connections, folders and queries there are, and roughly how big each one is
+- when each one was changed, by whom and on which computer
+- which connections have a password, an SSH password or a secret for one-time codes
+- whose connection it was before it was shared
+- your team's name, its members and their roles, and who confirmed whom
+
+### Copies from before
+
+What was in the library before you encrypted it stays in our backups for up to 366 days. The backups are encrypted, but we have the keys to them. If your company runs its own server, it's in your company's backups for as long as those are kept.
+
+The computers of your team keep a copy that isn't encrypted, also of an encrypted library.
+
+### What encryption can't prevent
+
+- **Items aren't signed by the person who wrote them.** Someone who has your team's key and gets help from the server could make up an item, or change one in another person's name. Who last changed something is what the server says.
+- **Someone you've removed still has the old key.** With help from the server, they could replace an item that nobody has edited since the key was changed. They also keep everything they've already seen.
+
+In both cases, TablePro still asks you before it uses a different server for a connection. It doesn't ask if only the SQL of a query is different, so read a query before you run it.
 
 ## TablePro Sync
 

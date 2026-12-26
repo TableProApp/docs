@@ -73,9 +73,23 @@ If your provider has a certificate from your own company, set `SSL_CERT_FILE` to
 | `HTTPS_PROXY` | | A proxy for everything the server calls |
 | `NO_PROXY` | | Hosts that don't go through it |
 
+## Team Library
+
+| Variable | Default | What it is |
+|---|---|---|
+| `SEALED_LIBRARY_TEAMS` | | The teams whose owner may [encrypt the library](/self-hosted/sync#encrypted-team-libraries). `*` means all of them. You can also list the IDs of single teams, with commas in between. If it's empty, no team can |
+
+If you empty it later, teams that have already encrypted their library stay encrypted.
+
 ## Email
 
-The server only sends one kind of email: when a passkey is added, removed or reset. If you don't set this up, it's only in the log.
+The server only sends three kinds of email:
+
+- a passkey was added, removed or reset
+- a team has encrypted its library, and this person can't open it yet
+- this person started to change their keys, but has to update TablePro first
+
+If you don't set this up, nobody gets them. Changes to passkeys are still in the log.
 
 | Variable | Default | What it is |
 |---|---|---|
