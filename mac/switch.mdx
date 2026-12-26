@@ -3,7 +3,7 @@ title: Switch from another app
 description: Bring your connections, saved queries and keyboard shortcuts with you
 ---
 
-TablePro can read the connections you already have in TablePlus, Sequel Ace, DBeaver, DataGrip, Beekeeper Studio and Navicat. Your old app doesn't have to be open, and nothing in it changes.
+TablePro can read the connections you already have in TablePlus, Sequel Ace, DBeaver, DataGrip, Beekeeper Studio, Navicat and MySQL Workbench. Your old app doesn't have to be open, and nothing in it changes.
 
 ## Bring your connections
 
@@ -14,24 +14,34 @@ Choose **File > Import > Import from Another App…**, pick the app you're comin
   <img className="hidden dark:block" src="/images/import-from-app-picker-dark.png" alt="The import window with TablePlus, DBeaver and Navicat, and DBeaver selected" />
 </Frame>
 
-You'll see everything TablePro found. Uncheck what you don't need and click **Import**. Groups, SSH settings and saved queries come along too.
+You'll see everything TablePro found. Uncheck what you don't need and click **Import**. Groups and SSH settings come along too, and so do your saved queries, except from Navicat and MySQL Workbench.
 
 <Frame caption="Nothing is saved until you click Import">
   <img className="block dark:hidden" src="/images/import-from-app-review.png" alt="Four connections and two saved queries from DBeaver, each with a checkbox" />
   <img className="hidden dark:block" src="/images/import-from-app-review-dark.png" alt="Four connections and two saved queries from DBeaver, each with a checkbox" />
 </Frame>
 
-Navicat works a little differently, because TablePro can't read its connections directly. In Navicat, choose **File > Export Connections** and turn on **Export Password**. Then import the file it gives you.
-
 Before you delete your old app, open a connection or two and make sure they work.
+
+### From Navicat
+
+TablePro can't read Navicat's connections directly. In Navicat, choose **File > Export Connections** and turn on **Export Password**. Then import the file it gives you.
+
+### From MySQL Workbench
+
+TablePro reads both Workbench 8.0 and the new Workbench 26. If you have a connection in both, you'll see it once.
+
+A MariaDB server comes in as MariaDB if you've connected to it from Workbench 8.0. Otherwise it comes in as MySQL.
+
+Connections that sign in with LDAP or Kerberos, or go through an Oracle Cloud bastion, are listed but not checked, because TablePro can't open them. SQL snippets and model files stay in Workbench.
 
 ## Bring your passwords
 
-TablePlus, Sequel Ace and DataGrip keep their passwords in Keychain, so **Include Passwords** is off to begin with. If you turn it on, macOS asks for permission once for every password. Click **Always Allow** each time.
+TablePlus, Sequel Ace, DataGrip and MySQL Workbench 8.0 keep their passwords in Keychain, so **Include Passwords** is off to begin with. If you turn it on, macOS asks for permission once for every password. Click **Always Allow** each time.
 
 DBeaver, Beekeeper Studio and Navicat keep passwords in their own files, and macOS won't ask you anything.
 
-If a password doesn't make it, the connection is still imported. TablePro asks you for the password when you connect.
+If a password doesn't make it, the connection is still imported. TablePro asks you for the password when you connect. That's what happens with a connection you only have in MySQL Workbench 26, because TablePro can't read the passwords it saves.
 
 ## Keep your keyboard shortcuts
 

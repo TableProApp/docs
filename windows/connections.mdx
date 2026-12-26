@@ -65,13 +65,16 @@ Open **SSL/TLS**. **Required, verify the certificate and host** is the safest, b
 
 ## Bring your connections over
 
-Choose **File > Import from another app...** and tick your app. It works with TablePlus, DBeaver, DataGrip, Beekeeper Studio, Navicat and DBX.
+Choose **File > Import from another app...** and tick your app. It works with TablePlus, DBeaver, DataGrip, Beekeeper Studio, Navicat, DBX and MySQL Workbench.
 
-- Passwords come along, except from TablePlus. From DataGrip, only if it keeps them in its own file.
+- Passwords come along, except from TablePlus and MySQL Workbench 26. From DataGrip, only if it keeps them in its own file.
 - Saved queries come along from DBeaver, DBX and DataGrip.
 - From Navicat, export your connections to an `.ncx` file first.
+- From MySQL Workbench, versions 8.0 and 26 are read together, and a connection you have in both shows up once.
 
-To move them to another PC with TablePro, use **File > Export connections...** there and **File > Import connections...** here. Passwords aren't in the file.
+Connections TablePro can't open are listed but not ticked, with the reason. From MySQL Workbench, those are the ones that use a named pipe, LDAP, Kerberos or an Oracle Cloud bastion.
+
+To move your connections to another PC with TablePro, use **File > Export connections...** there and **File > Import connections...** here. Passwords aren't in the file.
 
 ## Keep them in order
 
