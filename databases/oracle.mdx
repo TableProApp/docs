@@ -5,7 +5,7 @@ description: Connect to Oracle Database or Oracle Cloud
 
 import RegistryPlugin from "/snippets/registry-plugin.mdx";
 
-TablePro works with Oracle 11.1 and later on the Mac, and with 12.1 and later on Linux and Windows. You don't need Instant Client.
+TablePro works with Oracle 11.1 and later on the Mac, and with 11.2 and later on Linux and Windows. You don't need Instant Client.
 
 This page describes the Mac app. A few things are different [on Linux and Windows](#on-linux-and-windows).
 
@@ -94,7 +94,6 @@ Oracle is built in, so there's nothing to download. Under **Connection type**, c
 
 - For TLS, choose **Require** or **Verify full** on Linux, and one of the **Required** modes on Windows. Port `2484` starts with the strictest one.
 - **Network encryption** is in the form too, and works [as on the Mac](#encryption). With TLS on, **Required** lets you in even if the server has no encryption of its own.
-- An account whose password is only stored in the old 10G format can't sign in. Ask your administrator to set the password again.
 - **Stop** ends the query on the server, and your transaction stays open. If the server is asleep or waiting for a lock, that can take a few seconds. If it doesn't answer, TablePro closes the connection.
 - A query that runs into the query timeout is stopped the same way.
 - Transactions work [as on the Mac](#transactions). `SET TRANSACTION` and `LOCK TABLE` also start one.
