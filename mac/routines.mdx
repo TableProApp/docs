@@ -24,7 +24,7 @@ This works on PostgreSQL, MySQL, MariaDB and SQL Server.
 2. Type a value for each argument, without quotes. Tick **NULL** to pass no value, or **Default** to use the one the function comes with.
 3. Click **Run**.
 
-The call opens in a new query tab, so you can see what ran. Your values are in the fields below it. To run it again, change one and press `Cmd+Shift+Return`. That runs the whole tab, which matters for a procedure whose call is more than one statement.
+The call opens in a new query tab, with your values in the fields below it. To run it again, change a value and click **Run** next to the fields. On MySQL and MariaDB a call can be several statements, and **Run** sends them all. If you've edited the call, press `Cmd+Shift+Return` instead, which runs everything in the tab.
 
 It runs like any SQL you type: [Safe Mode](/mac/safe-mode) asks first, and the call is in your [history](/mac/history) without the values. What a procedure hands back through `OUT` or `OUTPUT` arguments comes as a result of its own, with the return code on SQL Server.
 
@@ -35,6 +35,7 @@ With **Manual Commit** on, a procedure waits for your commit, but a function doe
 A few things to know:
 
 - On MySQL and MariaDB you only see the first result of a procedure that returns several. TablePro tells you when there were more.
+- A long result is cut at the row limit, but the procedure still runs to its end.
 - SQL Server doesn't say which arguments have a default. If you tick **Default** and there's none, the server refuses the call.
 - A PostgreSQL procedure with its own `COMMIT` fails while **Manual Commit** is on.
 
