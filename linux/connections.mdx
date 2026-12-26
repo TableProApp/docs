@@ -103,9 +103,11 @@ kinit you@EXAMPLE.COM
 
 ## Bring your connections over
 
-Choose **Import from Another App…** in the main menu. It works with TablePlus, DBeaver, DataGrip, Beekeeper Studio, DBX and Navicat. For Navicat, export an `.ncx` file first.
+Choose **Import from Another App…** in the main menu. It works with TablePlus, DBeaver, DataGrip, Beekeeper Studio, DBX, MySQL Workbench and Navicat. For Navicat, export an `.ncx` file first.
 
-If the other app keeps its passwords in the keyring, they stay there, and you enter them once here.
+If the other app keeps its passwords in the keyring, as MySQL Workbench does, they stay there, and you enter them once here.
+
+From MySQL Workbench, versions 8.0 and 26 are read together, and a connection you have in both shows up once. If it changed so much that TablePro can't tell it's the same one, both are listed. Connections that sign in with something other than a MySQL password, such as LDAP or Kerberos, or go through an Oracle Cloud bastion, are listed but not ticked, because TablePro can't open them.
 
 To move connections between two computers with TablePro, use **Export Connections…** and **Import Connections…** in the main menu. Passwords aren't in the file. There's no [sync](/account/sync) on Linux.
 
