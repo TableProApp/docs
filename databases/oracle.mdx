@@ -5,7 +5,9 @@ description: Connect to Oracle Database or Oracle Cloud
 
 import RegistryPlugin from "/snippets/registry-plugin.mdx";
 
-TablePro works with Oracle 11.1 and later. You don't need Instant Client.
+TablePro works with Oracle 11.1 and later on the Mac, and with 12.1 and later on Linux and Windows. You don't need Instant Client.
+
+This page describes the Mac app. A few things are different [on Linux and Windows](#on-linux-and-windows).
 
 <RegistryPlugin name="Oracle" />
 
@@ -74,6 +76,22 @@ END;
 You'll find what it prints under **Output**, so you don't need `SET SERVEROUTPUT ON`. Lines with only a `/` are fine, but SQL*Plus commands aren't. Instead of `EXEC p`, write `BEGIN p; END;`.
 
 To go through a procedure step by step, use the [debugger](/mac/debugger).
+
+## On Linux and Windows
+
+Oracle is built in, so there's nothing to download. Under **Connection type**, choose whether you have a service name or a **SID**, and enter it below. **Role** is in the form too.
+
+- For encryption, choose **Require** or **Verify full** on Linux, and one of the **Required** modes on Windows. Port `2484` starts with the strictest one.
+- Oracle's own network encryption doesn't work. If your server insists on it, ask for a port with TLS. A connection from your Mac with **Network Encryption** on **Required** opens here only when you turn TLS on.
+- An account whose password is only stored in the old 10G format can't sign in. Ask your administrator to set the password again.
+- **Stop** ends the query on the server, and your transaction stays open. If the server is asleep or waiting for a lock, that can take a few seconds. If it doesn't answer, TablePro closes the connection.
+- A query that runs into the query timeout is stopped the same way.
+- Transactions work [as on the Mac](#transactions). `SET TRANSACTION` and `LOCK TABLE` also start one.
+- You can change an `XMLTYPE` value in the grid if it's shorter than 32,767 bytes, or 4,000 on a server with the standard limit.
+- An empty `CLOB` or `BLOB` shows as `NULL`.
+- The [terminal](/linux/terminal) opens SQL\*Plus if you have it, but only on a connection without TLS.
+
+The actual plan of a query on Windows, the list of sessions and the server's settings need the role `SELECT_CATALOG_ROLE`. Ask your administrator for it.
 
 ## If something goes wrong
 

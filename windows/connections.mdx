@@ -7,7 +7,7 @@ Press `Ctrl+N` and pick your database. If you have an address such as `postgresq
 
 1. Enter the **Host**. Leave the port as it is, unless yours is different.
 2. Enter your user name and password. The password goes into Windows Credential Manager, not into a file.
-3. Enter the **Database**. If the empty box says "Optional", the server can choose one for you. MySQL always needs a name.
+3. Enter the **Database**. If the empty box says "Optional", the server can choose one for you. MySQL always needs a name, and Oracle a service name or SID.
 4. Click **Test**, and stop it with **Cancel test** if it takes too long.
 5. When it says "Connected. These settings work.", click **Connect**.
 
@@ -23,6 +23,7 @@ If you close the form before saving, TablePro asks what to do with your changes.
 | CockroachDB | Choose **PostgreSQL** and change the port to `26257`. [What's different](/databases/cockroachdb#on-linux-and-windows) |
 | MySQL, MariaDB | Enter a database name |
 | SQL Server | Can sign you in with your Windows account |
+| Oracle | [12.1 or newer](/databases/oracle#on-linux-and-windows) |
 | SQLite, DuckDB | Choose a file, or make a new one with **New file...** |
 | ClickHouse | Uses the HTTP port, normally 8123 |
 | MongoDB | Not Atlas or replica sets, and no `mongodb+srv://` addresses |
