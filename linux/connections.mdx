@@ -29,6 +29,7 @@ Everything else can wait. When you need it, it's on three pages you open from th
 | Cassandra, ScyllaDB | 9042 | |
 | Redis | 6379 | You can look at keys, but only change them with commands |
 | MongoDB | 27017 | 7.0 or newer |
+| libSQL | 443 | Put the [token](/databases/libsql#connect-to-turso) in **Password** |
 | SQLite, DuckDB | | You open a file |
 
 The [exact versions we test](https://github.com/TableProApp/TablePro/blob/main/linux/README.md#supported-servers) are on GitHub. There are no plugins for more databases on Linux. The [Mac](/mac/install) has many more.
@@ -78,7 +79,7 @@ Open **Network** in the connection and set **Encryption** to **Verify full**. Th
 | **Verify full** | Encrypted, and checks the server |
 | **Strict** | The newer kind for SQL Server 2022 and later |
 
-PostgreSQL and MySQL start with **Prefer**, and SQL Server with **Verify full**. The others aren't encrypted until you change it.
+PostgreSQL and MySQL start with **Prefer**, and SQL Server with **Verify full**. So does libSQL on port 443. The others aren't encrypted until you change it.
 
 ## MongoDB Atlas and replica sets
 
