@@ -76,9 +76,13 @@ If your tables are in several schemas, you copy one schema at a time. Choose it 
 
 You can tick the tables in any order. If `Album` has a foreign key to `Artist`, TablePro copies the artists first.
 
-Your rows are added to what's already there. To start with empty tables instead, turn on **Delete existing rows first**.
+Your rows are added to what's already there. To start with empty tables instead, turn on **Delete existing rows first**. Tables linked by foreign keys are then all emptied before the first row is copied, because `Artist` can't be emptied while albums still point to it.
 
-Leave **Wrap each table in a transaction** on. If a table fails halfway, its rows are taken back, as long as the other database supports transactions. Tables that were already done stay. With **Delete existing rows first**, tables linked by foreign keys succeed or fail together, so a failure in `Album` also brings back the old artists.
+Leave **Wrap each table in a transaction** on. If a table fails halfway, its rows are taken back, and tables that were already done stay. Linked tables that were emptied together also succeed or fail together, so a failure in `Album` brings back the old artists too.
+
+<Warning>
+Without that option, or on a database without transactions such as Cloudflare D1, nothing brings deleted rows back. If the copy stops at `Artist`, `Album` is already empty.
+</Warning>
 
 ## If a copy fails or you stop it
 
