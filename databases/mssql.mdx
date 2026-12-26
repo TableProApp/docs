@@ -30,7 +30,7 @@ If your server is called something like `SQL01\SALES`, enter that whole name as 
 
 If you enter any other port, TablePro goes straight to it and doesn't ask. If the instance itself uses port `1433`, enter only `SQL01` as the host.
 
-In a connection string, write the backslash as `%5C`, as in `sqlserver://user:password@SQL01%5CSALES/shop`. The port means the same there.
+In a connection string, write the backslash as `%5C`, as in `sqlserver://user:password@SQL01%5CSALES/shop`. Leave the port out there: TablePro goes straight to any port you write, even `1433`.
 
 Through an SSH tunnel or a proxy, TablePro can't ask. Get the port from your administrator and enter it.
 
@@ -86,7 +86,7 @@ If the message says that the login failed, the server may only allow Windows acc
 
 ### The server did not say which port the instance uses
 
-Check the name after the backslash first. If it's right, the server isn't answering the question. On the server, SQL Server Browser has to be running, and the firewall has to allow UDP port `1434`. If you can't change that, ask for the instance's port and enter it.
+Check the name after the backslash first. If it's right, the server isn't answering the question. On the server, SQL Server Browser has to be running, and the firewall has to allow UDP port `1434`. If you can't change that, ask which port the instance uses and enter it. If the answer is `1433`, enter only the part before the backslash as the host.
 
 If the message says that the instance does not accept TCP/IP connections, turn on TCP/IP for it in SQL Server Configuration Manager, then restart the instance.
 
