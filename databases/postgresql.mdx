@@ -47,11 +47,17 @@ Supabase gives you several connection strings. The direct one, with a host like 
 
 ### Neon
 
-Neon puts a database to sleep after about 5 minutes without a query, and you don't pay for computing while it sleeps. You can leave TablePro open: it doesn't run queries on a Neon connection you aren't using. When you come back, the first query takes a little longer while the database wakes up. Your tabs and unsaved edits stay as they were.
+Neon puts a database to sleep after about 5 minutes without a query, and you don't pay for computing while it sleeps.
 
-Two things do keep the database awake, so finish them before you step away: a transaction you haven't committed, and an open list of server processes, which refreshes itself.
+**On the Mac,** you can leave TablePro open. It doesn't run queries on a Neon connection you aren't using, as long as **Check open connections** in **Settings > Connections** is set to **Automatic** or **Only when used**. When you come back, the first query takes a little longer while the database wakes up. Your tabs and unsaved edits stay as they were.
 
-On the Mac, that's how it works while **Check open connections** is set to **Automatic** or **Only when used**. See [Databases that sleep](/mac/reconnect#databases-that-sleep-or-charge-by-the-query).
+These still keep the database awake, so end them before you step away:
+
+- a transaction you haven't committed
+- an open [server dashboard](/mac/dashboard)
+- **Data > Auto Refresh** on a table tab
+
+**On Linux and Windows,** TablePro sends a small query on every open connection every 30 seconds, which keeps the database awake. Disconnect when you're done.
 
 ## Connect to a private server
 
@@ -77,9 +83,13 @@ If your provider asks for an extra option, such as `--cluster=my-cluster`, enter
 
 TablePro reached the computer, but PostgreSQL didn't answer. Check that the server is running and that the port is right. If it's on another machine, look at `listen_addresses` in `postgresql.conf`. By default PostgreSQL only accepts connections from the computer it runs on.
 
-### TablePro couldn't reach db.….supabase.co
+### A db.….supabase.co host can't be reached
 
-Your network probably has no IPv6, and that's the only kind of address this host has without the IPv4 add-on. Use the [session pooler](#supabase) instead.
+The Mac, Linux and Windows apps tell you what to do about this one. The iPhone and iPad app only shows the network error. It has three common causes:
+
+- **The project is paused.** Supabase pauses free projects nobody has used for a week. Open the project in the Supabase dashboard and click **Resume project**.
+- **Your network has no IPv6.** Without the IPv4 add-on, that's the only kind of address this host has. Use the [session pooler](#supabase) instead.
+- **The host name is wrong, or you're offline.** Copy the connection string from the dashboard again.
 
 ### FATAL: password authentication failed for user "…"
 
