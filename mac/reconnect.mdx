@@ -34,6 +34,12 @@ An AWS Session Manager session also ends after a quiet period. TablePro starts a
 
 ## Databases that sleep or charge by the query
 
-TablePro checks every 30 seconds that an open connection still works. On a serverless database, that check can keep it awake or add to your bill.
+To notice a drop early, TablePro sends a small query on every open connection. On a database that sleeps when nobody uses it, a query like that keeps it awake, and you pay for the time.
 
-Open **Settings > Connections** and change **Check open connections**. You can check less often, or choose **Only when used** to stop it.
+**Check open connections** in **Settings > Connections** decides how often that happens:
+
+- **Automatic** checks every 30 seconds, but leaves Neon and ClickHouse Cloud alone until you use the connection again. If the database closed the connection while it slept, TablePro opens a new one then.
+- **Every 30 seconds**, **Every 5 minutes** and **Every 15 minutes** apply to every connection, including Neon and ClickHouse Cloud, so they can keep those awake.
+- **Only when used** never checks on its own. Choose it for any other database that sleeps or charges by the query.
+
+If you picked **Every 30 seconds** in an older version, it now shows as **Automatic**. Pick it again if you want it for Neon or ClickHouse Cloud too.
