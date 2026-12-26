@@ -54,7 +54,7 @@ Turn on **Vim Keybindings** in **Preferences > Editor**. `:w` saves the file, `:
 
 Each statement in a script gets its own entry in the list of results. If one fails, the script stops, and **Go to Error** shows you where. On SQL Server, the next `GO` batch still runs.
 
-`DELIMITER` on MySQL and `GO` on SQL Server work.
+`DELIMITER` on MySQL, `GO` on SQL Server and a line with only `/` on Oracle work. What an Oracle block prints with `DBMS_OUTPUT` appears with its result.
 
 ## Only the first 10,000 rows
 
@@ -91,7 +91,7 @@ A query that never finishes may be waiting for someone else's. Open the menu wit
 
 If a button is dimmed, point at it to see why. On a read-only connection you can look, but not stop anything.
 
-PostgreSQL, MySQL, MariaDB and SQL Server have the list. SQL Server can only terminate a session. If the list is shorter or emptier than you expect, your login isn't allowed to see other people's sessions. Ask your administrator for the `pg_read_all_stats` role on PostgreSQL, or the `PROCESS` privilege on MySQL.
+PostgreSQL, MySQL, MariaDB, SQL Server and Oracle have the list. SQL Server can only terminate a session, and so can Oracle before 18c. If the list is shorter or emptier than you expect, your login isn't allowed to see other people's sessions. Ask your administrator for the `pg_read_all_stats` role on PostgreSQL, the `PROCESS` privilege on MySQL, or `SELECT_CATALOG_ROLE` on Oracle.
 
 ## Save a query
 

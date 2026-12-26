@@ -37,7 +37,7 @@ A script with several `SELECT`s has a list of results above the rows. If a state
 
 What happens to the rest of the script depends on your database. You can decide it yourself under **Settings > Data > When a statement fails**.
 
-`GO` on SQL Server and `DELIMITER` on MySQL work. Commands of `psql`, such as `\copy`, don't. For those, [run the file in psql](/windows/terminal#run-a-script-in-psql-or-mysql).
+`GO` on SQL Server, `DELIMITER` on MySQL and a line with only `/` on Oracle work. Commands of `psql`, such as `\copy`, don't. For those, [run the file in psql](/windows/terminal#run-a-script-in-psql-or-mysql).
 
 ## Only the first 10,000 rows
 
@@ -56,13 +56,13 @@ Each tab has its own connection to the server. A transaction or a temporary tabl
 
 ## Find out why a query is slow
 
-Choose **Query > Explain plan**. You'll see the steps the database takes, and which ones cost the most. That's possible on PostgreSQL, MySQL, SQL Server and SQLite.
+Choose **Query > Explain plan**. You'll see the steps the database takes, and which ones cost the most. That's possible on PostgreSQL, MySQL, SQL Server, Oracle and SQLite.
 
 <Warning>
 An actual plan runs the query. If it's a `DELETE`, the rows are gone.
 </Warning>
 
-The query may also be waiting for others. **Database > Server processes** shows what else is running, and lets you cancel it. That works on PostgreSQL, MySQL and SQL Server.
+The query may also be waiting for others. **Database > Server processes** shows what else is running, and lets you cancel it. That works on PostgreSQL, MySQL, SQL Server and Oracle.
 
 ## See how the server is set up
 
@@ -70,7 +70,7 @@ Choose **Database > Server variables and status...** and type part of a name, su
 
 Click a row to read a long value in full below the list. `Ctrl+C` copies the value.
 
-You can look at the settings here, but not change them. PostgreSQL, MySQL and SQL Server have them.
+You can look at the settings here, but not change them. PostgreSQL, MySQL, SQL Server and Oracle have them.
 
 ## Save a query
 

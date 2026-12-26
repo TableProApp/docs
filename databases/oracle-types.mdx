@@ -5,6 +5,8 @@ description: How Oracle values are shown, and what to do about listener redirect
 
 ## How values are shown
 
+This is what you see on the Mac:
+
 | Type | What you see |
 |---|---|
 | `NUMBER` | All digits, exactly |
@@ -24,9 +26,13 @@ You can type dates in the format shown here, whatever your server's settings are
 
 If a time zone shows as `+00:00` instead of its name, your user can't read `V$TIMEZONE_NAMES`. The time is still right.
 
+On Linux and Windows, `XMLTYPE` shows as text. A `TIMESTAMP WITH TIME ZONE` keeps its time zone when you open a table, and is shown in UTC in the result of a query.
+
 ## You can't edit a row
 
-Without a primary key, TablePro compares all the columns. Oracle can't compare `LOB`, `LONG`, `JSON`, `XMLTYPE`, `VECTOR` and objects, so a table with one of those needs a primary key.
+Without a primary key, TablePro on the Mac compares all the columns. Oracle can't compare `LOB`, `LONG`, `JSON`, `XMLTYPE`, `VECTOR` and objects, so a table with one of those needs a primary key.
+
+On Linux and Windows, that's only a problem for views, materialized views and external tables. Other tables don't need a key.
 
 ## Some letters turn into ¿
 
