@@ -64,7 +64,7 @@ You can only set this up on a Mac.
 - Locations show up as numbers and letters. Use `SELECT location.ToString()`.
 - Some things about a column are fixed once it exists: whether it's an `IDENTITY` or a computed column, and a computed column's name and formula. Drop the column and add it again. You can still add or remove `PERSISTED`.
 - The [query timeout](/databases/differences#query-timeout) doesn't stop a slow query. Click **Stop**.
-- When you edit a `sql_variant` on a Mac, iPhone or iPad, it keeps its type if the new value fits. If not, it's saved as text.
+- On a Mac, iPhone or iPad, a `sql_variant` value keeps its type when you edit it, copy the row as `INSERT`, or export it as SQL. If you type a value that doesn't fit the type, it's saved as text. A new row holds text too, unless you made it by duplicating or pasting one.
 
 For scripts with `GO`, see [SQL Server scripts](/databases/sql-server-scripts).
 
