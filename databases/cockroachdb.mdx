@@ -43,4 +43,4 @@ Choose **PostgreSQL** as the type and change the port to `26257`. You can edit r
 - In a query, creating or changing a table also commits the transaction you have open. You can't roll it back afterwards.
 - The number of rows shown for a large table comes from CockroachDB's statistics, so it can lag behind. Run `ANALYZE` on the table to refresh it.
 - You can load a `.sql` file, but not export the whole database to one. Use `BACKUP` instead, or export the tables you need.
-- For a query plan, write `EXPLAIN` in front of the query and run it. **Explain plan** on Windows doesn't work here.
+- A query plan shows how many rows each step expects, but not what it costs, so no step stands out as the most expensive.

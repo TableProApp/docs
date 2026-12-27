@@ -43,17 +43,17 @@ These can't be edited:
 
 ClickHouse has no key that belongs to one row only, so TablePro refuses a save when several rows match:
 
-- **On the Mac,** that's rows that are exactly the same. You can still delete all of them together.
+- **On the Mac, iPhone and iPad,** that's rows that are exactly the same. You can still delete all of them together.
 - **On Linux and Windows,** that's rows with the same sorting key, even if the other columns differ.
 
 ### The hour that comes twice
 
 In the night the clocks go back, two rows an hour apart can show the same time.
 
+- **On the Mac, iPhone and iPad,** you can edit or delete one of them if another column differs. If the two rows look exactly the same, you can only delete both together.
 - **On Linux and Windows,** edit them in the table. In the result of a query, TablePro can't tell which of the two you mean and refuses the save.
-- **On the Mac, iPhone and iPad,** don't edit or delete these rows in the grid. ClickHouse takes the time for the first of the two. If you pick the second and the other columns are the same, the first one changes. If they differ, the save is refused.
 
-On those three, use SQL and name the row by its Unix time, which is different for the two:
+When a save is refused, use SQL and name the row by its Unix time, which is different for the two:
 
 ```sql
 SELECT toUnixTimestamp(ts), * FROM visits;
