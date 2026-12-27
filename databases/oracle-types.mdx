@@ -12,6 +12,8 @@ description: How Oracle values are shown, and what to do about listener redirect
 | `TIMESTAMP` | The same, with fractions of a second |
 | `TIMESTAMP WITH TIME ZONE` | Followed by `+02:00` or `Europe/Paris`, the way it was saved |
 | `TIMESTAMP WITH LOCAL TIME ZONE` | The time in your session's time zone |
+| `INTERVAL YEAR TO MONTH` | `1-02`: one year and two months |
+| `INTERVAL DAY TO SECOND` | `1 02:03:04.5`: one day, then hours, minutes and seconds |
 | `RAW`, `BLOB` | Hex |
 | `JSON`, `CLOB`, `XMLTYPE` | Text |
 | `BFILE` | `BFILENAME('PHOTOS', 'cat.jpg')`: the folder and name of the file, not what's in it |
@@ -37,7 +39,7 @@ The database isn't in Unicode and doesn't have that letter. `NVARCHAR2` columns 
 
 ## The listener sends you somewhere else
 
-In a cluster, the address you connect to often answers with another one, and TablePro goes there. On Linux and Windows that works through SSH too. On the Mac, iPhone and iPad, TablePro can't follow it through SSH, a proxy or another tunnel.
+In a cluster, the address you connect to often answers with another one, and TablePro goes there. That works through SSH too, and on the Mac through a SOCKS proxy. It doesn't work through other tunnels, or through any tunnel on iPhone and iPad.
 
 If you see **Listener Redirect Not Followed**, the message tells you what was wrong, and usually the new address:
 

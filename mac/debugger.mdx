@@ -40,7 +40,7 @@ Click next to a line number to set a breakpoint. Then:
 
 - **Continue** runs to the next breakpoint.
 - **Step Over** runs one line.
-- **Step Into** goes into the function that the line calls.
+- **Step Into** goes into the function that the line calls. On Oracle, that function has to be compiled for debugging, or TablePro steps over it.
 - **Step Out** finishes the current function and goes back to the caller. Only on Oracle.
 
 You see the variables below. PostgreSQL doesn't show records there, so add a `RAISE NOTICE` to print them. That shows up under **Output**.
