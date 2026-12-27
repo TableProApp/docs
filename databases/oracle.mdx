@@ -71,9 +71,9 @@ Then run `COMMIT` or `ROLLBACK TO before_raise`. `SET TRANSACTION` and `LOCK TAB
 
 ## Stop a query
 
-When you stop a query, or it runs into the [query timeout](/mac/settings#query-timeout), TablePro ends it on the server. You stay connected, and your transaction stays open.
+When you stop a query, or it runs into the [query timeout](/mac/settings#query-timeout), TablePro asks the server to end it. That can take a few seconds. You stay connected, and your transaction stays open.
 
-If the server is asleep or waiting for a lock, that can take a few seconds. If it doesn't answer, TablePro closes the connection, and what you haven't committed is lost.
+If the server doesn't answer, TablePro closes the connection. An open transaction is then undone. But if you hadn't started one, the statement may still finish on the server and be saved. Look at your data before you run it again.
 
 ## PL/SQL
 
@@ -92,6 +92,18 @@ You'll find what it prints under **Output**, so you don't need `SET SERVEROUTPUT
 
 To go through a procedure step by step, use the [debugger](/mac/debugger).
 
+## Export as SQL
+
+[Export the tables](/mac/export#export-as-sql), then run the file with SQL*Plus. [Two settings](/databases/file-formats#sql-export) keep your text intact.
+
+If the message at the end names tables or other objects, they aren't in the file:
+
+- **A partitioned table.** Without its partitions, it would be a different table.
+- **A table with a key, an index or a comment that your user can't read.** Usually it's a foreign key to a table in another schema. Ask for `SELECT` on that table.
+- **Something with a line that SQL\*Plus would run as a command.** Change that line, or create the object yourself on the other side.
+
+The first two don't show a **DDL** either. If a table is left out, its rows are missing too. To get them, untick **Structure** and **Drop** for the table and export again.
+
 ## On Linux and Windows
 
 Under **Connection type**, choose whether you have a service name or a **SID**, and enter it below.
@@ -99,6 +111,8 @@ Under **Connection type**, choose whether you have a service name or a **SID**, 
 For TLS, choose **Require** or **Verify full** on Linux, and one of the **Required** modes on Windows. Port `2484` starts with the strictest one.
 
 The [terminal](/linux/terminal) opens SQL\*Plus if you have it, but only on a connection without TLS.
+
+If you export the whole database, a partitioned table is in the file with all its rows, but as an ordinary table.
 
 The actual plan of a query on Windows, the list of sessions and the server's settings need the role `SELECT_CATALOG_ROLE`. Ask your administrator for it.
 
@@ -132,13 +146,25 @@ The server only takes the newest version of Oracle's own encryption, which Table
 
 The server answered, but then stopped. Set **Network Encryption** to **Rejected** and try again. If that doesn't help, a firewall or VPN may be in the way.
 
-### ORA-28002: the password will expire
+### This account's password expires soon, or has expired
 
-You're connected, but you'll need a new password soon. Run `ALTER USER name IDENTIFIED BY "new password";`.
+You're still connected, but the server won't let you in much longer. Run `ALTER USER name IDENTIFIED BY "new password";`, then enter the new password in the connection too.
 
 ### Query Timed Out
 
-The query took longer than the [query timeout](/mac/settings#query-timeout), so TablePro stopped it. Raise the timeout if it needs more time.
+The query took longer than the [query timeout](/mac/settings#query-timeout). Raise it if the query needs more time.
+
+If the message says that the server didn't confirm the stop, the statement [may still be saved](#stop-a-query).
+
+### The SQL editor works in container …
+
+You've run `ALTER SESSION SET CONTAINER`, but the sidebar still shows the container you connected to. TablePro could now change the wrong one, so it doesn't open tables, save changes or manage users. What you write yourself still runs.
+
+Go back with the statement in the message. To work in the other container, make a connection with its **Service Name**.
+
+### The name … is longer than this server allows
+
+Before Oracle 12.2, a name can have 30 characters. Since then it's 128. Letters such as `é` can count as two or more.
 
 ### … was created with compilation errors
 

@@ -27,11 +27,15 @@ You can type dates in the format shown here, whatever your server's settings are
 
 If a time zone shows as `+00:00` instead of its name, your user can't read `V$TIMEZONE_NAMES`. The time is still right.
 
-## You can't edit a row
+## You can't change or delete a row
 
-Without a primary key, TablePro on the Mac compares all the columns. Oracle can't compare `LOB`, `LONG`, `JSON`, `XMLTYPE`, `VECTOR` and objects, so a table with one of those needs a primary key.
+With a primary key, this works everywhere. Without one, it depends on the app:
 
-On Linux and Windows, that's only a problem for views, materialized views and external tables. Other tables don't need a key.
+- **Mac:** TablePro finds the row by comparing all its columns. Oracle can't compare `LOB`, `LONG`, `JSON`, `XMLTYPE`, `VECTOR` and objects, so a row with a value in one of those is refused. If two rows are exactly the same, only one of them is changed or deleted.
+- **iPhone and iPad:** You can't change or delete rows.
+- **Linux and Windows:** It works, except in views, materialized views and external tables.
+
+Add a primary key, or use an `UPDATE` or `DELETE` in a query.
 
 ## Some letters turn into ¿
 

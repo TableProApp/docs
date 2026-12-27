@@ -100,7 +100,10 @@ A field that holds an object or a list is saved as JSON text. In a new PostgreSQ
 | **Exclude DEFINER clauses** | Views belong to whoever runs the file. If you leave them in, the other server needs the same users. MySQL and MariaDB | On |
 | **Compress the file using Gzip** | Writes `.sql.gz` | Off |
 
-Files are written in UTF-8. For Oracle, Dameng, MySQL and SQL Server, run them with the database's own client: SQL*Plus, DISQL, `mysql` or `sqlcmd`. On Redshift, set `PGCLIENTENCODING=UTF8` first if your database isn't UTF-8.
+Files are written in UTF-8. For Oracle, Dameng, MySQL and SQL Server, run them with the database's own client: SQL*Plus, DISQL, `mysql` or `sqlcmd`. Two of them need something first:
+
+- **SQL\*Plus:** Set the environment variable `NLS_LANG` to a value that ends in `.AL32UTF8`, such as `AMERICAN_AMERICA.AL32UTF8`, or letters like `é` break. Then run `SET DEFINE OFF`, or it takes an `&` in your data for a variable.
+- **Redshift:** If your database isn't UTF-8, set `PGCLIENTENCODING=UTF8`.
 
 On MySQL, dates in `TIMESTAMP` columns are written in UTC and come back as the same moment in any time zone. That isn't so for a table with a filter.
 
