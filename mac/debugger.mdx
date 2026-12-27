@@ -78,7 +78,9 @@ If TablePro asks to **Compile for Debug**, that's needed for breakpoints. Other 
 
 ### Let the server connect to your Mac
 
-Oracle has two ways to debug. With the newer one, the server connects to your Mac, which often isn't possible. TablePro then uses the older one by itself. You only need this section if you want the newer one, which shows more about records.
+Oracle has two ways to debug. With the newer one, the server connects to your Mac, and you see more about records. That often isn't possible, so TablePro uses the older one when it has to. You only need this section if you want the newer one.
+
+What the server sends to your Mac this way isn't encrypted, even if your connection is. So if your connection uses TLS or Oracle's own encryption, TablePro stays with the older way until you fill in **Debugger Host** yourself.
 
 Leave **Protocol** on **Automatic**. Enter your Mac's address under **Debugger Host**, and ask your administrator to run:
 
