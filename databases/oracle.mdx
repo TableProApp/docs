@@ -44,9 +44,20 @@ TablePro can't use a wallet, so you connect without one:
 
 ### Encryption
 
-**Preferred** doesn't encrypt anything on Oracle. Choose **Required** if the server supports TLS. For **Verify CA**, you need the certificate.
+Oracle can encrypt a connection in two ways: with TLS, or with an encryption of its own that needs no certificate.
 
-Many servers use Oracle's own encryption instead. This works by itself. You can require it with **Network Encryption**.
+If your server has a TLS port, set **SSL Mode** to **Required**. For **Verify CA**, you need the certificate. **Preferred** doesn't encrypt anything on Oracle.
+
+Without TLS, **Network Encryption** decides:
+
+| Setting | What happens |
+|---|---|
+| **Accepted** | Encrypted if the server asks for it. This is where a new connection starts. |
+| **Requested** | Encrypted if the server can. |
+| **Required** | Always encrypted. If the server can't, you don't get in. |
+| **Rejected** | Never encrypted. A server that insists on it turns you away. |
+
+Oracle's own encryption doesn't check that you've reached the right server. If your connection crosses a network you don't trust, use TLS.
 
 ## Transactions
 
@@ -81,8 +92,8 @@ To go through a procedure step by step, use the [debugger](/mac/debugger).
 
 Oracle is built in, so there's nothing to download. Under **Connection type**, choose whether you have a service name or a **SID**, and enter it below. **Role** is in the form too.
 
-- For encryption, choose **Require** or **Verify full** on Linux, and one of the **Required** modes on Windows. Port `2484` starts with the strictest one.
-- Oracle's own network encryption doesn't work. If your server insists on it, ask for a port with TLS. A connection from your Mac with **Network Encryption** on **Required** opens here only when you turn TLS on.
+- For TLS, choose **Require** or **Verify full** on Linux, and one of the **Required** modes on Windows. Port `2484` starts with the strictest one.
+- **Network encryption** is in the form too, and works [as on the Mac](#encryption). With TLS on, **Required** lets you in even if the server has no encryption of its own.
 - An account whose password is only stored in the old 10G format can't sign in. Ask your administrator to set the password again.
 - **Stop** ends the query on the server, and your transaction stays open. If the server is asleep or waiting for a lock, that can take a few seconds. If it doesn't answer, TablePro closes the connection.
 - A query that runs into the query timeout is stopped the same way.
@@ -106,6 +117,18 @@ The listener isn't running, or the port is wrong. On the server, run `lsnrctl st
 ### Unsupported Password Verifier
 
 Your password is stored in a way TablePro doesn't know yet. Please [tell us](https://github.com/TableProApp/TablePro/issues), with the number from the message.
+
+### The server doesn't offer Oracle network encryption
+
+**Network Encryption** is on **Required**, but the server doesn't take part. Use TLS. If the network is one you trust, **Accepted** connects without encryption.
+
+### ORA-12660: encryption parameters incompatible
+
+The server insists on its own encryption and **Network Encryption** is on **Rejected**, or the other way around. Set it to **Accepted**.
+
+### ORA-12269: client uses weak encryption
+
+The server only takes the newest version of Oracle's own encryption, which TablePro doesn't speak yet. Connect with TLS, or ask your administrator to set `SQLNET.ALLOW_WEAK_CRYPTO_CLIENTS=TRUE`.
 
 ### Login Handshake Timed Out
 
