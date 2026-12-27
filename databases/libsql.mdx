@@ -56,6 +56,14 @@ Don't open the local copy of a Turso database while the app that syncs it is run
 
 On Windows and Linux, open the file as [SQLite](/databases/sqlite).
 
+## Use it on a Mac and on Windows
+
+With [TablePro Sync](/account/sync), a server you add on one opens on the other, with its token. These only open where you made them:
+
+- **A local file from a Mac.** Open a copy of it on Windows as [SQLite](/databases/sqlite).
+- **A server on Windows behind an SSH tunnel, without TLS.** A Mac doesn't use a tunnel for libSQL, so anyone on the network could read your token. Turn on TLS on Windows, and it opens on the Mac if the Mac can reach the server.
+- **A Database URL on a Mac with something after the server's name and port,** such as a path or `?tls=0`. Remove that part, and it opens on Windows too.
+
 ## What's different from SQLite
 
 Most of it works as with [SQLite](/databases/sqlite). On a server, one connection is one database, so add another connection for the next one. The rest depends on your platform:
