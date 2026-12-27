@@ -71,11 +71,11 @@ Two buttons appear, and nothing is final until you click **Commit**. If you clic
 
 ## Find out why a query is slow
 
-Before a database runs your query, it decides how: which index to use, which table to read first. On PostgreSQL, put the cursor in the query and press `Ctrl+Alt+E`, or choose **Explain Query** in the editor's menu, to see that plan. The query itself doesn't run, so this is safe for an `UPDATE` too.
+Before a database runs your query, it decides how: which index to use, which table to read first. On PostgreSQL and CockroachDB, put the cursor in the query and press `Ctrl+Alt+E`, or choose **Explain Query** in the editor's menu, to see that plan. The query itself doesn't run, so this is safe for an `UPDATE` too.
 
-You get the steps as a tree. The one that takes the most work is marked **Costliest**, and the bars show each step's share. Click a step to read its details on the right. If it says `Seq Scan` and expects only a few rows, the database reads a whole table to find them, and an [index](/linux/change-table) on the column in your `WHERE` usually helps.
+You get the steps as a tree. Click one to read its details on the right. If a step reads a whole table and expects only a few rows, an [index](/linux/change-table) on the column in your `WHERE` usually helps. On PostgreSQL that step is called `Seq Scan`. On CockroachDB it's a `scan` with `FULL SCAN` in its details.
 
-The numbers are the database's guesses. To compare how many rows it expects from each step, choose **Estimated Rows** above the tree. **Raw** shows the plan as PostgreSQL sent it.
+PostgreSQL also says how much work it expects. The step that takes the most is marked **Costliest**, and the bars show each step's share. To compare the rows it expects instead, choose **Estimated Rows** above the tree. On CockroachDB the bars always show the rows. Either way, the numbers are the database's guesses. **Raw** shows the plan as the server sent it.
 
 If you've started a [transaction](#transactions), the plan counts the tables and indexes you've added in it. An error in the query stops the transaction, just as it does when you run it.
 
