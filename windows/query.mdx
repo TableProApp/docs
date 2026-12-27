@@ -56,7 +56,7 @@ Each tab has its own connection to the server. A transaction or a temporary tabl
 
 ## Find out why a query is slow
 
-Choose **Query > Explain plan**. You'll see the steps the database takes, and which ones cost the most. That's possible on PostgreSQL, MySQL, SQL Server, Oracle and SQLite.
+Choose **Query > Explain plan**. You'll see the steps the database takes, and which ones cost the most. That's possible on PostgreSQL, MySQL, SQL Server, Oracle and SQLite. CockroachDB has plans too, but shows the rows each step expects instead of its cost.
 
 <Warning>
 An actual plan runs the query. If it's a `DELETE`, the rows are gone.
