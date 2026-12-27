@@ -49,7 +49,7 @@ When the library is encrypted, its connections, folders and queries are locked o
 
 Only the team's owner can turn it on, in TablePro on a Mac or on Windows, and they need a seat for it. A new team needs it before anyone shares something for the first time.
 
-You can't turn it off again. The website then no longer shows what's in the library, and you can't search it or delete items there.
+You can't turn it off again. On the website, the **Library** page of your team then only shows how many connections, folders and queries there are, and who made the last change and when. You can't search or delete them there anymore.
 
 ### Turn it on
 
@@ -86,16 +86,35 @@ TablePro lists everyone who would lose the library, and why:
 - they only sign in with a license key, not with their account
 - they've used an older version of TablePro on a Mac or Windows computer in the last 30 days
 
+The owner also finds this list on the **Library** page of the website, before and while the library is being encrypted.
+
 You don't have to wait for them. Click **Turn On Anyway**, and they get the library back as soon as that's fixed. They also get an email that says what to do.
 
 ### Keep or remove an item
 
-Your computer encrypts the items it already had by itself. It asks about an item if the server's copy is different, or if this computer never had it. That can be a change a teammate made just before you started.
+Your computer encrypts everything that's exactly as you see it in your library. It asks you about the rest, for example if
 
-- **Keep** encrypts it the way it's shown, for the whole team.
+- a teammate changed something just before you started
+- this computer doesn't have a copy to compare
+- you haven't approved a change yet, or chose not to apply it
+
+You see each item the way it is on the server. If a connection now signs in somewhere else, TablePro points that out.
+
+- **Keep** encrypts it like that, for the whole team. It doesn't approve anything on your own computer.
 - **Remove** deletes it for the whole team. You can't undo that.
 
-Read the server or the SQL before you keep something, and remove what you don't recognize. Someone who controls the server could have added it, so that you pass it on to your team. On Windows, click **Review items...** to see the list.
+Read the server or the SQL before you keep something, and remove what you don't recognize. Someone who controls the server could have added it, so that you pass it on to your team.
+
+Some items can't be kept:
+
+| What's wrong | What you can do |
+|---|---|
+| It has the same ID as another item, apart from capital letters | Remove it |
+| It contains a password where none is allowed | Remove it |
+| It's too large once it's encrypted | Make it smaller and click **Try Again**, or remove it |
+| The server has no room for it | Make room there and click **Try Again** |
+
+Encryption isn't finished until you've answered all of them. On the Mac, it says **Waiting for you to keep or remove some items**. On Windows, it says that encryption waits for your answers. Click **Review items...** there to see them.
 
 ### Pause and go on later
 
@@ -109,12 +128,19 @@ Click **Pause** to stop and **Resume** to go on. If you quit TablePro in between
 |---|---|
 | The newest version, and they're confirmed | Everything, as before |
 | The newest version, but they aren't confirmed | "Waiting for an owner or admin to confirm you" |
+| The newest version, on a computer that was behind | A note that the library isn't complete, until the owner's computer has encrypted the rest |
 | The newest version, with only a license key | A message that asks them to sign in with their account |
 | An older version, from 0.89 | The team is gone until they update. Changes they haven't sent yet aren't lost |
 | 0.88 | The library as it was. Their changes wait until they update |
 | Before 0.88 | "Update TablePro to open this team's library." |
 
 An older version also can't finish [changing someone's keys](/account/recovery-key#update-tablepro-to-finish-changing-your-keys).
+
+### If your company requires it
+
+Your company's server can require encryption from a certain day. The owner sees that day in TablePro and on the **Library** page of the website.
+
+After it, you can still open and delete what's in the library. New and changed items wait on your computer until the owner turns encryption on. If the server stops requiring it, they're sent as before.
 
 ## Share a connection
 

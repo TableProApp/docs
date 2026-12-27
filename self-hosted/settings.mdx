@@ -77,9 +77,9 @@ If your provider has a certificate from your own company, set `SSL_CERT_FILE` to
 
 | Variable | Default | What it is |
 |---|---|---|
-| `SEALED_LIBRARY_TEAMS` | | The teams whose owner may [encrypt the library](/self-hosted/sync#encrypted-team-libraries). `*` means all of them. You can also list the IDs of single teams, with commas in between. If it's empty, no team can |
+| `SEALED_LIBRARY_TEAMS` | All teams | The teams whose owner may [encrypt the library](/self-hosted/sync#encrypted-team-libraries). To try it with a few teams first, list their IDs with commas in between |
 
-If you empty it later, teams that have already encrypted their library stay encrypted.
+While you list teams here, you can only [require encryption](/self-hosted/sync#require-encryption) from those. Teams that have already encrypted their library stay encrypted, also if they aren't on the list.
 
 ## Email
 

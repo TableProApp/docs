@@ -42,7 +42,7 @@ Every change is in **Server > Audit log**.
 
 ## Encrypted Team Libraries
 
-The owner of a team [encrypts its library](/account/team#encrypt-the-library) in the app. You can't do it for them, and nobody can turn it off again. First, open it to your teams with [`SEALED_LIBRARY_TEAMS`](/self-hosted/settings#team-library).
+The owner of a team [encrypts its library](/account/team#encrypt-the-library) in the app. You can't do it for them, and nobody can turn it off again. Every team can do it, unless you [limit it to some of them](/self-hosted/settings#team-library).
 
 For such a team, you can't do these things anymore:
 
@@ -51,20 +51,26 @@ For such a team, you can't do these things anymore:
 - see the names of deleted items in the audit log
 - get the library back if nobody in the team has the key anymore
 
-You still manage its members and roles, delete the team, make backups, and see who changed what kind of item and when. The number of items can be too high, because it includes deleted ones.
+You still manage its members and roles, delete the team, make backups, and see who changed what kind of item and when. The team's **Library** page on the website shows how many items there are. The number can be too high, because it includes deleted ones.
 
 What was in the library before stays in your old backups.
 
-### Make it the rule
+### Encrypt new teams
 
-Owners and admins find two settings under **Server > Sync**:
+With **Encrypt new teams** under **Server > Sync**, the library of a new team is encrypted from the start. This is on until you turn it off. Do that only while some computers still have a version of TablePro that can't open an encrypted library, because those don't show the team.
 
-| Setting | What it does |
-|---|---|
-| **Encrypt new teams** | A new team's library is encrypted from the start. This is on until you turn it off, for example while some computers still have an older version |
-| **Require encryption** | Asks the owners of all other teams to encrypt their library by a date you choose. After that, people can still open a library that isn't encrypted and delete items in it, but not add or change any |
+Teams you already have don't change.
 
-Neither one changes a team that's already encrypted. You can't forbid encryption.
+### Require encryption
+
+1. Go to **Server > Sync** and turn on **Require encryption**.
+2. Choose the first day, and give the owners enough time. They have to update TablePro and confirm their team first.
+
+Until then, the owner of each team that isn't encrypted sees the day in TablePro and on the team's **Library** page.
+
+From that day on, a library that isn't encrypted takes no new or changed items. People can still open it and delete items in it. Their changes wait on their computers, and are sent once the owner has turned on encryption or you stop requiring it. That's also true for older versions since 0.88, but once the library is encrypted, they have to be updated first.
+
+Click **Change date…** to move the day. If you turn the setting off, libraries that are already encrypted stay encrypted.
 
 ## What to tell people
 
