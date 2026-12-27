@@ -71,11 +71,12 @@ You can't undo a change once it's saved.
 
 A number, date or JSON you leave empty is saved as `NULL`. Text you leave empty is saved as empty text. Use the **NULL** button if you want `NULL` there.
 
-### If you can't edit
+### If you can't edit or delete
 
-- The table has no primary key, or it's a view.
+- The table has no primary key, or it's a view. TablePro then can't tell which row you mean.
 - The connection is read-only.
-- It's the primary key itself, a computed column or binary data. Use an `UPDATE` instead.
+
+If only one field is locked, it's the primary key itself, a computed column or binary data. Change it with an `UPDATE` in a [query](/ios/query).
 
 ### Row Not Found
 

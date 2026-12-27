@@ -39,6 +39,10 @@ You need two things from the Cloudflare dashboard: your **Account ID**, and an *
 
 Under **Connect Using**, choose whether you were given a **Service Name** or a **SID**. If you pick the wrong one, the test offers to switch.
 
+If the server has a TLS port, set **SSL Mode** to **Verify Identity**. It checks the server against the certificates your device already trusts, because you can't choose a certificate file for Oracle here. If yours isn't one of them, **Required** encrypts the connection without checking.
+
+Without TLS, choose how to use [Oracle's own encryption](/databases/oracle#encryption) under **Network Encryption**.
+
 ## Encrypt the connection
 
 Choose an **SSL Mode**. **Verify Identity** is the safest, because it also checks that you're talking to the right server. SQL Server only has **Required**.

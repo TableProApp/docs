@@ -13,6 +13,16 @@ To change one, right-click it and choose **Edit View Definition**. If you only w
 
 Dropping a view with **Drop View** doesn't touch the tables behind it.
 
+### Change an Oracle view that has triggers
+
+Oracle drops a view's triggers when you change it. So instead of opening the editor, TablePro says **Couldn't Open … in the Editor**:
+
+1. Copy the code of each trigger. They're under **Triggers** in the sidebar.
+2. Click **Copy Definition** in the message, paste it into a query tab, and change and run it there.
+3. Run the code of the triggers.
+
+You see the same message, with another reason, if the editor would split the definition into two statements. Change that view with SQL*Plus.
+
 ### Refresh a materialized view
 
 A materialized view keeps its own copy of the rows, so it gets old. Right-click it and choose **Refresh Materialized View…**.

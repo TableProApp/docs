@@ -5,34 +5,37 @@ description: How Oracle values are shown, and what to do about listener redirect
 
 ## How values are shown
 
-This is what you see on the Mac:
-
 | Type | What you see |
 |---|---|
 | `NUMBER` | All digits, exactly |
 | `DATE` | `2026-01-31 13:45:00`. Oracle dates always have a time |
 | `TIMESTAMP` | The same, with fractions of a second |
-| `TIMESTAMP WITH TIME ZONE` | Followed by `+02:00` or `Europe/Paris` |
-| `INTERVAL DAY TO SECOND` | `3 04:05:06` |
-| `INTERVAL YEAR TO MONTH` | `2-06` |
-| `RAW`, `BLOB` | Hex, up to 4 KB |
-| `JSON`, `CLOB` | Text |
-| `BFILE` | The folder and name of the file, not what's in it |
-| `XMLTYPE`, `SDO_GEOMETRY`, `REF` | `<unsupported: …>` |
+| `TIMESTAMP WITH TIME ZONE` | Followed by `+02:00` or `Europe/Paris`, the way it was saved |
+| `TIMESTAMP WITH LOCAL TIME ZONE` | The time in your session's time zone |
+| `INTERVAL YEAR TO MONTH` | `1-02`: one year and two months |
+| `INTERVAL DAY TO SECOND` | `1 02:03:04.5`: one day, then hours, minutes and seconds |
+| `RAW`, `BLOB` | Hex |
+| `JSON`, `CLOB`, `XMLTYPE` | Text |
+| `BFILE` | `BFILENAME('PHOTOS', 'cat.jpg')`: the folder and name of the file, not what's in it |
+| `SDO_GEOMETRY` and other objects | The call that makes the value, such as `SHOP.POINT(1, 2)` |
 
-For a location, use `SELECT SDO_UTIL.TO_WKTGEOMETRY(location)`.
+An empty `CLOB` or `BLOB` shows as `NULL`.
 
-You can type dates in the format shown here, whatever your server's settings are.
+To see a location as text you can use elsewhere, run `SELECT SDO_UTIL.TO_WKTGEOMETRY(location)`.
+
+You can type dates in the format shown here, whatever your server's settings are. You can also change an `XMLTYPE` value if it's shorter than 32,767 bytes, or 4,000 on a server with the standard limit.
 
 If a time zone shows as `+00:00` instead of its name, your user can't read `V$TIMEZONE_NAMES`. The time is still right.
 
-On Linux and Windows, `XMLTYPE` shows as text. A `TIMESTAMP WITH TIME ZONE` keeps its time zone when you open a table, and is shown in UTC in the result of a query.
+## You can't change or delete a row
 
-## You can't edit a row
+With a primary key, this works everywhere. Without one, it depends on the app:
 
-Without a primary key, TablePro on the Mac compares all the columns. Oracle can't compare `LOB`, `LONG`, `JSON`, `XMLTYPE`, `VECTOR` and objects, so a table with one of those needs a primary key.
+- **Mac:** TablePro finds the row by comparing all its columns. Oracle can't compare `LOB`, `LONG`, `JSON`, `XMLTYPE`, `VECTOR` and objects, so a row with a value in one of those is refused. If two rows are exactly the same, only one of them is changed or deleted.
+- **iPhone and iPad:** You can't change or delete rows.
+- **Linux and Windows:** It works, except in views, materialized views and external tables.
 
-On Linux and Windows, that's only a problem for views, materialized views and external tables. Other tables don't need a key.
+Add a primary key, or use an `UPDATE` or `DELETE` in a query.
 
 ## Some letters turn into ¿
 
@@ -40,14 +43,16 @@ The database isn't in Unicode and doesn't have that letter. `NVARCHAR2` columns 
 
 ## The listener sends you somewhere else
 
-In a cluster, the address you connect to often answers with another one. TablePro follows it, also through SSH and SOCKS.
+In a cluster, the address you connect to often answers with another one, and TablePro goes there. That works through SSH too, and on the Mac through a SOCKS proxy. It doesn't work through other tunnels, or through any tunnel on iPhone and iPad.
 
-If you see **Listener Redirect Not Followed**, look at the address in the message:
+If you see **Listener Redirect Not Followed**, the message tells you what was wrong, and usually the new address:
 
 | What's wrong | What to do |
 |---|---|
-| You use a Cloudflare tunnel or a tunnel command | Enter the new address as **Host** and **Port**, or use SSH |
-| Your Mac or the SSH server can't reach the address | Ask for one that works from outside, or use the VPN |
-| It's an IP address, and **SSL Mode** is **Verify Identity** | Use **Verify CA** |
-| It needs TLS | Choose an **SSL Mode** |
+| You connect through a tunnel | Enter the new address as **Host** and **Port**, and keep the tunnel |
+| The new address needs TLS | Choose an **SSL Mode** |
 | There are too many redirects | Ask the administrator to check `LOCAL_LISTENER` and `REMOTE_LISTENER` |
+
+If TablePro goes to the new address but can't reach it, ask for one that works from outside, or use the VPN.
+
+With **Verify Identity**, the certificate has to be for the new address. If that's an IP address, use **Verify CA**.
