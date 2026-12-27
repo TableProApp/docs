@@ -42,7 +42,7 @@ TablePro can't use a wallet, so you connect without one:
 
 Oracle can encrypt a connection in two ways: with TLS, or with an encryption of its own that needs no certificate.
 
-If your server has a TLS port, set **SSL Mode** to **Required**. For **Verify CA** and **Verify Identity**, you also need the certificate of the authority that signed the server's. **Preferred** doesn't encrypt anything on Oracle.
+If your server has a TLS port, set **SSL Mode** to **Required**. **Verify CA** also needs the certificate of the authority that signed the server's. **Verify Identity** needs it only when your device doesn't already trust that authority. **Preferred** doesn't encrypt anything on Oracle.
 
 Without TLS, **Network Encryption** decides:
 
