@@ -5,28 +5,25 @@ description: How Oracle values are shown, and what to do about listener redirect
 
 ## How values are shown
 
-This is what you see on the Mac:
-
 | Type | What you see |
 |---|---|
 | `NUMBER` | All digits, exactly |
 | `DATE` | `2026-01-31 13:45:00`. Oracle dates always have a time |
 | `TIMESTAMP` | The same, with fractions of a second |
-| `TIMESTAMP WITH TIME ZONE` | Followed by `+02:00` or `Europe/Paris` |
-| `INTERVAL DAY TO SECOND` | `3 04:05:06` |
-| `INTERVAL YEAR TO MONTH` | `2-06` |
-| `RAW`, `BLOB` | Hex, up to 4 KB |
-| `JSON`, `CLOB` | Text |
-| `BFILE` | The folder and name of the file, not what's in it |
-| `XMLTYPE`, `SDO_GEOMETRY`, `REF` | `<unsupported: …>` |
+| `TIMESTAMP WITH TIME ZONE` | Followed by `+02:00` or `Europe/Paris`, the way it was saved |
+| `TIMESTAMP WITH LOCAL TIME ZONE` | The time in your session's time zone |
+| `RAW`, `BLOB` | Hex |
+| `JSON`, `CLOB`, `XMLTYPE` | Text |
+| `BFILE` | `BFILENAME('PHOTOS', 'cat.jpg')`: the folder and name of the file, not what's in it |
+| `SDO_GEOMETRY` and other objects | The call that makes the value, such as `SHOP.POINT(1, 2)` |
 
-For a location, use `SELECT SDO_UTIL.TO_WKTGEOMETRY(location)`.
+An empty `CLOB` or `BLOB` shows as `NULL`.
 
-You can type dates in the format shown here, whatever your server's settings are.
+To see a location as text you can use elsewhere, run `SELECT SDO_UTIL.TO_WKTGEOMETRY(location)`.
+
+You can type dates in the format shown here, whatever your server's settings are. You can also change an `XMLTYPE` value if it's shorter than 32,767 bytes, or 4,000 on a server with the standard limit.
 
 If a time zone shows as `+00:00` instead of its name, your user can't read `V$TIMEZONE_NAMES`. The time is still right.
-
-On Linux and Windows, `XMLTYPE` shows as text. A `TIMESTAMP WITH TIME ZONE` keeps its time zone when you open a table, and is shown in UTC in the result of a query.
 
 ## You can't edit a row
 
@@ -40,14 +37,16 @@ The database isn't in Unicode and doesn't have that letter. `NVARCHAR2` columns 
 
 ## The listener sends you somewhere else
 
-In a cluster, the address you connect to often answers with another one. TablePro follows it, also through SSH and SOCKS.
+In a cluster, the address you connect to often answers with another one, and TablePro goes there. On Linux and Windows that works through SSH too. On the Mac, iPhone and iPad, TablePro can't follow it through SSH, a proxy or another tunnel.
 
-If you see **Listener Redirect Not Followed**, look at the address in the message:
+If you see **Listener Redirect Not Followed**, the message tells you what was wrong, and usually the new address:
 
 | What's wrong | What to do |
 |---|---|
-| You use a Cloudflare tunnel or a tunnel command | Enter the new address as **Host** and **Port**, or use SSH |
-| Your Mac or the SSH server can't reach the address | Ask for one that works from outside, or use the VPN |
-| It's an IP address, and **SSL Mode** is **Verify Identity** | Use **Verify CA** |
-| It needs TLS | Choose an **SSL Mode** |
+| You connect through a tunnel | Enter the new address as **Host** and **Port**, and keep the tunnel |
+| The new address needs TLS | Choose an **SSL Mode** |
 | There are too many redirects | Ask the administrator to check `LOCAL_LISTENER` and `REMOTE_LISTENER` |
+
+If TablePro goes to the new address but can't reach it, ask for one that works from outside, or use the VPN.
+
+With **Verify Identity**, the certificate has to be for the new address. If that's an IP address, use **Verify CA**.

@@ -3,13 +3,9 @@ title: Oracle
 description: Connect to Oracle Database or Oracle Cloud
 ---
 
-import RegistryPlugin from "/snippets/registry-plugin.mdx";
+TablePro works with Oracle 11.2 and later. You don't have to install a driver or Instant Client.
 
-TablePro works with Oracle 11.1 and later on the Mac, and with 11.2 and later on Linux and Windows. You don't need Instant Client.
-
-This page describes the Mac app. A few things are different [on Linux and Windows](#on-linux-and-windows).
-
-<RegistryPlugin name="Oracle" />
+This page describes the Mac app. A few things are different [on Linux and Windows](#on-linux-and-windows), and [on iPhone and iPad](/ios/connections#oracle).
 
 ## Connect
 
@@ -28,7 +24,7 @@ oracle://user:password@db.example.com:1521/XEPDB1
 
 Leave **Schema** empty. It doesn't choose a schema, and only counts as the service name if you haven't entered one.
 
-Not sure about the service name? Run `lsnrctl services` on the server. In Oracle XE it's `XEPDB1`. If you connect to `XE` instead, you won't find your tables.
+Not sure about the service name? Run `lsnrctl services` on the server. In Oracle XE it's `XEPDB1`, and if you connect to `XE` instead, you won't find your tables. Only XE 11g has them in `XE`.
 
 Each user has a schema with the same name. To look at another one, press `Cmd+K`.
 
@@ -46,7 +42,7 @@ TablePro can't use a wallet, so you connect without one:
 
 Oracle can encrypt a connection in two ways: with TLS, or with an encryption of its own that needs no certificate.
 
-If your server has a TLS port, set **SSL Mode** to **Required**. For **Verify CA**, you need the certificate. **Preferred** doesn't encrypt anything on Oracle.
+If your server has a TLS port, set **SSL Mode** to **Required**. For **Verify CA** and **Verify Identity**, you also need the certificate of the authority that signed the server's. **Preferred** doesn't encrypt anything on Oracle.
 
 Without TLS, **Network Encryption** decides:
 
@@ -56,6 +52,8 @@ Without TLS, **Network Encryption** decides:
 | **Requested** | Encrypted if the server can. |
 | **Required** | Always encrypted. If the server can't, you don't get in. |
 | **Rejected** | Never encrypted. A server that insists on it turns you away. |
+
+With TLS on, **Required** lets you in even if the server has no encryption of its own.
 
 Oracle's own encryption doesn't check that you've reached the right server. If your connection crosses a network you don't trust, use TLS.
 
@@ -69,7 +67,13 @@ UPDATE emp SET sal = sal * 1.1 WHERE deptno = 20;
 SELECT ename, sal FROM emp WHERE deptno = 20;
 ```
 
-Then run `COMMIT` or `ROLLBACK TO before_raise`. `CREATE`, `ALTER`, `DROP` and `TRUNCATE` always save what you've done so far.
+Then run `COMMIT` or `ROLLBACK TO before_raise`. `SET TRANSACTION` and `LOCK TABLE` start a transaction too. `CREATE`, `ALTER`, `DROP` and `TRUNCATE` always save what you've done so far.
+
+## Stop a query
+
+When you stop a query, or it runs into the [query timeout](/mac/settings#query-timeout), TablePro ends it on the server. You stay connected, and your transaction stays open.
+
+If the server is asleep or waiting for a lock, that can take a few seconds. If it doesn't answer, TablePro closes the connection, and what you haven't committed is lost.
 
 ## PL/SQL
 
@@ -90,16 +94,11 @@ To go through a procedure step by step, use the [debugger](/mac/debugger).
 
 ## On Linux and Windows
 
-Oracle is built in, so there's nothing to download. Under **Connection type**, choose whether you have a service name or a **SID**, and enter it below. **Role** is in the form too.
+Under **Connection type**, choose whether you have a service name or a **SID**, and enter it below.
 
-- For TLS, choose **Require** or **Verify full** on Linux, and one of the **Required** modes on Windows. Port `2484` starts with the strictest one.
-- **Network encryption** is in the form too, and works [as on the Mac](#encryption). With TLS on, **Required** lets you in even if the server has no encryption of its own.
-- **Stop** ends the query on the server, and your transaction stays open. If the server is asleep or waiting for a lock, that can take a few seconds. If it doesn't answer, TablePro closes the connection.
-- A query that runs into the query timeout is stopped the same way.
-- Transactions work [as on the Mac](#transactions). `SET TRANSACTION` and `LOCK TABLE` also start one.
-- You can change an `XMLTYPE` value in the grid if it's shorter than 32,767 bytes, or 4,000 on a server with the standard limit.
-- An empty `CLOB` or `BLOB` shows as `NULL`.
-- The [terminal](/linux/terminal) opens SQL\*Plus if you have it, but only on a connection without TLS.
+For TLS, choose **Require** or **Verify full** on Linux, and one of the **Required** modes on Windows. Port `2484` starts with the strictest one.
+
+The [terminal](/linux/terminal) opens SQL\*Plus if you have it, but only on a connection without TLS.
 
 The actual plan of a query on Windows, the list of sessions and the server's settings need the role `SELECT_CATALOG_ROLE`. Ask your administrator for it.
 
@@ -139,7 +138,7 @@ You're connected, but you'll need a new password soon. Run `ALTER USER name IDEN
 
 ### Query Timed Out
 
-Oracle's connection is closed when a query takes too long. An open transaction is lost. Raise the [query timeout](/mac/settings#query-timeout).
+The query took longer than the [query timeout](/mac/settings#query-timeout), so TablePro stopped it. Raise the timeout if it needs more time.
 
 ### … was created with compilation errors
 
@@ -152,5 +151,4 @@ See [Oracle types and listeners](/databases/oracle-types#the-listener-sends-you-
 ## What doesn't work
 
 - Signing in with Kerberos, LDAP or your system account.
-- Reading a view that's longer than 4,000 bytes. Use SQLcl for that.
 - On Oracle 11g, moving columns and adding one that counts up.
