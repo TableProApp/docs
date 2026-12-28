@@ -112,7 +112,7 @@ The row points to one that isn't on the other side. Either you didn't copy that 
 
 If the message says a parent row can't be deleted, a table you didn't tick still points to those rows. Tick that table too, or turn off **Delete existing rows first**.
 
-Tables that point at each other, or a table that points at itself, such as `Employee` with its `ReportsTo` column, need **Wrap each table in a transaction** on. Without it, the database can refuse to empty them.
+Rows can also hold each other in place, when two tables point at each other or a table points at itself, such as `Employee` with its `ReportsTo` column. TablePro can only empty those if a failure brings the old rows back. When there's a plan, choose **Stop and roll back** under **On error**. When there isn't, leave **Wrap each table in a transaction** on.
 
 ### Redshift refuses a column
 
