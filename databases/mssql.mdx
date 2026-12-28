@@ -72,9 +72,18 @@ You can only set this up on a Mac.
 - Locations show up as numbers and letters. Use `SELECT location.ToString()`.
 - Some things about a column are fixed once it exists: whether it's an `IDENTITY` or a computed column, and a computed column's name and formula. Drop the column and add it again. You can still add or remove `PERSISTED`.
 - The [query timeout](/databases/differences#query-timeout) doesn't stop a slow query. Click **Stop**.
-- On a Mac, iPhone or iPad, a `sql_variant` value keeps its type when you edit it, copy the row as `INSERT`, or export it as SQL. If you type a value that doesn't fit the type, it's saved as text. A new row holds text too, unless you made it by duplicating or pasting one.
 
 For scripts with `GO`, see [SQL Server scripts](/databases/sql-server-scripts).
+
+## `sql_variant` columns
+
+In a `sql_variant` column, each value has a type of its own. This is what happens to it on a Mac, iPhone or iPad:
+
+- **Edit a value, duplicate a row or copy it as `INSERT`:** the value keeps its type, but `char` and `varchar` text becomes `nvarchar`, and binary values become `varbinary`. If you type something that doesn't fit the type, it's saved as text.
+- **Export as SQL, [copy the table](/mac/copy) or [undo a save](/mac/undo):** every value keeps its exact type.
+- **Fill in a new row or import a file:** the values are saved as text.
+
+If the primary key is a `sql_variant`, you can't change or delete the table's rows. The number `1` and the text `1` look the same there, so TablePro can't tell which row you mean.
 
 ## If you can't connect
 

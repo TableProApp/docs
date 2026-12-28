@@ -24,7 +24,11 @@ With several conditions, choose whether all or any of them have to match. Turn o
 
 If you see **No Matching Rows**, the table isn't empty: your filter or your search hides the rows. Tap **Clear Filter** or **Clear Search** to get them back, or **Edit Filter…** to change a condition.
 
-At the bottom, you go to the next page. Tap the page number to go to a certain page or to show more rows at once. On MySQL and some others, sort the table first if you want to be sure that no row is missing between two pages.
+At the bottom, you go to the next page. Tap the page number to go to a certain page or to show more rows at once.
+
+When you sort, rows with the same value, such as all the tracks of one genre, follow in the order of the primary key. If every row has its own key, you'll find each one on exactly one page. If the table has no primary key, or rows can share one, as in ClickHouse, a row can be on two pages and another on none.
+
+MySQL and some other databases don't promise an order for a table you haven't sorted. Sort it before you go through its pages, so you don't miss a row.
 
 ## Look at a row
 
