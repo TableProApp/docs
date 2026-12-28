@@ -25,6 +25,8 @@ If the owner can't sign in anymore, run `bootstrap --replace-owner`. Whoever ope
 
 They're the same as in [other teams](/account/team): member, editor, admin and owner. Only admins of the server can create a team.
 
+Your role on the server doesn't open a team's [encrypted library](/self-hosted/sync#encrypted-team-libraries). For that, you need a seat in the team, and one of its owners or admins has to [confirm you](/account/team#confirm-each-person).
+
 To invite someone, click **Invite member…**, then **Create invitation**. Copy the link and send it to them. It works for 7 days, for anyone who has it.
 
 ## Seats
@@ -32,6 +34,8 @@ To invite someone, click **Invite member…**, then **Create invitation**. Copy 
 Everyone takes one seat when they first sign in, and keeps it until you remove them. If all seats are taken, nobody new can sign in.
 
 ## Remove someone
+
+If one of their teams has an encrypted library, first make sure that someone else in the team can open it. The team's members see in TablePro who is **Confirmed**. If nobody else is, the library is gone once you remove this person.
 
 If you only remove them from your identity provider, they can't sign in, but they keep their seat, and API tokens they've made still work. So also open **Server > Members** and choose **Remove from server…**. This
 
@@ -41,6 +45,10 @@ If you only remove them from your identity provider, they can't sign in, but the
 - frees their seat
 - deletes their synced data after 30 days
 
-Then change the database passwords they knew. TablePro [lists them for each team](/account/team#when-someone-leaves).
+In each team they were in, the key has to be changed. Until someone who has it [does that](/account/team#when-someone-leaves), changes to an encrypted library wait.
+
+If you now own a team with an encrypted library, you can't open it yet. Make someone who can open it an admin, and they confirm you.
+
+Then change the database passwords the person knew. TablePro [lists them for each team](/account/team#when-someone-leaves).
 
 **Restore…** brings them back, but not into their teams.
