@@ -4,6 +4,22 @@ description: "Product updates and announcements for TablePro"
 rss: true
 ---
 
+<Update label="v0.93.0" description="December 28, 2026">
+  **Terminal tabs.** Turn on Terminal in Settings > Plugins to open a shell, or a client such as psql, next to your tables.
+
+  **SSH shell.** With Terminal on, open a shell on the server your connection tunnels through, even while the database is down.
+
+  **Review Changes.** See each added, edited and deleted row with its old and new values before you save.
+
+  **Copy To.** One sheet copies objects or rows to another connection, and opens that connection for you.
+
+  **Menus.** The menu bar has the commands that were only in context menus, under the same names.
+
+  **Safer restores.** A restored PostgreSQL or MySQL dump leaves the tables, triggers and routines outside its target alone.
+
+  [All changes in 0.93.0](https://github.com/TableProApp/TablePro/releases/tag/v0.93.0)
+</Update>
+
 <Update label="v0.92.1" description="December 22, 2026">
   This is a security update, so install it soon. It fixes ways a database file, a server or an outside AI client could reach files or run statements it shouldn't, and certificate checks that accepted the wrong server. DuckDB connections now keep SQL away from other files until you turn on **Allow File Access**, and **Run Ledger Plugins** is off for Beancount ledgers until you turn it on again.
 
