@@ -69,5 +69,6 @@ Press `F2` on the cell, and a message beside it says why. These are the usual re
 - **It has no primary key.** TablePro can't tell the rows apart, so use an `UPDATE` instead. It says this about every SAP HANA table, since it can't read their keys.
 - **The connection is read only.** Check its [Safe Mode](/windows/safe-mode).
 - **Its columns changed.** Press `F5` to load it again.
+- **It's a query result, and CockroachDB runs at `READ COMMITTED`.** Another table can take the name while the query runs. Open the table from the sidebar instead.
 
 You can't edit Redis keys in the grid. Change them with a command in a query tab.
