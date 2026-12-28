@@ -135,7 +135,7 @@ Without `schema`, it looks for tables everywhere, but for columns only in the cu
 
 A filter is `{ column, operator, value, second_value, case_sensitive }`. `second_value` is for `BETWEEN`. The operators are in the tool's schema. `logic` is `and` or `or`.
 
-You only get the columns you ask for, in that order.
+Name the `columns` you want, and you only get those, in that order. Without `columns`, you get all of them, including [MySQL's invisible columns](/databases/mysql#invisible-columns), which `SELECT *` leaves out.
 
 To read a table page by page, raise `offset` by `limit` each time and always send a `sort`. A sort is `{ column, direction }`, with `ascending` or `descending`. Rows with the same value follow in the order of the primary key. If every row has its own key, each is on exactly one page. If the table has no primary key, or rows can share one, as in ClickHouse, sort by enough columns to tell the rows apart. Otherwise you can get a row twice and miss another. Some databases can't skip rows, such as Cloudflare R2 SQL, and refuse `offset`.
 
@@ -161,7 +161,7 @@ Send the query without `EXPLAIN`. `available_variants` lists the kinds of plans 
 
 ### `export_data`
 
-`format` is `csv`, `json` or `sql`. Send either `query` or `tables`.
+`format` is `csv`, `json` or `sql`. Send either `query` or `tables`. A table in `tables` is exported with all its columns, like in `browse_table`. In `sql`, MySQL and MariaDB tables leave out computed columns, because an `INSERT` can't set them.
 
 - With `output_path`, TablePro writes a file in Downloads. The name has to end in the format, such as `.csv`, and can't start with a dot. It never replaces a file, and adds `-1` to the name instead.
 - You get 500 rows of each table. For more, set `max_rows`, and check `is_truncated`.

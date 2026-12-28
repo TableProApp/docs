@@ -134,6 +134,10 @@ Your password is stored in a way TablePro doesn't know yet. Please [tell us](htt
 
 **Network Encryption** is on **Required**, but the server doesn't take part. Use TLS. If the network is one you trust, **Accepted** connects without encryption.
 
+### ORA-01861: literal does not match format string
+
+Oracle doesn't read `'2020-01-31'` as a date unless that happens to be your session's date format. Write `DATE '2020-01-31'`, or with a time, `TIMESTAMP '2020-01-31 13:45:00'`. The statements you copy from TablePro already say which format they use.
+
 ### ORA-12660: encryption parameters incompatible
 
 The server insists on its own encryption and **Network Encryption** is on **Rejected**, or the other way around. Set it to **Accepted**.
