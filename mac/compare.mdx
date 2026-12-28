@@ -76,7 +76,10 @@ You can't compare MongoDB, Firebase, Bigtable, Qdrant, Databend, StarRocks, Clou
 
 ### Couldn't Compare
 
-TablePro wasn't allowed to read the definition. On MySQL you need the `SHOW VIEW` privilege for views.
+TablePro has no definition to compare. The message says why:
+
+- **You're not allowed to read it.** On MySQL you need the `SHOW VIEW` privilege for views.
+- **It's an Oracle view with triggers.** Changing the view would drop them, so [change it yourself](/mac/views#change-an-oracle-view-that-has-triggers).
 
 ### The expression of a computed column could not be read
 

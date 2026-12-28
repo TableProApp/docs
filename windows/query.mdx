@@ -52,11 +52,20 @@ UPDATE Customer SET Country = 'Brasil' WHERE Country = 'Brazil';
 
 A bar appears, and nothing is final until you click **Commit**. If you click **Roll back**, or close the tab, the change is undone.
 
-Each tab has its own connection to the server. A transaction or a temporary table in one tab doesn't exist in another.
+## When a tab loses its connection
+
+Each tab has its own connection to the database, so a transaction or a temporary table in one tab doesn't exist in another. If the connection drops, for example because the server restarted or a firewall closed it while you were away, what it was holding is gone:
+
+- a transaction you hadn't committed
+- temporary tables
+- values you changed with `SET`
+- locks
+
+The tab tells you once what was lost, and doesn't run your statement on the new connection first. Set up again what you need, then run it again.
 
 ## Find out why a query is slow
 
-Choose **Query > Explain plan**. You'll see the steps the database takes, and which ones cost the most. That's possible on PostgreSQL, MySQL, SQL Server, Oracle and SQLite.
+Choose **Query > Explain plan**. You'll see the steps the database takes, and which ones cost the most. That's possible on PostgreSQL, MySQL, SQL Server, Oracle and SQLite. CockroachDB has plans too, but shows the rows each step expects instead of its cost.
 
 <Warning>
 An actual plan runs the query. If it's a `DELETE`, the rows are gone.

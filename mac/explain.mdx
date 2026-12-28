@@ -90,3 +90,7 @@ Your user needs `SHOWPLAN` for this database.
 ### Oracle can't show the actual plan
 
 Your user needs `SELECT_CATALOG_ROLE`. The estimated plan works without it.
+
+### Oracle returned no plan for this statement
+
+Only `SELECT`, `INSERT`, `UPDATE`, `DELETE`, `MERGE` and `CREATE TABLE … AS SELECT` have an actual plan. TablePro didn't run your statement. For a PL/SQL block, take out the query you want to know about and explain that.

@@ -40,7 +40,7 @@ Click next to a line number to set a breakpoint. Then:
 
 - **Continue** runs to the next breakpoint.
 - **Step Over** runs one line.
-- **Step Into** goes into the function that the line calls.
+- **Step Into** goes into the function that the line calls. On Oracle, that function has to be compiled for debugging, or TablePro steps over it.
 - **Step Out** finishes the current function and goes back to the caller. Only on Oracle.
 
 You see the variables below. PostgreSQL doesn't show records there, so add a `RAISE NOTICE` to print them. That shows up under **Output**.
@@ -78,9 +78,14 @@ If TablePro asks to **Compile for Debug**, that's needed for breakpoints. Other 
 
 ### Let the server connect to your Mac
 
-Oracle has two ways to debug. With the newer one, the server connects to your Mac, which often isn't possible. TablePro then uses the older one by itself. You only need this section if you want the newer one, which shows more about records.
+Oracle has two ways to debug. With the newer one, the server connects to your Mac, and you see more about records. That often isn't possible, so TablePro uses the older one when it has to. You only need this section if you want the newer one.
 
-Leave **Protocol** on **Automatic**. Enter your Mac's address under **Debugger Host**, and ask your administrator to run:
+Leave **Protocol** on **Automatic** and look at **Debugger Host**. It has to be an address where the server can reach your Mac. TablePro leaves it empty, and uses the older way, in two cases:
+
+- **Your connection is encrypted.** What the server sends to your Mac this way never is. Only enter an address if you trust the network in between.
+- **You connect through a tunnel.** TablePro can't know which address works from the other side.
+
+Then ask your administrator to run:
 
 ```sql
 BEGIN
@@ -127,3 +132,7 @@ PostgreSQL can't debug trigger functions, or functions with an `anyelement` or `
 ### ORA-24247, or the database couldn't reach TablePro
 
 The server isn't allowed to connect to your Mac, or can't find it. Set **Protocol** to **DBMS_DEBUG**.
+
+### A connection came from …, which isn't the database server's address
+
+TablePro only lets in the server you're connected to. Behind a load balancer or a router, it can arrive from another address. Set **Protocol** to **DBMS_DEBUG**.

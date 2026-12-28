@@ -100,7 +100,7 @@ You need the scope [`connections:display`](/developers/pairing#scopes), and **Al
 | `list_indexes` | `connection_id` (`table`, `database`, `schema`) | `database`, `schema`, `tables[]` of `{ table, indexes[] }`. Tables with no index are left out |
 | `list_foreign_keys` | `connection_id` (`table`, `database`, `schema`) | `database`, `schema`, `tables[]` of `{ table, foreign_keys[] }` |
 | `list_triggers` | `connection_id` (`table`, `database`, `schema`) | `triggers[]` (`name`, `table`, `schema`, `timing`, `event`, `orientation`, `statement`, `definition`, `is_enabled`), sorted by table then name, plus `table` when one was named |
-| `get_view_definition` | `connection_id`, `view` (`database`, `schema`) | `view`, `schema`, `definition` |
+| `get_view_definition` | `connection_id`, `view` (`database`, `schema`) | `view`, `schema`, `definition`, and `warning` when running the definition would lose something, such as the triggers on an Oracle view |
 | `list_routines` | `connection_id` (`kind`, `database`, `schema`) | `routines[]` (`name`, `kind`, `schema`, `qualified_name`, `signature`, `return_type`, `language`) |
 | `list_types` | `connection_id` (`kind`, `database`, `schema`) | `types[]` (`name`, `kind`, `schema`, `qualified_name`, `labels`, `fields`, `base_type`, `definition`), sorted by qualified name |
 | `list_partitions` | `connection_id`, `table` (`database`, `schema`) | `table`, `partitions[]` with `name` and `type` as in `list_tables`, plus `bound`, `ordinal_position`, `row_count`, `is_separate_relation`, `is_subpartitioned` and `parent_partition` |

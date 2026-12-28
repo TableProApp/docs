@@ -67,15 +67,26 @@ BEGIN;
 UPDATE Customer SET Country = 'Brasil' WHERE Country = 'Brazil';
 ```
 
-Two buttons appear, and nothing is final until you click **Commit**. If you click **Roll Back**, or lose the connection, the change is undone.
+Two buttons appear, and nothing is final until you click **Commit**. If you click **Roll Back**, the change is undone.
+
+## When a tab loses its connection
+
+Each tab has its own connection to the database. If it drops, for example because the server restarted or a firewall closed it while you were away, what it was holding is gone:
+
+- a transaction you hadn't committed
+- temporary tables
+- values you changed with `SET`
+- locks
+
+The tab tells you once what was lost, and doesn't run your statement on the new connection first. Set up again what you need, then run it again.
 
 ## Find out why a query is slow
 
-Before a database runs your query, it decides how: which index to use, which table to read first. On PostgreSQL, put the cursor in the query and press `Ctrl+Alt+E`, or choose **Explain Query** in the editor's menu, to see that plan. The query itself doesn't run, so this is safe for an `UPDATE` too.
+Before a database runs your query, it decides how: which index to use, which table to read first. On PostgreSQL and CockroachDB, put the cursor in the query and press `Ctrl+Alt+E`, or choose **Explain Query** in the editor's menu, to see that plan. The query itself doesn't run, so this is safe for an `UPDATE` too.
 
-You get the steps as a tree. The one that takes the most work is marked **Costliest**, and the bars show each step's share. Click a step to read its details on the right. If it says `Seq Scan` and expects only a few rows, the database reads a whole table to find them, and an [index](/linux/change-table) on the column in your `WHERE` usually helps.
+You get the steps as a tree. Click one to read its details on the right. If a step reads a whole table and expects only a few rows, an [index](/linux/change-table) on the column in your `WHERE` usually helps. On PostgreSQL that step is called `Seq Scan`. On CockroachDB it's a `scan` with `FULL SCAN` in its details.
 
-The numbers are the database's guesses. To compare how many rows it expects from each step, choose **Estimated Rows** above the tree. **Raw** shows the plan as PostgreSQL sent it.
+PostgreSQL also says how much work it expects. The step that takes the most is marked **Costliest**, and the bars show each step's share. To compare the rows it expects instead, choose **Estimated Rows** above the tree. On CockroachDB the bars always show the rows. Either way, the numbers are the database's guesses. **Raw** shows the plan as the server sent it.
 
 If you've started a [transaction](#transactions), the plan counts the tables and indexes you've added in it. An error in the query stops the transaction, just as it does when you run it.
 
@@ -85,11 +96,17 @@ On other databases, write `EXPLAIN` in front of the query and run it. You'll get
 
 A query that never finishes may be waiting for someone else's. Open the menu with three dots and choose **Server Processes** to see who's connected, what they're running and for how long. The list refreshes every five seconds.
 
-1. Select a session to read its query below the list. The one that's been doing the same thing the longest is at the top.
-2. Click **Stop Query**. The session stays connected.
+On PostgreSQL, click **Locks** first. It lists only the sessions that are waiting, the longest wait at the top, and **Blocked By** has the ID of the session each one waits for. If that session is waiting too, follow it to the one that isn't in the list: that's the one holding up the rest. Before PostgreSQL 14 the server doesn't say how long a session has waited, so **Duration** is empty.
+
+Then go back to **Processes**:
+
+1. Select the session to read its query below the list. If you don't know which one it is, start with the one at the top, which has been doing the same thing the longest.
+2. Click **Stop Query**. The session stays connected, and keeps its locks if it's in a transaction.
 3. If it still hangs, click **Terminate Session**. TablePro shows whose session it is, so you can check that it's the right one, and asks even if [Safe Mode](/linux/safe-mode) is off. The connection closes, and the server undoes whatever the session hadn't committed.
 
 If a button is dimmed, point at it to see why. On a read-only connection you can look, but not stop anything.
+
+If **Blocked By** says `prepared transaction`, there's no session to terminate. Find the transaction's name with `SELECT gid, prepared, owner FROM pg_prepared_xacts`, then run `COMMIT PREPARED` or `ROLLBACK PREPARED` with it.
 
 PostgreSQL, MySQL, MariaDB, SQL Server and Oracle have the list. SQL Server can only terminate a session, and so can Oracle before 18c. If the list is shorter or emptier than you expect, your login isn't allowed to see other people's sessions. Ask your administrator for the `pg_read_all_stats` role on PostgreSQL, the `PROCESS` privilege on MySQL, or `SELECT_CATALOG_ROLE` on Oracle.
 
