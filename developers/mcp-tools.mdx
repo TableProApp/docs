@@ -161,7 +161,7 @@ Send the query without `EXPLAIN`. `available_variants` lists the kinds of plans 
 
 ### `export_data`
 
-`format` is `csv`, `json` or `sql`. Send either `query` or `tables`. A table in `tables` is exported with all its columns, like in `browse_table`. Only `sql` leaves out computed columns, because an `INSERT` can't set them.
+`format` is `csv`, `json` or `sql`. Send either `query` or `tables`. A table in `tables` is exported with all its columns, like in `browse_table`. In `sql`, MySQL and MariaDB tables leave out computed columns, because an `INSERT` can't set them.
 
 - With `output_path`, TablePro writes a file in Downloads. The name has to end in the format, such as `.csv`, and can't start with a dot. It never replaces a file, and adds `-1` to the name instead.
 - You get 500 rows of each table. For more, set `max_rows`, and check `is_truncated`.
