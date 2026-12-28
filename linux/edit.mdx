@@ -56,4 +56,5 @@ Open the table from the sidebar and duplicate the row there.
 - **The table has no primary key.** TablePro can't tell the rows apart. Use an `UPDATE` instead. The same goes for views.
 - **The connection is read-only.** Click the padlock at the top.
 - **It's Redis.** Use a command.
+- **It's a query result, and CockroachDB runs at `READ COMMITTED`.** Another table can take the name while the query runs. Open the table from the sidebar instead.
 - **It's a special column.** Keys, computed columns, binary values, arrays and values over 1 MB can't be edited here.
