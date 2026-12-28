@@ -82,6 +82,18 @@ Enter the value the way the table shows it, such as `{"size": "M", "color": "red
 
 On MySQL, spaces and the order of the keys don't matter. MariaDB stores JSON as text, so the value has to be written exactly the same way there.
 
+## Invisible columns
+
+MySQL 8.0.23 and MariaDB 10.3.3 added invisible columns, which `SELECT *` leaves out. Some MySQL servers create one on their own: with `sql_generate_invisible_primary_key` turned on, a table you create without a primary key gets the key `my_row_id`.
+
+When you open a table or export it, you get these columns like any other. So you can also change and delete rows in a table whose only key is `my_row_id`. If you change such a column under **Structure**, it stays invisible. A copy of the table keeps it invisible too, except on MariaDB when the column is required and has no default, which MariaDB doesn't allow. There it's visible.
+
+In your own queries, name the column to see it:
+
+```sql
+SELECT my_row_id, visits.* FROM visits;
+```
+
 ## If you can't connect
 
 ### Connection refused
