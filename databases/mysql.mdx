@@ -74,7 +74,15 @@ WHERE note = CONVERT(CONVERT(note USING latin1) USING utf8mb4)
 
 If a `FLOAT` holds 16777216, a query you write shows `16777200`. The number is stored correctly. MySQL and MariaDB only send the first six digits of a `FLOAT` in the result of a query.
 
-Open the table from the sidebar to see every digit. On an iPhone or iPad, the table shows the rounded number too.
+Open the table to see every digit. An export of the table has them too.
+
+To see them in a query, add zero to the column:
+
+```sql
+SELECT weight + 0e0 FROM parcels;
+```
+
+The server then sends a `DOUBLE`, so 0.1 shows as `0.10000000149011612`. That's the exact number a `FLOAT` stores for 0.1.
 
 ## Filter a JSON column
 
