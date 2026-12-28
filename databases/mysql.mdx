@@ -70,6 +70,18 @@ WHERE note = CONVERT(CONVERT(note USING latin1) USING utf8mb4)
   AND CONVERT(CAST(CONVERT(note USING latin1) AS BINARY) USING utf8mb4) IS NOT NULL;
 ```
 
+## A FLOAT looks rounded
+
+If a `FLOAT` holds 16777216, a query you write shows `16777200`. The number is stored correctly. MySQL and MariaDB only send the first six digits of a `FLOAT` in the result of a query.
+
+Open the table from the sidebar to see every digit. On an iPhone or iPad, the table shows the rounded number too.
+
+## Filter a JSON column
+
+Enter the value the way the table shows it, such as `{"size": "M", "color": "red"}`, and choose **equals**.
+
+On MySQL, spaces and the order of the keys don't matter. MariaDB stores JSON as text, so the value has to be written exactly the same way there.
+
 ## If you can't connect
 
 ### Connection refused
