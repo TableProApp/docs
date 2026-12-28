@@ -81,7 +81,11 @@ To make a column wider, drag its edge, or double-click the edge to fit what's in
 
 Click a cell and press `Cmd+C` to copy it. To copy whole rows, select them by their row numbers and press `Cmd+Shift+C`, or `Cmd+Option+C` if you want the column names too. The result pastes straight into a spreadsheet.
 
-For anything else, right-click and look in **Copy Special**. You'll find JSON, CSV, Markdown, and `INSERT` and `UPDATE` statements. **IN Clause** gives you `('a', 'b', 'c')` to use in a query.
+For anything else, right-click and look in **Copy Special**:
+
+- JSON, CSV and Markdown.
+- `INSERT` and `UPDATE` statements, ready to run. On Oracle, dates and times come with their format, as in `TO_DATE('2020-01-31 13:45:00', 'SYYYY-MM-DD HH24:MI:SS')`, so they work in any program.
+- **IN Clause** gives you `('a', 'b', 'c')` to use in a query.
 
 To copy one column, right-click its header and choose **Copy Column Values**.
 
