@@ -84,7 +84,7 @@ With a Team plan, your team has a **Team Library** in the Queries sidebar. If yo
 
 To share a query, drag it from **My Queries** to the team. Or right-click it and choose the team under **Move to**. A folder takes everything in it along.
 
-There's only one copy, so the query leaves **My Queries**. Everyone in the team can see it, and owners, admins and editors can change it. To take it back, drag it to **My Queries**. `Cmd+Z` undoes the last move.
+The query leaves **My Queries**. Everyone in the team can see it, and owners, admins and editors can change it. To take it back, drag it to **My Queries**. `Cmd+Z` undoes the last move.
 
 If a query belongs to a connection your team doesn't have, the others can still open it, with whatever connection they're using.
 
@@ -92,15 +92,19 @@ If a query belongs to a connection your team doesn't have, the others can still 
 
 Double-click the query, change it and press `Cmd+S`. That changes it for the whole team. For its name, folder or keyword, right-click it and choose **Edit…**.
 
+If someone moved or deleted the query while you were changing it, TablePro can't save it there. Your text stays in the tab, and you can save it as a new query.
+
 If you can only view the library, choose **Copy to My Queries** and change your own copy.
 
 ### A move that doesn't finish
 
-If you're offline, the query shows **Moving** and arrives once you're connected again.
+Nothing is deleted until the other place has the query. Until then, the row says what's going on:
 
-If it shows **Move paused**, right-click it and choose **Show Move Status…** to see why. **Cancel Move** keeps it where it was. Nothing is deleted until the other place has it.
+- **Moving**: it's on its way. If you're offline, it arrives once you're connected again.
+- **Move paused**: right-click it and choose **Show Move Status…** to see why. **Cancel Move** keeps it where it was.
+- **Two versions**: it was changed while it moved. Right-click it and choose **Show Move Status…** to pick the one to keep.
 
-If someone changed the query while it moved, TablePro asks which version to keep.
+A query that was changed during the move can also stay in both places. TablePro then says **Kept in Both Places**. Compare the two and delete the one you don't need.
 
 If two people changed the same team query, right-click an empty spot and choose **Resolve Team Library Conflicts…**. See [Work as a team](/account/team#two-people-changed-the-same-thing).
 
