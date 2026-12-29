@@ -3,6 +3,8 @@ title: Export and import
 description: Save rows to a file, load a CSV, or move a whole database
 ---
 
+import CsvTrailingFields from "/snippets/csv-trailing-fields.mdx";
+
 ## Save rows to a file
 
 1. Open a table or run a query.
@@ -31,14 +33,16 @@ Turn off **Convert NULL to Empty**. Otherwise both look the same in the file.
 
 ## Import a CSV file
 
+You can add rows to an existing table from a UTF-8 file up to 64 MiB. If you have a spreadsheet, save it as CSV first.
+
 1. Right-click the table and choose **Import CSV…**.
-2. Choose the file and check the delimiter.
-3. Match the columns. **Skip** leaves one out.
+2. Choose the file. Check **Delimiter** and turn off **First Row Is a Header** if the first row holds data.
+3. Match each table column to a field in the file. Choose **Skip** to let the database fill that column for every row.
 4. Click **Import**.
 
-This adds rows to a table you already have. If a line is wrong, nothing is imported. On ClickHouse, Cassandra, ScyllaDB and MongoDB, the rows before it stay.
+<CsvTrailingFields />
 
-The file has to be UTF-8 and smaller than 64 MB. For an Excel file, save it as CSV first.
+If a value doesn't fit a column, TablePro tells you where to fix it before writing any rows. If the database refuses a row, the import rolls back on databases with transactions. On ClickHouse, Cassandra, ScyllaDB and MongoDB, rows already written can stay.
 
 ## Save a whole database
 
