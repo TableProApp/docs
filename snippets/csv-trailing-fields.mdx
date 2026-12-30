@@ -1,0 +1,7 @@
+A trailing comma makes a difference. With the header `Name,City`, an omitted city gets the column's default, or NULL if it has none. If you include the comma but leave the city blank, a text column gets empty text.
+
+| Row in the file | What goes in City |
+| --- | --- |
+| `Ada` | The column's default |
+| `Grace,` | Empty text |
+| `Lin,Lima` | Lima |
