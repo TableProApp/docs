@@ -113,7 +113,14 @@ If a button is dimmed, point at it to see why. On a read-only connection you can
 
 If **Blocked By** says `prepared transaction`, there's no session to terminate. Find the transaction's name with `SELECT gid, prepared, owner FROM pg_prepared_xacts`, then run `COMMIT PREPARED` or `ROLLBACK PREPARED` with it.
 
-PostgreSQL, MySQL, MariaDB, SQL Server and Oracle have the list. SQL Server can only terminate a session, and so can Oracle before 18c. If the list is shorter or emptier than you expect, your login isn't allowed to see other people's sessions. Ask your administrator for the `pg_read_all_stats` role on PostgreSQL, the `PROCESS` privilege on MySQL, or `SELECT_CATALOG_ROLE` on Oracle.
+PostgreSQL, CockroachDB, MySQL, MariaDB, SQL Server and Oracle have the list. On SQL Server, and on Oracle before 18c, you can terminate a session but not stop just its query.
+
+If sessions are missing from the list, or their queries are, your login isn't allowed to see what other people do. Ask your administrator for:
+
+- PostgreSQL: the `pg_read_all_stats` role
+- CockroachDB: the `VIEWACTIVITY` privilege, and `CANCELQUERY` to stop what you see
+- MySQL: the `PROCESS` privilege
+- Oracle: `SELECT_CATALOG_ROLE`
 
 ## Save a query
 
