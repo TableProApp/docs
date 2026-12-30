@@ -66,11 +66,25 @@ It works on PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, ClickHouse, SQLite, 
 1. Open the menu with three dots and choose **Back Up Database…**.
 2. Pick a place for the copy.
 
-The copy is a complete database as it was at one moment, even if another program is using the file. If your file is encrypted, the copy is too, with the same key. To go back to it, open it like any other SQLite file.
+The copy is a complete database as it was at one moment, even if another program is using the file. If your file is encrypted, the copy is too, with the same key. To look inside it, open it like any other SQLite file.
 
 You can keep working while a large database is copied. If saving a change says that the file is locked, try again once the backup is done.
 
 If you choose an older backup to replace, it stays until the new one is complete. So nothing is lost if you stop halfway or the disk fills up.
+
+### Restore a SQLite backup
+
+1. Open the database you want to replace.
+2. Open the menu with three dots and choose **Restore Database…**.
+3. Pick the backup and click **Restore**.
+
+<Warning>
+Everything in the open database is replaced, and you can't undo it. If you might need what's in it now, back it up first.
+</Warning>
+
+TablePro checks the backup before it writes anything. If the backup is damaged, or you stop halfway, your database stays as it was.
+
+If the database is encrypted, only a backup with the same key can be restored. If you're told that the file is locked, a transaction is still open, in another tab or another program. Finish it and try again. You can't restore on a read-only connection.
 
 ### Back up any other database
 
