@@ -41,7 +41,7 @@ The [exact versions we test](https://github.com/TableProApp/TablePro/blob/main/l
 - Redis Cluster and Sentinel don't work.
 - Redshift, TiDB, OceanBase and Databend might work with the PostgreSQL or MySQL driver, but we don't test them.
 - SSH is the only kind of tunnel. There's no SOCKS, Cloudflare or cloud sign-in as on the Mac.
-- Binary, array, spatial and composite values can't be edited in a table. Use a query.
+- Binary, spatial and composite values can't be edited in a table, and neither can arrays outside PostgreSQL and CockroachDB. Use a query.
 
 ## Open a database file
 
