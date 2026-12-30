@@ -48,22 +48,45 @@ Choose **Windows Authentication (Kerberos)** under **Authentication > Method**. 
 
 ## Sign in with Microsoft Entra ID
 
-This needs an app in your company's Azure account, so you may have to ask an administrator:
+You can sign in [in your browser](#in-your-browser), or give TablePro [an access token](#with-an-access-token) you already have. Take the token if you use the Azure CLI, or if you can't get an app registered in your company's Azure account.
 
-1. In the Azure portal, open **App registrations** and add an app for **Mobile and desktop applications**.
-2. Set **Allow public client flows** to **Yes**.
+Either way, your account needs a user in the database:
+
+```sql
+CREATE USER [you@example.com] FROM EXTERNAL PROVIDER;
+ALTER ROLE db_datareader ADD MEMBER [you@example.com];
+```
+
+### In your browser
+
+You set this up on a Mac. It needs an app in your company's Azure account, so you may have to ask an administrator:
+
+1. In the Azure portal, open **App registrations** and add an app.
+2. Under **Authentication**, add the platform **Mobile and desktop applications** with the redirect URI `http://localhost`.
 3. Give it the permission **Azure SQL Database > user_impersonation**.
-4. In the database, create a user:
+4. In TablePro, set **Method** to **Microsoft Entra ID** and enter the **Application (Client) ID**.
+5. Click **Test Connection**, then **Sign In with Browser…**, and sign in on Microsoft's page.
 
-   ```sql
-   CREATE USER [you@example.com] FROM EXTERNAL PROVIDER;
-   ALTER ROLE db_datareader ADD MEMBER [you@example.com];
+If you can't add the redirect URI, click **Use a Code Instead** and enter the code on Microsoft's page. An iPhone or iPad always uses a code. For codes, set **Allow public client flows** to **Yes** in the app. Many companies block them.
+
+### With an access token
+
+On a Mac, let TablePro run the command that gets the token, so you never paste one:
+
+1. [Make a credential profile](/mac/secret-manager#set-it-up) that reads **The output of a command**, with this command:
+
+   ```bash inline
+   az account get-access-token --resource https://database.windows.net/ --query accessToken -o tsv
    ```
 
-5. In TablePro, choose **Microsoft Entra ID** and enter the **Application (Client) ID**.
-6. Click **Test Connection**, then **Sign In with Browser…**. Enter the code on Microsoft's page.
+2. In the connection, set **Method** to **Microsoft Entra ID** and **Sign In With** to **Access Token**.
+3. Choose the profile under **Credentials**.
 
-You can only set this up on a Mac.
+TablePro runs the command each time it connects, so an expired token isn't a problem.
+
+On Linux, set **Method** to **Microsoft Entra ID access token**. On Windows, choose it under **Authentication**. Then paste the token. It usually works for about an hour. After that, TablePro asks for a new one when you connect.
+
+The token is only sent over an encrypted connection.
 
 ## Good to know
 
@@ -109,8 +132,12 @@ Open **System Settings > General > Date & Time** and turn on **Set time and date
 
 ### AADSTS7000218
 
-**Allow public client flows** is off in the Azure app. Turn it on.
+**Allow public client flows** is off in the Azure app, and codes need it. Turn it on, or sign in without a code.
+
+### AADSTS50011
+
+The Azure app doesn't have the redirect URI `http://localhost`. Add it under **Mobile and desktop applications**, or go back to TablePro and click **Use a Code Instead**.
 
 ### The sign-in works, but the database refuses you
 
-There's no user for your account in this database. Run the `CREATE USER` from above there.
+There's no user for your account in this database. Run the `CREATE USER` [from above](#sign-in-with-microsoft-entra-id) there.
