@@ -1,22 +1,23 @@
 ---
 title: Export
-description: Save tables or query results as CSV, Excel, JSON, SQL and other files
+description: Copy query results or save rows and whole tables as CSV, Excel, JSON, SQL and other files
 ---
 
-There are two ways to export, and they don't give you the same rows:
-
-- **File > Export > Export Tables…** (`Cmd+Shift+E`) exports whole tables. It doesn't care about the filter or sorting on your screen.
-- **File > Export > Export Results…** (`Cmd+Option+Shift+E`) exports what the open tab shows, with its filter, sorting and hidden columns.
+Choose **File > Export > Export Results…** to copy or save rows from the open tab. To export whole tables regardless of how you've filtered or sorted the grid, choose **File > Export > Export Tables…**.
 
 ## Export the rows you're looking at
 
-1. Filter the table or run your query.
-2. Press `Cmd+Option+Shift+E`, or right-click a row and choose **Export Results…**.
-3. Choose a format and click **Export**.
+1. Run a query or open a table. If you only need a few rows, select them.
+2. Click **Export…** at the bottom right of the grid, or press `Cmd+Option+Shift+E`.
+3. Check **Rows**. You can export your selection, the rows loaded on screen, or **All rows** when TablePro can run the query again to fetch the rest. If a query returned several results, you can also choose **All result sets**.
+4. Choose a **Format**. For CSV, expand **Advanced Options** to change the quotes, line breaks or decimal separator. When you collapse it, the count tells you how many of those settings differ from the defaults.
+5. Click **Export…** to choose a file, or **Copy** to paste the formatted rows into another app.
 
-If the tab only loaded part of a long result, TablePro runs the query again and exports all of it. It doesn't do that for a query with [parameters](/mac/parameters) or one that may change data, such as a procedure. You then get the rows you see, so click the row count below the result and choose **Fetch All Rows** first.
+TablePro doesn't run a query again if it has [parameters](/mac/parameters) or may change data, such as a procedure. You then get only the rows on screen, so click the row count below the result and choose **Fetch All Rows** first.
 
-One filter doesn't make it into the file: values you've ticked off in a column of a query result. That only hides rows on screen. Put the condition in your `WHERE` instead.
+**Copy** works with loaded rows in CSV, JSON, Markdown, SQL and MQL. For SQL, turn off compression and choose **One file** under **Split every**. For a quick copy with no settings to adjust, right-click your selection and choose **Copy Special**.
+
+Hiding values in a query result's column menu only hides them on screen. To leave them out of the export, add the condition to your `WHERE` clause.
 
 ## Export whole tables
 
