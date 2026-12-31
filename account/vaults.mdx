@@ -1,0 +1,69 @@
+---
+title: Share with part of your team
+description: Put connections, passwords and queries in a vault that only some people can open
+---
+
+A team starts with one vault that everyone is in, the Team Library. If the production database is only for a few people, make a second vault and add just them. The others don't see what's in it, and neither do we: each vault has a key of its own.
+
+You make and change vaults in TablePro on a Mac.
+
+## Make a vault
+
+1. Choose **File > Vault > New Vault…**.
+2. Give it a name, such as `Production`.
+3. Click **Add Person** and choose who's in it. Everyone you add starts with **Can view**. Pick something else next to their name if they should change things.
+4. Click **Create Vault**.
+
+You can only add people who have a seat in the team. [Invite](/account/team#invite-people) someone new first.
+
+The team's owner is in every vault. You can't leave them out.
+
+| Permission | What they can do |
+|---|---|
+| **Can view** | Use what's in the vault |
+| **Can edit** | Also add, change and delete it |
+| **Can manage** | Also add and remove people, and rename the vault |
+
+The new vault needs a key before anyone can share something in it. TablePro creates it the next time it syncs. If something has to happen first, such as comparing words with the team's owner, the vault's page says what and who does it.
+
+## Put something in it
+
+Once there's a second vault, each one shows under its own name in the welcome window and in the Queries sidebar.
+
+Right-click a connection, choose **Share > Publish to Team Library** and pick the vault. It works as it does for [the whole team](/account/team#share-a-connection). To share a query, drag it from **My Queries** to the vault.
+
+To see only one vault, choose it from the project menu at the top of the welcome window.
+
+## Change who's in it
+
+Choose **File > Vault** and pick the vault. The same page is under **Settings > Account > Teams**, in your team.
+
+You need **Can manage** to change people. Click **Add People…** to add someone, or change the permission next to a name. To take someone out, choose **Remove from Vault…** there.
+
+The vault goes from that person's devices the next time those sync. They may still be able to read what's new in it until the vault's key has changed. They may also have written down passwords they could read, so change those on your servers. **Passwords to Change** on the vault's page lists them.
+
+If your Mac doesn't have the vault's key yet, TablePro warns you before you take someone out. They could be the last person who has it, and then everything in the vault is lost for everyone. Get the key from someone first.
+
+Everyone who joins the team is in its first vault, with the role they have in the team. You change that role at [account.tablepro.app](https://account.tablepro.app), not here. If you take someone out of the first vault, you can add them back, and they get the same role again.
+
+When the team's plan ends, you can still take people out, leave a vault or delete one. Adding people, renaming and making a vault wait until it's renewed.
+
+If a page says you're not in the vault, you see it because you're an admin of the team. You can look at who's in it, but not open it. Ask someone with **Can manage** to add you.
+
+## Leave a vault
+
+Open its page and click **Leave Vault…**. Its connections, passwords and queries go from your lists. You stay in the team, and the others keep the vault.
+
+If you made changes that haven't been sent, TablePro tells you how many before you leave. They can't be sent while you're not in the vault. If someone adds you again, they're sent. They stay on your Mac, with its copy of the vault, until you click **Discard…** under **Settings > Account > Teams**. Click **Copy to My Queries** there first to keep the queries. Changes to connections and their passwords can't be copied. The same happens if someone takes you out or deletes the vault.
+
+If you're the only one who has the vault's key, nobody can open what's in it after you leave. TablePro tells you before you do. Give someone else time to get the key first.
+
+## Delete a vault
+
+The team's owner can delete any vault except the first. If you made a vault and nothing has been shared in it yet, you can delete it too.
+
+Open its page and click **Delete Vault…**.
+
+<Warning>
+Everything in the vault is gone for everyone in it, and nobody can bring it back. The databases themselves stay, and so do connections people have in their own list.
+</Warning>

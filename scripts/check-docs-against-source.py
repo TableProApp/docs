@@ -32,9 +32,9 @@ MENU_FILES = {
 }
 
 # Leaves a builder takes from another file: File > Import lists ImportCommand's titles, and
-# View > Columns fills from its delegate.
+# File > Vault and View > Columns fill from their delegates.
 MENU_EXTRA_FILES = {
-    "File": ["ImportCommand.swift"],
+    "File": ["ImportCommand.swift", "VaultMenuDelegate.swift"],
     "View": ["ResultColumnsMenuDelegate.swift"],
 }
 
