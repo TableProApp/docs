@@ -94,7 +94,7 @@ Tables come out in an order that lets foreign keys work, so you can run the file
 
 If the other server says a statement is too large, choose a lower **Max INSERT size**. To get several smaller files, use **Split every**.
 
-If other people are changing the data while you export, turn on **Read every table at one snapshot**, so all the tables are from the same moment. It's skipped while the connection has a transaction open.
+If other people are changing the data while you export, turn on **Read every table at one snapshot**, so all the tables are from the same moment. It's skipped when the connection is read-only or has a transaction open, and the finished export says so.
 
 ## Describe your tables
 
