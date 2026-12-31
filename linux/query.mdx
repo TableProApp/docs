@@ -101,7 +101,14 @@ On other databases, write `EXPLAIN` in front of the query and run it. You'll get
 
 A query that never finishes may be waiting for someone else's. Open the menu with three dots and choose **Server Processes** to see who's connected, what they're running and for how long. The list refreshes every five seconds.
 
-On PostgreSQL, click **Locks** first. It lists only the sessions that are waiting, the longest wait at the top, and **Blocked By** has the ID of the session each one waits for. If that session is waiting too, follow it to the one that isn't in the list: that's the one holding up the rest. Before PostgreSQL 14 the server doesn't say how long a session has waited, so **Duration** is empty.
+Click **Locks** first. It lists only the sessions that are waiting, the longest wait at the top, and **Blocked By** has the ID of the session each one waits for. If that session is waiting too, follow it to the one that isn't in the list: that's the one holding up the rest. CockroachDB doesn't have this list.
+
+Some servers don't tell everything:
+
+- MariaDB, and MySQL before 8.0, don't say who's in the way of an `ALTER TABLE`, so **Blocked By** is empty.
+- SQL Server says which table it is only for the database you're connected to.
+- On an Oracle cluster, **Blocked By** is empty if the other session is on another instance.
+- PostgreSQL before 14 doesn't say how long a session has waited, so **Duration** is empty.
 
 Then go back to **Processes**:
 
@@ -111,15 +118,20 @@ Then go back to **Processes**:
 
 If a button is dimmed, point at it to see why. On a read-only connection you can look, but not stop anything.
 
-If **Blocked By** says `prepared transaction`, there's no session to terminate. Find the transaction's name with `SELECT gid, prepared, owner FROM pg_prepared_xacts`, then run `COMMIT PREPARED` or `ROLLBACK PREPARED` with it.
+If **Blocked By** says `prepared transaction`, there's no session to terminate. End the transaction itself in the editor:
+
+- PostgreSQL: find its name with `SELECT gid, prepared, owner FROM pg_prepared_xacts`, then run `COMMIT PREPARED` or `ROLLBACK PREPARED` with it.
+- MySQL and MariaDB: find its name with `XA RECOVER`, then run `XA COMMIT` or `XA ROLLBACK` with it.
+- SQL Server: find its ID with `SELECT DISTINCT request_owner_guid FROM sys.dm_tran_locks WHERE request_session_id = -2`, then run `KILL` with it in quotes.
 
 PostgreSQL, CockroachDB, MySQL, MariaDB, SQL Server and Oracle have the list. On SQL Server, and on Oracle before 18c, you can terminate a session but not stop just its query.
 
-If sessions are missing from the list, or their queries are, your login isn't allowed to see what other people do. Ask your administrator for:
+If sessions or their queries are missing, or **Locks** shows an error, your login isn't allowed to see what other people do. Ask your administrator for:
 
 - PostgreSQL: the `pg_read_all_stats` role
 - CockroachDB: the `VIEWACTIVITY` privilege, and `CANCELQUERY` to stop what you see
-- MySQL: the `PROCESS` privilege
+- MySQL and MariaDB: the `PROCESS` privilege. For **Locks** on MySQL 8.0 and later, also `SELECT` on `performance_schema`
+- SQL Server: the `VIEW SERVER STATE` permission, or `VIEW SERVER PERFORMANCE STATE` from SQL Server 2022
 - Oracle: `SELECT_CATALOG_ROLE`
 
 ## Save a query
