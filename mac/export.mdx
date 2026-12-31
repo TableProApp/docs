@@ -60,7 +60,9 @@ If a schema is missing from the list, it's probably hidden in the sidebar. Right
 
 Markdown, Parquet, MQL and Data Dictionary can't be imported back into TablePro.
 
-You'll have to download Parquet first: choose **Install Parquet Export…** at the end of the format list. It writes one file per table.
+You'll have to download Parquet first: choose **Install Parquet Export…** at the end of the format list. It writes one file per table, named after the file you choose and the table, such as `dump.users.parquet`.
+
+If an export writes several files and some of those names are taken, TablePro lists them and asks before it replaces them.
 
 [Export and import formats](/databases/file-formats) explains every option.
 
