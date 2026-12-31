@@ -1,23 +1,30 @@
 ---
 title: Export
-description: Copy query results or save rows and whole tables as CSV, Excel, JSON, SQL and other files
+description: Save or copy rows and whole tables as CSV, Excel, JSON, SQL and other formats
 ---
 
-Choose **File > Export > Export Results…** to copy or save rows from the open tab. To export whole tables regardless of how you've filtered or sorted the grid, choose **File > Export > Export Tables…**.
+There are two ways to export, and they don't give you the same rows:
+
+- **File > Export > Export Results…** (`Cmd+Option+Shift+E`) exports what the open tab shows, with its filter, sorting and hidden columns.
+- **File > Export > Export Tables…** (`Cmd+Shift+E`) exports whole tables. It doesn't care about the filter or sorting on your screen.
 
 ## Export the rows you're looking at
 
-1. Run a query or open a table. If you only need a few rows, select them.
-2. Click **Export…** at the bottom right of the grid, or press `Cmd+Option+Shift+E`.
-3. Check **Rows**. You can export your selection, the rows loaded on screen, or **All rows** when TablePro can run the query again to fetch the rest. If a query returned several results, you can also choose **All result sets**.
-4. Choose a **Format**. For CSV, expand **Advanced Options** to change the quotes, line breaks or decimal separator. When you collapse it, the count tells you how many of those settings differ from the defaults.
-5. Click **Export…** to choose a file, or **Copy** to paste the formatted rows into another app.
+1. Open a table or run your query. If you only need a few rows, select them.
+2. Click **Export Results…** at the bottom right of the grid. In a narrow window it's only an icon.
+3. Under **Rows**, choose how much to export.
+4. Choose a format.
+5. Click **Export…** to save a file, or **Copy** to paste the rows somewhere else.
 
-TablePro doesn't run a query again if it has [parameters](/mac/parameters) or may change data, such as a procedure. You then get only the rows on screen, so click the row count below the result and choose **Fetch All Rows** first.
+When the tab holds only part of the rows, you can choose between what's loaded and **All Rows**, which reads them from the server. In a filtered table it's called **Filtered Rows**. Changes you haven't saved are only in the loaded rows. If your script returned several results, **All Result Sets** puts them all in one export.
 
-**Copy** works with loaded rows in CSV, JSON, Markdown, SQL and MQL. For SQL, turn off compression and choose **One file** under **Split every**. For a quick copy with no settings to adjust, right-click your selection and choose **Copy Special**.
+**All Rows** is missing for a query with [parameters](/mac/parameters) or one that may change data, such as a procedure, because TablePro won't run it twice. Click the row count below the result and choose **Fetch All Rows** first.
 
-Hiding values in a query result's column menu only hides them on screen. To leave them out of the export, add the condition to your `WHERE` clause.
+**Copy** takes loaded rows in CSV, JSON, SQL, Markdown or MQL, with the options you've set. If you don't need any options, it's quicker to select rows in the grid, right-click and choose **Copy Special**.
+
+For SQL, **Table** is the name the `INSERT` statements use. Change it if the rows are going into another table.
+
+One filter doesn't make it into the file: values you've ticked off in a column of a query result. That only hides rows on screen. Put the condition in your `WHERE` instead.
 
 ## Export whole tables
 
@@ -85,7 +92,7 @@ Tables come out in an order that lets foreign keys work, so you can run the file
 
 If the other server says a statement is too large, choose a lower **Max INSERT size**. To get several smaller files, use **Split every**.
 
-If other people are changing the data while you export, turn on **Read every table at one snapshot**, so all the tables are from the same moment.
+If other people are changing the data while you export, turn on **Read every table at one snapshot**, so all the tables are from the same moment. It's skipped while the connection has a transaction open.
 
 ## Describe your tables
 
