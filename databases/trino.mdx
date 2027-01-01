@@ -14,9 +14,9 @@ Choose **Trino** or **Presto** and enter the host of the coordinator and your us
   <img className="hidden dark:block" src="/images/trino-connection-form-dark.png" alt="The connection form for Trino" />
 </Frame>
 
-If your cluster asks for a password, enter it and turn on encryption. On a Mac, TablePro refuses to send a password while **SSL Mode** is **Disabled**. On Windows and Linux it sends the password anyway, and others on the network could read it.
+If your cluster asks for a password, enter it and turn on encryption. TablePro never sends it unencrypted, not even through an SSH tunnel.
 
-If your cluster asks for a token, you need a Mac. Choose **JWT Access Token** under **Auth Method**. Tokens are only sent encrypted too.
+If your cluster asks for a token, you need a Mac. Choose **JWT Access Token** under **Auth Method**. Tokens need encryption too.
 
 Some clusters want a certificate instead. On a Mac, you choose it on the **Network** tab.
 
