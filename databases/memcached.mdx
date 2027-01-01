@@ -4,8 +4,10 @@ description: Browse and edit what's in Memcached
 ---
 
 import RegistryPlugin from "/snippets/registry-plugin.mdx";
+import BuiltInDriver from "/snippets/built-in-driver.mdx";
 
 <RegistryPlugin name="Memcached" />
+<BuiltInDriver name="Memcached" />
 
 Enter the host. The port is `11211`. If the server was started with an auth file, enter the username and password. SASL doesn't work.
 
@@ -45,7 +47,7 @@ stats items
 
 After the key come the flags and the seconds until it expires.
 
-To see memory and hit ratio, open the [server dashboard](/mac/dashboard).
+On the Mac, the [server dashboard](/mac/dashboard) shows memory and the hit ratio.
 
 ## The item changed since its CAS value was read
 

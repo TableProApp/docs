@@ -4,8 +4,10 @@ description: Read topics, check consumer groups and send messages
 ---
 
 import RegistryPlugin from "/snippets/registry-plugin.mdx";
+import BuiltInDriver from "/snippets/built-in-driver.mdx";
 
 <RegistryPlugin name="Kafka" />
+<BuiltInDriver name="Kafka" />
 
 TablePro works with Kafka 0.11 and later.
 
@@ -37,7 +39,7 @@ CONSUME "orders" PARTITION (0, 2) FROM OLDEST LIMIT 50
 
 You can show up to 50,000 at once. Without `LIMIT`, you get 100.
 
-To see messages as they arrive, open a [live tab](/mac/live-messages).
+On the Mac, a [live tab](/mac/live-messages) shows messages as they arrive.
 
 ### Export messages
 
