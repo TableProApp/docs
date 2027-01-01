@@ -19,7 +19,9 @@ If `TcpTestSucceeded` is `False`, the problem is in the network and not in Table
 
 ## The certificate is not trusted
 
-The server's certificate comes from an authority your PC doesn't know. Ask whoever runs the server for its CA certificate, then choose **Required, verify the certificate and host** under **SSL/TLS** in the connection form and select the file as **CA certificate**.
+Your PC doesn't know who signed the server's certificate. Ask whoever runs the server for its CA certificate, or for the server's own one if it made that itself. Then choose **Required, verify the certificate and host** under **SSL/TLS** in the connection form and select the file as **CA certificate**.
+
+A certificate the server made for itself has to name the host you connect to, in its `subjectAltName`. With `openssl req -x509`, add `-addext "subjectAltName=DNS:db.example.com"`. MySQL, MariaDB, MongoDB and SQL Server don't accept a certificate made that way.
 
 You could pick an option that accepts any certificate, but then TablePro can't tell whether it's talking to the right server. Only do that on a network you trust.
 
