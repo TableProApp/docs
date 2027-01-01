@@ -1,0 +1,49 @@
+---
+title: Compare the tables of two databases
+description: See what's different, and get a script that makes one match the other
+---
+
+Say staging has a new column that production doesn't have yet. TablePro shows you the difference, and writes the SQL that brings production up to date. You read that script and run it yourself.
+
+You need a [paid plan](/account/plans) for this.
+
+## Compare
+
+Both databases have to be the same kind, such as two MySQL servers.
+
+1. Open both connections.
+2. Go to the one you want to **update**, and choose **Database > Compare schemas...**. It's the target, the only one the script changes.
+3. Under **Source**, choose the connection that's right. If a side has several schemas or databases, choose one there too.
+4. Click **Compare**.
+
+On the left you see the tables that differ. Click one to see what changes, what would be lost and the SQL for it. Nothing has been changed yet.
+
+To compare two schemas of the same database, choose the connection itself as the source, and another schema.
+
+At first, upper and lower case in names, the order of columns, comments, collations and the next `AUTO_INCREMENT` number don't count. Click **Ignore** to change that.
+
+## Run the script
+
+1. Click **Open script**. It opens in a new query tab, for the right database.
+2. Read it. Take out what you don't want.
+3. Press `Ctrl+Enter` to run all of it.
+
+Run the whole script, and not inside a transaction. On SQLite it turns foreign keys off while it builds a table again. If you run only part of it, rows in other tables can be deleted.
+
+<Warning>
+A table that only the target has is dropped, with all its rows. The list says so in red. Back up first, because if a statement fails halfway, the ones before it can stay.
+</Warning>
+
+Then click **Compare** again. If it worked, the tables are the same.
+
+## What isn't compared
+
+Only tables are: their columns, indexes and foreign keys. Views, triggers, functions, types and rows aren't, and a `CHECK` constraint can be missed.
+
+Some differences stay after you run the script, for example an index that has another name. You find them under **Still different afterwards**.
+
+If a table says that the script leaves it as it is, click it to see why. Usually it's partitioned, or other tables point to it in a way the script can't change. [Change it yourself](/windows/change-table#change-a-table).
+
+## The other connection isn't in the list
+
+It has to be open, and the same kind of database. MySQL and MariaDB count as different.
