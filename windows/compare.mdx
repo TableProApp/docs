@@ -32,13 +32,15 @@ Then click **Compare** again. If it worked, the tables are the same.
 
 The script fits the target as it was when you compared. If someone changed the target since, compare again first.
 
+On SQL Server and SQLite, commit or roll back what you have open in this tab before you run the script.
+
 In this tab, a script always stops at the first error, whatever your [settings](/windows/settings) say. What happens to the statements before it depends on the database:
 
 - **SQL Server** undoes them, so nothing changes.
 - **SQLite** undoes them when the script builds a table again or drops one. The script then checks itself, so run it as it is: if you take a statement out, it undoes everything.
 - **Other databases** keep them. Compare again to get a script for the rest.
 
-On Cloudflare D1 and a libSQL server, each statement counts on its own, and dropping a table can delete rows in the tables that point to it. So the script puts dashes in front of what isn't safe there, and a comment says why. Everything after such a change gets dashes too, because it can depend on it. Make those changes one at a time, and take the dashes away as you go. If you see **integer overflow**, another table now points to the one the script was about to drop, and nothing was dropped.
+On Cloudflare D1 and a libSQL server, each statement counts on its own, and dropping a table can delete rows in the tables that point to it. So the script puts dashes in front of every DROP TABLE, and in front of everything after it, which can depend on it. Make those changes one at a time, and take the dashes away as you go. The counts just before a DROP TABLE tell you whether it's safe: go on only if the two numbers in each row are the same.
 
 <Warning>
 A table that only the target has is dropped, with all its rows. The list says so in red. Back up first.
