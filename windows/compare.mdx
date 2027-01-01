@@ -38,7 +38,7 @@ In this tab, a script always stops at the first error, whatever your [settings](
 - **SQLite** undoes them when the script builds a table again or drops one. The script then checks itself, so run it as it is: if you take a statement out, it undoes everything.
 - **Other databases** keep them. Compare again to get a script for the rest.
 
-On Cloudflare D1 and a libSQL server, each statement counts on its own. Before the script drops a table, it checks that no other table points to it. If one does, you see **integer overflow** and nothing is dropped. A change that isn't safe there is in the script with dashes in front, and a comment says why.
+On Cloudflare D1 and a libSQL server, each statement counts on its own, and dropping a table can delete rows in the tables that point to it. So the script puts dashes in front of what isn't safe there, and a comment says why. Everything after such a change gets dashes too, because it can depend on it. Make those changes one at a time, and take the dashes away as you go. If you see **integer overflow**, another table now points to the one the script was about to drop, and nothing was dropped.
 
 <Warning>
 A table that only the target has is dropped, with all its rows. The list says so in red. Back up first.
