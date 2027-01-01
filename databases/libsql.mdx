@@ -73,7 +73,7 @@ Most of it works as with [SQLite](/databases/sqlite). On a server, one connectio
 | | Mac | Windows and Linux |
 |---|---|---|
 | Transactions | None. Each statement is final right away, and `BEGIN` fails | Yes. A save goes through completely or not at all |
-| Change a column's type or a foreign key | TablePro writes a script, and you run it yourself. Read it first, because the table is deleted and created again | TablePro builds the table again when you save |
+| Change a column's type or a foreign key | You [run a script in two steps](/mac/change-table#on-turso-and-cloudflare-d1) | TablePro builds the table again when you save |
 | Load a SQL file | Use the Turso CLI | Yes |
 | Edit the results of a query | If they come from one table | No. Edit the table instead |
 

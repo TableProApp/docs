@@ -68,7 +68,7 @@ You can't turn an existing column into a generated one. Remove it and add it aga
 
 Save your other changes first. Then drag a column by its row number, or select it and choose **Move Column Up** or **Move Column Down** from the **Actions** menu below the list. If you can't move it, point at a row number to see why.
 
-On MySQL, MariaDB, ClickHouse and Oracle this happens right away. SQLite has to build the table again, so you confirm it first. On PostgreSQL you get a script to run yourself. Read it, because it drops the old table at the end.
+On MySQL, MariaDB, ClickHouse and Oracle this happens right away. SQLite has to build the table again, so you confirm it first. On PostgreSQL you get a script to run yourself. Read it, because it deletes the old table. If a statement fails, nothing changes.
 
 ## Indexes
 
@@ -85,7 +85,16 @@ Under **Foreign Keys**, click **+** and choose the column, the table it points t
 
 If saving fails, there are probably rows that point to nothing. Find and fix those first.
 
-SQLite can't add a foreign key to an existing table, so TablePro builds the table again with your rows in it. You see the script before it runs. On Turso and Cloudflare D1 you have to run it yourself.
+SQLite can't add a foreign key to an existing table, so TablePro builds the table again with your rows in it. You see the script before it runs.
+
+### On Turso and Cloudflare D1
+
+Here you run the script yourself, in two steps, because these servers can't undo it. The same goes for a column's type and for the column order.
+
+1. Run the script as it is. It makes the new table, copies your rows and shows a few pairs of counts.
+2. If the two counts are the same in every pair, remove the dashes in front of the other lines and run those. They delete the old table and give the new one its name.
+
+If deleting the old table would reach rows in another table, or a view or trigger uses it, every line has dashes and the script names what needs the table. Don't run that one.
 
 ## Checks
 
