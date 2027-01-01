@@ -69,9 +69,17 @@ Click **+** to add another condition, then choose **Match all** or **Match any**
 
 For anything else, use **Raw SQL** and write what you'd write after `WHERE`, for example `length(name) > 6`. That's also how you find empty text: `name = ''`.
 
-TablePro remembers the filter of each table. If rows seem to be missing, click **Clear**.
-
 Cassandra can't do **Match any**, and MongoDB and Redis don't have **Raw SQL**.
+
+TablePro opens a table with the filter you last used there. If rows seem to be missing, click **Clear**.
+
+### Keep a filter for later
+
+Click **Presets** in the filter bar, then **Save filter as preset...**, and give it a name. To use it again, pick it from **Presets**. Under **Manage presets** you can rename or delete it.
+
+To start from the same filter every time, apply it and choose **Presets > Open this table with the applied filter**. **Remove default filter** in the same menu stops that.
+
+Each table has its own presets, and they stay on this computer.
 
 ## Look at a value or a row
 
