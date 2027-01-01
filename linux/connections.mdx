@@ -80,9 +80,9 @@ MongoDB with several hosts or a seed list can't go through SSH.
 
 ## Encrypt the connection
 
-Open **Network** in the connection and set **Encryption** to **Verify full**. That's the safest, because it also checks that you're talking to the right server. If your company has its own certificates, or the server made its own, open **Certificates** below it and choose the file under **CA certificate**.
+Open **Network** in the connection and set **Encryption** to **Verify full**. That's the safest, because it also checks that you're talking to the right server. If your company has its own certificates, or the server made its own, open **Certificates** below it and choose the file under **CA certificate**. Without a file, TablePro goes by the certificates your system trusts. On a system without any, install the `ca-certificates` package.
 
-A certificate the server made for itself has to name the host you connect to, in its `subjectAltName`. With `openssl req -x509`, add `-addext "subjectAltName=DNS:db.example.com"`. MySQL, MariaDB, MongoDB and SQL Server don't accept a certificate made that way.
+A certificate the server made for itself has to name the host you connect to, in its `subjectAltName`. With `openssl req -x509`, add `-addext "subjectAltName=DNS:db.example.com"`. MongoDB with other hosts, a replica set or a seed list doesn't accept a certificate made that way.
 
 | Mode | What it does |
 |---|---|

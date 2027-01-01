@@ -13,7 +13,7 @@ A new connection starts with the mode in this table.
 |---|---|---|
 | PostgreSQL, Redshift, CockroachDB, KingbaseES | Preferred | Encrypts if the server offers it |
 | MySQL, MariaDB, TiDB, Databend, OceanBase, StarRocks | Preferred | Encrypts if the server offers it. Also connects without encryption if the TLS handshake fails |
-| SQL Server | Preferred | Encrypts only the sign-in, unless the server insists on more |
+| SQL Server | Preferred | On a Mac, encrypts only the sign-in, unless the server insists on more. On Windows and Linux, the same as **Required** |
 | Dameng | Preferred | Does what the server is set to |
 | Teradata, Neo4j | Disabled | Tries TLS first, then connects without it |
 | Oracle | Disabled | Doesn't encrypt. Choose **Required** |
