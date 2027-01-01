@@ -25,16 +25,22 @@ At first, upper and lower case in names, the order of columns, comments, collati
 ## Run the script
 
 1. Click **Open script**. It opens in a new query tab, for the right database.
-2. Read it. Take out what you don't want.
-3. Press `Ctrl+Enter` to run all of it.
-
-Run the whole script, and not inside a transaction. On SQLite it turns foreign keys off while it builds a table again. If you run only part of it, rows in other tables can be deleted.
-
-<Warning>
-A table that only the target has is dropped, with all its rows. The list says so in red. Back up first, because if a statement fails halfway, the ones before it can stay.
-</Warning>
+2. Read it.
+3. Press `Ctrl+Enter` to run all of it. Don't run it inside a transaction.
 
 Then click **Compare** again. If it worked, the tables are the same.
+
+The script fits the target as it was when you compared. If someone changed the target since, compare again first.
+
+In this tab, a script always stops at the first error, whatever your [settings](/windows/settings) say. What happens to the statements before it depends on the database:
+
+- **SQL Server** undoes them, so nothing changes.
+- **SQLite** undoes them when the script builds a table again. The script then checks itself, so run it as it is: if you take a statement out, it undoes everything.
+- **Other databases** keep them. Compare again to get a script for the rest.
+
+<Warning>
+A table that only the target has is dropped, with all its rows. The list says so in red. Back up first.
+</Warning>
 
 ## What isn't compared
 
@@ -42,8 +48,15 @@ Only tables are: their columns, indexes and foreign keys. Views, triggers, funct
 
 Some differences stay after you run the script, for example an index that has another name. You find them under **Still different afterwards**.
 
-If a table says that the script leaves it as it is, click it to see why. Usually it's partitioned, or other tables point to it in a way the script can't change. [Change it yourself](/windows/change-table#change-a-table).
+If a table says that the script leaves it as it is, click it to see why. These are the usual reasons:
+
+- It's partitioned, or other tables point to it in a way the script can't change. [Change it yourself](/windows/change-table#change-a-table).
+- The other side has a view or another object with the same name.
+- The source's login may not see every table. A table that looks gone could be one it can't see, so the script doesn't drop it. Connect to the source with a login that sees everything, and compare again. On ClickHouse and Cassandra, TablePro can't tell what a login sees, so the script never drops a table there.
+- Cloudflare D1 can't build a table again safely, which SQLite needs for some changes, such as another column type.
 
 ## The other connection isn't in the list
 
 It has to be open, and the same kind of database. MySQL and MariaDB count as different.
+
+If **Compare schemas...** is gray, TablePro can't compare this kind of database, for example MongoDB, Redis, StarRocks or Cloudflare R2 SQL.
