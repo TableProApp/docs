@@ -19,6 +19,7 @@ Nothing changes in your database until step 3.
 | Enter empty text or the default | Right-click the cell and open **Set Value** |
 | Change the same column in many rows | Select them, right-click a cell and open **Set Value** |
 | Edit an array in PostgreSQL or CockroachDB | Type the whole array, such as `{red,"dark, blue",NULL}` |
+| Edit an array in ClickHouse | Type the whole array, such as `['red', 'dark, blue']` |
 | Edit long text or a date | `Alt+Enter` for **Row Details** |
 | Undo, redo | `Ctrl+Z`, `Ctrl+Shift+Z` |
 | Throw all changes away | Click **Discard** |
@@ -58,4 +59,4 @@ Open the table from the sidebar and duplicate the row there.
 - **The connection is read-only.** Click the padlock at the top.
 - **It's Redis.** Use a command.
 - **It's a query result, and CockroachDB runs at `READ COMMITTED`.** Another table can take the name while the query runs. Open the table from the sidebar instead.
-- **It's a special column.** Keys, computed columns, binary values and values over 1 MB can't be edited here. Arrays can, but only in PostgreSQL and CockroachDB.
+- **It's a special column.** Keys, computed columns, binary values and values over 1 MB can't be edited here. Arrays can, but only in PostgreSQL, CockroachDB and ClickHouse.

@@ -40,6 +40,7 @@ These can't be edited:
 
 - A column that belongs to the sorting key
 - Tables without parts, such as `Memory`, and materialized views
+- On Linux and Windows, maps, tuples and JSON, and arrays of them
 
 ClickHouse has no key that belongs to one row only, so TablePro refuses a save when several rows match:
 

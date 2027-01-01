@@ -41,7 +41,7 @@ The [exact versions we test](https://github.com/TableProApp/TablePro/blob/main/l
 - Redis Cluster and Sentinel don't work.
 - Redshift, TiDB, OceanBase and Databend might work with the PostgreSQL or MySQL driver, but we don't test them.
 - SSH is the only kind of tunnel. There's no SOCKS, Cloudflare or cloud sign-in as on the Mac.
-- Binary, spatial and composite values can't be edited in a table, and neither can arrays outside PostgreSQL and CockroachDB. Use a query.
+- Binary, spatial and composite values can't be edited in a table, and neither can arrays outside PostgreSQL, CockroachDB and ClickHouse. Use a query.
 
 ## Open a database file
 
@@ -71,7 +71,9 @@ MongoDB with several hosts or a seed list can't go through SSH.
 
 ## Encrypt the connection
 
-Open **Network** in the connection and set **Encryption** to **Verify full**. That's the safest, because it also checks that you're talking to the right server. If your company has its own certificates, open **Certificates** below it and choose the file under **CA certificate**.
+Open **Network** in the connection and set **Encryption** to **Verify full**. That's the safest, because it also checks that you're talking to the right server. If your company has its own certificates, or the server made its own, open **Certificates** below it and choose the file under **CA certificate**.
+
+A certificate the server made for itself has to name the host you connect to, in its `subjectAltName`. With `openssl req -x509`, add `-addext "subjectAltName=DNS:db.example.com"`. MySQL, MariaDB, MongoDB and SQL Server don't accept a certificate made that way.
 
 | Mode | What it does |
 |---|---|

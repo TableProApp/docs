@@ -22,6 +22,8 @@ A pattern can be a column, a table and a column, or use `*`:
 | `Customer.Phone` | `Phone` in the `Customer` table |
 | `*password*` | Every column with `password` in its name |
 
+In a query that reads more than one table, `Customer.Phone` hides every column called `Phone`, whichever table it comes from.
+
 To hide a kind of value instead of a name, set **Match** to **Type** and enter the type, such as `inet`.
 
 If two rules fit the same column, the one higher in the list is used. You can't drag rules, so to change the order, remove one and add it again.
