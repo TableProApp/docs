@@ -35,8 +35,10 @@ The script fits the target as it was when you compared. If someone changed the t
 In this tab, a script always stops at the first error, whatever your [settings](/windows/settings) say. What happens to the statements before it depends on the database:
 
 - **SQL Server** undoes them, so nothing changes.
-- **SQLite** undoes them when the script builds a table again. The script then checks itself, so run it as it is: if you take a statement out, it undoes everything.
+- **SQLite** undoes them when the script builds a table again or drops one. The script then checks itself, so run it as it is: if you take a statement out, it undoes everything.
 - **Other databases** keep them. Compare again to get a script for the rest.
+
+On Cloudflare D1 and a libSQL server, each statement counts on its own. Before the script drops a table, it checks that no other table points to it. If one does, you see **integer overflow** and nothing is dropped. A change that isn't safe there is in the script with dashes in front, and a comment says why.
 
 <Warning>
 A table that only the target has is dropped, with all its rows. The list says so in red. Back up first.
