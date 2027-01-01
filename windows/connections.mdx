@@ -24,8 +24,10 @@ If you close the form before saving, TablePro asks what to do with your changes.
 | MySQL, MariaDB | Enter a database name |
 | SQL Server | Can sign you in with your Windows account or a [Microsoft Entra ID access token](/databases/mssql#with-an-access-token) |
 | Oracle | [11.2 or newer](/databases/oracle#on-linux-and-windows) |
+| KingbaseES | Speaks the PostgreSQL protocol. Port 54321 |
 | SQLite, DuckDB | Choose a file, or make a new one with **New file...** |
 | ClickHouse | Uses the HTTP port, normally 8123 |
+| StarRocks | Speaks the MySQL protocol. Port 9030 |
 | MongoDB | Not Atlas or replica sets, and no `mongodb+srv://` addresses |
 | Redis, Valkey | You can look at keys, but only change them with commands |
 | Cassandra, ScyllaDB | |
@@ -39,6 +41,8 @@ If you close the form before saving, TablePro asks what to do with your changes.
 | InfluxDB | Token in the password. Read-only |
 | Kafka | Read-only. Browse topics and messages |
 | libSQL | Put the [token](/databases/libsql#connect-to-turso) in the password |
+| Cloudflare D1 | Account ID in the username, API token in the password, database in the database |
+| Cloudflare R2 SQL | Account ID in the username, API token in the password, bucket in the database. Read-only |
 
 There are no plugins for more databases on Windows. The [Mac](/mac/install) has many more.
 
