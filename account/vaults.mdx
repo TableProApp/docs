@@ -70,6 +70,24 @@ When the team's plan ends, everyone can still open and run what's in their vault
 
 If a page says you're not in the vault, you see it because you're an admin of the team. You can look at who's in it, but not open it. Ask someone with **Can manage** to add you.
 
+## Get back an earlier version
+
+Every vault keeps the last 10 versions of each connection and query, also of changes someone else made. You need a connection to the server to see them.
+
+1. Right-click the connection or query and choose **Show History**.
+2. Pick a version. Next to the list you see what restoring it changes.
+3. Click **Restore…**, read what comes back, then click **Restore**.
+
+It changes for everyone in the vault, so you need **Can edit**. For a connection, check the host and the tunnel before you restore: everyone connects there afterwards. Passwords aren't kept. If the old version points to another server, someone has to type the password again.
+
+If a colleague deleted something, open the vault's page and click **Deleted Items…**. Select the item, click **Show Versions** and restore one.
+
+Moving a query to another vault or to **My Queries** leaves its earlier versions behind. TablePro says so before it moves.
+
+If a password was ever in a query, change it on your server. Deleting it from the query isn't enough, because the earlier versions still have it. With **Can manage** you can also click **Clear History…**, for one item in its history or for everything on the vault's page. That's for good, for everyone in the vault.
+
+You won't see **Show History** if your server keeps no versions, or if the vault isn't encrypted.
+
 ## Leave a vault
 
 Open its page and click **Leave Vault…**. Its connections, passwords and queries go from your lists. You stay in the team, and the others keep the vault.
