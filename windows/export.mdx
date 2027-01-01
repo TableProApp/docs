@@ -1,6 +1,6 @@
 ---
 title: Export and import
-description: Save rows to a file, load a CSV, or move a whole database
+description: Save rows to a file, load a CSV, or move or back up a whole database
 ---
 
 import CsvTrailingFields from "/snippets/csv-trailing-fields.mdx";
@@ -47,13 +47,44 @@ If a value doesn't fit, TablePro gives you the line and column. Fix the file and
 
 ## Save a whole database
 
+How you do it depends on what the file is for. To move a database somewhere else, export it as SQL. To have a copy to go back to, back it up.
+
+### Export as SQL
+
 Choose **Database > Export database...**. You get one `.sql` file with the tables and, if you want, the rows. You don't need `pg_dump` or any other tool.
 
 It works on PostgreSQL, MySQL, SQL Server, Oracle, SQLite, libSQL, DuckDB and ClickHouse.
 
-If you see **Exported with warnings**, read them. Something couldn't be included, and it's better to know now than when you need the file.
+If you see **Exported with warnings**, read them. Something couldn't be included, and it's better to know now than when you need the file. Users and permissions may not be in it either.
 
-Users and permissions may not be in it. For a complete backup of a server, use the tool that comes with it.
+### Back up a SQLite database
+
+1. Choose **Database > Back up database...**.
+2. Pick a place for the copy.
+
+The copy is a complete database as it was at one moment, even if another program is using the file. If your file is encrypted, the copy is too, with the same key. To look inside it, open it like any other SQLite file.
+
+If you choose an older backup to replace, it stays until the new one is complete. So nothing is lost if you stop halfway or the disk fills up.
+
+### Restore a SQLite backup
+
+1. Open the database you want to replace.
+2. Choose **Database > Restore database...** and pick the backup.
+3. Check that the question names the right file, then click **Restore**.
+
+<Warning>
+Everything in the open database is replaced, and you can't undo it. If you might need what's in it now, back it up first.
+</Warning>
+
+TablePro checks the backup before it writes anything. If the backup is damaged, or you stop halfway, your database stays as it was.
+
+Your open tables are read again afterwards. If one of them has changes you haven't saved, TablePro asks about them. Choose **Don't save**, unless you want those changes in the restored database too.
+
+If the database is encrypted, only a backup with the same key can be restored. If you're told that the database is busy, a transaction is still open, in another tab or another program. Finish it and try again. You can't restore on a read-only connection.
+
+### Back up any other database
+
+Use the tool that comes with it, such as `pg_dump`, `mysqldump` or `mongodump`. You can run it in a [terminal tab](/windows/terminal).
 
 ## Load a SQL file
 
