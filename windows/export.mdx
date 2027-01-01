@@ -78,7 +78,7 @@ Everything in the open database is replaced, and you can't undo it. If you might
 
 TablePro checks the backup before it writes anything. If the backup is damaged, or you stop halfway, your database stays as it was.
 
-Your open tables are read again afterwards. If one of them has changes you haven't saved, TablePro asks about them. Choose **Don't save**, unless you want those changes in the restored database too.
+Changes to tables you haven't saved are discarded with the old data, and so are **Truncate** and **Drop** changes that wait for **Save**. The question tells you when there are any. If the restore doesn't go through, you keep them.
 
 If the database is encrypted, only a backup with the same key can be restored. If you're told that the database is busy, a transaction is still open, in another tab or another program. Finish it and try again. You can't restore on a read-only connection.
 
