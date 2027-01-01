@@ -7,7 +7,7 @@ import RegistryPlugin from "/snippets/registry-plugin.mdx";
 
 <RegistryPlugin name="Weaviate" />
 
-Enter the host. The port is `8080`.
+Enter the host and check the port. A new connection starts with `8080` on a Mac, and with `443` on Windows and Linux. A server you run yourself normally uses `8080`. A connection that syncs keeps the port it was saved with.
 
 For Weaviate Cloud, use port `443`, set **Auth Method** to **API Key** and **SSL Mode** to **Required (skip verify)**. To check the certificate too, you need the CA file and **Verify Identity**.
 
