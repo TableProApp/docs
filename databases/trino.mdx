@@ -4,8 +4,10 @@ description: Connect to a Trino or Presto cluster
 ---
 
 import RegistryPlugin from "/snippets/registry-plugin.mdx";
+import BuiltInDriver from "/snippets/built-in-driver.mdx";
 
 <RegistryPlugin name="Trino" />
+<BuiltInDriver name="Trino" />
 
 Choose **Trino** or **Presto** and enter the host of the coordinator and your username. The port is `8080`, or `443` or `8443` with encryption.
 
@@ -40,7 +42,7 @@ You can't import files. The [query timeout](/databases/differences#query-timeout
 
 ## Presto
 
-Presto only shows the first page of a table. Use a filter, or write a query for the other rows.
+Presto works on the Mac only. It shows the first page of a table; use a filter, or write a query for the other rows.
 
 ## If you can't connect
 

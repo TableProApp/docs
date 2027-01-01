@@ -29,8 +29,16 @@ If you close the form before saving, TablePro asks what to do with your changes.
 | MongoDB | Not Atlas or replica sets, and no `mongodb+srv://` addresses |
 | Redis, Valkey | You can look at keys, but only change them with commands |
 | Cassandra, ScyllaDB | |
+| etcd | Keys and values |
+| Memcached | A key-value cache |
+| Qdrant | API key in the password |
+| Weaviate | API key in the password |
+| Typesense | API key in the password |
+| SurrealDB | |
+| Trino | Queries the connected catalogs. The grid is read-only |
+| InfluxDB | Token in the password. Read-only |
+| Kafka | Read-only. Browse topics and messages |
 | libSQL | Put the [token](/databases/libsql#connect-to-turso) in the password |
-| SAP HANA | You can look at data, but not edit rows |
 
 There are no plugins for more databases on Windows. The [Mac](/mac/install) has many more.
 

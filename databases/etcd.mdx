@@ -4,8 +4,10 @@ description: Browse and change keys in an etcd cluster
 ---
 
 import RegistryPlugin from "/snippets/registry-plugin.mdx";
+import BuiltInDriver from "/snippets/built-in-driver.mdx";
 
 <RegistryPlugin name="etcd" />
+<BuiltInDriver name="etcd" />
 
 Enter the host. The port is `2379`. Port 2380 is for the servers themselves and doesn't work. If the cluster has users, enter your username and password. TablePro works with etcd 3.2 and later.
 
