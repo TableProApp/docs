@@ -76,6 +76,12 @@ Choose **Query > Explain plan**. You'll see the steps the database takes, and wh
 An actual plan runs the query. If it's a `DELETE`, the rows are gone.
 </Warning>
 
+To find out whether an index helps, explain the query, add the index and explain it again. Then click **Compare** above the plan to see what changed since last time. It also works if you've changed a value in the query, such as the country.
+
+The list next to **Compare** has your older plans of the same query. They go away after a while, like the queries in your history. Click the pin next to the list to keep one. From then on, new plans are compared with that one first.
+
+Plans stay on your PC, and TablePro only keeps them for connections you've saved. It doesn't keep a plan that might have a password in it.
+
 The query may also be waiting for others. **Database > Server processes** shows what else is running, and lets you cancel it. That works on PostgreSQL, CockroachDB, MySQL, SQL Server and Oracle.
 
 ## See how the server is set up
@@ -134,7 +140,7 @@ Choose **View > Query history**, and type a few words to search. Double-click a 
   <img className="hidden dark:block" src="/images/windows-query-history-dark.png" alt="The history next to a query tab" />
 </Frame>
 
-TablePro keeps 10,000 queries for 90 days. Right-click one and choose **Pin** to keep it longer. **Clear history** deletes everything for all connections, even what you've pinned.
+TablePro keeps 10,000 queries for 90 days. Right-click one and choose **Pin** to keep it longer. **Clear history** deletes the queries of all connections, even the ones you've pinned. Your old plans go too, but pinned plans stay.
 
 Only the SQL is kept, not the rows. Queries that may contain a password aren't kept at all.
 
