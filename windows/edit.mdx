@@ -47,6 +47,20 @@ MongoDB, ClickHouse and Cassandra work differently: rows before the refused one 
 
 After **Save incomplete**, look at the table before you save again. Press `F5` and choose **Don't save** to see what's in it now, then make the changes that are missing.
 
+## Put a file in a cell
+
+You can't type a picture or another binary value, but you can load it from a file of up to 16 MB:
+
+1. Right-click the cell and choose **View value...**.
+2. Click **Load from file...** and pick the file.
+3. Look at what you loaded, then close the view and press `Ctrl+S` to save.
+
+This works in columns such as `BLOB` and `BYTEA`, unless the column is part of the key of a row that's already saved. An empty file is stored as an empty value, not as NULL. Oracle can't tell the two apart, so TablePro asks you to set NULL there instead.
+
+If Windows restarts before you've saved, TablePro brings your changes back, but only up to 4 MB of files for each tab. It tells you when you load a file that's too large for that, so save right away.
+
+To get a value out again, [save it to a file](/windows/browse#look-at-a-value-or-a-row).
+
 ## Paste from a spreadsheet
 
 Copy the cells there and press `Ctrl+V` here. They become new rows. They don't replace the rows you're on, as they would in Excel.
