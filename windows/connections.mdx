@@ -7,7 +7,7 @@ Press `Ctrl+N` and pick your database. If you have an address such as `postgresq
 
 1. Enter the **Host**. Leave the port as it is, unless yours is different.
 2. Enter your user name and password. The password goes into Windows Credential Manager, not into a file.
-3. Enter the **Database**. If the empty box says "Optional", the server can choose one for you. MySQL always needs a name, and Oracle a service name or SID.
+3. Enter the **Database**. If the empty box says "Optional", you can leave it empty and choose [one of the server's](/windows/browse#another-database-on-the-same-server) once you're connected. Oracle needs a service name or SID here.
 4. Click **Test**, and stop it with **Cancel test** if it takes too long.
 5. When it says "Connected. These settings work.", click **Connect**.
 
@@ -21,7 +21,7 @@ If you close the form before saving, TablePro asks what to do with your changes.
 |---|---|
 | PostgreSQL | |
 | CockroachDB | Choose **PostgreSQL** and change the port to `26257`. [What's different](/databases/cockroachdb#on-linux-and-windows) |
-| MySQL, MariaDB | Enter a database name |
+| MySQL, MariaDB | |
 | SQL Server | Can sign you in with your Windows account or a [Microsoft Entra ID access token](/databases/mssql#with-an-access-token) |
 | Oracle | [11.2 or newer](/databases/oracle#on-linux-and-windows) |
 | KingbaseES | Speaks the PostgreSQL protocol. Port 54321 |
@@ -65,6 +65,8 @@ If you can only reach the database from another server, turn on **SSH tunnel**:
 3. Under **Host** at the top, enter the database's address as the SSH server sees it. Often that's `localhost`.
 
 The first time, TablePro shows you the server's fingerprint. Compare it with the one you were given and click **Trust and connect**.
+
+If the server also wants a one-time code, TablePro asks you for it when you connect. You can't set it up to fill in the code here. But if a connection [does that on your Mac](/mac/ssh#verification-codes), it also does it on Windows once you [sync it with its passwords](/account/sync). If the connection uses an SSH profile, you still type the code.
 
 If you go through several servers, list them under **Jump hosts**, such as `me@first.example.com:22, me@second.example.com:22`.
 

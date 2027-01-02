@@ -62,12 +62,14 @@ A result stops there, so a forgotten `WHERE` doesn't fill your memory. Click **E
 
 ## Transactions
 
+To try a change before you keep it, start with `BEGIN`:
+
 ```sql
 BEGIN;
 UPDATE Customer SET Country = 'Brasil' WHERE Country = 'Brazil';
 ```
 
-Two buttons appear, and nothing is final until you click **Commit**. If you click **Roll Back**, the change is undone.
+**Commit** and **Roll Back** appear above the results. Nothing is final until you click **Commit**. If you click **Roll Back**, the change is undone.
 
 ## When a tab gets a new connection
 
