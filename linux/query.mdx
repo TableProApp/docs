@@ -71,8 +71,6 @@ UPDATE Customer SET Country = 'Brasil' WHERE Country = 'Brazil';
 
 **Commit** and **Roll Back** appear above the results. Nothing is final until you click **Commit**. If you click **Roll Back**, the change is undone.
 
-On MySQL, a login that can't read `performance_schema` only sees the two buttons right after a `BEGIN` you run on its own. They go away with the next statement, but the transaction is still open. Run `COMMIT` or `ROLLBACK` to end it.
-
 ## When a tab gets a new connection
 
 Each tab has its own connection to the database, so a temporary table in one tab doesn't exist in another. What you set up in a tab lives on that connection and ends with it:
