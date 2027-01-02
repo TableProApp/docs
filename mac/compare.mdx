@@ -34,6 +34,8 @@ At first, only tables are compared. To include views, functions and triggers, ch
 
 Some changes lose data: dropping a table or column, making a column shorter, turning a column into a generated one, deleting rows. TablePro holds those back until you allow each one.
 
+An index that differs is dropped and created again. Compare doesn't read everything an index can have: comments and hidden indexes on MySQL and MariaDB, options such as `IGNORE_DUP_KEY` on SQL Server, comments, tablespaces and the replica identity on PostgreSQL. The new index doesn't have those, and the warning on it says so.
+
 <Warning>
 On MySQL, MariaDB and Oracle, changes to tables can't be rolled back. If the script fails halfway, the statements that already ran stay. Back up first.
 </Warning>

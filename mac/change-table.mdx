@@ -81,7 +81,9 @@ To change an index, edit its cells. The database replaces it with a new one, and
 
 The new index only has what the list shows. If the old one also has `NULLS LAST`, `COLLATE`, an operator class, a fill factor or a comment, the review says what would be lost and nothing is changed. Write that index in SQL instead: drop the old one, then run its `CREATE INDEX` from [**DDL**](#see-the-create-table-statement) with your change.
 
-TablePro can't see every setting. An index that you put in its own tablespace or filegroup, or compressed, loses that when you change it here.
+TablePro can't see every setting, and says so before it saves. An index that you put in its own tablespace or filegroup, or compressed, loses that when you change it here.
+
+On PostgreSQL, an index can also be the table's replica identity. After you change it here, the table has none. If the table is published, `UPDATE` and `DELETE` fail until you run `ALTER TABLE … REPLICA IDENTITY USING INDEX` again.
 
 If TablePro says a PostgreSQL index is invalid, it was interrupted while it was built. It slows down writes and doesn't help queries. Delete it, or run `REINDEX INDEX` on it.
 
