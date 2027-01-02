@@ -4,12 +4,14 @@ description: Connect to StarRocks and its external catalogs
 ---
 
 import RegistryPlugin from "/snippets/registry-plugin.mdx";
+import BuiltInDriver from "/snippets/built-in-driver.mdx";
 
 <RegistryPlugin name="StarRocks" />
+<BuiltInDriver name="StarRocks" />
 
 Enter the host of a frontend, your username and your password. The port is `9030`. Port 8030 is for HTTP and won't work.
 
-To try it on your Mac, start it with Docker, wait a minute, and connect as `root` without a password:
+To try it locally, start it with Docker, wait a minute, and connect as `root` without a password:
 
 ```bash inline
 docker run -d -p 9030:9030 -p 8030:8030 -p 8040:8040 starrocks/allin1-ubuntu
@@ -32,22 +34,26 @@ A connection string works the same way: `starrocks://root@host:9030/lake.sales`.
 
 ## Edit rows
 
-It depends on the kind of table:
+The key model decides what a table allows in the grid.
 
-| Table | Change a value | Delete a row |
+| Table | On Windows and Linux | On a Mac |
 |---|---|---|
-| Primary key | Yes | Yes |
-| Unique key, aggregate key, duplicate key | No | Yes |
-| In an external catalog | Depends on the catalog | Depends on the catalog |
+| Primary key | Change or delete a row | Change or delete a row |
+| Unique, aggregate or duplicate key | New rows only | Delete a row, not change |
+| External catalog | Follows the catalog | Follows the catalog |
 
-If you can't change a value, delete the row and add it again.
+A table without a primary key has no key that names one row, so on Windows and Linux a change or a delete has nothing to target and the grid takes new rows only. Add a row, or give the table a primary key. In a duplicate key table two rows can be identical, and a delete, where it is allowed, takes both.
 
-There are no transactions, so each change is saved on its own. If one fails, the ones before it stay.
+A save has no transaction. Each row is written on its own, and if one fails the rows before it stay. On Linux the row that failed is marked, and a save that stopped before the end says so.
 
-In a duplicate key table, two rows can be exactly the same. If you delete one, both are gone.
+## Add a row
+
+StarRocks replaces a row whose key is taken, so inserting a row with a key that already exists would overwrite it. Instead the insert looks the key up first and is refused when it finds one. Reload to see the row that holds it. An import checks each row's key the same way.
+
+A key column whose default the server computes, such as `uuid()` or `CURRENT_TIMESTAMP`, can't be left to that default. The insert is refused. Type a value for the key.
 
 ## What doesn't work
 
-- You can't change a table in the **Structure** tab.
+- The **Structure** tab can't change a table.
 - **New Table…** writes a statement for MySQL, without a key model or distribution. Write the `CREATE TABLE` yourself.
-- You can't create or delete databases, import files, or manage users.
+- Creating or deleting a database, and managing users, don't work. On a Mac, importing a file doesn't either.
