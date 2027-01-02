@@ -34,6 +34,8 @@ At first, only tables are compared. To include views, functions and triggers, ch
 
 Some changes lose data: dropping a table or column, making a column shorter, turning a column into a generated one, deleting rows. TablePro holds those back until you allow each one.
 
+An index that differs is dropped and created again, as it is on the source. Not everything comes along. On SQL Server, the new index has no options such as `IGNORE_DUP_KEY`. On PostgreSQL, it has no comment and no tablespace, and it's no longer the table's replica identity. On MySQL and MariaDB, it has the source's comment instead of its own. The warning on each index says so.
+
 <Warning>
 On MySQL, MariaDB and Oracle, changes to tables can't be rolled back. If the script fails halfway, the statements that already ran stay. Back up first.
 </Warning>
@@ -87,6 +89,7 @@ A database only lists what your login has rights to. A table that seems to be mi
 
 - If a login may not see every table, a table missing on its side isn't dropped or created. The same goes for views, functions and triggers.
 - If a login sees only some of a table's columns, or not its defaults, checks or computed columns, the table is listed as **Not compared**.
+- On SQL Server, if a login can't read the filter of an index, TablePro goes by the name and the columns. It doesn't create that index or drop one that may be the same, and the table says why.
 
 To compare those too, use a login that sees the whole database:
 
@@ -105,6 +108,16 @@ GRANT SELECT, VIEW DEFINITION ON SCHEMA::dbo TO reporting;
 ```
 
 TablePro can't check this on some databases, such as Redshift, Snowflake and Dameng. There it creates tables and adds columns, but never drops them.
+
+### Index Order Not Compared
+
+MySQL before 8.0 and MariaDB before 10.8 accept `DESC` in an index, but keep it ascending. If one of your two servers is that old, TablePro compares indexes without their order, and the script creates them ascending. Otherwise you'd see the same difference after every sync.
+
+With TiDB, or behind a proxy that hides the version, TablePro can't tell. It leaves the order out of the comparison there too, but the script still says `DESC` where the source has it.
+
+### Index Visibility Not Compared
+
+MySQL 8.0 can hide an index from its optimizer (`INVISIBLE`), and so can MariaDB 10.6 (`IGNORED`). TablePro compares that only if both servers can do it. If one can't, or TablePro can't tell, a hidden index counts the same as one in use.
 
 ### The same key matches more than one row
 
