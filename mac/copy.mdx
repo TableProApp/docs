@@ -104,7 +104,7 @@ A column gets its default from a sequence in another schema, and sequences outsi
 
 ### The login may not see all of a table
 
-If your login can't see some columns, defaults, checks, keys or index filters, the copy doesn't have them either. The plan names those tables before anything is written. On SQL Server, a table whose computed column you can't read isn't copied at all. Use a login with [more rights](/mac/compare#the-login-may-not-see-everything).
+If your login can't see some columns, defaults, checks, keys or indexes, the copy doesn't have them either. The plan names those tables before anything is written. On SQL Server, a table whose computed column you can't read isn't copied at all. Use a login with [more rights](/mac/compare#the-login-may-not-see-everything).
 
 ### A foreign key refuses a row
 
