@@ -1,0 +1,73 @@
+---
+title: Compare the tables of two databases
+description: See what's different, and get a script that makes one match the other
+---
+
+Say staging has a new column that production doesn't have yet. TablePro shows you the difference, and writes the SQL that brings production up to date. You read that script and run it yourself.
+
+You need a [paid plan](/account/plans) for this.
+
+## Compare
+
+Both databases have to be the same kind, such as two MySQL servers.
+
+1. Open both connections.
+2. Go to the one you want to **update**, and choose **Database > Compare schemas...**. It's the target, the only one the script changes.
+3. Under **Source**, choose the connection that's right. If a side has several schemas or databases, choose one there too.
+4. Click **Compare**.
+
+On the left you see the tables that differ. Click one to see what changes, what would be lost and the SQL for it. Nothing has been changed yet.
+
+<Frame caption="What differs between two databases">
+  <img className="block dark:hidden" src="/images/windows-compare-schemas.png" alt="Five tables that differ on the left, and the changes to one of them on the right" />
+  <img className="hidden dark:block" src="/images/windows-compare-schemas-dark.png" alt="Five tables that differ on the left, and the changes to one of them on the right" />
+</Frame>
+
+To compare two schemas of the same database, choose the connection itself as the source, and another schema.
+
+At first, upper and lower case in names, the order of columns, comments, collations and the next `AUTO_INCREMENT` number don't count. Click **Ignore** to change that.
+
+## Run the script
+
+1. Click **Open script**. It opens in a new query tab, for the right database.
+2. Read it.
+3. Press `Ctrl+Enter` to run all of it. Don't run it inside a transaction.
+
+Then click **Compare** again. If it worked, the tables are the same.
+
+The script fits the target as it was when you compared. If someone changed the target since, compare again first.
+
+On SQL Server and SQLite, commit or roll back what you have open in this tab before you run the script.
+
+In this tab, a script always stops at the first error, whatever your [settings](/windows/settings) say. What happens to the statements before it depends on the database:
+
+- **SQL Server** undoes them, so nothing changes.
+- **SQLite** keeps them in an open transaction when the script builds a table again or drops one. Click **Roll back**, and nothing has changed. Then run `PRAGMA foreign_keys = ON`, because the script turns foreign keys off in this tab while it works. The script checks itself before it commits, so run it as it is: if you take a statement out, it undoes everything.
+- **Other databases** keep them. Compare again to get a script for the rest.
+
+On Cloudflare D1 and a libSQL server, each statement counts on its own, and dropping a table can delete rows in the tables that point to it. So the script puts dashes in front of every DROP TABLE, and in front of everything after it, which can depend on it. Make those changes one at a time, and take the dashes away as you go. The counts just before a DROP TABLE tell you whether it's safe: go on only if the two numbers in each row are the same.
+
+<Warning>
+A table that only the target has is dropped, with all its rows. The list says so in red. Back up first.
+</Warning>
+
+## What isn't compared
+
+Only tables are: their columns, indexes and foreign keys. Views, triggers, functions, types and rows aren't, and a `CHECK` constraint can be missed.
+
+Some differences stay after you run the script, for example an index that has another name. You find them under **Still different afterwards**.
+
+If a table says that the script leaves it as it is, click it to see why. These are the usual reasons:
+
+- It's partitioned, or other tables point to it in a way the script can't change. [Change it yourself](/windows/change-table#change-a-table).
+- The other side has a view or another object with the same name.
+- The source's login may not see every table. A table that looks gone could be one it can't see, so the script doesn't drop it. Connect to the source with a login that sees everything, and compare again.
+- The target's login may not see every table. A table that looks missing could be there already, so the script doesn't create it.
+- The login can't read all of the table, such as when it may read only some columns. On SQL Server it needs `VIEW DEFINITION`. On SQL Server and Oracle it also has to see the tables that the foreign keys point to.
+- Cloudflare D1 can't build a table again safely, which SQLite needs for some changes, such as another column type.
+
+## The other connection isn't in the list
+
+It has to be open, and the same kind of database. MySQL and MariaDB count as different.
+
+If **Compare schemas...** is gray, TablePro can't compare this kind of database, for example MongoDB, Redis, StarRocks or Cloudflare R2 SQL.
