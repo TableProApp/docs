@@ -108,10 +108,7 @@ SQL Server can let you read a table's rows without showing how the table is made
 GRANT VIEW DEFINITION ON dbo.Invoice TO reporting;
 ```
 
-Until then:
-
-- **On Linux and Windows**, a bar above the structure names what's missing, and so does the first line of the `CREATE` statement. You can't change a column whose default is hidden, because the default would be lost. A database export leaves those parts out and lists them at the end.
-- **On a Mac, iPhone or iPad**, the `CREATE` statement, a SQL export and [Copy To…](/mac/copy) refuse the table and say which part is the problem.
+Until then, a bar above the structure on Linux and Windows names what's missing, and so does the first line of the `CREATE` statement. You can't change a column whose default is hidden, because the default would be lost. A database export leaves those parts out and lists them at the end.
 
 ## `sql_variant` columns
 
