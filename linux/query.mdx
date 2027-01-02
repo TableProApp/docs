@@ -62,12 +62,16 @@ A result stops there, so a forgotten `WHERE` doesn't fill your memory. Click **E
 
 ## Transactions
 
+To try a change before you keep it, start with `BEGIN`:
+
 ```sql
 BEGIN;
 UPDATE Customer SET Country = 'Brasil' WHERE Country = 'Brazil';
 ```
 
-Two buttons appear, and nothing is final until you click **Commit**. If you click **Roll Back**, the change is undone.
+**Commit** and **Roll Back** appear above the results. Nothing is final until you click **Commit**. If you click **Roll Back**, the change is undone.
+
+On MySQL, a login that can't read `performance_schema` only sees the two buttons right after a `BEGIN` you run on its own. They go away with the next statement, but the transaction is still open. Run `COMMIT` or `ROLLBACK` to end it.
 
 ## When a tab gets a new connection
 

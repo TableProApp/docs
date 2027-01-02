@@ -19,8 +19,8 @@ For your own computers, use [sync](/account/sync). Links and folders only work o
 <Tabs>
   <Tab title="Mac">
     1. Select the connections, right-click and choose **Share > Export to File…**.
-    2. To include passwords, turn on **Encrypt with Password**. You're then asked for a password for the file. This needs Pro.
-    3. Click **Export**.
+    2. To include passwords, turn on **Encrypt with Password**. This needs Pro.
+    3. Click **Export**. If you encrypt the file, you're then asked for its password.
 
     Your saved queries for these connections are included, unless you turn off **Include Saved Queries**.
   </Tab>
@@ -37,6 +37,10 @@ For your own computers, use [sync](/account/sync). Links and folders only work o
   </Tab>
 </Tabs>
 
+With passwords, the file has your sign-ins: the database password, the SSH password, the passphrase of your SSH key, and the secret that makes your [verification codes](/mac/ssh#verification-codes). What you saved in an [SSH profile](/mac/saved-sign-ins#save-an-ssh-server) is in it too. So only give the file's password to someone who may sign in as you.
+
+SSH keys and certificates aren't in the file, and neither is the password of a [credential profile](/mac/saved-sign-ins#save-a-database-login). The other person needs their own.
+
 <Warning>
 **Copy Connection String** is different. It copies your password too, for everyone to read.
 </Warning>
@@ -49,7 +53,7 @@ The files of the Mac app end in `.tablepro`, and the ones from Windows and Linux
 
 You see what's in it before anything is added. If you already have a connection, you can add it **As Copy**, **Replace** yours, or choose **Keep Existing, Add Queries**.
 
-Afterwards, enter the passwords. If a file has SQL or commands that run when you connect, TablePro asks whether you want them. If you don't know the sender, click **Import Without Commands**.
+Afterwards, enter the passwords that weren't in the file. If a file has SQL or commands that run when you connect, TablePro asks whether you want them. If you don't know the sender, click **Import Without Commands**.
 
 Some settings aren't taken over because they'd run something on your Mac or use your own sign-ins, such as scripts, AWS profiles and `~/.pgpass`. Set them again.
 
