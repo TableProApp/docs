@@ -29,6 +29,8 @@ D1 uses [SQLite](/databases/sqlite), but every statement goes to Cloudflare on i
 - **Some changes to a table need a script.** You can add, rename and remove columns right away. For a column's type or a foreign key, TablePro writes a script, and you run it yourself. Read it first, because the table is deleted and created again.
 - **You can't import a file.** Use `npx wrangler d1 execute <name> --file=dump.sql`.
 - **You can't edit a BLOB.** Write it in a query as `X'…'`.
+- **A query you write is read twice when its result has a very large whole number.** D1 rounds numbers past 9,007,199,254,740,991, and the second read gets every digit. Cloudflare counts the rows of both. A table you open from the sidebar is read once.
+- **`≈` before a number means D1 rounded it.** It shows up where a second read isn't possible, such as a `RETURNING` clause. Write `CAST(id AS TEXT)` to see every digit. You can't edit a row whose key has a `≈`, and an export stops instead of writing one.
 
 A database can be 10 GB at most.
 
@@ -45,6 +47,10 @@ Run `npx wrangler d1 list` to see the names. The token may also belong to anothe
 ### '…' is not a Cloudflare D1 database name or UUID
 
 There's a typo or a space in the name.
+
+### D1 DB exceeded its CPU time limit and was reset.
+
+The statement was too much work for D1. Filter on a column with an index, or read fewer rows.
 
 ### Rate limited by Cloudflare
 
