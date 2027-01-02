@@ -258,6 +258,7 @@
               "windows/edit",
               "windows/query",
               "windows/change-table",
+              "windows/compare",
               "windows/export",
               "windows/terminal",
               "windows/ai",
