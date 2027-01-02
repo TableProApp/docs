@@ -108,7 +108,9 @@ SQL Server can let you read a table's rows without showing how the table is made
 GRANT VIEW DEFINITION ON dbo.Invoice TO reporting;
 ```
 
-Until then, a bar above the structure on Linux and Windows names what's missing, and so does the first line of the `CREATE` statement. You can't change a column whose default is hidden, because the default would be lost. A database export leaves those parts out and lists them at the end.
+Until then, a bar above the structure on Linux and Windows names what's missing, and so do the first lines of the `CREATE` statement. A database export leaves those parts out and lists them at the end.
+
+In a new row on Linux and Windows, a column with a hidden default starts as `DEFAULT`, and the server fills it in. You can rename or delete such a column, but not change its type, because the default would be lost.
 
 ## `sql_variant` columns
 
