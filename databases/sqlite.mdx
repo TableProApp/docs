@@ -87,7 +87,7 @@ You can edit its rows. To change its tables, import or export, open that file on
 
 ## Change a table
 
-SQLite can't change most things about a table directly, for example the type of a column or a foreign key. TablePro then creates the table again and copies your rows into it. You see the script first, and if something goes wrong, nothing changes.
+SQLite can't change most things about a table directly, for example the type of a column or a foreign key. TablePro then creates the table again and copies your rows into it. You see the script first, and if something goes wrong, nothing changes. To run a copy of it in another program, run all of it, with no transaction open.
 
 Look closely if you change a type. When a text column becomes `INTEGER`, `007` becomes `7`.
 
