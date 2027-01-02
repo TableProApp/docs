@@ -16,6 +16,10 @@ When a name is too long for the tree, it ends in "…". Point at it to read the 
 
 ### When a table isn't in the tree
 
+A table you create in a query tab shows up in the tree when the query ends. If you opened a transaction, it shows up once you commit.
+
+When someone else created it, press `F5`. The tree reads the database again, and everything you had open stays open.
+
 A folder lists its first 500 tables. `Ctrl+P` finds the others too. On Redis, you see up to 5,000 keys.
 
 If TablePro can't read the tables, a message above the tree says why. Click **Try again** once you've fixed it, for example when the server is back or you've been given access.
