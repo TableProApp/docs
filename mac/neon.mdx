@@ -1,0 +1,35 @@
+---
+title: Neon
+description: Import your Neon branches with an API key and open one as a Postgres connection
+---
+
+Neon is Postgres, so you can add a branch by hand like any other database. This page is about the shortcut: TablePro reads your Neon account and builds the connection for you, password and all.
+
+## Import your branches from Neon
+
+Choose **File > Import > Import from Neon…**. Paste a Neon API key, then pick the project, branch, database and role.
+
+<Frame caption="Pick a project and branch">
+  <img className="block dark:hidden" src="/images/import-from-neon.png" alt="The Import from Neon sheet with an API key, a project, a branch and the direct endpoint" />
+  <img className="hidden dark:block" src="/images/import-from-neon-dark.png" alt="The Import from Neon sheet with an API key, a project, a branch and the direct endpoint" />
+</Frame>
+
+Create the key in the [Neon console](https://console.neon.tech) under Account settings. It starts with `napi_`. TablePro keeps it in the Keychain on this Mac, so the next import opens with it filled in.
+
+Under **Endpoint**, choose **Direct** for long-lived connections or **Pooled** for many short ones. **New Branch from Selected…** makes a branch in Neon from the one you picked. Click **Continue**, then review the branch and import it.
+
+The connection is PostgreSQL over SSL. TablePro fills in the password from the branch's connection string and puts it in your Keychain when you save.
+
+## It doesn't import
+
+### This key belongs to an organization account
+
+Create an organization-scoped API key in the Neon console and paste that instead. A personal key can't list an organization's projects.
+
+### The selected branch is no longer in this project
+
+The branch was deleted in Neon since you picked it. Pick a branch again.
+
+### No importable branch on this project
+
+The project's branches have no endpoint to connect to. Add a compute endpoint in the Neon console, or pick another project.
