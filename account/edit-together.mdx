@@ -1,0 +1,65 @@
+---
+title: Edit a query together
+description: Work on the same SQL with a colleague, each from your own computer
+---
+
+When you and a colleague work on one query, you can both type in it at the same time. Each of you sees what the other writes, and where their cursor is. Nobody else can read along, and neither can we: the text is encrypted with the key of the [vault](/account/vaults) it's in.
+
+It works on a Mac and on Windows, for queries in your team's library or in another vault. You both need **Can edit** or **Can manage** there.
+
+## Start
+
+1. Open the query from your saved queries.
+2. Click **Edit Together** below the text.
+3. Ask your colleague to do the same.
+
+On Windows, the button is **Edit together**. You'll also find it in the **Query** menu there, and under **File > Vault** on a Mac.
+
+Below the text you now see who's here. Click the names to jump to someone's cursor. From the keyboard, press `F6` in the editor to get to the names on Windows. On a Mac, everyone's cursor is under **File > Vault** too. In the text, everyone has their own color, with their name at the end of the line.
+
+Nothing is shared until you click. If someone else only opens the query, they see the version that was last saved.
+
+If you had typed something before you joined and the others already have another text, yours isn't mixed in. It moves to a tab of its own, so you can copy over what you need.
+
+If you aren't in after 45 seconds, TablePro says why and shows **Try Again**. It may be that someone else was just starting and lost their connection, so give it another try.
+
+## Save and undo
+
+What you type together isn't saved by itself. Press `Cmd+S`, or `Ctrl+S` on Windows, and the query changes for the whole vault. One of you is enough.
+
+Undo only takes back what you typed yourself, never what someone else did.
+
+If a colleague saves the query without editing together, TablePro merges their version into your text. If you both changed the same lines, it says so above the text. Click **Compare…** and choose which text everyone goes on with.
+
+## Run it
+
+Everyone runs the query on their own connection, and sees their own results.
+
+If someone changed the statement in the last few seconds, TablePro asks before it runs. It then runs the text as it was when you clicked **Run**, not what they typed since. This is so you don't run a `DELETE` whose `WHERE` was just taken out. A plan that runs the statement, such as `EXPLAIN ANALYZE`, asks too.
+
+It also asks if part of the text was written before the vault's key changed. Someone who's no longer in the vault could have written that part. Read it, then click **Keep This Text**.
+
+## Stop
+
+Click **Leave**, or close the tab. Your text stays in the tab as it is. The others go on without you.
+
+If someone takes you out of the vault or changes your access to **Can view**, editing together stops by itself. TablePro says why above the text, and the button goes away. Your text stays in the tab, but what you type from then on is only yours.
+
+## When you go offline
+
+Keep typing. What you wrote stays on your computer and is sent when you're back. If the others changed the query in the meantime, both changes are merged, and TablePro tells you. Read the text before you run it, since two changes that are fine on their own may not be together.
+
+The others still see your name and cursor for up to 45 seconds after you lose your connection.
+
+## Text that can't be sent anymore
+
+Your last words may not reach the others, for example because you were offline when someone took you out of the vault, or when the query was deleted. TablePro keeps them and tells you why under **Settings > Account > Teams**, or under **Settings > Sync > Team keys** on Windows. Click **Move to My Queries** to keep the text, or **Discard…** if you don't need it.
+
+If you sign out while something still waits to be sent, TablePro asks first. Signing out deletes it.
+
+## You can't find the button
+
+- The query has to be in a vault. Your own queries under **My Queries** don't have it.
+- With **Can view** you can read and run a query, but not change it.
+- The vault has to be encrypted, and your computer needs its key.
+- If your company runs its own server, it may be an older version.

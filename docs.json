@@ -60,7 +60,8 @@
               "account/share-connections",
               "account/share-results",
               "account/team",
-              "account/vaults"
+              "account/vaults",
+              "account/edit-together"
             ]
           },
           {
