@@ -97,6 +97,8 @@ To export only the structure, tick the database and then untick **Drop** and **D
 
 Tables come out in an order that lets foreign keys work, so you can run the file from top to bottom. It doesn't create the database or schema. Do that first on the other side.
 
+On SQL Server, a login without the `VIEW DEFINITION` permission isn't shown a table's defaults, checks and indexes with a filter, so they're missing from the file. The finished export names those tables, and a comment under each `CREATE TABLE` lists what's missing.
+
 If the other server says a statement is too large, choose a lower **Max INSERT size**. To get several smaller files, use **Split every**.
 
 If other people are changing the data while you export, turn on **Read every table at one snapshot**, so all the tables are from the same moment. It's skipped when the connection is read-only or has a transaction open, and the finished export says so.

@@ -60,7 +60,7 @@ If small rounding differences show up, set a tolerance for numbers in the same p
 
 ## Save a comparison
 
-If you compare the same two databases often, choose **Database > Compare > Save Comparison…**. It remembers both databases, the options and what you ticked. Next time, open the compare window, choose it under **Database > Compare > Saved Comparisons** and click **Compare**.
+If you compare the same two databases often, choose **Database > Compare > Save Comparison…**. It remembers both databases, the options and what you ticked. Next time, open the compare window, choose it under **Database > Compare > Saved Comparisons** and click **Compare**. Changes that drop something aren't ticked for you. Look at them and tick them again.
 
 If you've deleted one of its connections since, the options and the other database still load. Click **Choose Source** or **Choose Target** above the list and pick another.
 
@@ -81,17 +81,30 @@ TablePro has no definition to compare. The message says why:
 - **You're not allowed to read it.** On MySQL you need the `SHOW VIEW` privilege for views.
 - **It's an Oracle view with triggers.** Changing the view would drop them, so [change it yourself](/mac/views#change-an-oracle-view-that-has-triggers).
 
-### The expression of a computed column could not be read
+### The login may not see everything
 
-SQL Server only shows a formula to someone with the `VIEW DEFINITION` permission on the table. Without it, TablePro compares everything else about the column, but it won't create the column on the other side, because it would come out empty. Ask your administrator to run this:
+A database only lists what your login has rights to. A table that seems to be missing may be one you can't see. So TablePro checks what each login can see, and says so when something has to be left alone:
+
+- If a login may not see every table, a table missing on its side isn't dropped or created. The same goes for views, functions and triggers.
+- If a login sees only some of a table's columns, or not its defaults, checks or computed columns, the table is listed as **Not compared**.
+
+To compare those too, use a login that sees the whole database:
+
+| Database | What the login needs |
+|---|---|
+| MySQL, MariaDB | `SELECT`, `SHOW VIEW`, `EXECUTE` and `TRIGGER` on the database |
+| PostgreSQL | `SELECT` on every table in the schema |
+| SQL Server | `SELECT` and `VIEW DEFINITION` on the schema |
+| CockroachDB | The `admin` role |
+| Oracle | To be the owner of the schema |
+
+On SQL Server, ask your administrator to run this:
 
 ```sql
-GRANT VIEW DEFINITION ON dbo.Invoice TO reporting;
+GRANT SELECT, VIEW DEFINITION ON SCHEMA::dbo TO reporting;
 ```
 
-### A function or trigger only shows up on one side
-
-On MySQL, functions you have no `EXECUTE` privilege for don't show up at all, and neither do triggers without the `TRIGGER` privilege. Compare with a user that has both.
+TablePro can't check this on some databases, such as Redshift, Snowflake and Dameng. There it creates tables and adds columns, but never drops them.
 
 ### The same key matches more than one row
 
