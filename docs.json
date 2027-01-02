@@ -127,7 +127,8 @@
                   "mac/socks",
                   "mac/tunnel-command",
                   "mac/google-cloud",
-                  "mac/aws"
+                  "mac/aws",
+                  "mac/neon"
                 ]
               }
             ]
