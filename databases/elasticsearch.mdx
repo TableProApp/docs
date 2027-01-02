@@ -49,7 +49,7 @@ POST /products/_bulk
 
 A bulk request isn't a transaction. If some documents can't be saved, the run stops there and shows which ones failed, with the reasons for the first five. The others stay saved.
 
-Mappings also change with a request. You can't import files.
+Mappings also change with a request. On Windows and Linux, import a file into an index, and a row without an `_id` field gets one from Elasticsearch. On a Mac, importing a file doesn't work.
 
 ## If something goes wrong
 
