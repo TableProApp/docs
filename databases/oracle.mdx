@@ -114,6 +114,8 @@ The [terminal](/linux/terminal) opens SQL\*Plus if you have it, but only on a co
 
 If you export the whole database, a partitioned table is in the file with all its rows, but as an ordinary table.
 
+A foreign key to a table you can't see isn't in the structure, the `CREATE` statement or the export. The bar above the structure and the end of the export name it. To get it back, ask for `SELECT` on the other table.
+
 The actual plan of a query on Windows, the list of sessions and the server's settings need the role `SELECT_CATALOG_ROLE`. Ask your administrator for it.
 
 ## If something goes wrong
