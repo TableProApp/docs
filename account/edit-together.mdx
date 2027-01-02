@@ -33,7 +33,7 @@ If a colleague saves the query without editing together, TablePro merges their v
 
 Everyone runs the query on their own connection, and sees their own results.
 
-If someone changed the statement in the last few seconds, TablePro asks before it runs. It then runs the text as it was when you clicked **Run**, not what they typed since. This is so you don't run a `DELETE` whose `WHERE` was just taken out.
+If someone changed the statement in the last few seconds, TablePro asks before it runs. It then runs the text as it was when you clicked **Run**, not what they typed since. This is so you don't run a `DELETE` whose `WHERE` was just taken out. A plan that runs the statement, such as `EXPLAIN ANALYZE`, asks too.
 
 It also asks if part of the text was written before the vault's key changed. Someone who's no longer in the vault could have written that part. Read it, then click **Keep This Text**.
 
