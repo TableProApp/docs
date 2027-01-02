@@ -69,15 +69,25 @@ Click **+** to add another condition, then choose **Match all** or **Match any**
 
 For anything else, use **Raw SQL** and write what you'd write after `WHERE`, for example `length(name) > 6`. That's also how you find empty text: `name = ''`.
 
-TablePro remembers the filter of each table. If rows seem to be missing, click **Clear**.
-
 Cassandra can't do **Match any**, and MongoDB and Redis don't have **Raw SQL**.
+
+TablePro opens a table with the filter you last used there. If rows seem to be missing, click **Clear**.
+
+### Keep a filter for later
+
+Click **Presets** in the filter bar, then **Save filter as preset...**, and give it a name. To use it again, pick it from **Presets**. Under **Manage presets** you can rename or delete it.
+
+To start from the same filter every time, apply it and choose **Presets > Open this table with the applied filter**. **Remove default filter** in the same menu stops that.
+
+Each table has its own presets, and they stay on this computer.
 
 ## Look at a value or a row
 
 Right-click a cell and choose **View value...** to see all of it. JSON is laid out line by line, and a picture shows as one.
 
 Anything else that isn't text shows as a hex dump: where each line starts, 16 bytes in hex, and the same bytes as text. The first line is often enough to tell what kind of file it is. A picture has one too, under **Hex**.
+
+To open the value in another app, click **Save to file...**. You always get the whole value, however large it is, and a picture gets the right ending, such as `.png`. You can also [load a file into the cell](/windows/edit#put-a-file-in-a-cell).
 
 **Copy** gives you the bytes as one long `0x…`. To copy lines of the dump instead, select them and press `Ctrl+C`. If the value is larger than 192 KiB, you see and copy its start.
 
