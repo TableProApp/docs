@@ -108,9 +108,9 @@ TablePro can't check this on some databases, such as Redshift, Snowflake and Dam
 
 ### Index Order Not Compared
 
-MySQL before 8.0 and MariaDB before 10.8 accept `DESC` in an index, but keep it ascending. When your target is one of those, an index that differs only in `DESC` counts as equal. Otherwise you'd see the same difference after every sync.
+MySQL before 8.0 and MariaDB before 10.8 accept `DESC` in an index, but keep it ascending. If one of your two servers is that old, TablePro compares indexes without their order. Otherwise you'd see the same difference after every sync.
 
-If a proxy hides the server's version, TablePro can't know this, and the index stays in the list. Leave it unticked.
+It does the same when it can't tell, such as with TiDB or behind a proxy that hides the version. The script then creates these indexes ascending. If you need `DESC`, choose **Generate Script**, add it there and run the script yourself.
 
 ### The same key matches more than one row
 
