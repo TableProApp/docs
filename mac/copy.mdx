@@ -102,9 +102,9 @@ Your PostgreSQL table uses something that the other database doesn't have, such 
 
 A column gets its default from a sequence in another schema, and sequences outside the table's schema aren't copied. Create it on the other side first.
 
-### The formula of a computed column could not be read
+### The login may not see all of a table
 
-On SQL Server you need one more permission to copy a table with a computed column. See [how to get it](/mac/compare#the-expression-of-a-computed-column-could-not-be-read).
+If your login can't see some columns, defaults, checks, keys or index filters, the copy doesn't have them either. The plan names those tables before anything is written. On SQL Server, a table whose computed column you can't read isn't copied at all. Use a login with [more rights](/mac/compare#the-login-may-not-see-everything).
 
 ### A foreign key refuses a row
 
