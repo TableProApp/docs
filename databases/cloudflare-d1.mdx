@@ -29,6 +29,7 @@ D1 uses [SQLite](/databases/sqlite), but every statement goes to Cloudflare on i
 - **Some changes to a table need a script.** You can add, rename and remove columns right away. For a column's type or a foreign key, TablePro writes a script, and you run it yourself. Read it first, because the table is deleted and created again.
 - **You can't import a file.** Use `npx wrangler d1 execute <name> --file=dump.sql`.
 - **You can't edit a BLOB.** Write it in a query as `X'…'`.
+- **You can't export a table over 50 MB.** That's the most D1 sends for one query. Use `npx wrangler d1 export <name> --remote --output=dump.sql`.
 
 A database can be 10 GB at most.
 
@@ -36,7 +37,7 @@ A database can be 10 GB at most.
 
 D1 rounds whole numbers past 9,007,199,254,740,991 in its answers. A table you open from the sidebar still shows every digit, and you can edit its rows as usual. For your own queries it depends on the app:
 
-- **Mac, iPhone and iPad:** TablePro reads the result a second time to get the digits, and Cloudflare counts the rows of both reads. Views are read twice too. Where a second read isn't possible, such as in a `RETURNING` clause, you see `≈` before the rounded number. You can't save such a number or edit a row that has one as its key, and an export stops.
+- **Mac, iPhone and iPad:** TablePro reads the result a second time to get the digits, and Cloudflare counts the rows of both reads. Views are read twice too, and so are decimals that large. Where a second read isn't possible, such as in a `RETURNING` clause, you see `≈` before the rounded number. You can't save such a number or edit a row that has one as its key, and an export stops.
 - **Linux and Windows:** the number isn't shown, and a message names its column.
 
 To see every digit in any query, write `CAST(id AS TEXT)`.
