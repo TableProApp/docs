@@ -1,5 +1,6 @@
 ---
-title: Cloudflare R2 SQL
+title: Cloudflare Basin SQL (formerly R2 SQL)
+sidebarTitle: Cloudflare R2 SQL
 description: Query the Iceberg tables in an R2 bucket
 ---
 
@@ -7,12 +8,12 @@ import RegistryPlugin from "/snippets/registry-plugin.mdx";
 
 <RegistryPlugin name="Cloudflare R2 SQL" />
 
-You can read tables with R2 SQL, but not change them.
+Cloudflare renamed R2 SQL to **Basin SQL**; TablePro lists it as **Cloudflare R2 SQL** in the connection picker. You can read tables with it, but not change them.
 
 ## Connect
 
-1. In the [Cloudflare dashboard](https://dash.cloudflare.com), open your bucket and turn on **R2 Data Catalog** in its settings.
-2. Create an [R2 API token](https://developers.cloudflare.com/r2/api/tokens/). It needs access to R2 SQL, R2 Data Catalog and R2 Storage.
+1. In the [Cloudflare dashboard](https://dash.cloudflare.com), open your bucket, go to **Settings** and enable **Basin Catalog**.
+2. Create an [R2 API token](https://developers.cloudflare.com/r2/api/tokens/). It needs access to Basin SQL (formerly R2 SQL), Basin Catalog (formerly R2 Data Catalog) and R2 Storage.
 3. In TablePro, enter your **Account ID**, the **Bucket** and the **API Token**.
 
 For another bucket, add another connection.
@@ -23,7 +24,7 @@ Cloudflare charges for the data each query reads, so filter as much as you can. 
 
 ## You get at most 10,000 rows
 
-That's R2 SQL's limit for one query, and it can't skip rows either. So a table shows its first rows without buttons for the next page, and an export stops there too.
+That's Basin SQL's limit for one query, and it can't skip rows either. So a table shows its first rows without buttons for the next page, and an export stops there too.
 
 To get more, sort by a key and continue after the last one you have:
 
@@ -46,7 +47,7 @@ The token is missing one of the three permissions, or it belongs to another acco
 
 ### You don't see any tables
 
-The catalog is turned off, or there are no tables in it yet.
+Basin Catalog is turned off, or there are no tables in it yet.
 
 ### unsupported feature: OFFSET clause is not supported
 
