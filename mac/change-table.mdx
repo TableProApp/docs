@@ -77,6 +77,10 @@ Under **Indexes**, click **+** and enter the columns, such as `Country, City`. O
 - For a MySQL index on part of a text column, write `Email(20)`.
 - For an index on some of the rows, fill in **Condition**. PostgreSQL and SQLite have this.
 
+To change an index, edit its cells. The database replaces it with a new one, and a column in `DESC` order stays that way.
+
+Some indexes have a setting that isn't in the list, such as `NULLS LAST`, `COLLATE` or an operator class. A new index wouldn't have it, so the review says what would be lost and nothing is changed. Write that index in SQL instead: drop the old one, then run its `CREATE INDEX` from [**DDL**](#see-the-create-table-statement) with your change.
+
 If TablePro says a PostgreSQL index is invalid, it was interrupted while it was built. It slows down writes and doesn't help queries. Delete it, or run `REINDEX INDEX` on it.
 
 ## Foreign keys

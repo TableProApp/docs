@@ -106,6 +106,12 @@ GRANT SELECT, VIEW DEFINITION ON SCHEMA::dbo TO reporting;
 
 TablePro can't check this on some databases, such as Redshift, Snowflake and Dameng. There it creates tables and adds columns, but never drops them.
 
+### Index Order Not Compared
+
+MySQL before 8.0 and MariaDB before 10.8 accept `DESC` in an index, but keep it ascending. When your target is one of those, an index that differs only in `DESC` counts as equal. Otherwise you'd see the same difference after every sync.
+
+If a proxy hides the server's version, TablePro can't know this, and the index stays in the list. Leave it unticked.
+
 ### The same key matches more than one row
 
 The columns under **Key columns** don't identify a row. Add another one.
