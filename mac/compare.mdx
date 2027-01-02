@@ -89,6 +89,7 @@ A database only lists what your login has rights to. A table that seems to be mi
 
 - If a login may not see every table, a table missing on its side isn't dropped or created. The same goes for views, functions and triggers.
 - If a login sees only some of a table's columns, or not its defaults, checks or computed columns, the table is listed as **Not compared**.
+- On SQL Server, if a login can't read the filter of an index, TablePro goes by the name and the columns. It doesn't create that index or drop one that may be the same, and the table says why.
 
 To compare those too, use a login that sees the whole database:
 
