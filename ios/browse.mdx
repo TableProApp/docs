@@ -20,7 +20,9 @@ In a wide window, as on an iPad, you get a table. In a narrow one, as on an iPho
 
 The operators are plain words, such as **contains**, **greater than** and **has no value (NULL)**. To look for a pattern, choose **matches pattern (LIKE)**: `%` stands for any text and `_` for one character, so `A%n` finds both Aaron and Alan.
 
-With several conditions, choose whether all or any of them have to match. Turn off **Use This Condition** to try the filter without one of them, or tap **Remove Condition** to drop it. If [Safe Mode](/ios/security#safe-mode) is off, you can also write the condition yourself under **SQL**.
+With several conditions, choose whether all or any of them have to match. Turn off **Use This Condition** to try the filter without one of them, or tap **Remove Condition** to drop it.
+
+If [Safe Mode](/ios/security#safe-mode) is off, you can also write the filter yourself. Switch to **SQL** and enter what you'd write after `WHERE`, for example `length(name) > 6`. It has to be one condition, without a comment, and it's used instead of the conditions you've added.
 
 If you see **No Matching Rows**, the table isn't empty: your filter or your search hides the rows. Tap **Clear Filter** or **Clear Search** to get them back, or **Edit Filter…** to change a condition.
 

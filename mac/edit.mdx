@@ -122,7 +122,12 @@ Point at a cell to see the reason. It's usually one of these:
 
 ### The results of a query are read-only
 
-You can edit results that come from one table and include its primary key. With a `JOIN`, a `UNION`, a `WITH` or a subquery after `FROM`, you can't. Open the table from the sidebar instead.
+You can edit results that come from one table and include its primary key. These make them read-only:
+
+- a `JOIN`, a `UNION`, a `WITH` or a subquery after `FROM`
+- a `/*! … */` comment on MySQL, MariaDB, TiDB or OceanBase, because the server runs what's inside
+
+To edit the rows, take that part out of the query or open the table from the sidebar.
 
 A column you've renamed with `AS` can't be changed, but the others can.
 
